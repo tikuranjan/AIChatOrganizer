@@ -196,18 +196,20 @@ function renderBillingState() {
     paywall.hidden = true;
     workspace.hidden = false;
     syncBtn.disabled = false;
-    const planLabel = status.plan === "monthly" ? `${t("planMonthly")} ($8/mo)` : `${t("planYearly")} ($60/yr)`;
+    const monthlyTag = `${t("priceMonthly")} ${t("perMonth")}`;
+    const yearlyTag = `${t("priceYearly")} ${t("perYear")}`;
+    const planLabel = status.plan === "monthly" ? `${t("planMonthly")} (${monthlyTag})` : `${t("planYearly")} (${yearlyTag})`;
     planSummary.textContent = t("planActive", { plan: planLabel });
   } else if (status.state === "trial") {
     proPill.hidden = true;
     banner.hidden = false;
     banner.classList.remove("expired");
-    const rem = formatRemainingTime(status.remainingMs);
+    const rem = formatRemainingTime(status.remainingMs, state.lang);
     bannerText.textContent = t("trialBanner", { time: rem });
     paywall.hidden = true;
     workspace.hidden = false;
     syncBtn.disabled = false;
-    planSummary.textContent = `${t("trialBanner", { time: rem })} · $8/mo or $60/yr`;
+    planSummary.textContent = `${t("trialBanner", { time: rem })} · ${t("priceMonthly")}${t("perMonth")} ${t("orWord")} ${t("priceYearly")}${t("perYear")}`;
   } else {
     proPill.hidden = true;
     banner.hidden = false;
@@ -235,7 +237,7 @@ async function handleActivateKey(inputId, errorId, closeModalId = null) {
   errEl.textContent = "";
   const res = await verifyAndActivateLicenseKey(input.value);
   if (!res.ok) {
-    errEl.textContent = res.error;
+    errEl.textContent = res.errorKey ? t(res.errorKey) : res.error;
     return;
   }
   state.billing = res.billing;
@@ -727,7 +729,7 @@ function parseSearchQuery(raw) {
 
 function getFilteredChats() {
   const parsed = parseSearchQuery(state.chatQuery);
-  const folderNameById = Object.fromEntries(state.folders.map((f) => [f.id, f.name.toLowerCase()]));
+  const folderNameById = Object.fromEntries(state.folders.map((f) => [f.id, acoLocalizeFolderName(f, state.lang).toLowerCase()]));
 
   return Object.values(state.chats)
     .filter((c) => {
@@ -797,7 +799,7 @@ function getHighlightedSnippet(chat, words) {
 
 function openChatViewer(chat) {
   state.activeViewerChat = chat;
-  document.getElementById("viewer-title").textContent = chat.title || "Untitled Chat";
+  document.getElementById("viewer-title").textContent = chat.title || t("untitledChat");
   document.getElementById("viewer-meta").textContent = `${(chat.platform || "").toUpperCase()} · ${(chat.messages || []).length} msgs`;
   document.getElementById("viewer-body").innerHTML = (chat.messages || [])
     .map(
@@ -907,7 +909,7 @@ function renderFolders() {
   };
   container.appendChild(makeChip("all", t("folderAll"), null));
   container.appendChild(makeChip("unsorted", t("folderUnsorted"), "#64748b"));
-  state.folders.forEach((f) => container.appendChild(makeChip(f.id, f.name, f.color, true)));
+  state.folders.forEach((f) => container.appendChild(makeChip(f.id, acoLocalizeFolderName(f, state.lang), f.color, true)));
 }
 
 // Localized short date for card stamps, e.g. "Dec 10, 2026" (en) or "10 déc. 2026" (fr).
@@ -998,7 +1000,8 @@ function extractVariables(template) {
 function renderPrompts() {
   const container = document.getElementById("prompt-list");
   const q = state.promptQuery.trim().toLowerCase();
-  const items = state.prompts.filter((p) => {
+  const localizedPrompts = state.prompts.map((raw) => acoLocalizePrompt(raw, state.lang));
+  const items = localizedPrompts.filter((p) => {
     if (!q) return true;
     return p.title.toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q) || p.content.toLowerCase().includes(q);
   });
@@ -1019,10 +1022,10 @@ function renderPrompts() {
       </div>
       <div class="snippet">${escapeHtml(p.content)}</div>
       <div class="card-meta">
-        <button class="btn btn-primary btn-xs" data-action="insert">${escapeHtml(t("insert"))}</button>
-        <button class="btn btn-secondary btn-xs" data-action="copy">${escapeHtml(t("copy"))}</button>
-        <button class="btn btn-secondary btn-xs" data-action="edit">${escapeHtml(t("edit"))}</button>
-        <button class="btn btn-danger btn-xs" data-action="delete">${escapeHtml(t("del"))}</button>
+        <button type="button" class="btn btn-primary btn-xs" data-action="insert">${escapeHtml(t("insert"))}</button>
+        <button type="button" class="btn btn-secondary btn-xs" data-action="copy">${escapeHtml(t("copy"))}</button>
+        <button type="button" class="btn btn-secondary btn-xs" data-action="edit">${escapeHtml(t("edit"))}</button>
+        <button type="button" class="btn btn-danger btn-xs" data-action="delete">${escapeHtml(t("del"))}</button>
       </div>
     `;
     card.querySelector('[data-action="insert"]').addEventListener("click", () => handlePromptUse(p, "insert"));
@@ -1211,7 +1214,7 @@ document.getElementById("btn-export-folder").addEventListener("click", () => {
   const items = getFilteredChats();
   if (items.length === 0) return showStatus(t("noChatsToExport"));
   const folderObj = state.folders.find((f) => f.id === state.selectedFolder);
-  const label = folderObj ? folderObj.name : state.selectedFolder === "unsorted" ? "Unsorted" : "All_Chats";
+  const label = folderObj ? acoLocalizeFolderName(folderObj, state.lang) : state.selectedFolder === "unsorted" ? t("folderUnsorted") : t("folderAll");
   const toc = items.map((c, idx) => `${idx + 1}. ${c.title} (${c.platform.toUpperCase()})`).join("\n");
   const body = items.map((c) => chatToMarkdown(c)).join("\n\n========================================\n\n");
   const fullMd = `# AI Chat Export — ${label}\n\nExported: ${new Date().toISOString()} (${items.length} chats)\n\n## Table of Contents\n\n${toc}\n\n---\n\n${body}`;
@@ -1266,7 +1269,7 @@ document.getElementById("form-prompt").addEventListener("submit", async (e) => {
   if (!title || !content) return;
   if (id) {
     const idx = state.prompts.findIndex((p) => p.id === id);
-    if (idx !== -1) state.prompts[idx] = { id, title, category, content };
+    if (idx !== -1) state.prompts[idx] = { id, title, category, content, customized: true };
   } else {
     state.prompts.unshift({ id: "prompt_" + Date.now(), title, category, content });
   }

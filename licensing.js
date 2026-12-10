@@ -65,14 +65,17 @@ function computeLicenseStatus(billing = {}) {
   };
 }
 
-function formatRemainingTime(ms) {
+function formatRemainingTime(ms, lang = "en") {
   const totalMinutes = Math.max(1, Math.floor(ms / 60000));
   const days = Math.floor(totalMinutes / (60 * 24));
   const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
   const mins = totalMinutes % 60;
-  if (days > 0) return `${days}d ${hours}h`;
-  if (hours > 0) return `${hours}h ${mins}m`;
-  return `${mins}m`;
+  const uD = typeof acoT === "function" ? acoT(lang, "unitDay") : "d";
+  const uH = typeof acoT === "function" ? acoT(lang, "unitHour") : "h";
+  const uM = typeof acoT === "function" ? acoT(lang, "unitMin") : "m";
+  if (days > 0) return `${days}${uD} ${hours}${uH}`;
+  if (hours > 0) return `${hours}${uH} ${mins}${uM}`;
+  return `${mins}${uM}`;
 }
 
 async function storeActivatedBilling(fields) {
@@ -84,7 +87,7 @@ async function storeActivatedBilling(fields) {
 
 async function verifyAndActivateLicenseKey(rawKey) {
   const key = (rawKey || "").trim().toUpperCase();
-  if (!key) return { ok: false, error: "Please enter a license key." };
+  if (!key) return { ok: false, errorKey: "errEnterKey", error: "Please enter a license key." };
 
   // 1. Server verification (the only production path)
   if (ACO_BILLING_CONFIG.VERIFY_API_URL) {
@@ -97,10 +100,10 @@ async function verifyAndActivateLicenseKey(rawKey) {
       });
       data = await resp.json();
       if (!resp.ok || !data || !data.valid) {
-        return { ok: false, error: (data && data.error) || "Invalid or expired license key." };
+        return { ok: false, errorKey: data && data.error ? null : "errInvalidKey", error: (data && data.error) || "Invalid or expired license key." };
       }
     } catch (err) {
-      return { ok: false, error: "Could not reach license server. Please try again." };
+      return { ok: false, errorKey: "errLicenseServer", error: "Could not reach license server. Please try again." };
     }
     const plan = data.plan === "monthly" ? "monthly" : "yearly";
     const expiresAt =
@@ -110,11 +113,11 @@ async function verifyAndActivateLicenseKey(rawKey) {
 
   // 2. No server configured: refuse by default. Local keys are dev-only.
   if (!ACO_BILLING_CONFIG.ALLOW_LOCAL_KEYS) {
-    return { ok: false, error: "Licensing is not configured yet. Please try again later." };
+    return { ok: false, errorKey: "errLicensingNotConfigured", error: "Licensing is not configured yet. Please try again later." };
   }
   const validPattern = /^(PRO|YEAR|MONTH)-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
   if (!validPattern.test(key) && key !== "DEMO-PRO-2026") {
-    return { ok: false, error: "Invalid key format. Use PRO-XXXX-XXXX-XXXX." };
+    return { ok: false, errorKey: "errInvalidKeyFormat", error: "Invalid key format. Use PRO-XXXX-XXXX-XXXX." };
   }
   const plan = key.startsWith("MONTH-") ? "monthly" : "yearly";
   return storeActivatedBilling({ plan, licenseKey: key, expiresAt: null });

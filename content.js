@@ -716,6 +716,7 @@
     if (!hasAccess()) return closeSlashMenu();
     const q = query.toLowerCase();
     slashMatches = cachedPrompts
+      .map((p) => (typeof acoLocalizePrompt === "function" ? acoLocalizePrompt(p, currentLang) : p))
       .filter(
         (p) =>
           p.title.toLowerCase().includes(q) ||

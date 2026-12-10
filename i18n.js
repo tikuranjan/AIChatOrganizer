@@ -1,4 +1,4 @@
-// AI Chat Organizer v1.3 — 14-Language Runtime i18n Module (Hindi removed, Vietnamese added)
+// AI Chat Organizer v1.3.10 — 14-Language Runtime i18n Module
 
 const ACO_TRANSLATIONS = {
   "en": {
@@ -140,7 +140,33 @@ const ACO_TRANSLATIONS = {
     "toastTrialExpired": "2-day free trial ended. Open Organizer to subscribe ($8/mo or $60/yr).",
     "exportActiveZip": "Export Active to .ZIP (+ Media)",
     "exportZip": "Export ZIP",
-    "exportingZip": "Packaging ZIP with media & files..."
+    "exportingZip": "Packaging ZIP with media & files...",
+    "unitDay": "d",
+    "unitHour": "h",
+    "unitMin": "m",
+    "orWord": "or",
+    "untitledChat": "Untitled Chat",
+    "folderNamePlaceholder": "e.g., System Design",
+    "errEnterKey": "Please enter a license key.",
+    "errInvalidKey": "Invalid or expired license key.",
+    "errLicenseServer": "Could not reach license server. Please try again.",
+    "errLicensingNotConfigured": "Licensing is not configured yet. Please try again later.",
+    "errInvalidKeyFormat": "Invalid key format. Use PRO-XXXX-XXXX-XXXX.",
+    "defaultFolder_folder_work": "Work & Projects",
+    "defaultFolder_folder_coding": "Coding & Debug",
+    "defaultFolder_folder_research": "Research & Learning",
+    "defaultPrompt_prompt_1_title": "Code Review & Refactor",
+    "defaultPrompt_prompt_1_cat": "Coding",
+    "defaultPrompt_prompt_1_content": "Review the following {{language}} code for bugs, edge cases, performance bottlenecks, and readability. Suggest a clean refactored version:\n\n```{{language}}\n{{code}}\n```",
+    "defaultPrompt_prompt_2_title": "Executive Summary",
+    "defaultPrompt_prompt_2_cat": "Writing",
+    "defaultPrompt_prompt_2_content": "Summarize the following text for a {{audience}} audience. Include 3 key takeaways, potential risks, and recommended next steps:\n\n{{text}}",
+    "defaultPrompt_prompt_3_title": "Explain Like I'm New",
+    "defaultPrompt_prompt_3_cat": "Learning",
+    "defaultPrompt_prompt_3_content": "Explain {{topic}} in plain, clear language. Use a concrete everyday analogy, then give a concise technical breakdown and one practical example.",
+    "defaultPrompt_prompt_4_title": "Compare Options Table",
+    "defaultPrompt_prompt_4_cat": "Analysis",
+    "defaultPrompt_prompt_4_content": "Compare {{option_a}} vs. {{option_b}} for {{use_case}}. Present a structured comparison table covering pros, cons, cost, and a clear recommendation."
   },
   "zh_CN": {
     "langName": "简体中文",
@@ -281,7 +307,33 @@ const ACO_TRANSLATIONS = {
     "toastTrialExpired": "2 天免费试用已结束，请打开整理器订阅（$8/月 或 $60/年）。",
     "exportActiveZip": "导出为 .ZIP（含媒体与附件）",
     "exportZip": "导出 ZIP",
-    "exportingZip": "正在打包 ZIP（含图片/附件）..."
+    "exportingZip": "正在打包 ZIP（含图片/附件）...",
+    "unitDay": "天",
+    "unitHour": "小时",
+    "unitMin": "分钟",
+    "orWord": "或",
+    "untitledChat": "未命名对话",
+    "folderNamePlaceholder": "例如：系统设计",
+    "errEnterKey": "请输入许可证密钥。",
+    "errInvalidKey": "许可证密钥无效或已过期。",
+    "errLicenseServer": "无法连接许可证服务器，请重试。",
+    "errLicensingNotConfigured": "许可服务尚未配置，请稍后再试。",
+    "errInvalidKeyFormat": "密钥格式无效，请使用 PRO-XXXX-XXXX-XXXX。",
+    "defaultFolder_folder_work": "工作与项目",
+    "defaultFolder_folder_coding": "编程与调试",
+    "defaultFolder_folder_research": "研究与学习",
+    "defaultPrompt_prompt_1_title": "代码审查与重构",
+    "defaultPrompt_prompt_1_cat": "编程",
+    "defaultPrompt_prompt_1_content": "请审查以下 {{language}} 代码的错误、边界情况、性能瓶颈和可读性，并提供清晰的重构版本：\n\n```{{language}}\n{{code}}\n```",
+    "defaultPrompt_prompt_2_title": "高管摘要",
+    "defaultPrompt_prompt_2_cat": "写作",
+    "defaultPrompt_prompt_2_content": "面向 {{audience}} 受众总结以下内容，包含 3 个核心要点、潜在风险和建议的下一步行动：\n\n{{text}}",
+    "defaultPrompt_prompt_3_title": "通俗易懂讲解",
+    "defaultPrompt_prompt_3_cat": "学习",
+    "defaultPrompt_prompt_3_content": "用通俗清晰的语言解释 {{topic}}。先举一个贴近生活的类比，再给出简明的技术解析和一个实用示例。",
+    "defaultPrompt_prompt_4_title": "方案对比表",
+    "defaultPrompt_prompt_4_cat": "分析",
+    "defaultPrompt_prompt_4_content": "针对 {{use_case}} 对比 {{option_a}} 与 {{option_b}}，以结构化表格列出优缺点、成本及明确建议。"
   },
   "es": {
     "langName": "Español",
@@ -422,7 +474,33 @@ const ACO_TRANSLATIONS = {
     "toastTrialExpired": "Tu prueba de 2 días terminó. Abre Organizador para suscribirte ($8/mes o $60/año).",
     "exportActiveZip": "Exportar a .ZIP (+ Media)",
     "exportZip": "Exportar ZIP",
-    "exportingZip": "Empaquetando ZIP con archivos multimedia..."
+    "exportingZip": "Empaquetando ZIP con archivos multimedia...",
+    "unitDay": "d",
+    "unitHour": "h",
+    "unitMin": "m",
+    "orWord": "o",
+    "untitledChat": "Chat sin título",
+    "folderNamePlaceholder": "ej. Diseño de sistemas",
+    "errEnterKey": "Por favor, introduce una clave de licencia.",
+    "errInvalidKey": "Clave de licencia inválida o expirada.",
+    "errLicenseServer": "No se pudo conectar con el servidor de licencias. Inténtalo de nuevo.",
+    "errLicensingNotConfigured": "Las licencias aún no están configuradas. Inténtalo más tarde.",
+    "errInvalidKeyFormat": "Formato inválido. Usa PRO-XXXX-XXXX-XXXX.",
+    "defaultFolder_folder_work": "Trabajo y Proyectos",
+    "defaultFolder_folder_coding": "Código y Depuración",
+    "defaultFolder_folder_research": "Investigación y Estudio",
+    "defaultPrompt_prompt_1_title": "Revisión y Refactorización",
+    "defaultPrompt_prompt_1_cat": "Código",
+    "defaultPrompt_prompt_1_content": "Revisa el siguiente código en {{language}} buscando errores, casos límite, cuellos de botella y legibilidad. Sugiere una versión refactorizada limpia:\n\n```{{language}}\n{{code}}\n```",
+    "defaultPrompt_prompt_2_title": "Resumen Ejecutivo",
+    "defaultPrompt_prompt_2_cat": "Escritura",
+    "defaultPrompt_prompt_2_content": "Resume el siguiente texto para una audiencia de {{audience}}. Incluye 3 conclusiones clave, riesgos potenciales y próximos pasos:\n\n{{text}}",
+    "defaultPrompt_prompt_3_title": "Explicar desde Cero",
+    "defaultPrompt_prompt_3_cat": "Aprendizaje",
+    "defaultPrompt_prompt_3_content": "Explica {{topic}} en un lenguaje claro y sencillo. Usa una analogía cotidiana, luego un desglose técnico conciso y un ejemplo práctico.",
+    "defaultPrompt_prompt_4_title": "Tabla Comparativa",
+    "defaultPrompt_prompt_4_cat": "Análisis",
+    "defaultPrompt_prompt_4_content": "Compara {{option_a}} frente a {{option_b}} para {{use_case}}. Presenta una tabla con pros, contras, costo y una recomendación clara."
   },
   "ar": {
     "langName": "العربية",
@@ -563,7 +641,33 @@ const ACO_TRANSLATIONS = {
     "toastTrialExpired": "انتهت التجربة المجانية ليومين. افتح المنظم للاشتراك ($8/شهر أو $60/سنة).",
     "exportActiveZip": "تصدير إلى .ZIP (+ الوسائط)",
     "exportZip": "تصدير ZIP",
-    "exportingZip": "جاري ضغط المحادثة والملفات في ZIP..."
+    "exportingZip": "جاري ضغط المحادثة والملفات في ZIP...",
+    "unitDay": "ي",
+    "unitHour": "س",
+    "unitMin": "د",
+    "orWord": "أو",
+    "untitledChat": "محادثة بدون عنوان",
+    "folderNamePlaceholder": "مثال: تصميم الأنظمة",
+    "errEnterKey": "يرجى إدخال مفتاح الترخيص.",
+    "errInvalidKey": "مفتاح الترخيص غير صالح أو منتهي الصلاحية.",
+    "errLicenseServer": "تعذر الاتصال بخادم التراخيص. يرجى المحاولة مجدداً.",
+    "errLicensingNotConfigured": "لم يتم إعداد نظام التراخيص بعد. حاول لاحقاً.",
+    "errInvalidKeyFormat": "صيغة المفتاح غير صالحة. استخدم PRO-XXXX-XXXX-XXXX.",
+    "defaultFolder_folder_work": "العمل والمشاريع",
+    "defaultFolder_folder_coding": "البرمجة والتصحيح",
+    "defaultFolder_folder_research": "البحث والتعلم",
+    "defaultPrompt_prompt_1_title": "مراجعة وإعادة هيكلة الكود",
+    "defaultPrompt_prompt_1_cat": "برمجة",
+    "defaultPrompt_prompt_1_content": "راجع كود {{language}} التالي للبحث عن الأخطاء والحالات الحدية ومشاكل الأداء والقراءة، واقترح نسخة محسّنة:\n\n```{{language}}\n{{code}}\n```",
+    "defaultPrompt_prompt_2_title": "ملخص تنفيذي",
+    "defaultPrompt_prompt_2_cat": "كتابة",
+    "defaultPrompt_prompt_2_content": "لخّص النص التالي لجمهور {{audience}}. أدرج 3 نقاط رئيسية، والمخاطر المحتملة، والخطوات التالية المقترحة:\n\n{{text}}",
+    "defaultPrompt_prompt_3_title": "اشرح كأنني مبتدئ",
+    "defaultPrompt_prompt_3_cat": "تعلم",
+    "defaultPrompt_prompt_3_content": "اشرح {{topic}} بلغة بسيطة وواضحة. استخدم تشبيهاً يومياً، ثم شرحاً تقنياً موجزاً ومثالاً عملياً.",
+    "defaultPrompt_prompt_4_title": "جدول مقارنة الخيارات",
+    "defaultPrompt_prompt_4_cat": "تحليل",
+    "defaultPrompt_prompt_4_content": "قارن بين {{option_a}} و{{option_b}} من أجل {{use_case}} في جدول منظم يشمل المزايا والعيوب والتكلفة وتوصية واضحة."
   },
   "pt_BR": {
     "langName": "Português",
@@ -704,7 +808,33 @@ const ACO_TRANSLATIONS = {
     "toastTrialExpired": "Teste de 2 dias encerrado. Abra o Organizador para assinar ($8/mês ou $60/ano).",
     "exportActiveZip": "Exportar para .ZIP (+ Mídia)",
     "exportZip": "Exportar ZIP",
-    "exportingZip": "Empacotando ZIP com mídias e arquivos..."
+    "exportingZip": "Empacotando ZIP com mídias e arquivos...",
+    "unitDay": "d",
+    "unitHour": "h",
+    "unitMin": "m",
+    "orWord": "ou",
+    "untitledChat": "Chat sem título",
+    "folderNamePlaceholder": "ex.: Arquitetura de Sistemas",
+    "errEnterKey": "Digite uma chave de licença.",
+    "errInvalidKey": "Chave de licença inválida ou expirada.",
+    "errLicenseServer": "Não foi possível conectar ao servidor de licenças. Tente novamente.",
+    "errLicensingNotConfigured": "O licenciamento ainda não está configurado. Tente mais tarde.",
+    "errInvalidKeyFormat": "Formato inválido. Use PRO-XXXX-XXXX-XXXX.",
+    "defaultFolder_folder_work": "Trabalho e Projetos",
+    "defaultFolder_folder_coding": "Código e Depuração",
+    "defaultFolder_folder_research": "Pesquisa e Estudos",
+    "defaultPrompt_prompt_1_title": "Revisão e Refatoração",
+    "defaultPrompt_prompt_1_cat": "Código",
+    "defaultPrompt_prompt_1_content": "Revise o código {{language}} abaixo quanto a bugs, casos extremos, desempenho e legibilidade. Sugira uma versão refatorada limpa:\n\n```{{language}}\n{{code}}\n```",
+    "defaultPrompt_prompt_2_title": "Resumo Executivo",
+    "defaultPrompt_prompt_2_cat": "Escrita",
+    "defaultPrompt_prompt_2_content": "Resuma o texto abaixo para o público {{audience}}. Inclua 3 pontos-chave, riscos potenciais e próximos passos:\n\n{{text}}",
+    "defaultPrompt_prompt_3_title": "Explique para Iniciantes",
+    "defaultPrompt_prompt_3_cat": "Aprendizado",
+    "defaultPrompt_prompt_3_content": "Explique {{topic}} em linguagem simples e clara. Use uma analogia do dia a dia, depois um resumo técnico conciso e um exemplo prático.",
+    "defaultPrompt_prompt_4_title": "Tabela Comparativa",
+    "defaultPrompt_prompt_4_cat": "Análise",
+    "defaultPrompt_prompt_4_content": "Compare {{option_a}} vs. {{option_b}} para {{use_case}}. Apresente uma tabela com prós, contras, custo e uma recomendação clara."
   },
   "fr": {
     "langName": "Français",
@@ -845,7 +975,33 @@ const ACO_TRANSLATIONS = {
     "toastTrialExpired": "Essai de 2 jours terminé. Ouvrez l'Organisateur pour vous abonner (8 $/mois ou 60 $/an).",
     "exportActiveZip": "Exporter en .ZIP (+ Médias)",
     "exportZip": "Export ZIP",
-    "exportingZip": "Création de l'archive ZIP avec médias..."
+    "exportingZip": "Création de l'archive ZIP avec médias...",
+    "unitDay": "j",
+    "unitHour": "h",
+    "unitMin": "min",
+    "orWord": "ou",
+    "untitledChat": "Discussion sans titre",
+    "folderNamePlaceholder": "ex. Architecture système",
+    "errEnterKey": "Veuillez saisir une clé de licence.",
+    "errInvalidKey": "Clé de licence invalide ou expirée.",
+    "errLicenseServer": "Impossible de joindre le serveur de licences. Réessayez.",
+    "errLicensingNotConfigured": "La facturation n'est pas encore configurée. Réessayez plus tard.",
+    "errInvalidKeyFormat": "Format invalide. Utilisez PRO-XXXX-XXXX-XXXX.",
+    "defaultFolder_folder_work": "Travail et Projets",
+    "defaultFolder_folder_coding": "Code et Débogage",
+    "defaultFolder_folder_research": "Recherche et Apprentissage",
+    "defaultPrompt_prompt_1_title": "Revue et Refactorisation",
+    "defaultPrompt_prompt_1_cat": "Code",
+    "defaultPrompt_prompt_1_content": "Examinez ce code {{language}} (bugs, cas limites, performances, lisibilité) et proposez une version refactorisée propre :\n\n```{{language}}\n{{code}}\n```",
+    "defaultPrompt_prompt_2_title": "Synthèse Exécutive",
+    "defaultPrompt_prompt_2_cat": "Rédaction",
+    "defaultPrompt_prompt_2_content": "Résumez le texte suivant pour un public {{audience}}. Incluez 3 points clés, les risques potentiels et les prochaines étapes :\n\n{{text}}",
+    "defaultPrompt_prompt_3_title": "Expliquer Simplement",
+    "defaultPrompt_prompt_3_cat": "Apprentissage",
+    "defaultPrompt_prompt_3_content": "Expliquez {{topic}} simplement. Utilisez une analogie du quotidien, puis une synthèse technique concise et un exemple concret.",
+    "defaultPrompt_prompt_4_title": "Tableau Comparatif",
+    "defaultPrompt_prompt_4_cat": "Analyse",
+    "defaultPrompt_prompt_4_content": "Comparez {{option_a}} et {{option_b}} pour {{use_case}} dans un tableau structuré (avantages, inconvénients, coût et recommandation)."
   },
   "de": {
     "langName": "Deutsch",
@@ -986,7 +1142,33 @@ const ACO_TRANSLATIONS = {
     "toastTrialExpired": "2-Tage-Test beendet. Öffne Organizer zum Abonnieren ($8/Monat oder $60/Jahr).",
     "exportActiveZip": "Als .ZIP exportieren (+ Medien)",
     "exportZip": "ZIP Export",
-    "exportingZip": "Erstelle ZIP mit Medien & Dateien..."
+    "exportingZip": "Erstelle ZIP mit Medien & Dateien...",
+    "unitDay": "T",
+    "unitHour": "Std",
+    "unitMin": "Min",
+    "orWord": "oder",
+    "untitledChat": "Unbenannter Chat",
+    "folderNamePlaceholder": "z. B. Systemdesign",
+    "errEnterKey": "Bitte gib einen Lizenzschlüssel ein.",
+    "errInvalidKey": "Ungültiger oder abgelaufener Lizenzschlüssel.",
+    "errLicenseServer": "Lizenzserver nicht erreichbar. Bitte erneut versuchen.",
+    "errLicensingNotConfigured": "Lizenzierung ist noch nicht eingerichtet. Bitte später erneut versuchen.",
+    "errInvalidKeyFormat": "Ungültiges Format. Verwende PRO-XXXX-XXXX-XXXX.",
+    "defaultFolder_folder_work": "Arbeit & Projekte",
+    "defaultFolder_folder_coding": "Coding & Debug",
+    "defaultFolder_folder_research": "Recherche & Lernen",
+    "defaultPrompt_prompt_1_title": "Code-Review & Refactoring",
+    "defaultPrompt_prompt_1_cat": "Coding",
+    "defaultPrompt_prompt_1_content": "Prüfe den folgenden {{language}}-Code auf Fehler, Randfälle, Performance und Lesbarkeit. Schlage eine saubere Refactoring-Version vor:\n\n```{{language}}\n{{code}}\n```",
+    "defaultPrompt_prompt_2_title": "Management-Zusammenfassung",
+    "defaultPrompt_prompt_2_cat": "Schreiben",
+    "defaultPrompt_prompt_2_content": "Fasse den folgenden Text für die Zielgruppe {{audience}} zusammen. Nenne 3 Kernaussagen, Risiken und nächste Schritte:\n\n{{text}}",
+    "defaultPrompt_prompt_3_title": "Einfach erklärt",
+    "defaultPrompt_prompt_3_cat": "Lernen",
+    "defaultPrompt_prompt_3_content": "Erkläre {{topic}} klar und verständlich. Nutze eine Alltagsanalogie, gefolgt von einer kurzen technischen Erklärung und einem Praxisbeispiel.",
+    "defaultPrompt_prompt_4_title": "Vergleichstabelle",
+    "defaultPrompt_prompt_4_cat": "Analyse",
+    "defaultPrompt_prompt_4_content": "Vergleiche {{option_a}} vs. {{option_b}} für {{use_case}} in einer übersichtlichen Tabelle mit Vor-/Nachteilen, Kosten und Empfehlung."
   },
   "ja": {
     "langName": "日本語",
@@ -1127,7 +1309,33 @@ const ACO_TRANSLATIONS = {
     "toastTrialExpired": "2日間トライアルが終了しました。パネルから購読してください（$8/月 または $60/年）。",
     "exportActiveZip": ".ZIP で出力（メディア含む）",
     "exportZip": "ZIP 出力",
-    "exportingZip": "メディアを含めてZIP作成中..."
+    "exportingZip": "メディアを含めてZIP作成中...",
+    "unitDay": "日",
+    "unitHour": "時間",
+    "unitMin": "分",
+    "orWord": "または",
+    "untitledChat": "無題のチャット",
+    "folderNamePlaceholder": "例：システム設計",
+    "errEnterKey": "ライセンスキーを入力してください。",
+    "errInvalidKey": "ライセンスキーが無効または期限切れです。",
+    "errLicenseServer": "ライセンスサーバーに接続できませんでした。もう一度お試しください。",
+    "errLicensingNotConfigured": "ライセンス認証はまだ設定されていません。後ほどお試しください。",
+    "errInvalidKeyFormat": "キー形式が無効です。PRO-XXXX-XXXX-XXXX を使用してください。",
+    "defaultFolder_folder_work": "仕事・プロジェクト",
+    "defaultFolder_folder_coding": "コーディング・デバッグ",
+    "defaultFolder_folder_research": "調査・学習",
+    "defaultPrompt_prompt_1_title": "コードレビュー＆リファクタ",
+    "defaultPrompt_prompt_1_cat": "コーディング",
+    "defaultPrompt_prompt_1_content": "次の{{language}}コードのバグ、エッジケース、性能、可読性を確認し、クリーンなリファクタ版を提案してください：\n\n```{{language}}\n{{code}}\n```",
+    "defaultPrompt_prompt_2_title": "エグゼクティブ要約",
+    "defaultPrompt_prompt_2_cat": "執筆",
+    "defaultPrompt_prompt_2_content": "次の文章を{{audience}}向けに要約してください。重要ポイント3点、リスク、次のアクションを含めてください：\n\n{{text}}",
+    "defaultPrompt_prompt_3_title": "初心者向けに解説",
+    "defaultPrompt_prompt_3_cat": "学習",
+    "defaultPrompt_prompt_3_content": "{{topic}}をわかりやすく説明してください。身近な例え話のあと、簡潔な技術解説と実践例を1つ挙げてください。",
+    "defaultPrompt_prompt_4_title": "比較表を作成",
+    "defaultPrompt_prompt_4_cat": "分析",
+    "defaultPrompt_prompt_4_content": "{{use_case}}の観点で{{option_a}}と{{option_b}}を比較し、長所・短所・コスト・おすすめを含む比較表を作成してください。"
   },
   "ru": {
     "langName": "Русский",
@@ -1268,7 +1476,33 @@ const ACO_TRANSLATIONS = {
     "toastTrialExpired": "2-дневный триал завершён. Откройте Органайзер для подписки ($8/мес или $60/год).",
     "exportActiveZip": "Экспорт в .ZIP (+ Медиа)",
     "exportZip": "Экспорт ZIP",
-    "exportingZip": "Упаковка ZIP с медиа и файлами..."
+    "exportingZip": "Упаковка ZIP с медиа и файлами...",
+    "unitDay": "д",
+    "unitHour": "ч",
+    "unitMin": "м",
+    "orWord": "или",
+    "untitledChat": "Чат без названия",
+    "folderNamePlaceholder": "напр., Архитектура",
+    "errEnterKey": "Введите лицензионный ключ.",
+    "errInvalidKey": "Неверный или просроченный лицензионный ключ.",
+    "errLicenseServer": "Не удалось связаться с сервером лицензий. Попробуйте снова.",
+    "errLicensingNotConfigured": "Лицензирование ещё не настроено. Попробуйте позже.",
+    "errInvalidKeyFormat": "Неверный формат ключа. Используйте PRO-XXXX-XXXX-XXXX.",
+    "defaultFolder_folder_work": "Работа и проекты",
+    "defaultFolder_folder_coding": "Код и отладка",
+    "defaultFolder_folder_research": "Исследования и учёба",
+    "defaultPrompt_prompt_1_title": "Ревью и рефакторинг кода",
+    "defaultPrompt_prompt_1_cat": "Код",
+    "defaultPrompt_prompt_1_content": "Проверь этот код на {{language}} на баги, крайние случаи, производительность и читаемость. Предложи чистую версию:\n\n```{{language}}\n{{code}}\n```",
+    "defaultPrompt_prompt_2_title": "Краткое резюме",
+    "defaultPrompt_prompt_2_cat": "Текст",
+    "defaultPrompt_prompt_2_content": "Сделай выжимку текста для аудитории {{audience}}: 3 главных вывода, потенциальные риски и рекомендуемые шаги:\n\n{{text}}",
+    "defaultPrompt_prompt_3_title": "Объясни простыми словами",
+    "defaultPrompt_prompt_3_cat": "Обучение",
+    "defaultPrompt_prompt_3_content": "Объясни {{topic}} простым языком. Приведи бытовую аналогию, затем краткий технический разбор и один практический пример.",
+    "defaultPrompt_prompt_4_title": "Таблица сравнения",
+    "defaultPrompt_prompt_4_cat": "Анализ",
+    "defaultPrompt_prompt_4_content": "Сравни {{option_a}} и {{option_b}} для {{use_case}} в таблице: плюсы, минусы, стоимость и чёткая рекомендация."
   },
   "ko": {
     "langName": "한국어",
@@ -1409,7 +1643,33 @@ const ACO_TRANSLATIONS = {
     "toastTrialExpired": "2일 무료 체험이 종료되었습니다. 정리기에서 구독하세요 ($8/월 또는 $60/년).",
     "exportActiveZip": ".ZIP 내보내기 (+ 미디어)",
     "exportZip": "ZIP 출력",
-    "exportingZip": "미디어 포함 ZIP 패키징 중..."
+    "exportingZip": "미디어 포함 ZIP 패키징 중...",
+    "unitDay": "일",
+    "unitHour": "시간",
+    "unitMin": "분",
+    "orWord": "또는",
+    "untitledChat": "제목 없는 대화",
+    "folderNamePlaceholder": "예: 시스템 설계",
+    "errEnterKey": "라이선스 키를 입력하세요.",
+    "errInvalidKey": "유효하지 않거나 만료된 라이선스 키입니다.",
+    "errLicenseServer": "라이선스 서버에 연결할 수 없습니다. 다시 시도하세요.",
+    "errLicensingNotConfigured": "라이선스 서버가 아직 설정되지 않았습니다. 나중에 다시 시도하세요.",
+    "errInvalidKeyFormat": "키 형식이 올바르지 않습니다. PRO-XXXX-XXXX-XXXX 형식을 사용하세요.",
+    "defaultFolder_folder_work": "업무 및 프로젝트",
+    "defaultFolder_folder_coding": "코딩 및 디버깅",
+    "defaultFolder_folder_research": "리서치 및 학습",
+    "defaultPrompt_prompt_1_title": "코드 리뷰 및 리팩터링",
+    "defaultPrompt_prompt_1_cat": "코딩",
+    "defaultPrompt_prompt_1_content": "다음 {{language}} 코드의 버그, 엣지 케이스, 성능 병목 및 가독성을 검토하고 깔끔하게 리팩터링된 버전을 제안해 주세요:\n\n```{{language}}\n{{code}}\n```",
+    "defaultPrompt_prompt_2_title": "핵심 요약",
+    "defaultPrompt_prompt_2_cat": "글쓰기",
+    "defaultPrompt_prompt_2_content": "다음 텍스트를 {{audience}} 대상을 위해 요약해 주세요. 핵심 요점 3가지, 잠재적 리스크, 권장 다음 단계를 포함해 주세요:\n\n{{text}}",
+    "defaultPrompt_prompt_3_title": "초보자 눈높이 설명",
+    "defaultPrompt_prompt_3_cat": "학습",
+    "defaultPrompt_prompt_3_content": "{{topic}}에 대해 쉽고 명확하게 설명해 주세요. 일상적인 비유를 든 뒤 간결한 기술 설명과 실용적인 예시 1가지를 보여 주세요.",
+    "defaultPrompt_prompt_4_title": "옵션 비교표",
+    "defaultPrompt_prompt_4_cat": "분석",
+    "defaultPrompt_prompt_4_content": "{{use_case}} 관점에서 {{option_a}}와(과) {{option_b}}를 비교해 주세요. 장단점, 비용, 명확한 추천안을 담은 비교표로 정리해 주세요."
   },
   "id": {
     "langName": "Bahasa Indonesia",
@@ -1550,7 +1810,33 @@ const ACO_TRANSLATIONS = {
     "toastTrialExpired": "Uji coba 2 hari berakhir. Buka Pengatur untuk berlangganan ($8/bln atau $60/thn).",
     "exportActiveZip": "Ekspor ke .ZIP (+ Media)",
     "exportZip": "Ekspor ZIP",
-    "exportingZip": "Mengemas ZIP dengan media & file..."
+    "exportingZip": "Mengemas ZIP dengan media & file...",
+    "unitDay": "h",
+    "unitHour": "j",
+    "unitMin": "m",
+    "orWord": "atau",
+    "untitledChat": "Chat Tanpa Judul",
+    "folderNamePlaceholder": "mis., Desain Sistem",
+    "errEnterKey": "Silakan masukkan kunci lisensi.",
+    "errInvalidKey": "Kunci lisensi tidak valid atau kedaluwarsa.",
+    "errLicenseServer": "Tidak dapat menghubungi server lisensi. Coba lagi.",
+    "errLicensingNotConfigured": "Lisensi belum dikonfigurasi. Coba lagi nanti.",
+    "errInvalidKeyFormat": "Format kunci salah. Gunakan PRO-XXXX-XXXX-XXXX.",
+    "defaultFolder_folder_work": "Kerja & Proyek",
+    "defaultFolder_folder_coding": "Coding & Debug",
+    "defaultFolder_folder_research": "Riset & Belajar",
+    "defaultPrompt_prompt_1_title": "Review & Refaktor Kode",
+    "defaultPrompt_prompt_1_cat": "Coding",
+    "defaultPrompt_prompt_1_content": "Tinjau kode {{language}} berikut untuk bug, kasus tepi, performa, dan keterbacaan. Sarankan versi refaktor yang rapi:\n\n```{{language}}\n{{code}}\n```",
+    "defaultPrompt_prompt_2_title": "Ringkasan Eksekutif",
+    "defaultPrompt_prompt_2_cat": "Menulis",
+    "defaultPrompt_prompt_2_content": "Ringkas teks berikut untuk audiens {{audience}}. Sertakan 3 poin utama, risiko potensial, dan langkah selanjutnya:\n\n{{text}}",
+    "defaultPrompt_prompt_3_title": "Jelaskan untuk Pemula",
+    "defaultPrompt_prompt_3_cat": "Belajar",
+    "defaultPrompt_prompt_3_content": "Jelaskan {{topic}} dengan bahasa sederhana. Berikan analogi sehari-hari, lalu penjelasan teknis singkat dan satu contoh praktis.",
+    "defaultPrompt_prompt_4_title": "Tabel Perbandingan",
+    "defaultPrompt_prompt_4_cat": "Analisis",
+    "defaultPrompt_prompt_4_content": "Bandingkan {{option_a}} vs. {{option_b}} untuk {{use_case}} dalam tabel berisi kelebihan, kekurangan, biaya, dan rekomendasi."
   },
   "it": {
     "langName": "Italiano",
@@ -1691,7 +1977,33 @@ const ACO_TRANSLATIONS = {
     "toastTrialExpired": "Prova di 2 giorni scaduta. Apri Organizzatore per abbonarti ($8/mese o $60/anno).",
     "exportActiveZip": "Esporta in .ZIP (+ Media)",
     "exportZip": "Esporta ZIP",
-    "exportingZip": "Creazione ZIP con media e file..."
+    "exportingZip": "Creazione ZIP con media e file...",
+    "unitDay": "g",
+    "unitHour": "h",
+    "unitMin": "m",
+    "orWord": "o",
+    "untitledChat": "Chat senza titolo",
+    "folderNamePlaceholder": "es. System Design",
+    "errEnterKey": "Inserisci una chiave di licenza.",
+    "errInvalidKey": "Chiave di licenza non valida o scaduta.",
+    "errLicenseServer": "Impossibile contattare il server licenze. Riprova.",
+    "errLicensingNotConfigured": "Licenze non ancora configurate. Riprova più tardi.",
+    "errInvalidKeyFormat": "Formato non valido. Usa PRO-XXXX-XXXX-XXXX.",
+    "defaultFolder_folder_work": "Lavoro e Progetti",
+    "defaultFolder_folder_coding": "Codice e Debug",
+    "defaultFolder_folder_research": "Ricerca e Studio",
+    "defaultPrompt_prompt_1_title": "Revisione e Refactoring",
+    "defaultPrompt_prompt_1_cat": "Codice",
+    "defaultPrompt_prompt_1_content": "Analizza questo codice {{language}} per bug, casi limite, prestazioni e leggibilità, proponendo una versione rifattorizzata:\n\n```{{language}}\n{{code}}\n```",
+    "defaultPrompt_prompt_2_title": "Sintesi Esecutiva",
+    "defaultPrompt_prompt_2_cat": "Scrittura",
+    "defaultPrompt_prompt_2_content": "Riassumi il testo per un pubblico {{audience}}. Includi 3 punti chiave, rischi potenziali e prossimi passi:\n\n{{text}}",
+    "defaultPrompt_prompt_3_title": "Spiega in Modo Semplice",
+    "defaultPrompt_prompt_3_cat": "Studio",
+    "defaultPrompt_prompt_3_content": "Spiega {{topic}} in modo chiaro e semplice. Usa un'analogia quotidiana, poi una sintesi tecnica e un esempio pratico.",
+    "defaultPrompt_prompt_4_title": "Tabella Comparativa",
+    "defaultPrompt_prompt_4_cat": "Analisi",
+    "defaultPrompt_prompt_4_content": "Confronta {{option_a}} e {{option_b}} per {{use_case}} in una tabella con pro, contro, costi e una raccomandazione chiara."
   },
   "tr": {
     "langName": "Türkçe",
@@ -1832,7 +2144,33 @@ const ACO_TRANSLATIONS = {
     "toastTrialExpired": "2 günlük deneme bitti. Abone olmak için Düzenleyiciyi açın ($8/ay veya $60/yıl).",
     "exportActiveZip": ".ZIP Olarak Aktar (+ Medya)",
     "exportZip": "ZIP Aktar",
-    "exportingZip": "Medya ve dosyalarla ZIP hazırlanıyor..."
+    "exportingZip": "Medya ve dosyalarla ZIP hazırlanıyor...",
+    "unitDay": "g",
+    "unitHour": "s",
+    "unitMin": "dk",
+    "orWord": "veya",
+    "untitledChat": "Adsız Sohbet",
+    "folderNamePlaceholder": "örn. Sistem Tasarımı",
+    "errEnterKey": "Lütfen bir lisans anahtarı girin.",
+    "errInvalidKey": "Geçersiz veya süresi dolmuş lisans anahtarı.",
+    "errLicenseServer": "Lisans sunucusuna ulaşılamadı. Tekrar deneyin.",
+    "errLicensingNotConfigured": "Lisanslama henüz yapılandırılmadı. Daha sonra deneyin.",
+    "errInvalidKeyFormat": "Geçersiz anahtar biçimi. PRO-XXXX-XXXX-XXXX kullanın.",
+    "defaultFolder_folder_work": "İş ve Projeler",
+    "defaultFolder_folder_coding": "Kodlama ve Hata Ayıklama",
+    "defaultFolder_folder_research": "Araştırma ve Öğrenme",
+    "defaultPrompt_prompt_1_title": "Kod İnceleme ve Refactoring",
+    "defaultPrompt_prompt_1_cat": "Kodlama",
+    "defaultPrompt_prompt_1_content": "Aşağıdaki {{language}} kodunu hata, sınır durumlar, performans ve okunabilirlik açısından inceleyip temiz bir sürüm öner:\n\n```{{language}}\n{{code}}\n```",
+    "defaultPrompt_prompt_2_title": "Yönetici Özeti",
+    "defaultPrompt_prompt_2_cat": "Yazarlık",
+    "defaultPrompt_prompt_2_content": "Aşağıdaki metni {{audience}} kitlesi için özetle. 3 ana çıkarım, olası riskler ve sonraki adımları ekle:\n\n{{text}}",
+    "defaultPrompt_prompt_3_title": "Yeni Başlayanlar İçin Anlat",
+    "defaultPrompt_prompt_3_cat": "Öğrenme",
+    "defaultPrompt_prompt_3_content": "{{topic}} konusunu sade bir dille anlat. Günlük hayattan bir benzetme, ardından kısa teknik özet ve bir pratik örnek ver.",
+    "defaultPrompt_prompt_4_title": "Karşılaştırma Tablosu",
+    "defaultPrompt_prompt_4_cat": "Analiz",
+    "defaultPrompt_prompt_4_content": "{{use_case}} için {{option_a}} ile {{option_b}} seçeneklerini artı/eksi, maliyet ve net öneriyle tabloda karşılaştır."
   },
   "vi": {
     "langName": "Tiếng Việt",
@@ -1973,9 +2311,36 @@ const ACO_TRANSLATIONS = {
     "exportBackupFree": "Xuất bản sao lưu JSON (Luôn miễn phí)",
     "dockOrganizer": "Quản lý",
     "dockSaveChat": "Lưu Chat",
-    "toastTrialExpired": "Hết 2 ngày dùng thử. Mở Quản lý để đăng ký ($8/tháng hoặc $60/năm)."
+    "toastTrialExpired": "Hết 2 ngày dùng thử. Mở Quản lý để đăng ký ($8/tháng hoặc $60/năm).",
+    "unitDay": "ng",
+    "unitHour": "g",
+    "unitMin": "p",
+    "orWord": "hoặc",
+    "untitledChat": "Cuộc trò chuyện chưa đặt tên",
+    "folderNamePlaceholder": "vd: Thiết kế hệ thống",
+    "errEnterKey": "Vui lòng nhập mã bản quyền.",
+    "errInvalidKey": "Mã bản quyền không hợp lệ hoặc đã hết hạn.",
+    "errLicenseServer": "Không thể kết nối máy chủ bản quyền. Vui lòng thử lại.",
+    "errLicensingNotConfigured": "Hệ thống bản quyền chưa được cấu hình. Vui lòng thử lại sau.",
+    "errInvalidKeyFormat": "Định dạng mã không hợp lệ. Dùng PRO-XXXX-XXXX-XXXX.",
+    "defaultFolder_folder_work": "Công việc & Dự án",
+    "defaultFolder_folder_coding": "Lập trình & Gỡ lỗi",
+    "defaultFolder_folder_research": "Nghiên cứu & Học tập",
+    "defaultPrompt_prompt_1_title": "Đánh giá & Tái cấu trúc mã",
+    "defaultPrompt_prompt_1_cat": "Lập trình",
+    "defaultPrompt_prompt_1_content": "Kiểm tra đoạn mã {{language}} sau để tìm lỗi, trường hợp biên, hiệu năng và độ rõ ràng. Đề xuất bản tái cấu trúc gọn gàng:\n\n```{{language}}\n{{code}}\n```",
+    "defaultPrompt_prompt_2_title": "Tóm tắt điều hành",
+    "defaultPrompt_prompt_2_cat": "Viết lách",
+    "defaultPrompt_prompt_2_content": "Tóm tắt nội dung sau cho đối tượng {{audience}}. Bao gồm 3 ý chính, rủi ro tiềm ẩn và các bước tiếp theo:\n\n{{text}}",
+    "defaultPrompt_prompt_3_title": "Giải thích dễ hiểu",
+    "defaultPrompt_prompt_3_cat": "Học tập",
+    "defaultPrompt_prompt_3_content": "Giải thích {{topic}} bằng ngôn ngữ đơn giản. Dùng một phép so sánh đời thường, sau đó tóm tắt kỹ thuật ngắn gọn và 1 ví dụ thực tế.",
+    "defaultPrompt_prompt_4_title": "Bảng so sánh lựa chọn",
+    "defaultPrompt_prompt_4_cat": "Phân tích",
+    "defaultPrompt_prompt_4_content": "So sánh {{option_a}} và {{option_b}} cho {{use_case}} trong bảng gồm ưu điểm, nhược điểm, chi phí và khuyến nghị rõ ràng."
   }
 };
+
 
 
 function detectDefaultLocale() {
@@ -2001,8 +2366,53 @@ function acoT(lang, key, vars = {}) {
   return str;
 }
 
+
+const ACO_DEFAULT_FOLDER_EN = {
+  folder_work: "Work & Projects",
+  folder_coding: "Coding & Debug",
+  folder_research: "Research & Learning"
+};
+
+const ACO_DEFAULT_PROMPT_EN = {
+  prompt_1: "Code Review & Refactor",
+  prompt_2: "Executive Summary",
+  prompt_3: "Explain Like I'm New",
+  prompt_4: "Compare Options Table"
+};
+
+function acoLocalizeFolderName(folder, lang) {
+  if (!folder) return "";
+  if (
+    !folder.customized &&
+    ACO_DEFAULT_FOLDER_EN[folder.id] &&
+    folder.name === ACO_DEFAULT_FOLDER_EN[folder.id]
+  ) {
+    return acoT(lang, `defaultFolder_${folder.id}`);
+  }
+  return folder.name;
+}
+
+function acoLocalizePrompt(prompt, lang) {
+  if (!prompt) return prompt;
+  if (
+    !prompt.customized &&
+    ACO_DEFAULT_PROMPT_EN[prompt.id] &&
+    prompt.title === ACO_DEFAULT_PROMPT_EN[prompt.id]
+  ) {
+    return {
+      ...prompt,
+      title: acoT(lang, `defaultPrompt_${prompt.id}_title`),
+      category: acoT(lang, `defaultPrompt_${prompt.id}_cat`),
+      content: acoT(lang, `defaultPrompt_${prompt.id}_content`)
+    };
+  }
+  return prompt;
+}
+
 if (typeof window !== "undefined") {
   window.ACO_TRANSLATIONS = ACO_TRANSLATIONS;
   window.detectDefaultLocale = detectDefaultLocale;
   window.acoT = acoT;
+  window.acoLocalizeFolderName = acoLocalizeFolderName;
+  window.acoLocalizePrompt = acoLocalizePrompt;
 }
