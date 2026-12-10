@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chat Organizer</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="Logo" data-i18n-alt="ariaLogo" class="brand-icon" />
+      <div>
+        <h1><span data-i18n="appTitle">AI Chat Organizer</span> <span id="pro-pill" class="pro-pill" hidden>PRO</span></h1>
+        <p class="subtitle">ChatGPT · Claude · Gemini</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <select id="lang-select" class="lang-select" data-i18n-aria="ariaLanguage" aria-label="Language"></select>
+      <button id="btn-sync-active" class="btn btn-primary btn-sm" data-i18n="indexChat">+ Index Chat</button>
+    </div>
+  </header>
+
+  <div id="billing-banner" class="billing-banner" hidden>
+    <span id="billing-banner-text"></span>
+    <button id="btn-open-upgrade" class="btn btn-xs btn-upgrade" data-i18n="upgrade">Upgrade</button>
+  </div>
+
+  <section id="paywall-screen" class="paywall-screen" hidden>
+    <div class="paywall-card">
+      <div class="paywall-badge" data-i18n="paywallBadge">2-DAY TRIAL ENDED</div>
+      <h2 data-i18n="paywallTitle">Upgrade to AI Chat Organizer Pro</h2>
+      <p class="muted" data-i18n="paywallSubtitle">Your 2-day free trial has ended. Subscribe to unlock unlimited folders, full-text search, prompt library, and MD/PDF export.</p>
+
+      <div class="pricing-grid">
+        <div class="plan-card">
+          <div class="plan-name" data-i18n="planMonthly">Monthly Plan</div>
+          <div class="plan-price"><span data-i18n="priceMonthly">$8</span> <small data-i18n="perMonth">/ month</small></div>
+          <button id="btn-sub-monthly" class="btn btn-secondary btn-block" data-i18n="subscribeMonthly">Subscribe — $8/mo</button>
+        </div>
+
+        <div class="plan-card plan-featured">
+          <div class="plan-ribbon" data-i18n="bestValue">SAVE 37%</div>
+          <div class="plan-name" data-i18n="planYearly">Yearly Plan</div>
+          <div class="plan-price"><span data-i18n="priceYearly">$60</span> <small data-i18n="perYear">/ year</small></div>
+          <button id="btn-sub-yearly" class="btn btn-primary btn-block" data-i18n="subscribeYearly">Subscribe — $60/yr</button>
+        </div>
+      </div>
+
+      <div class="license-box">
+        <div class="field">
+          <span id="paywall-key-label" data-i18n="haveKeyLabel">Already subscribed? Enter your license key:</span>
+          <div class="btn-row">
+            <input type="text" id="paywall-key-input" aria-labelledby="paywall-key-label" data-i18n-placeholder="keyPlaceholder" placeholder="PRO-XXXX-XXXX-XXXX" />
+            <button id="btn-paywall-activate" class="btn btn-primary btn-sm" data-i18n="activateKey">Activate</button>
+          </div>
+        </div>
+        <div id="paywall-error" class="error-text" role="alert" aria-live="assertive"></div>
+      </div>
+
+      <div class="paywall-footer">
+        <button id="btn-paywall-backup" class="btn btn-secondary btn-xs" data-i18n="exportBackupFree">Export JSON Backup (Always Free)</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-workspace">
+    <nav class="tabs" role="tablist" data-i18n-aria="ariaWorkspace" aria-label="Workspace sections">
+      <button type="button" id="tab-btn-chats" class="tab active" role="tab" aria-selected="true" aria-controls="tab-chats" tabindex="0" data-tab="chats" data-i18n="tabChats">Chats &amp; Folders</button>
+      <button type="button" id="tab-btn-prompts" class="tab" role="tab" aria-selected="false" aria-controls="tab-prompts" tabindex="-1" data-tab="prompts" data-i18n="tabPrompts">Prompt Library</button>
+      <button type="button" id="tab-btn-export" class="tab" role="tab" aria-selected="false" aria-controls="tab-export" tabindex="-1" data-tab="export" data-i18n="tabExport">Export &amp; Backup</button>
+    </nav>
+
+    <section id="tab-chats" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-chats">
+      <div class="search-bar">
+        <input
+          type="search"
+          id="chat-search" data-i18n-aria="ariaSearchChats" aria-label="Search chats"
+          data-i18n-placeholder="searchChatsPlaceholder"
+          placeholder="Multi-word search (e.g. docker postgres, platform:claude)"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="filter-row">
+        <select id="platform-filter" data-i18n-aria="ariaFilterPlatform" aria-label="Filter by platform">
+          <option value="all" data-i18n="allPlatforms">All Platforms</option>
+          <option value="chatgpt">ChatGPT</option>
+          <option value="claude">Claude</option>
+          <option value="gemini">Gemini</option>
+        </select>
+        <select id="sort-select" data-i18n-aria="ariaSortChats" aria-label="Sort chats">
+          <option value="updated" data-i18n="sortUpdated">Recently updated</option>
+          <option value="oldest" data-i18n="sortOldest">Oldest first</option>
+          <option value="title" data-i18n="sortTitle">Title A–Z</option>
+          <option value="messages" data-i18n="sortMessages">Most messages</option>
+        </select>
+        <button id="btn-new-folder" class="btn btn-secondary btn-sm" data-i18n="newFolder">+ Folder</button>
+        <button id="btn-export-folder" class="btn btn-secondary btn-sm" data-i18n="exportView">Export View</button>
+      </div>
+
+      <div id="folder-chips" class="folder-chips"></div>
+      <div id="chat-list" class="card-list"></div>
+    </section>
+
+    <section id="tab-prompts" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-prompts">
+      <div class="tip-banner" data-i18n="slashTip">
+        Tip: Type / in ChatGPT, Claude, or Gemini to trigger inline prompt autocomplete.
+      </div>
+      <div class="toolbar-row">
+        <input
+          type="search"
+          id="prompt-search" data-i18n-aria="ariaSearchPrompts" aria-label="Search prompts"
+          data-i18n-placeholder="searchPromptsPlaceholder"
+          placeholder="Search prompts or categories..."
+          autocomplete="off"
+        />
+        <button id="btn-new-prompt" class="btn btn-primary btn-sm" data-i18n="newPrompt">+ Prompt</button>
+      </div>
+      <div id="prompt-list" class="card-list"></div>
+    </section>
+
+    <section id="tab-export" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-export">
+      <div class="panel-box">
+        <h3 data-i18n="activeExportTitle">Active Tab Quick Export</h3>
+        <p class="muted" data-i18n="activeExportDesc">Export the AI conversation currently open in your active tab with full Markdown formatting.</p>
+        <div class="btn-row">
+          <button id="btn-export-active-md" class="btn btn-primary" data-i18n="exportActiveMd">Export Active to .MD</button>
+          <button id="btn-export-active-pdf" class="btn btn-secondary" data-i18n="exportActivePdf">Export Active to PDF</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-export-active-zip" class="btn btn-primary btn-block" data-i18n="exportActiveZip">Export Active to .ZIP (+ Media)</button>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3 data-i18n="backupTitle">Workspace Backup &amp; Restore</h3>
+        <p class="muted" data-i18n="backupDesc">100% local storage. Choose whether restoring merges or replaces your data.</p>
+        <div class="radio-row">
+          <label><input type="radio" name="restore-mode" value="merge" checked /> <span data-i18n="mergeExisting">Merge with existing</span></label>
+          <label><input type="radio" name="restore-mode" value="replace" /> <span data-i18n="replaceAll">Replace all</span></label>
+        </div>
+        <div class="btn-row">
+          <button id="btn-backup-json" class="btn btn-secondary" data-i18n="backupJson">Backup JSON</button>
+          <label class="btn btn-secondary file-label">
+            <span data-i18n="restoreJson">Restore JSON</span>
+            <input type="file" id="input-restore-json" accept="application/json" class="sr-only" />
+          </label>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3 data-i18n="managePlan">Plan &amp; Billing</h3>
+        <p id="plan-status-summary" class="muted"></p>
+        <button id="btn-manage-plan" class="btn btn-secondary btn-sm" data-i18n="upgrade">Upgrade</button>
+      </div>
+
+      <div class="panel-box">
+        <h3 data-i18n="shortcutsTitle">Shortcuts</h3>
+        <ul class="shortcut-list">
+          <li><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd> — <span data-i18n="shortcutSidePanel">Side Panel</span></li>
+          <li><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> — <span data-i18n="shortcutIndexChat">Index Chat</span></li>
+          <li><kbd>/</kbd> — <span data-i18n="shortcutSearch">Search chats</span></li>
+          <li><kbd>/</kbd> — <span data-i18n="shortcutPrompts">Prompt Library</span></li>
+        </ul>
+      </div>
+
+      <div class="panel-box stats-box">
+        <h3 data-i18n="statsTitle">Archive Stats</h3>
+        <div id="stats-summary" class="stats-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="modal-upgrade" class="modal" aria-labelledby="modal-upgrade-title">
+    <h3 id="modal-upgrade-title" data-i18n="paywallTitle">Upgrade to AI Chat Organizer Pro</h3>
+    <div class="pricing-grid">
+      <div class="plan-card">
+        <div class="plan-name" data-i18n="planMonthly">Monthly Plan</div>
+        <div class="plan-price"><span data-i18n="priceMonthly">$8</span> <small data-i18n="perMonth">/ month</small></div>
+        <button id="btn-modal-sub-monthly" class="btn btn-secondary btn-block" data-i18n="subscribeMonthly">Subscribe — $8/mo</button>
+      </div>
+      <div class="plan-card plan-featured">
+        <div class="plan-ribbon" data-i18n="bestValue">SAVE 37%</div>
+        <div class="plan-name" data-i18n="planYearly">Yearly Plan</div>
+        <div class="plan-price"><span data-i18n="priceYearly">$60</span> <small data-i18n="perYear">/ year</small></div>
+        <button id="btn-modal-sub-yearly" class="btn btn-primary btn-block" data-i18n="subscribeYearly">Subscribe — $60/yr</button>
+      </div>
+    </div>
+    <div class="field" style="margin-top:10px;">
+      <span id="modal-key-label" data-i18n="haveKeyLabel">Already subscribed? Enter your license key:</span>
+      <div class="btn-row">
+        <input type="text" id="modal-key-input" aria-labelledby="modal-key-label" data-i18n-placeholder="keyPlaceholder" placeholder="PRO-XXXX-XXXX-XXXX" />
+        <button id="btn-modal-activate" class="btn btn-primary btn-sm" data-i18n="activateKey">Activate</button>
+      </div>
+    </div>
+    <div id="modal-upgrade-error" class="error-text" role="alert" aria-live="assertive"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" data-close-modal="modal-upgrade" data-i18n="close">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="modal-viewer" class="modal modal-wide" aria-labelledby="viewer-title">
+    <div class="viewer-header">
+      <div>
+        <h3 id="viewer-title">Chat</h3>
+        <div id="viewer-meta" class="muted"></div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-xs" data-close-modal="modal-viewer" data-i18n="close">Close</button>
+    </div>
+    <div id="viewer-body" class="viewer-body"></div>
+    <div class="modal-actions">
+      <button type="button" id="btn-viewer-open-url" class="btn btn-secondary btn-sm" data-i18n="openLiveUrl">Open Live URL</button>
+      <button type="button" id="btn-viewer-md" class="btn btn-secondary btn-sm" data-i18n="exportMd">Export .MD</button>
+      <button type="button" id="btn-viewer-pdf" class="btn btn-secondary btn-sm" data-i18n="exportPdf">Export PDF</button>
+      <button type="button" id="btn-viewer-zip" class="btn btn-primary btn-sm" data-i18n="exportZip">Export ZIP</button>
+    </div>
+  </dialog>
+
+  <dialog id="modal-folder" class="modal" aria-labelledby="modal-folder-title">
+    <form method="dialog" id="form-folder">
+      <h3 id="modal-folder-title" data-i18n="createFolder">Create Folder</h3>
+      <label class="field">
+        <span data-i18n="folderName">Folder Name</span>
+        <input type="text" id="folder-name-input" required placeholder="e.g., System Design" />
+      </label>
+      <label class="field">
+        <span data-i18n="color">Color</span>
+        <input type="color" id="folder-color-input" value="#4f46e5" />
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-folder" data-i18n="cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" data-i18n="saveFolder">Save Folder</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="modal-prompt" class="modal" aria-labelledby="modal-prompt-title">
+    <form method="dialog" id="form-prompt">
+      <h3 id="modal-prompt-title" data-i18n="newPrompt">New Prompt</h3>
+      <input type="hidden" id="prompt-id-input" />
+      <label class="field">
+        <span data-i18n="title">Title</span>
+        <input type="text" id="prompt-title-input" required />
+      </label>
+      <label class="field">
+        <span data-i18n="category">Category</span>
+        <input type="text" id="prompt-category-input" />
+      </label>
+      <label class="field">
+        <span data-i18n="promptTemplate">Prompt Template (use {{variable}})</span>
+        <textarea id="prompt-content-input" rows="6" required></textarea>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-prompt" data-i18n="cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" data-i18n="savePrompt">Save Prompt</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="modal-variables" class="modal" aria-labelledby="modal-vars-title">
+    <form method="dialog" id="form-variables">
+      <h3 id="modal-vars-title" data-i18n="fillVarsTitle">Fill Prompt Variables</h3>
+      <div id="variables-fields"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-variables" data-i18n="cancel">Cancel</button>
+        <button type="button" id="btn-vars-copy" class="btn btn-secondary" data-i18n="copy">Copy</button>
+        <button type="submit" class="btn btn-primary" data-i18n="insertIntoChat">Insert into Chat</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="undo-bar" class="undo-bar" role="status" aria-live="polite" hidden>
+    <span id="undo-text"></span>
+    <button type="button" id="btn-undo" class="btn btn-secondary btn-xs" data-i18n="undoButton">Undo</button>
+  </div>
+  <div id="status-bar" class="status-bar" aria-live="polite"></div>
+
+  <script src="i18n.js"></script>
+  <script src="licensing.js"></script>
+  <script src="zipwriter.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

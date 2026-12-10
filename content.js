@@ -1,0 +1,999 @@
+// AI Chat Organizer v1.3.9 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
+
+(function () {
+  if (window.__ACO_LOADED__) return;
+  window.__ACO_LOADED__ = true;
+
+  let cachedPrompts = [];
+  let dockCollapsed = false;
+  let currentLang = detectDefaultLocale();
+  let currentBilling = {};
+  let lastSavedHash = "";
+  let observerTimer = null;
+
+  function t(key, vars) {
+    return acoT(currentLang, key, vars);
+  }
+
+  function hasAccess() {
+    return computeLicenseStatus(currentBilling).allowed;
+  }
+
+  function detectPlatform() {
+    const host = window.location.hostname;
+    if (host.includes("chatgpt.com") || host.includes("chat.openai.com")) return "chatgpt";
+    if (host.includes("claude.ai")) return "claude";
+    if (host.includes("gemini.google.com")) return "gemini";
+    return "unknown";
+  }
+
+  function getChatId(platform) {
+    const path = window.location.pathname.replace(/\/+$/, "");
+    const parts = path.split("/").filter(Boolean);
+    if (platform === "chatgpt") {
+      const idx = parts.indexOf("c");
+      if (idx !== -1 && parts[idx + 1]) return `chatgpt:${parts[idx + 1]}`;
+    } else if (platform === "claude") {
+      const idx = parts.indexOf("chat");
+      if (idx !== -1 && parts[idx + 1]) return `claude:${parts[idx + 1]}`;
+    } else if (platform === "gemini") {
+      const idx = parts.indexOf("app");
+      if (idx !== -1 && parts[idx + 1]) return `gemini:${parts[idx + 1]}`;
+    }
+    return `${platform}:${path || "home"}`;
+  }
+
+  // ---------- Media, SVG & File/ZIP Attachment Extractor ----------
+  const DOWNLOADABLE_EXT_RE = /\.(zip|tar|gz|7z|rar|pdf|csv|xlsx|xls|docx|doc|pptx|ppt|png|jpe?g|webp|gif|svg|mp3|wav|ogg|m4a|mp4|webm|mov|json|xml|txt|md|py|js|html|css|sql)(\?|$)/i;
+
+  function guessFilenameFromUrl(url, fallbackBase, defaultExt) {
+    try {
+      if (url.startsWith("data:")) {
+        const mimeMatch = url.match(/^data:([^;]+)/);
+        const mime = mimeMatch ? mimeMatch[1] : "";
+        const ext = mimeToExt(mime) || defaultExt;
+        return `${fallbackBase}.${ext}`;
+      }
+      const u = new URL(url, window.location.href);
+      const seg = decodeURIComponent(u.pathname.split("/").filter(Boolean).pop() || "");
+      const clean = seg.replace(/[^a-zA-Z0-9._-]/g, "_");
+      if (clean && clean.includes(".") && clean.length <= 80) return clean;
+    } catch (_) {}
+    return `${fallbackBase}.${defaultExt}`;
+  }
+
+  function mimeToExt(mime = "") {
+    const m = mime.toLowerCase().split(";")[0].trim();
+    const map = {
+      "image/png": "png",
+      "image/jpeg": "jpg",
+      "image/webp": "webp",
+      "image/gif": "gif",
+      "image/svg+xml": "svg",
+      "audio/mpeg": "mp3",
+      "audio/wav": "wav",
+      "audio/ogg": "ogg",
+      "video/mp4": "mp4",
+      "video/webm": "webm",
+      "application/zip": "zip",
+      "application/x-zip-compressed": "zip",
+      "application/pdf": "pdf",
+      "text/csv": "csv",
+      "application/json": "json",
+      "text/plain": "txt",
+      "text/markdown": "md",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx"
+    };
+    return map[m] || "";
+  }
+
+  function extractAssetsFromNode(el, messageIndex, seenUrls, assetCounter) {
+    const found = [];
+
+    // 1. Images (generated art, charts, uploads — skip tiny UI avatars/icons)
+    el.querySelectorAll("img").forEach((img) => {
+      const src = img.currentSrc || img.src || "";
+      if (!src) return;
+      const w = img.naturalWidth || img.width || 0;
+      const h = img.naturalHeight || img.height || 0;
+      if ((w > 0 && w < 48) || (h > 0 && h < 48)) return;
+      if (seenUrls.has(src)) return;
+      seenUrls.add(src);
+      assetCounter.n += 1;
+      const filename = guessFilenameFromUrl(src, `image_${String(assetCounter.n).padStart(2, "0")}`, "png");
+      found.push({
+        kind: "media",
+        mediaType: "image",
+        url: src,
+        filename,
+        alt: (img.alt || "").slice(0, 120),
+        messageIndex
+      });
+    });
+
+    // 2. Audio & Video elements
+    el.querySelectorAll("audio, video").forEach((mediaEl) => {
+      const isVideo = mediaEl.tagName.toLowerCase() === "video";
+      const src = mediaEl.currentSrc || mediaEl.src || (mediaEl.querySelector("source") && mediaEl.querySelector("source").src) || "";
+      if (!src || seenUrls.has(src)) return;
+      seenUrls.add(src);
+      assetCounter.n += 1;
+      const filename = guessFilenameFromUrl(
+        src,
+        `${isVideo ? "video" : "audio"}_${String(assetCounter.n).padStart(2, "0")}`,
+        isVideo ? "mp4" : "mp3"
+      );
+      found.push({
+        kind: "media",
+        mediaType: isVideo ? "video" : "audio",
+        url: src,
+        filename,
+        messageIndex
+      });
+    });
+
+    // 3. Large inline SVGs (charts, diagrams, Mermaid renders — skip UI icons)
+    el.querySelectorAll("svg").forEach((svg) => {
+      const rect = svg.getBoundingClientRect();
+      if (rect.width < 80 || rect.height < 80) return;
+      const markup = new XMLSerializer().serializeToString(svg);
+      if (!markup || markup.length < 200) return;
+      const dataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(markup);
+      if (seenUrls.has(dataUrl)) return;
+      seenUrls.add(dataUrl);
+      assetCounter.n += 1;
+      found.push({
+        kind: "media",
+        mediaType: "svg",
+        url: dataUrl,
+        filename: `diagram_${String(assetCounter.n).padStart(2, "0")}.svg`,
+        messageIndex
+      });
+    });
+
+    // 4. Downloadable files & ZIPs returned by AI (sandbox:/, blob:, download attr, or file extensions)
+    el.querySelectorAll("a[href]").forEach((a) => {
+      const href = a.href || a.getAttribute("href") || "";
+      if (!href || href.startsWith("javascript:") || href.startsWith("#")) return;
+      const hasDownloadAttr = a.hasAttribute("download");
+      const isBlob = href.startsWith("blob:");
+      const isFileLink =
+        hasDownloadAttr ||
+        isBlob ||
+        DOWNLOADABLE_EXT_RE.test(href) ||
+        /\/files\/|download|googleusercontent\.com\/(generated|file)/i.test(href);
+      if (!isFileLink || seenUrls.has(href)) return;
+      seenUrls.add(href);
+      assetCounter.n += 1;
+
+      const dlName = (a.getAttribute("download") || "").trim();
+      const textName = (a.textContent || "").trim();
+      let filename = dlName;
+      if (!filename && DOWNLOADABLE_EXT_RE.test(textName) && textName.length <= 80) {
+        filename = textName.replace(/[^a-zA-Z0-9._-]/g, "_");
+      }
+      if (!filename) {
+        filename = guessFilenameFromUrl(href, `attachment_${String(assetCounter.n).padStart(2, "0")}`, "bin");
+      }
+      const isZip = /\.zip(\?|$)/i.test(filename) || /\.zip(\?|$)/i.test(href);
+      found.push({
+        kind: "attachment",
+        mediaType: isZip ? "zip" : "file",
+        url: href,
+        filename,
+        label: textName.slice(0, 100),
+        messageIndex
+      });
+    });
+
+    return found;
+  }
+
+  // ---------- High-Fidelity DOM -> Markdown Serializer ----------
+  function serializeTable(tableEl) {
+    const rows = Array.from(tableEl.querySelectorAll("tr"));
+    if (rows.length === 0) return "";
+    const grid = rows.map((tr) =>
+      Array.from(tr.querySelectorAll("th, td")).map((cell) =>
+        domToMarkdown(cell).replace(/\n+/g, " ").replace(/\|/g, "\\|").trim()
+      )
+    );
+    const colCount = Math.max(...grid.map((r) => r.length), 1);
+    const padRow = (r) => {
+      const copy = [...r];
+      while (copy.length < colCount) copy.push("");
+      return "| " + copy.join(" | ") + " |";
+    };
+    const header = padRow(grid[0]);
+    const sep = "| " + Array(colCount).fill("---").join(" | ") + " |";
+    const body = grid.slice(1).map(padRow);
+    return `\n\n${[header, sep, ...body].join("\n")}\n\n`;
+  }
+
+  function domToMarkdown(node, listDepth = 0) {
+    if (!node) return "";
+    if (node.nodeType === Node.TEXT_NODE) return node.nodeValue.replace(/\s+/g, " ");
+    if (node.nodeType !== Node.ELEMENT_NODE) return "";
+
+    const tag = node.tagName.toLowerCase();
+    if (["button", "svg", "style", "script", "noscript", "nav"].includes(tag)) return "";
+    if (node.getAttribute && node.getAttribute("aria-hidden") === "true" && tag !== "code") return "";
+
+    if (tag === "br") return "\n";
+    if (tag === "hr") return "\n\n---\n\n";
+
+    if (tag === "img") {
+      const src = node.currentSrc || node.src || "";
+      const alt = (node.alt || "image").trim();
+      return src ? `\n\n![${alt}](${src})\n\n` : "";
+    }
+
+    if (tag === "pre") {
+      const codeEl = node.querySelector("code");
+      let lang = "";
+      if (codeEl && codeEl.className) {
+        const m = String(codeEl.className).match(/language-([a-zA-Z0-9_+-]+)/);
+        if (m) lang = m[1];
+      }
+      const raw = (codeEl ? codeEl.textContent : node.textContent || "").replace(/\n+$/, "");
+      return `\n\n\`\`\`${lang}\n${raw}\n\`\`\`\n\n`;
+    }
+
+    if (tag === "code") {
+      const txt = (node.textContent || "").trim();
+      if (!txt) return "";
+      // Inline code containing a backtick needs a double-backtick fence (Markdown spec).
+      if (txt.includes("`")) return `\`\` ${txt} \`\``;
+      return `\`${txt}\``;
+    }
+
+    if (tag === "table") return serializeTable(node);
+
+    const childrenMd = () =>
+      Array.from(node.childNodes)
+        .map((c) => domToMarkdown(c, listDepth))
+        .join("");
+
+    if (/^h[1-6]$/.test(tag)) {
+      const level = Number(tag[1]);
+      const inner = childrenMd().trim();
+      return inner ? `\n\n${"#".repeat(level)} ${inner}\n\n` : "";
+    }
+    if (tag === "strong" || tag === "b") {
+      const inner = childrenMd().trim();
+      return inner ? `**${inner}**` : "";
+    }
+    if (tag === "em" || tag === "i") {
+      const inner = childrenMd().trim();
+      return inner ? `*${inner}*` : "";
+    }
+    if (tag === "a") {
+      const inner = childrenMd().trim();
+      const href = node.getAttribute("href");
+      if (!inner) return "";
+      if (href && /^(https?:\/\/|blob:)/i.test(href)) return `[${inner}](${href})`;
+      return inner;
+    }
+    if (tag === "blockquote") {
+      const inner = childrenMd().trim();
+      if (!inner) return "";
+      return "\n\n" + inner.split("\n").map((l) => `> ${l}`).join("\n") + "\n\n";
+    }
+    if (tag === "ul" || tag === "ol") {
+      const isOrdered = tag === "ol";
+      const indent = "  ".repeat(listDepth);
+      let idx = 1;
+      const items = Array.from(node.children)
+        .filter((el) => el.tagName && el.tagName.toLowerCase() === "li")
+        .map((li) => {
+          const prefix = isOrdered ? `${idx++}. ` : "- ";
+          const text = Array.from(li.childNodes)
+            .map((c) => domToMarkdown(c, listDepth + 1))
+            .join("")
+            .trim()
+            .replace(/\n{2,}/g, "\n" + indent + "  ");
+          return `${indent}${prefix}${text}`;
+        });
+      return items.length ? `\n\n${items.join("\n")}\n\n` : "";
+    }
+    if (tag === "p" || tag === "div" || tag === "section" || tag === "article") {
+      const inner = childrenMd();
+      return tag === "p" ? `\n\n${inner.trim()}\n\n` : inner;
+    }
+    return childrenMd();
+  }
+
+  function cleanToMarkdown(el) {
+    if (!el) return "";
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll("button, svg, style, script").forEach((n) => n.remove());
+    const md = domToMarkdown(clone)
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+    return md || (clone.innerText || "").trim();
+  }
+
+  function filterTopLevelMatches(nodeList) {
+    const arr = Array.from(nodeList);
+    return arr.filter((el) => !arr.some((other) => other !== el && other.contains(el)));
+  }
+
+  function extractMessagesAndAssets(platform) {
+    const messages = [];
+    const assets = [];
+    const seenUrls = new Set();
+    const assetCounter = { n: 0 };
+
+    const pushTurn = (role, el) => {
+      const content = cleanToMarkdown(el);
+      const turnAssets = extractAssetsFromNode(el, messages.length, seenUrls, assetCounter);
+      if (content || turnAssets.length > 0) {
+        messages.push({ role, content: content || "[Media / Attachment]" });
+        assets.push(...turnAssets);
+      }
+    };
+
+    if (platform === "chatgpt") {
+      filterTopLevelMatches(document.querySelectorAll("[data-message-author-role]")).forEach((el) => {
+        const role = el.getAttribute("data-message-author-role") === "user" ? "User" : "Assistant";
+        pushTurn(role, el);
+      });
+    } else if (platform === "claude") {
+      const raw = document.querySelectorAll(
+        '[data-testid="user-message"], [data-testid="chat-message-content"], .font-user-message, .font-claude-message'
+      );
+      filterTopLevelMatches(raw).forEach((el) => {
+        const isUser =
+          el.matches('[data-testid="user-message"], .font-user-message') ||
+          Boolean(el.closest('[data-testid="user-message"]'));
+        pushTurn(isUser ? "User" : "Assistant", el);
+      });
+    } else if (platform === "gemini") {
+      const raw = document.querySelectorAll(
+        "user-query, model-response, .user-query-container, .response-container"
+      );
+      filterTopLevelMatches(raw).forEach((el) => {
+        const tag = el.tagName.toLowerCase();
+        const isUser = tag === "user-query" || el.classList.contains("user-query-container");
+        pushTurn(isUser ? "User" : "Assistant", el);
+      });
+    }
+
+    if (messages.length === 0) {
+      const main = document.querySelector("main") || document.body;
+      filterTopLevelMatches(main.querySelectorAll("article")).forEach((art, idx) => {
+        pushTurn(idx % 2 === 0 ? "User" : "Assistant", art);
+      });
+    }
+
+    return { messages, assets };
+  }
+
+  function extractTitle(platform, messages) {
+    let docTitle = (document.title || "")
+      .replace(/\s*[-|–]\s*(ChatGPT|Claude|Google Gemini|Gemini).*$/i, "")
+      .trim();
+    if (!docTitle || /^(ChatGPT|Claude|Gemini|New chat)$/i.test(docTitle)) {
+      const firstUser = messages.find((m) => m.role === "User");
+      if (firstUser) {
+        docTitle = firstUser.content.replace(/[#*`>_]/g, "").split("\n")[0].slice(0, 72).trim();
+      } else {
+        docTitle = `Untitled ${platform.toUpperCase()} Chat`;
+      }
+    }
+    return docTitle;
+  }
+
+  function captureCurrentChat() {
+    const platform = detectPlatform();
+    const { messages, assets } = extractMessagesAndAssets(platform);
+    const title = extractTitle(platform, messages);
+    return {
+      id: getChatId(platform),
+      platform,
+      url: window.location.href,
+      title,
+      messages,
+      assets
+    };
+  }
+
+  // Fetch authenticated/blob/data media & ZIP files inside page context for ZIP export
+  function arrayBufferToBase64(buffer) {
+    const bytes = new Uint8Array(buffer);
+    let binary = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  async function fetchAssetAsBase64(asset) {
+    const url = asset.url;
+    if (!url) return null;
+
+    // 1. Already a data URL
+    if (url.startsWith("data:")) {
+      const resp = await fetch(url);
+      const buf = await resp.arrayBuffer();
+      const mime = resp.headers.get("content-type") || "";
+      return { base64: arrayBufferToBase64(buf), mime };
+    }
+
+    // 2. Fetch with page credentials (works for blob:, same-origin, and signed AI media/ZIP URLs)
+    try {
+      const resp = await fetch(url, { credentials: "include" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const buf = await resp.arrayBuffer();
+      const mime = resp.headers.get("content-type") || "";
+      return { base64: arrayBufferToBase64(buf), mime };
+    } catch (_) {
+      // 3. Fallback for cross-origin images already rendered in DOM via canvas
+      if (asset.mediaType === "image") {
+        try {
+          const img = Array.from(document.querySelectorAll("img")).find(
+            (el) => (el.currentSrc || el.src) === url
+          );
+          if (img && img.complete && img.naturalWidth > 0) {
+            const canvas = document.createElement("canvas");
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            canvas.getContext("2d").drawImage(img, 0, 0);
+            const dataUrl = canvas.toDataURL("image/png");
+            const base64 = dataUrl.split(",")[1];
+            return { base64, mime: "image/png" };
+          }
+        } catch (__) {}
+      }
+      return null;
+    }
+  }
+
+  async function fetchAllAssets(assets = []) {
+    const results = [];
+    for (const asset of assets) {
+      const fetched = await fetchAssetAsBase64(asset);
+      results.push({
+        ...asset,
+        ok: Boolean(fetched),
+        base64: fetched ? fetched.base64 : null,
+        mime: fetched ? fetched.mime : ""
+      });
+    }
+    return results;
+  }
+
+  function computeQuickHash(data) {
+    const lastMsg = data.messages.length ? data.messages[data.messages.length - 1].content : "";
+    return `${data.id}|${data.title}|${data.messages.length}|${(data.assets || []).length}|${lastMsg.length}|${lastMsg.slice(-40)}`;
+  }
+
+  // Wraps sendMessage so a reloaded extension (context invalidated) fails quietly.
+  function sendUpsert(data) {
+    return new Promise((resolve) => {
+      try {
+        chrome.runtime.sendMessage({ type: "UPSERT_CHAT", payload: data }, (res) => {
+          void chrome.runtime.lastError;
+          resolve(res || { ok: false });
+        });
+      } catch (err) {
+        resolve({ ok: false, error: String(err) });
+      }
+    });
+  }
+
+  function syncChatToStorage(notify = false) {
+    if (!hasAccess()) {
+      if (notify) showToast(t("toastTrialExpired"));
+      return Promise.resolve({ ok: false, code: "TRIAL_EXPIRED" });
+    }
+    const data = captureCurrentChat();
+    if (!data.messages || data.messages.length === 0) {
+      if (notify) showToast(t("toastNoMessages"));
+      return Promise.resolve({ ok: false });
+    }
+    const hash = computeQuickHash(data);
+    if (!notify && hash === lastSavedHash) return Promise.resolve({ ok: true, skipped: true });
+
+    return sendUpsert(data).then((res) => {
+      // Only remember the hash after a successful save, so failed saves are retried.
+      if (res && res.ok) lastSavedHash = hash;
+      if (res && res.ok) showSavedStatus(new Date());
+      if (notify) {
+        if (res && res.code === "TRIAL_EXPIRED") showToast(t("toastTrialExpired"));
+        else if (res && res.ok) showToast(t("toastSaved", { title: data.title.slice(0, 30), count: data.messages.length }));
+        else showToast(t("toastSaveFailed"));
+      }
+      return res || { ok: false };
+    });
+  }
+
+  function findInputElement(platform) {
+    const selectors = {
+      chatgpt: ["#prompt-textarea", 'textarea[data-id="root"]', 'div[contenteditable="true"]#prompt-textarea'],
+      claude: ['div.ProseMirror[contenteditable="true"]', 'div[contenteditable="true"][data-placeholder]', "textarea"],
+      gemini: ['div.ql-editor[contenteditable="true"]', 'rich-textarea div[contenteditable="true"]', "textarea"]
+    };
+    const list = selectors[platform] || ["textarea", 'div[contenteditable="true"]'];
+    for (const sel of list) {
+      const el = document.querySelector(sel);
+      if (el) return el;
+    }
+    return null;
+  }
+
+  function getInputText(el) {
+    if (!el) return "";
+    return el.tagName === "TEXTAREA" || el.tagName === "INPUT"
+      ? el.value || ""
+      : el.innerText || el.textContent || "";
+  }
+
+  function insertPromptIntoPage(text) {
+    if (!hasAccess()) {
+      showToast(t("toastTrialExpired"));
+      return { ok: false, code: "TRIAL_EXPIRED" };
+    }
+    const input = findInputElement(detectPlatform());
+    if (!input) return { ok: false, error: "Input box not found." };
+
+    input.focus();
+    // Append after any existing draft instead of overwriting it.
+    const hasDraft = getInputText(input).trim().length > 0;
+    if (input.tagName === "TEXTAREA" || input.tagName === "INPUT") {
+      const existing = input.value || "";
+      const next = hasDraft ? existing + (existing.endsWith("\n") ? "" : "\n") + text : text;
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value")?.set;
+      if (setter) setter.call(input, next);
+      else input.value = next;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    } else {
+      const sel = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(input);
+      range.collapse(false);
+      sel.removeAllRanges();
+      sel.addRange(range);
+      const payload = (hasDraft ? "\n" : "") + text;
+      let ok = false;
+      try {
+        ok = document.execCommand("insertText", false, payload);
+      } catch (_) {}
+      if (!ok) input.textContent = (input.textContent || "") + payload;
+      input.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText", data: payload }));
+    }
+    showToast(t("toastInserted"));
+    return { ok: true };
+  }
+
+  // ---------- Inline /slash Prompt Autocomplete ----------
+  let slashMenuEl = null;
+  let slashMatches = [];
+  let slashActiveIdx = 0;
+  // Enter only picks a prompt after the user arrows into the list, so normal Enter still sends.
+  let slashNavigated = false;
+
+  function ensureSlashMenu() {
+    if (slashMenuEl) return slashMenuEl;
+    slashMenuEl = document.createElement("div");
+    slashMenuEl.id = "aco-slash-menu";
+    slashMenuEl.setAttribute("role", "listbox");
+    slashMenuEl.setAttribute("aria-label", t("tabPrompts"));
+    document.body.appendChild(slashMenuEl);
+    return slashMenuEl;
+  }
+
+  function closeSlashMenu() {
+    if (slashMenuEl) slashMenuEl.classList.remove("aco-open");
+    const inputEl = findInputElement(detectPlatform());
+    if (inputEl) {
+      inputEl.removeAttribute("aria-activedescendant");
+      inputEl.removeAttribute("aria-controls");
+    }
+    slashMatches = [];
+    slashActiveIdx = 0;
+    slashNavigated = false;
+  }
+
+  function extractVariables(template) {
+    const matches = [...template.matchAll(/\{\{([^}]+)\}\}/g)];
+    return [...new Set(matches.map((m) => m[1].trim()))];
+  }
+
+  function openInPageVarModal(promptObj) {
+    const previouslyFocused = document.activeElement;
+    let overlay = document.getElementById("aco-var-overlay");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "aco-var-overlay";
+      document.body.appendChild(overlay);
+    }
+    const vars = extractVariables(promptObj.content);
+    overlay.innerHTML = "";
+
+    const dialog = document.createElement("div");
+    dialog.className = "aco-var-dialog";
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("aria-modal", "true");
+    dialog.setAttribute("aria-labelledby", "aco-var-title");
+
+    const h4 = document.createElement("h4");
+    h4.id = "aco-var-title";
+    h4.textContent = promptObj.title;
+    dialog.appendChild(h4);
+
+    const inputs = [];
+    vars.forEach((v) => {
+      const lbl = document.createElement("label");
+      lbl.className = "aco-var-field";
+      const span = document.createElement("span");
+      span.textContent = v;
+      const ta = document.createElement("textarea");
+      ta.rows = 2;
+      ta.placeholder = `${v}...`;
+      ta.dataset.varName = v;
+      lbl.appendChild(span);
+      lbl.appendChild(ta);
+      dialog.appendChild(lbl);
+      inputs.push(ta);
+    });
+
+    const closeModal = (restoreFocus = true) => {
+      overlay.classList.remove("aco-open");
+      document.removeEventListener("keydown", onModalKeydown, true);
+      if (restoreFocus) {
+        const chatInput = findInputElement(detectPlatform());
+        if (chatInput) chatInput.focus();
+        else if (previouslyFocused && previouslyFocused.focus) previouslyFocused.focus();
+      }
+    };
+
+    const actions = document.createElement("div");
+    actions.className = "aco-var-actions";
+
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.className = "aco-fab aco-secondary";
+    cancelBtn.textContent = t("cancel");
+    cancelBtn.addEventListener("click", () => closeModal(true));
+
+    const insertBtn = document.createElement("button");
+    insertBtn.type = "button";
+    insertBtn.className = "aco-fab";
+    insertBtn.textContent = t("insertIntoChat");
+    insertBtn.addEventListener("click", () => {
+      let filled = promptObj.content;
+      inputs.forEach((inp) => {
+        filled = filled.split(`{{${inp.dataset.varName}}}`).join(inp.value);
+      });
+      closeModal(false);
+      insertPromptIntoPage(filled);
+    });
+
+    actions.appendChild(cancelBtn);
+    actions.appendChild(insertBtn);
+    dialog.appendChild(actions);
+    overlay.appendChild(dialog);
+
+    const focusables = [...inputs, cancelBtn, insertBtn];
+    function onModalKeydown(e) {
+      if (!overlay.classList.contains("aco-open")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeModal(true);
+      } else if (e.key === "Tab" && focusables.length > 0) {
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+    document.addEventListener("keydown", onModalKeydown, true);
+
+    overlay.classList.add("aco-open");
+    if (focusables[0]) focusables[0].focus();
+  }
+
+  function applySlashPrompt(promptObj) {
+    closeSlashMenu();
+    if (!hasAccess()) return showToast(t("toastTrialExpired"));
+    const vars = extractVariables(promptObj.content);
+    if (vars.length > 0) openInPageVarModal(promptObj);
+    else insertPromptIntoPage(promptObj.content);
+  }
+
+  function renderSlashMenu(inputEl, query) {
+    if (!hasAccess()) return closeSlashMenu();
+    const q = query.toLowerCase();
+    slashMatches = cachedPrompts
+      .filter(
+        (p) =>
+          p.title.toLowerCase().includes(q) ||
+          (p.category || "").toLowerCase().includes(q) ||
+          p.content.toLowerCase().includes(q)
+      )
+      .slice(0, 8);
+
+    if (slashMatches.length === 0) return closeSlashMenu();
+
+    const menu = ensureSlashMenu();
+    slashActiveIdx = Math.min(slashActiveIdx, slashMatches.length - 1);
+    menu.innerHTML = "";
+
+    const header = document.createElement("div");
+    header.className = "aco-slash-header";
+    header.innerHTML = `<span>${t("tabPrompts")}</span><span>↑↓ Enter · Esc</span>`;
+    menu.appendChild(header);
+
+    slashMatches.forEach((p, idx) => {
+      const item = document.createElement("div");
+      const optId = `aco-slash-opt-${idx}`;
+      item.id = optId;
+      item.setAttribute("role", "option");
+      item.setAttribute("aria-selected", String(idx === slashActiveIdx));
+      item.className = "aco-slash-item" + (idx === slashActiveIdx ? " aco-active" : "");
+      const titleRow = document.createElement("div");
+      titleRow.className = "aco-slash-title";
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = p.title;
+      titleRow.appendChild(titleSpan);
+      if (p.category) {
+        const catSpan = document.createElement("span");
+        catSpan.className = "aco-slash-cat";
+        catSpan.textContent = p.category;
+        titleRow.appendChild(catSpan);
+      }
+      const preview = document.createElement("div");
+      preview.className = "aco-slash-preview";
+      preview.textContent = p.content.replace(/\s+/g, " ").slice(0, 80);
+      item.appendChild(titleRow);
+      item.appendChild(preview);
+      item.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        applySlashPrompt(p);
+      });
+      menu.appendChild(item);
+    });
+
+    const rect = inputEl.getBoundingClientRect();
+    menu.style.left = `${Math.max(12, Math.min(rect.left, window.innerWidth - 336))}px`;
+    menu.style.bottom = `${Math.max(16, window.innerHeight - rect.top + 8)}px`;
+    menu.classList.add("aco-open");
+    inputEl.setAttribute("aria-controls", "aco-slash-menu");
+    inputEl.setAttribute("aria-activedescendant", `aco-slash-opt-${slashActiveIdx}`);
+  }
+
+  document.addEventListener(
+    "input",
+    (e) => {
+      const target = e.target;
+      const inputEl = findInputElement(detectPlatform());
+      if (!inputEl || (target !== inputEl && !inputEl.contains(target))) return;
+      slashNavigated = false;
+      slashActiveIdx = 0;
+      const text = getInputText(inputEl).trimStart();
+      if (text.startsWith("/") && !text.includes("\n") && text.length <= 40) renderSlashMenu(inputEl, text.slice(1));
+      else closeSlashMenu();
+    },
+    true
+  );
+
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (!slashMenuEl || !slashMenuEl.classList.contains("aco-open")) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        slashNavigated = true;
+        slashActiveIdx = (slashActiveIdx + 1) % slashMatches.length;
+        const inputEl = findInputElement(detectPlatform());
+        if (inputEl) renderSlashMenu(inputEl, getInputText(inputEl).trimStart().slice(1));
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        slashNavigated = true;
+        slashActiveIdx = (slashActiveIdx - 1 + slashMatches.length) % slashMatches.length;
+        const inputEl = findInputElement(detectPlatform());
+        if (inputEl) renderSlashMenu(inputEl, getInputText(inputEl).trimStart().slice(1));
+      } else if ((e.key === "Enter" && !e.shiftKey && slashNavigated) || e.key === "Tab") {
+        e.preventDefault();
+        e.stopPropagation();
+        if (slashMatches[slashActiveIdx]) applySlashPrompt(slashMatches[slashActiveIdx]);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        closeSlashMenu();
+      }
+    },
+    true
+  );
+
+  document.addEventListener("click", (e) => {
+    if (slashMenuEl && !slashMenuEl.contains(e.target)) closeSlashMenu();
+  });
+
+  function showToast(msg) {
+    let toast = document.getElementById("aco-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "aco-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add("aco-visible");
+    clearTimeout(window.__ACO_TOAST_TIMER__);
+    window.__ACO_TOAST_TIMER__ = setTimeout(() => toast.classList.remove("aco-visible"), 2800);
+  }
+
+  function updateDockLabels() {
+    const openBtn = document.getElementById("aco-open-btn");
+    const saveBtn = document.getElementById("aco-save-btn");
+    if (openBtn) openBtn.textContent = t("dockOrganizer");
+    if (saveBtn) saveBtn.textContent = t("dockSaveChat");
+  }
+
+  // "Saved 10:42" line in the dock, so users can see captures are working.
+  function localeForIntl(lang) {
+    if (lang === "zh_CN") return "zh-CN";
+    if (lang === "pt_BR") return "pt-BR";
+    return lang;
+  }
+  function showSavedStatus(when) {
+    const el = document.getElementById("aco-save-status");
+    if (!el) return;
+    let time;
+    try {
+      time = when.toLocaleTimeString(localeForIntl(currentLang), { hour: "2-digit", minute: "2-digit" });
+    } catch (_) {
+      time = when.toTimeString().slice(0, 5);
+    }
+    el.textContent = t("savedAt", { time });
+  }
+
+  function mountDock() {
+    if (document.getElementById("aco-floating-dock")) return;
+    const dock = document.createElement("div");
+    dock.id = "aco-floating-dock";
+    if (dockCollapsed) dock.classList.add("aco-collapsed");
+
+    const actions = document.createElement("div");
+    actions.className = "aco-dock-actions";
+
+    const openBtn = document.createElement("button");
+    openBtn.id = "aco-open-btn";
+    openBtn.className = "aco-fab";
+    openBtn.textContent = t("dockOrganizer");
+    openBtn.addEventListener("click", () => chrome.runtime.sendMessage({ type: "OPEN_SIDE_PANEL" }));
+
+    const saveBtn = document.createElement("button");
+    saveBtn.id = "aco-save-btn";
+    saveBtn.className = "aco-fab aco-secondary";
+    saveBtn.textContent = t("dockSaveChat");
+    saveBtn.addEventListener("click", () => syncChatToStorage(true));
+
+    actions.appendChild(openBtn);
+    actions.appendChild(saveBtn);
+
+    const saveStatus = document.createElement("div");
+    saveStatus.id = "aco-save-status";
+    saveStatus.className = "aco-save-status";
+    saveStatus.setAttribute("role", "status");
+    saveStatus.setAttribute("aria-live", "polite");
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "aco-collapse-btn";
+    toggleBtn.textContent = dockCollapsed ? "+" : "–";
+    toggleBtn.setAttribute("aria-expanded", String(!dockCollapsed));
+    toggleBtn.setAttribute("aria-label", dockCollapsed ? t("ariaExpandDock") : t("ariaCollapseDock"));
+    toggleBtn.addEventListener("click", async () => {
+      dockCollapsed = !dockCollapsed;
+      dock.classList.toggle("aco-collapsed", dockCollapsed);
+      toggleBtn.textContent = dockCollapsed ? "+" : "–";
+      toggleBtn.setAttribute("aria-expanded", String(!dockCollapsed));
+      toggleBtn.setAttribute("aria-label", dockCollapsed ? t("ariaExpandDock") : t("ariaCollapseDock"));
+      const { settings = {} } = await chrome.storage.local.get("settings");
+      await chrome.storage.local.set({ settings: { ...settings, dockCollapsed } });
+    });
+
+    dock.appendChild(actions);
+    dock.appendChild(saveStatus);
+    dock.appendChild(toggleBtn);
+    document.body.appendChild(dock);
+  }
+
+  function scheduleAutoSync() {
+    clearTimeout(observerTimer);
+    observerTimer = setTimeout(() => syncChatToStorage(false), 3500);
+  }
+
+  let observer = null;
+  let observedTarget = null;
+  function startObserver() {
+    const target = document.querySelector("main") || document.body;
+    // Re-attach if the site replaced its <main> element; otherwise auto-save silently stops.
+    if (observer && target === observedTarget) return;
+    if (observer) observer.disconnect();
+    observedTarget = target;
+    observer = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.target && m.target.id && String(m.target.id).startsWith("aco-")) return;
+      }
+      scheduleAutoSync();
+    });
+    observer.observe(target, { childList: true, subtree: true, characterData: true });
+  }
+
+  chrome.storage.local.get(["prompts", "settings", "billing"], (data) => {
+    cachedPrompts = data.prompts || [];
+    currentBilling = data.billing || {};
+    dockCollapsed = Boolean(data.settings && data.settings.dockCollapsed);
+    if (data.settings && data.settings.language && ACO_TRANSLATIONS[data.settings.language]) {
+      currentLang = data.settings.language;
+    }
+    mountDock();
+    startObserver();
+  });
+
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local") return;
+    if (changes.prompts) cachedPrompts = changes.prompts.newValue || [];
+    if (changes.billing) currentBilling = changes.billing.newValue || {};
+    if (changes.settings && changes.settings.newValue) {
+      dockCollapsed = Boolean(changes.settings.newValue.dockCollapsed);
+      if (changes.settings.newValue.language && ACO_TRANSLATIONS[changes.settings.newValue.language]) {
+        currentLang = changes.settings.newValue.language;
+        updateDockLabels();
+      }
+      const dock = document.getElementById("aco-floating-dock");
+      if (dock) {
+        dock.classList.toggle("aco-collapsed", dockCollapsed);
+        const btn = dock.querySelector(".aco-collapse-btn");
+        if (btn) btn.textContent = dockCollapsed ? "+" : "–";
+      }
+    }
+  });
+
+  let lastUrl = window.location.href;
+  setInterval(() => {
+    startObserver();
+    if (window.location.href !== lastUrl) {
+      lastUrl = window.location.href;
+      lastSavedHash = "";
+      scheduleAutoSync();
+    }
+  }, 1500);
+
+  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (message.type === "CAPTURE_ACTIVE_CHAT") {
+      sendResponse({ ok: true, data: captureCurrentChat() });
+      return false;
+    }
+    if (message.type === "FETCH_MEDIA_ASSETS") {
+      fetchAllAssets(message.payload.assets || [])
+        .then((assets) => sendResponse({ ok: true, assets }))
+        .catch((err) => sendResponse({ ok: false, error: err.message }));
+      return true;
+    }
+    if (message.type === "INSERT_PROMPT") {
+      sendResponse(insertPromptIntoPage(message.payload.text));
+      return false;
+    }
+    if (message.type === "TRIGGER_SYNC_FROM_COMMAND") {
+      syncChatToStorage(true);
+      sendResponse({ ok: true });
+      return false;
+    }
+    return false;
+  });
+})();
