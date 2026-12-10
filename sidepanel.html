@@ -17,6 +17,7 @@
     </div>
     <div class="header-actions">
       <select id="lang-select" class="lang-select" data-i18n-aria="ariaLanguage" aria-label="Language"></select>
+      <button type="button" id="btn-open-help" class="btn btn-secondary btn-icon" data-i18n-aria="ariaHelp" aria-label="Open Help &amp; Tutorial" title="Open Help &amp; Tutorial">?</button>
       <button id="btn-sync-active" class="btn btn-primary btn-sm" data-i18n="indexChat">+ Index Chat</button>
     </div>
   </header>
@@ -200,6 +201,24 @@
     </div>
   </dialog>
 
+
+  <dialog id="modal-help" class="modal modal-wide" aria-labelledby="help-modal-title">
+    <div class="viewer-header">
+      <div>
+        <h3 id="help-modal-title" data-i18n="helpHeading">User Guide &amp; Tutorial</h3>
+        <div class="muted">ChatGPT · Claude · Gemini</div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-xs" data-close-modal="modal-help" data-i18n="close">Close</button>
+    </div>
+
+    <div id="help-accordion" class="viewer-body help-accordion"></div>
+
+    <div class="modal-actions">
+      <button type="button" id="btn-help-open-tab" class="btn btn-secondary btn-sm" data-i18n="helpOpenFull">Open Full Guide ↗</button>
+      <button type="button" class="btn btn-primary btn-sm" data-close-modal="modal-help" data-i18n="close">Close</button>
+    </div>
+  </dialog>
+
   <dialog id="modal-viewer" class="modal modal-wide" aria-labelledby="viewer-title">
     <div class="viewer-header">
       <div>
@@ -277,6 +296,7 @@
   <div id="status-bar" class="status-bar" aria-live="polite"></div>
 
   <script src="i18n.js"></script>
+  <script src="help-i18n.js"></script>
   <script src="licensing.js"></script>
   <script src="zipwriter.js"></script>
   <script src="sidepanel.js"></script>

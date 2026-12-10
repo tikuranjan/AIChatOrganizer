@@ -1,4 +1,4 @@
-// AI Chat Organizer v1.3.10 — 14-Language Runtime i18n Module
+// AI Chat Organizer v1.3.12 — 14-Language Runtime i18n Module
 
 const ACO_TRANSLATIONS = {
   "en": {
@@ -166,7 +166,17 @@ const ACO_TRANSLATIONS = {
     "defaultPrompt_prompt_3_content": "Explain {{topic}} in plain, clear language. Use a concrete everyday analogy, then give a concise technical breakdown and one practical example.",
     "defaultPrompt_prompt_4_title": "Compare Options Table",
     "defaultPrompt_prompt_4_cat": "Analysis",
-    "defaultPrompt_prompt_4_content": "Compare {{option_a}} vs. {{option_b}} for {{use_case}}. Present a structured comparison table covering pros, cons, cost, and a clear recommendation."
+    "defaultPrompt_prompt_4_content": "Compare {{option_a}} vs. {{option_b}} for {{use_case}}. Present a structured comparison table covering pros, cons, cost, and a clear recommendation.",
+    "ariaHelp": "Open Help & Tutorial",
+    "helpHeading": "User Guide & Tutorial",
+    "helpOpenFull": "Open Full Guide ↗",
+    "helpSec1": "1. Quick Start & Auto-Save",
+    "helpSec2": "2. Folders, Pinning & Undo",
+    "helpSec3": "3. Full-Text Search & Filters",
+    "helpSec4": "4. Prompt Library & /Slash Commands",
+    "helpSec5": "5. Export (MD, PDF, ZIP + Media) & Offline Reader",
+    "helpSec6": "6. Backup, Restore & Privacy",
+    "helpSec7": "7. Shortcuts, Trial & Troubleshooting"
   },
   "zh_CN": {
     "langName": "简体中文",
@@ -333,7 +343,17 @@ const ACO_TRANSLATIONS = {
     "defaultPrompt_prompt_3_content": "用通俗清晰的语言解释 {{topic}}。先举一个贴近生活的类比，再给出简明的技术解析和一个实用示例。",
     "defaultPrompt_prompt_4_title": "方案对比表",
     "defaultPrompt_prompt_4_cat": "分析",
-    "defaultPrompt_prompt_4_content": "针对 {{use_case}} 对比 {{option_a}} 与 {{option_b}}，以结构化表格列出优缺点、成本及明确建议。"
+    "defaultPrompt_prompt_4_content": "针对 {{use_case}} 对比 {{option_a}} 与 {{option_b}}，以结构化表格列出优缺点、成本及明确建议。",
+    "ariaHelp": "打开帮助与教程",
+    "helpHeading": "使用指南与教程",
+    "helpOpenFull": "在新标签页打开完整指南 ↗",
+    "helpSec1": "1. 快速上手与自动保存",
+    "helpSec2": "2. 文件夹、置顶与撤销",
+    "helpSec3": "3. 全文搜索与筛选语法",
+    "helpSec4": "4. 提示词库与 / 斜杠命令",
+    "helpSec5": "5. 导出（MD/PDF/ZIP 含媒体）与离线阅读",
+    "helpSec6": "6. 备份、恢复与隐私",
+    "helpSec7": "7. 快捷键、试用与故障排除"
   },
   "es": {
     "langName": "Español",
@@ -500,7 +520,17 @@ const ACO_TRANSLATIONS = {
     "defaultPrompt_prompt_3_content": "Explica {{topic}} en un lenguaje claro y sencillo. Usa una analogía cotidiana, luego un desglose técnico conciso y un ejemplo práctico.",
     "defaultPrompt_prompt_4_title": "Tabla Comparativa",
     "defaultPrompt_prompt_4_cat": "Análisis",
-    "defaultPrompt_prompt_4_content": "Compara {{option_a}} frente a {{option_b}} para {{use_case}}. Presenta una tabla con pros, contras, costo y una recomendación clara."
+    "defaultPrompt_prompt_4_content": "Compara {{option_a}} frente a {{option_b}} para {{use_case}}. Presenta una tabla con pros, contras, costo y una recomendación clara.",
+    "ariaHelp": "Abrir ayuda y tutorial",
+    "helpHeading": "Guía de uso y tutorial",
+    "helpOpenFull": "Abrir guía completa ↗",
+    "helpSec1": "1. Inicio rápido y autoguardado",
+    "helpSec2": "2. Carpetas, fijar y deshacer",
+    "helpSec3": "3. Búsqueda de texto completo y filtros",
+    "helpSec4": "4. Biblioteca de prompts y comando /",
+    "helpSec5": "5. Exportar (MD, PDF, ZIP + Media) y lectura offline",
+    "helpSec6": "6. Respaldo, restauración y privacidad",
+    "helpSec7": "7. Atajos, prueba y solución de problemas"
   },
   "ar": {
     "langName": "العربية",
@@ -667,7 +697,17 @@ const ACO_TRANSLATIONS = {
     "defaultPrompt_prompt_3_content": "اشرح {{topic}} بلغة بسيطة وواضحة. استخدم تشبيهاً يومياً، ثم شرحاً تقنياً موجزاً ومثالاً عملياً.",
     "defaultPrompt_prompt_4_title": "جدول مقارنة الخيارات",
     "defaultPrompt_prompt_4_cat": "تحليل",
-    "defaultPrompt_prompt_4_content": "قارن بين {{option_a}} و{{option_b}} من أجل {{use_case}} في جدول منظم يشمل المزايا والعيوب والتكلفة وتوصية واضحة."
+    "defaultPrompt_prompt_4_content": "قارن بين {{option_a}} و{{option_b}} من أجل {{use_case}} في جدول منظم يشمل المزايا والعيوب والتكلفة وتوصية واضحة.",
+    "ariaHelp": "فتح المساعدة والدليل",
+    "helpHeading": "دليل المستخدم والشرح",
+    "helpOpenFull": "فتح الدليل الكامل ↗",
+    "helpSec1": "1. البدء السريع والحفظ التلقائي",
+    "helpSec2": "2. المجلدات والتثبيت والتراجع",
+    "helpSec3": "3. البحث النصي الكامل والفلاتر",
+    "helpSec4": "4. مكتبة القوالب وأوامر /",
+    "helpSec5": "5. التصدير (MD وPDF وZIP + الوسائط) والقراءة بلا إنترنت",
+    "helpSec6": "6. النسخ الاحتياطي والاستعادة والخصوصية",
+    "helpSec7": "7. الاختصارات والتجربة وحل المشكلات"
   },
   "pt_BR": {
     "langName": "Português",
@@ -834,7 +874,17 @@ const ACO_TRANSLATIONS = {
     "defaultPrompt_prompt_3_content": "Explique {{topic}} em linguagem simples e clara. Use uma analogia do dia a dia, depois um resumo técnico conciso e um exemplo prático.",
     "defaultPrompt_prompt_4_title": "Tabela Comparativa",
     "defaultPrompt_prompt_4_cat": "Análise",
-    "defaultPrompt_prompt_4_content": "Compare {{option_a}} vs. {{option_b}} para {{use_case}}. Apresente uma tabela com prós, contras, custo e uma recomendação clara."
+    "defaultPrompt_prompt_4_content": "Compare {{option_a}} vs. {{option_b}} para {{use_case}}. Apresente uma tabela com prós, contras, custo e uma recomendação clara.",
+    "ariaHelp": "Abrir ajuda e tutorial",
+    "helpHeading": "Guia do Usuário e Tutorial",
+    "helpOpenFull": "Abrir guia completo ↗",
+    "helpSec1": "1. Início rápido e salvamento automático",
+    "helpSec2": "2. Pastas, fixação e desfazer",
+    "helpSec3": "3. Busca de texto completo e filtros",
+    "helpSec4": "4. Biblioteca de prompts e comando /",
+    "helpSec5": "5. Exportar (MD, PDF, ZIP + Mídia) e leitura offline",
+    "helpSec6": "6. Backup, restauração e privacidade",
+    "helpSec7": "7. Atalhos, teste e solução de problemas"
   },
   "fr": {
     "langName": "Français",
@@ -1001,7 +1051,17 @@ const ACO_TRANSLATIONS = {
     "defaultPrompt_prompt_3_content": "Expliquez {{topic}} simplement. Utilisez une analogie du quotidien, puis une synthèse technique concise et un exemple concret.",
     "defaultPrompt_prompt_4_title": "Tableau Comparatif",
     "defaultPrompt_prompt_4_cat": "Analyse",
-    "defaultPrompt_prompt_4_content": "Comparez {{option_a}} et {{option_b}} pour {{use_case}} dans un tableau structuré (avantages, inconvénients, coût et recommandation)."
+    "defaultPrompt_prompt_4_content": "Comparez {{option_a}} et {{option_b}} pour {{use_case}} dans un tableau structuré (avantages, inconvénients, coût et recommandation).",
+    "ariaHelp": "Ouvrir l'aide et le tutoriel",
+    "helpHeading": "Guide d'utilisation et tutoriel",
+    "helpOpenFull": "Ouvrir le guide complet ↗",
+    "helpSec1": "1. Démarrage rapide et sauvegarde auto",
+    "helpSec2": "2. Dossiers, épinglage et annulation",
+    "helpSec3": "3. Recherche plein texte et filtres",
+    "helpSec4": "4. Prompts et commandes /",
+    "helpSec5": "5. Export (MD, PDF, ZIP + Médias) et lecture hors ligne",
+    "helpSec6": "6. Sauvegarde, restauration et confidentialité",
+    "helpSec7": "7. Raccourcis, essai et dépannage"
   },
   "de": {
     "langName": "Deutsch",
@@ -1168,7 +1228,17 @@ const ACO_TRANSLATIONS = {
     "defaultPrompt_prompt_3_content": "Erkläre {{topic}} klar und verständlich. Nutze eine Alltagsanalogie, gefolgt von einer kurzen technischen Erklärung und einem Praxisbeispiel.",
     "defaultPrompt_prompt_4_title": "Vergleichstabelle",
     "defaultPrompt_prompt_4_cat": "Analyse",
-    "defaultPrompt_prompt_4_content": "Vergleiche {{option_a}} vs. {{option_b}} für {{use_case}} in einer übersichtlichen Tabelle mit Vor-/Nachteilen, Kosten und Empfehlung."
+    "defaultPrompt_prompt_4_content": "Vergleiche {{option_a}} vs. {{option_b}} für {{use_case}} in einer übersichtlichen Tabelle mit Vor-/Nachteilen, Kosten und Empfehlung.",
+    "ariaHelp": "Hilfe & Anleitung öffnen",
+    "helpHeading": "Benutzerhandbuch & Anleitung",
+    "helpOpenFull": "Vollständige Anleitung öffnen ↗",
+    "helpSec1": "1. Schnellstart & automatisches Speichern",
+    "helpSec2": "2. Ordner, Anheften & Rückgängig",
+    "helpSec3": "3. Volltextsuche & Filter",
+    "helpSec4": "4. Prompt-Bibliothek & /Slash-Befehle",
+    "helpSec5": "5. Export (MD, PDF, ZIP + Medien) & Offline-Reader",
+    "helpSec6": "6. Backup, Wiederherstellung & Datenschutz",
+    "helpSec7": "7. Tastenkürzel, Testphase & Fehlerbehebung"
   },
   "ja": {
     "langName": "日本語",
@@ -1335,7 +1405,17 @@ const ACO_TRANSLATIONS = {
     "defaultPrompt_prompt_3_content": "{{topic}}をわかりやすく説明してください。身近な例え話のあと、簡潔な技術解説と実践例を1つ挙げてください。",
     "defaultPrompt_prompt_4_title": "比較表を作成",
     "defaultPrompt_prompt_4_cat": "分析",
-    "defaultPrompt_prompt_4_content": "{{use_case}}の観点で{{option_a}}と{{option_b}}を比較し、長所・短所・コスト・おすすめを含む比較表を作成してください。"
+    "defaultPrompt_prompt_4_content": "{{use_case}}の観点で{{option_a}}と{{option_b}}を比較し、長所・短所・コスト・おすすめを含む比較表を作成してください。",
+    "ariaHelp": "ヘルプとチュートリアルを開く",
+    "helpHeading": "ユーザーガイド・チュートリアル",
+    "helpOpenFull": "完全ガイドを開く ↗",
+    "helpSec1": "1. クイックスタートと自動保存",
+    "helpSec2": "2. フォルダ・固定・元に戻す",
+    "helpSec3": "3. 全文検索とフィルタ",
+    "helpSec4": "4. プロンプト集と / スラッシュ入力",
+    "helpSec5": "5. 出力（MD・PDF・ZIP メディア含む）とオフライン閲覧",
+    "helpSec6": "6. バックアップ・復元・プライバシー",
+    "helpSec7": "7. ショートカット・試用・トラブル対処"
   },
   "ru": {
     "langName": "Русский",
@@ -1502,7 +1582,17 @@ const ACO_TRANSLATIONS = {
     "defaultPrompt_prompt_3_content": "Объясни {{topic}} простым языком. Приведи бытовую аналогию, затем краткий технический разбор и один практический пример.",
     "defaultPrompt_prompt_4_title": "Таблица сравнения",
     "defaultPrompt_prompt_4_cat": "Анализ",
-    "defaultPrompt_prompt_4_content": "Сравни {{option_a}} и {{option_b}} для {{use_case}} в таблице: плюсы, минусы, стоимость и чёткая рекомендация."
+    "defaultPrompt_prompt_4_content": "Сравни {{option_a}} и {{option_b}} для {{use_case}} в таблице: плюсы, минусы, стоимость и чёткая рекомендация.",
+    "ariaHelp": "Открыть справку и руководство",
+    "helpHeading": "Руководство пользователя",
+    "helpOpenFull": "Открыть полное руководство ↗",
+    "helpSec1": "1. Быстрый старт и автосохранение",
+    "helpSec2": "2. Папки, закрепление и отмена",
+    "helpSec3": "3. Полнотекстовый поиск и фильтры",
+    "helpSec4": "4. Библиотека промптов и команда /",
+    "helpSec5": "5. Экспорт (MD, PDF, ZIP + Медиа) и офлайн-чтение",
+    "helpSec6": "6. Бэкап, восстановление и приватность",
+    "helpSec7": "7. Горячие клавиши, триал и помощь"
   },
   "ko": {
     "langName": "한국어",
@@ -1669,7 +1759,17 @@ const ACO_TRANSLATIONS = {
     "defaultPrompt_prompt_3_content": "{{topic}}에 대해 쉽고 명확하게 설명해 주세요. 일상적인 비유를 든 뒤 간결한 기술 설명과 실용적인 예시 1가지를 보여 주세요.",
     "defaultPrompt_prompt_4_title": "옵션 비교표",
     "defaultPrompt_prompt_4_cat": "분석",
-    "defaultPrompt_prompt_4_content": "{{use_case}} 관점에서 {{option_a}}와(과) {{option_b}}를 비교해 주세요. 장단점, 비용, 명확한 추천안을 담은 비교표로 정리해 주세요."
+    "defaultPrompt_prompt_4_content": "{{use_case}} 관점에서 {{option_a}}와(과) {{option_b}}를 비교해 주세요. 장단점, 비용, 명확한 추천안을 담은 비교표로 정리해 주세요.",
+    "ariaHelp": "도움말 및 튜토리얼 열기",
+    "helpHeading": "사용 가이드 및 튜토리얼",
+    "helpOpenFull": "전체 가이드 열기 ↗",
+    "helpSec1": "1. 빠른 시작 및 자동 저장",
+    "helpSec2": "2. 폴더, 고정 및 실행 취소",
+    "helpSec3": "3. 전체 텍스트 검색 및 필터",
+    "helpSec4": "4. 프롬프트 라이브러리 및 / 명령어",
+    "helpSec5": "5. 내보내기(MD, PDF, ZIP + 미디어) 및 오프라인 읽기",
+    "helpSec6": "6. 백업, 복원 및 개인정보 보호",
+    "helpSec7": "7. 단축키, 체험판 및 문제 해결"
   },
   "id": {
     "langName": "Bahasa Indonesia",
@@ -1836,7 +1936,17 @@ const ACO_TRANSLATIONS = {
     "defaultPrompt_prompt_3_content": "Jelaskan {{topic}} dengan bahasa sederhana. Berikan analogi sehari-hari, lalu penjelasan teknis singkat dan satu contoh praktis.",
     "defaultPrompt_prompt_4_title": "Tabel Perbandingan",
     "defaultPrompt_prompt_4_cat": "Analisis",
-    "defaultPrompt_prompt_4_content": "Bandingkan {{option_a}} vs. {{option_b}} untuk {{use_case}} dalam tabel berisi kelebihan, kekurangan, biaya, dan rekomendasi."
+    "defaultPrompt_prompt_4_content": "Bandingkan {{option_a}} vs. {{option_b}} untuk {{use_case}} dalam tabel berisi kelebihan, kekurangan, biaya, dan rekomendasi.",
+    "ariaHelp": "Buka Bantuan & Tutorial",
+    "helpHeading": "Panduan Pengguna & Tutorial",
+    "helpOpenFull": "Buka Panduan Lengkap ↗",
+    "helpSec1": "1. Mulai Cepat & Simpan Otomatis",
+    "helpSec2": "2. Folder, Sematkan & Urungkan",
+    "helpSec3": "3. Pencarian Teks Penuh & Filter",
+    "helpSec4": "4. Pustaka Prompt & Perintah /",
+    "helpSec5": "5. Ekspor (MD, PDF, ZIP + Media) & Baca Offline",
+    "helpSec6": "6. Cadangan, Pemulihan & Privasi",
+    "helpSec7": "7. Pintasan, Uji Coba & Pemecahan Masalah"
   },
   "it": {
     "langName": "Italiano",
@@ -2003,7 +2113,17 @@ const ACO_TRANSLATIONS = {
     "defaultPrompt_prompt_3_content": "Spiega {{topic}} in modo chiaro e semplice. Usa un'analogia quotidiana, poi una sintesi tecnica e un esempio pratico.",
     "defaultPrompt_prompt_4_title": "Tabella Comparativa",
     "defaultPrompt_prompt_4_cat": "Analisi",
-    "defaultPrompt_prompt_4_content": "Confronta {{option_a}} e {{option_b}} per {{use_case}} in una tabella con pro, contro, costi e una raccomandazione chiara."
+    "defaultPrompt_prompt_4_content": "Confronta {{option_a}} e {{option_b}} per {{use_case}} in una tabella con pro, contro, costi e una raccomandazione chiara.",
+    "ariaHelp": "Apri guida e tutorial",
+    "helpHeading": "Guida utente e tutorial",
+    "helpOpenFull": "Apri guida completa ↗",
+    "helpSec1": "1. Avvio rapido e salvataggio automatico",
+    "helpSec2": "2. Cartelle, fissaggio e annulla",
+    "helpSec3": "3. Ricerca full-text e filtri",
+    "helpSec4": "4. Libreria prompt e comandi /",
+    "helpSec5": "5. Esporta (MD, PDF, ZIP + Media) e lettura offline",
+    "helpSec6": "6. Backup, ripristino e privacy",
+    "helpSec7": "7. Scorciatoie, prova e risoluzione problemi"
   },
   "tr": {
     "langName": "Türkçe",
@@ -2170,7 +2290,17 @@ const ACO_TRANSLATIONS = {
     "defaultPrompt_prompt_3_content": "{{topic}} konusunu sade bir dille anlat. Günlük hayattan bir benzetme, ardından kısa teknik özet ve bir pratik örnek ver.",
     "defaultPrompt_prompt_4_title": "Karşılaştırma Tablosu",
     "defaultPrompt_prompt_4_cat": "Analiz",
-    "defaultPrompt_prompt_4_content": "{{use_case}} için {{option_a}} ile {{option_b}} seçeneklerini artı/eksi, maliyet ve net öneriyle tabloda karşılaştır."
+    "defaultPrompt_prompt_4_content": "{{use_case}} için {{option_a}} ile {{option_b}} seçeneklerini artı/eksi, maliyet ve net öneriyle tabloda karşılaştır.",
+    "ariaHelp": "Yardım ve Eğitimi Aç",
+    "helpHeading": "Kullanım Kılavuzu ve Eğitim",
+    "helpOpenFull": "Tam Kılavuzu Aç ↗",
+    "helpSec1": "1. Hızlı Başlangıç ve Otomatik Kayıt",
+    "helpSec2": "2. Klasörler, Sabitleme ve Geri Alma",
+    "helpSec3": "3. Tam Metin Arama ve Filtreler",
+    "helpSec4": "4. İstem Kütüphanesi ve / Komutu",
+    "helpSec5": "5. Dışa Aktarma (MD, PDF, ZIP + Medya) ve Çevrimdışı Okuma",
+    "helpSec6": "6. Yedekleme, Geri Yükleme ve Gizlilik",
+    "helpSec7": "7. Kısayollar, Deneme ve Sorun Giderme"
   },
   "vi": {
     "langName": "Tiếng Việt",
@@ -2337,9 +2467,21 @@ const ACO_TRANSLATIONS = {
     "defaultPrompt_prompt_3_content": "Giải thích {{topic}} bằng ngôn ngữ đơn giản. Dùng một phép so sánh đời thường, sau đó tóm tắt kỹ thuật ngắn gọn và 1 ví dụ thực tế.",
     "defaultPrompt_prompt_4_title": "Bảng so sánh lựa chọn",
     "defaultPrompt_prompt_4_cat": "Phân tích",
-    "defaultPrompt_prompt_4_content": "So sánh {{option_a}} và {{option_b}} cho {{use_case}} trong bảng gồm ưu điểm, nhược điểm, chi phí và khuyến nghị rõ ràng."
+    "defaultPrompt_prompt_4_content": "So sánh {{option_a}} và {{option_b}} cho {{use_case}} trong bảng gồm ưu điểm, nhược điểm, chi phí và khuyến nghị rõ ràng.",
+    "ariaHelp": "Mở hướng dẫn sử dụng",
+    "helpHeading": "Hướng dẫn sử dụng & Mẹo nhanh",
+    "helpOpenFull": "Mở hướng dẫn đầy đủ ↗",
+    "helpSec1": "1. Bắt đầu nhanh & Tự động lưu",
+    "helpSec2": "2. Thư mục, Ghim & Hoàn tác",
+    "helpSec3": "3. Tìm kiếm toàn văn & Bộ lọc",
+    "helpSec4": "4. Thư viện Prompt & Lệnh /",
+    "helpSec5": "5. Xuất (MD, PDF, ZIP + Media) & Đọc ngoại tuyến",
+    "helpSec6": "6. Sao lưu, Khôi phục & Quyền riêng tư",
+    "helpSec7": "7. Phím tắt, Dùng thử & Khắc phục sự cố"
   }
 };
+
+
 
 
 

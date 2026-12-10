@@ -171,12 +171,18 @@ function applyTranslations() {
   });
 
   document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
-    el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    const val = t(el.getAttribute("data-i18n-aria"));
+    el.setAttribute("aria-label", val);
+    if (el.id === "btn-open-help") el.setAttribute("title", val);
   });
 
   document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
     el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
   });
+
+  if (typeof acoRenderHelpAccordion === "function") {
+    acoRenderHelpAccordion(document.getElementById("help-accordion"), state.lang);
+  }
 }
 
 function renderBillingState() {
@@ -1110,6 +1116,19 @@ function exportWorkspaceBackup() {
   downloadBlobFile(payload, `ai-chat-organizer-backup-${Date.now()}.json`, "application/json");
   showStatus(t("backupDownloaded"));
 }
+
+function openInPanelHelp() {
+  document.getElementById("modal-help").showModal();
+}
+
+document.getElementById("btn-open-help").addEventListener("click", openInPanelHelp);
+
+const exportHelpBtn = document.getElementById("btn-export-open-help");
+if (exportHelpBtn) exportHelpBtn.addEventListener("click", openInPanelHelp);
+
+document.getElementById("btn-help-open-tab").addEventListener("click", () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL("help.html") });
+});
 
 document.getElementById("lang-select").addEventListener("change", async (e) => {
   state.lang = e.target.value;

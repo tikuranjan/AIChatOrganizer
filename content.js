@@ -10,6 +10,31 @@
   let currentBilling = {};
   let lastSavedHash = "";
   let observerTimer = null;
+  let urlPollInterval = null;
+  let observer = null;
+  let observedTarget = null;
+
+  function isContextValid() {
+    try {
+      return Boolean(typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.id);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function teardownIfInvalid() {
+    if (isContextValid()) return false;
+    clearTimeout(observerTimer);
+    if (urlPollInterval) {
+      clearInterval(urlPollInterval);
+      urlPollInterval = null;
+    }
+    if (observer) {
+      observer.disconnect();
+      observer = null;
+    }
+    return true;
+  }
 
   function t(key, vars) {
     return acoT(currentLang, key, vars);
@@ -474,13 +499,20 @@
 
   // Wraps sendMessage so a reloaded extension (context invalidated) fails quietly.
   function sendUpsert(data) {
+    if (teardownIfInvalid()) {
+      return Promise.resolve({ ok: false, code: "CONTEXT_INVALIDATED" });
+    }
     return new Promise((resolve) => {
       try {
         chrome.runtime.sendMessage({ type: "UPSERT_CHAT", payload: data }, (res) => {
-          void chrome.runtime.lastError;
+          if (chrome.runtime && chrome.runtime.lastError) {
+            resolve({ ok: false, error: chrome.runtime.lastError.message });
+            return;
+          }
           resolve(res || { ok: false });
         });
       } catch (err) {
+        teardownIfInvalid();
         resolve({ ok: false, error: String(err) });
       }
     });
@@ -874,7 +906,19 @@
     openBtn.id = "aco-open-btn";
     openBtn.className = "aco-fab";
     openBtn.textContent = t("dockOrganizer");
-    openBtn.addEventListener("click", () => chrome.runtime.sendMessage({ type: "OPEN_SIDE_PANEL" }));
+    openBtn.addEventListener("click", () => {
+      if (teardownIfInvalid()) {
+        showToast(t("openSupportedTab"));
+        return;
+      }
+      try {
+        chrome.runtime.sendMessage({ type: "OPEN_SIDE_PANEL" }, () => {
+          void (chrome.runtime && chrome.runtime.lastError);
+        });
+      } catch (_) {
+        teardownIfInvalid();
+      }
+    });
 
     const saveBtn = document.createElement("button");
     saveBtn.id = "aco-save-btn";
@@ -903,8 +947,13 @@
       toggleBtn.textContent = dockCollapsed ? "+" : "–";
       toggleBtn.setAttribute("aria-expanded", String(!dockCollapsed));
       toggleBtn.setAttribute("aria-label", dockCollapsed ? t("ariaExpandDock") : t("ariaCollapseDock"));
-      const { settings = {} } = await chrome.storage.local.get("settings");
-      await chrome.storage.local.set({ settings: { ...settings, dockCollapsed } });
+      if (teardownIfInvalid()) return;
+      try {
+        const { settings = {} } = await chrome.storage.local.get("settings");
+        await chrome.storage.local.set({ settings: { ...settings, dockCollapsed } });
+      } catch (_) {
+        teardownIfInvalid();
+      }
     });
 
     dock.appendChild(actions);
@@ -914,13 +963,15 @@
   }
 
   function scheduleAutoSync() {
+    if (teardownIfInvalid()) return;
     clearTimeout(observerTimer);
-    observerTimer = setTimeout(() => syncChatToStorage(false), 3500);
+    observerTimer = setTimeout(() => {
+      if (!teardownIfInvalid()) syncChatToStorage(false);
+    }, 3500);
   }
 
-  let observer = null;
-  let observedTarget = null;
   function startObserver() {
+    if (teardownIfInvalid()) return;
     const target = document.querySelector("main") || document.body;
     // Re-attach if the site replaced its <main> element; otherwise auto-save silently stops.
     if (observer && target === observedTarget) return;
@@ -966,7 +1017,8 @@
   });
 
   let lastUrl = window.location.href;
-  setInterval(() => {
+  urlPollInterval = setInterval(() => {
+    if (teardownIfInvalid()) return;
     startObserver();
     if (window.location.href !== lastUrl) {
       lastUrl = window.location.href;
