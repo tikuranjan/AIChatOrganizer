@@ -1,4 +1,4 @@
-// ThreadVault v1.7.3 — Side Panel Controller (14 Languages + Trial & Subscription)
+// ThreadVault v1.7.6 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -30,8 +30,33 @@ function showStatus(msg, duration = 2600) {
   const bar = document.getElementById("status-bar");
   bar.textContent = msg;
   bar.classList.add("visible");
+
+  // Also show inside any open <dialog> because top-layer dialogs cover #status-bar
+  document.querySelectorAll(".modal-status-banner").forEach((el) => {
+    el.hidden = true;
+  });
+  const openDialog = document.querySelector("dialog[open]");
+  let modalBanner = null;
+  if (openDialog) {
+    modalBanner = openDialog.querySelector(".modal-status-banner");
+    if (!modalBanner) {
+      modalBanner = document.createElement("div");
+      modalBanner.className = "modal-status-banner";
+      modalBanner.setAttribute("role", "status");
+      modalBanner.setAttribute("aria-live", "polite");
+      const actions = openDialog.querySelector(".modal-actions");
+      if (actions) openDialog.insertBefore(modalBanner, actions);
+      else openDialog.appendChild(modalBanner);
+    }
+    modalBanner.textContent = msg;
+    modalBanner.hidden = false;
+  }
+
   clearTimeout(window.__ACO_STATUS_TIMER__);
-  window.__ACO_STATUS_TIMER__ = setTimeout(() => bar.classList.remove("visible"), duration);
+  window.__ACO_STATUS_TIMER__ = setTimeout(() => {
+    bar.classList.remove("visible");
+    if (modalBanner) modalBanner.hidden = true;
+  }, duration);
 }
 
 function escapeHtml(str = "") {
@@ -225,6 +250,7 @@ function applyTranslations() {
     el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
   });
 
+  syncDriveSelectionUi();
   const driveSel = document.getElementById("drive-backup-select");
   if (driveSel && !driveSel.value) {
     const msg = typeof driveIsConfigured === "function" && !driveIsConfigured()
@@ -671,38 +697,66 @@ async function findTabForChat(chatUrl) {
   return tabs.find((tb) => tb.active) || tabs[0];
 }
 
+async function canExtensionFetchUrl(url) {
+  if (typeof url !== "string" || !url) return false;
+  if (url.startsWith("data:")) return true;
+  if (!/^https?:\/\//i.test(url)) return false; // blob: URLs can only be fetched in the originating page tab
+  try {
+    const originPattern = `${new URL(url).origin}/*`;
+    if (chrome.permissions && typeof chrome.permissions.contains === "function") {
+      return await new Promise((resolve) => {
+        chrome.permissions.contains({ origins: [originPattern] }, (ok) => resolve(Boolean(ok)));
+      });
+    }
+  } catch (_) {}
+  return false;
+}
+
+async function fetchSingleAssetFromExtension(asset) {
+  const allowed = await canExtensionFetchUrl(asset && asset.url);
+  if (!allowed) return { ...asset, ok: false, base64: null, mime: "" };
+  try {
+    const isData = asset.url.startsWith("data:");
+    const resp = await fetch(asset.url, isData ? undefined : { credentials: "include" });
+    if (!resp.ok) throw new Error("fetch failed");
+    const buf = await resp.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    let binary = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return { ...asset, ok: true, base64: btoa(binary), mime: resp.headers.get("content-type") || "" };
+  } catch (_) {
+    return { ...asset, ok: false, base64: null, mime: "" };
+  }
+}
+
 async function fetchAssetsForZip(assets = [], chatUrl = "") {
   if (!assets || assets.length === 0) return [];
-  // Prefer the tab on the chat's own site (handles blob: and authenticated session URLs)
+  let fromPage = null;
+  // 1. Prefer the tab on the chat's own site (handles blob: and same-origin authenticated URLs)
   try {
     const tab = await findTabForChat(chatUrl);
     if (tab && tab.id) {
-      const fromPage = await new Promise((resolve) => {
+      fromPage = await new Promise((resolve) => {
         chrome.tabs.sendMessage(tab.id, { type: "FETCH_MEDIA_ASSETS", payload: { assets } }, (res) => {
           if (chrome.runtime.lastError || !res || !res.ok) resolve(null);
           else resolve(res.assets);
         });
       });
-      if (fromPage) return fromPage;
     }
   } catch (_) {}
 
-  // Fallback: fetch directly from side panel (works for public URLs & data: URLs)
+  // 2. For any assets not resolved by the page (e.g., cross-origin CDN images like lh3.googleusercontent.com
+  //    or when the source tab was closed), fetch via extension host_permissions without triggering CORS errors.
+  const baseList = Array.isArray(fromPage) ? fromPage : assets.map((a) => ({ ...a, ok: false, base64: null, mime: "" }));
   const out = [];
-  for (const asset of assets) {
-    try {
-      const resp = await fetch(asset.url);
-      if (!resp.ok) throw new Error("fetch failed");
-      const buf = await resp.arrayBuffer();
-      const bytes = new Uint8Array(buf);
-      let binary = "";
-      const chunk = 0x8000;
-      for (let i = 0; i < bytes.length; i += chunk) {
-        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
-      }
-      out.push({ ...asset, ok: true, base64: btoa(binary), mime: resp.headers.get("content-type") || "" });
-    } catch (_) {
-      out.push({ ...asset, ok: false, base64: null, mime: "" });
+  for (const item of baseList) {
+    if (item && item.ok && item.base64) {
+      out.push(item);
+    } else {
+      out.push(await fetchSingleAssetFromExtension(item));
     }
   }
   return out;
@@ -1287,7 +1341,91 @@ async function driveRestoreSelected() {
   }
 }
 
+let drivePickerVisibleIds = [];
+
+function renderDriveChatPicker() {
+  const listEl = document.getElementById("drive-picker-list");
+  if (!listEl) return;
+  const q = (document.getElementById("drive-picker-search").value || "").trim().toLowerCase();
+  const allChats = Object.values(state.chats || {}).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  const filtered = q
+    ? allChats.filter((c) => `${c.title || ""} ${c.platform || ""}`.toLowerCase().includes(q))
+    : allChats;
+
+  drivePickerVisibleIds = filtered.map((c) => c.id);
+  document.getElementById("drive-picker-count").textContent = t("bulkSelected", { count: bulkSelection.size });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">${escapeHtml(t("emptyChats"))}</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered
+    .map((c) => {
+      const checked = bulkSelection.has(c.id);
+      return `
+      <label class="drive-picker-item${checked ? " selected" : ""}">
+        <input type="checkbox" data-picker-id="${escapeHtml(c.id)}" ${checked ? "checked" : ""} />
+        <span class="badge badge-${safePlatform(c.platform)}">${safePlatform(c.platform)}</span>
+        <span class="drive-picker-title">${escapeHtml(c.title || t("untitledChat"))}</span>
+        <span class="muted">${(c.messages || []).length} msgs</span>
+      </label>`;
+    })
+    .join("");
+
+  listEl.querySelectorAll("[data-picker-id]").forEach((cb) => {
+    cb.addEventListener("change", () => {
+      const id = cb.getAttribute("data-picker-id");
+      if (cb.checked) bulkSelection.add(id);
+      else bulkSelection.delete(id);
+      cb.closest(".drive-picker-item").classList.toggle("selected", cb.checked);
+      document.getElementById("drive-picker-count").textContent = t("bulkSelected", { count: bulkSelection.size });
+      renderChats();
+    });
+  });
+}
+
 document.getElementById("btn-drive-connect").addEventListener("click", driveConnect);
+document.getElementById("btn-drive-active-md").addEventListener("click", async () => {
+  try {
+    const data = await captureActiveTabChat();
+    if (!data.messages.length) return showStatus(t("noMessagesFound"));
+    await driveUploadChats([data], "md");
+  } catch (err) {
+    showStatus(err.message);
+  }
+});
+document.getElementById("btn-drive-active-zip").addEventListener("click", async () => {
+  try {
+    const data = await captureActiveTabChat();
+    if (!data.messages.length) return showStatus(t("noMessagesFound"));
+    await driveUploadChats([data], "zip");
+  } catch (err) {
+    showStatus(err.message);
+  }
+});
+document.getElementById("btn-drive-pick-chats").addEventListener("click", () => {
+  document.getElementById("drive-picker-search").value = "";
+  renderDriveChatPicker();
+  document.getElementById("modal-drive-picker").showModal();
+});
+document.getElementById("drive-picker-search").addEventListener("input", renderDriveChatPicker);
+document.getElementById("btn-drive-picker-all").addEventListener("click", () => {
+  drivePickerVisibleIds.forEach((id) => bulkSelection.add(id));
+  renderDriveChatPicker();
+  renderChats();
+});
+document.getElementById("btn-drive-picker-clear").addEventListener("click", () => {
+  bulkSelection.clear();
+  renderDriveChatPicker();
+  renderChats();
+});
+document.getElementById("btn-drive-clear-selection").addEventListener("click", () => {
+  bulkSelection.clear();
+  renderChats();
+});
+document.getElementById("btn-bulk-drive-md").addEventListener("click", () => driveUploadChats(selectedChats(), "md"));
+document.getElementById("btn-bulk-drive-zip").addEventListener("click", () => driveUploadChats(selectedChats(), "zip"));
 document.getElementById("btn-drive-export-md").addEventListener("click", () => driveUploadChats(selectedChats(), "md"));
 document.getElementById("btn-drive-export-zip").addEventListener("click", () => driveUploadChats(selectedChats(), "zip"));
 document.getElementById("btn-drive-backup").addEventListener("click", driveBackupWorkspace);
@@ -1433,7 +1571,7 @@ document.getElementById("btn-bulk-export").addEventListener("click", () => {
   const folderIds = new Set(ids.map((id) => state.chats[id].folderId).filter(Boolean));
   const payload = JSON.stringify(
     {
-      version: "1.7.3",
+      version: "1.7.6",
       exportedAt: new Date().toISOString(),
       selectionOnly: true,
       folders: state.folders.filter((f) => folderIds.has(f.id)),
@@ -1674,6 +1812,39 @@ function renderChats() {
   updateBulkBar();
 }
 
+function syncDriveSelectionUi() {
+  const chosen = selectedChats();
+  const n = chosen.length;
+  const summaryEl = document.getElementById("drive-selected-summary");
+  if (summaryEl) summaryEl.textContent = t("bulkSelected", { count: n });
+  const clearBtn = document.getElementById("btn-drive-clear-selection");
+  if (clearBtn) clearBtn.hidden = n === 0;
+
+  const listEl = document.getElementById("drive-selected-list");
+  if (listEl) {
+    if (n === 0) {
+      listEl.textContent = "";
+    } else {
+      const preview = chosen
+        .slice(0, 3)
+        .map((c) => `“${(c.title || t("untitledChat")).slice(0, 36)}”`)
+        .join(", ");
+      listEl.textContent = n > 3 ? `${preview} +${n - 3}` : preview;
+    }
+  }
+
+  const mdBtn = document.getElementById("btn-drive-export-md");
+  const zipBtn = document.getElementById("btn-drive-export-zip");
+  if (mdBtn) {
+    mdBtn.disabled = n === 0;
+    mdBtn.textContent = n > 0 ? t("driveExportSelectedMd", { count: n }) : t("driveExportMd");
+  }
+  if (zipBtn) {
+    zipBtn.disabled = n === 0;
+    zipBtn.textContent = n > 0 ? t("driveExportSelectedZip", { count: n }) : t("driveExportZip");
+  }
+}
+
 function updateBulkBar() {
   const bar = document.getElementById("bulk-bar");
   if (!bar) return;
@@ -1684,13 +1855,15 @@ function updateBulkBar() {
   const current = sel.value;
   sel.innerHTML = buildFolderSelectOptions("", t("noFolder"));
   sel.value = [...sel.options].some((o) => o.value === current) ? current : "";
-  ["btn-bulk-move", "btn-bulk-export", "btn-bulk-delete", "btn-bulk-clear"].forEach((id) => {
-    document.getElementById(id).disabled = n === 0;
+  ["btn-bulk-move", "btn-bulk-export", "btn-bulk-drive-md", "btn-bulk-drive-zip", "btn-bulk-delete", "btn-bulk-clear"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = n === 0;
   });
   document.getElementById("btn-bulk-all").setAttribute(
     "aria-pressed",
     String(bulkVisibleIds.length > 0 && bulkVisibleIds.every((id) => bulkSelection.has(id)))
   );
+  syncDriveSelectionUi();
 }
 
 function extractVariables(template) {
@@ -2249,7 +2422,7 @@ async function printWorkspaceReport() {
 
 function buildWorkspaceBackupObject() {
   return {
-    version: "1.7.3",
+    version: "1.7.6",
     folders: state.folders,
     chats: state.chats,
     prompts: state.prompts,

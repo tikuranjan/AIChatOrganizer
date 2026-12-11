@@ -1518,3 +1518,120 @@ button.card-title {
   border-color: #f59e0b;
   color: #f59e0b;
 }
+
+/* v1.7.4 — Stacked Offline Reader Header & In-Modal Top-Layer Status Banner */
+.viewer-header-stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.viewer-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.viewer-title-wrap {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.viewer-title-wrap h3 {
+  margin: 0 0 2px;
+  word-break: break-word;
+}
+
+.viewer-title-row > button {
+  flex-shrink: 0;
+}
+
+.modal-status-banner {
+  background: var(--status-bg);
+  color: var(--text-strong);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.modal-status-banner[hidden] {
+  display: none !important;
+}
+
+/* v1.7.6 — Google Drive Selection Preview & Inline Chat Picker */
+.drive-selection-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.drive-selection-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.drive-selection-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.drive-selected-list {
+  font-size: 11px;
+  margin-top: 4px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.drive-selected-list:empty {
+  display: none;
+}
+
+.drive-picker-list {
+  gap: 6px;
+}
+
+.drive-picker-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.drive-picker-item:hover {
+  background: var(--surface-hover);
+}
+
+.drive-picker-item.selected {
+  border-color: var(--primary);
+}
+
+.drive-picker-item input[type="checkbox"] {
+  width: auto;
+  flex-shrink: 0;
+}
+
+.drive-picker-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}

@@ -1,4 +1,4 @@
-// ThreadVault v1.7.3 — 14-Language Runtime i18n Module (ChatGPT, Claude, Gemini, Grok, Copilot)
+// ThreadVault v1.7.6 — 14-Language Runtime i18n Module (ChatGPT, Claude, Gemini, Grok, Copilot)
 
 const ACO_TRANSLATIONS = {
   "en": {
@@ -351,7 +351,17 @@ const ACO_TRANSLATIONS = {
     "toastTurnUnbookmarked": "Removed bookmark from turn #{{num}}",
     "noBookmarkedTurns": "No bookmarked messages in this chat yet. Click ☆ on any message to bookmark it.",
     "reportBookmarkedMsgs": "Bookmarked Messages",
-    "ariaCardBookmarks": "{{count}} bookmarked messages — click to view"
+    "ariaCardBookmarks": "{{count}} bookmarked messages — click to view",
+    "driveActiveMd": "Active Chat → Drive (.md)",
+    "driveActiveZip": "Active Chat → Drive (.zip)",
+    "driveSelectChatsBtn": "Select Chats…",
+    "drivePickerTitle": "Select Chats for Google Drive",
+    "drivePickerSubtitle": "Review and choose the exact saved conversations to upload",
+    "drivePickerSearch": "Filter saved chats by title or platform…",
+    "driveExportSelectedMd": "Export {{count}} selected to .md",
+    "driveExportSelectedZip": "Export {{count}} selected to .zip",
+    "bulkDriveMd": "Drive .MD",
+    "bulkDriveZip": "Drive .ZIP"
   },
   "zh_CN": {
     "langName": "简体中文",
@@ -703,7 +713,17 @@ const ACO_TRANSLATIONS = {
     "toastTurnUnbookmarked": "已取消第 {{num}} 轮消息的收藏",
     "noBookmarkedTurns": "此对话暂无收藏消息。点击任意消息右上角的 ☆ 即可添加书签。",
     "reportBookmarkedMsgs": "已收藏消息数",
-    "ariaCardBookmarks": "已收藏 {{count}} 条消息 — 点击查看"
+    "ariaCardBookmarks": "已收藏 {{count}} 条消息 — 点击查看",
+    "driveActiveMd": "当前对话 → 云端硬盘 (.md)",
+    "driveActiveZip": "当前对话 → 云端硬盘 (.zip)",
+    "driveSelectChatsBtn": "选择对话…",
+    "drivePickerTitle": "选择要上传到 Google 云端硬盘的对话",
+    "drivePickerSubtitle": "查看并勾选要导出的已保存对话，避免误传",
+    "drivePickerSearch": "按标题或平台筛选已保存对话…",
+    "driveExportSelectedMd": "导出已选 {{count}} 项为 .md",
+    "driveExportSelectedZip": "导出已选 {{count}} 项为 .zip",
+    "bulkDriveMd": "云盘 .MD",
+    "bulkDriveZip": "云盘 .ZIP"
   },
   "es": {
     "langName": "Español",
@@ -1055,7 +1075,17 @@ const ACO_TRANSLATIONS = {
     "toastTurnUnbookmarked": "Marcador quitado del turno #{{num}}",
     "noBookmarkedTurns": "Aún no hay mensajes marcados en este chat. Pulsa ☆ en cualquier mensaje para guardarlo.",
     "reportBookmarkedMsgs": "Mensajes marcados",
-    "ariaCardBookmarks": "{{count}} mensajes marcados — clic para ver"
+    "ariaCardBookmarks": "{{count}} mensajes marcados — clic para ver",
+    "driveActiveMd": "Chat activo → Drive (.md)",
+    "driveActiveZip": "Chat activo → Drive (.zip)",
+    "driveSelectChatsBtn": "Elegir chats…",
+    "drivePickerTitle": "Seleccionar chats para Google Drive",
+    "drivePickerSubtitle": "Revisa y marca las conversaciones exactas que deseas subir",
+    "drivePickerSearch": "Filtrar chats guardados por título o plataforma…",
+    "driveExportSelectedMd": "Exportar {{count}} seleccionados a .md",
+    "driveExportSelectedZip": "Exportar {{count}} seleccionados a .zip",
+    "bulkDriveMd": "Drive .MD",
+    "bulkDriveZip": "Drive .ZIP"
   },
   "ar": {
     "langName": "العربية",
@@ -1407,7 +1437,17 @@ const ACO_TRANSLATIONS = {
     "toastTurnUnbookmarked": "تمت إزالة الإشارة من الرسالة #{{num}}",
     "noBookmarkedTurns": "لا توجد رسائل مميزة بإشارة مرجعية في هذه المحادثة بعد. اضغط ☆ على أي رسالة لحفظها.",
     "reportBookmarkedMsgs": "الرسائل المميزة بإشارة",
-    "ariaCardBookmarks": "{{count}} رسائل مميزة — انقر للعرض"
+    "ariaCardBookmarks": "{{count}} رسائل مميزة — انقر للعرض",
+    "driveActiveMd": "المحادثة الحالية ← Drive (.md)",
+    "driveActiveZip": "المحادثة الحالية ← Drive (.zip)",
+    "driveSelectChatsBtn": "اختيار المحادثات…",
+    "drivePickerTitle": "اختر المحادثات لرفعها إلى Google Drive",
+    "drivePickerSubtitle": "راجع وحدد المحادثات المحفوظة بدقة قبل الرفع",
+    "drivePickerSearch": "تصفية المحادثات المحفوظة حسب العنوان أو المنصة…",
+    "driveExportSelectedMd": "تصدير {{count}} محدد إلى .md",
+    "driveExportSelectedZip": "تصدير {{count}} محدد إلى .zip",
+    "bulkDriveMd": "Drive .MD",
+    "bulkDriveZip": "Drive .ZIP"
   },
   "pt_BR": {
     "langName": "Português",
@@ -1759,7 +1799,17 @@ const ACO_TRANSLATIONS = {
     "toastTurnUnbookmarked": "Favorito removido do turno #{{num}}",
     "noBookmarkedTurns": "Nenhuma mensagem favoritada neste chat ainda. Clique em ☆ em qualquer mensagem para marcar.",
     "reportBookmarkedMsgs": "Mensagens Favoritadas",
-    "ariaCardBookmarks": "{{count}} mensagens favoritadas — clique para ver"
+    "ariaCardBookmarks": "{{count}} mensagens favoritadas — clique para ver",
+    "driveActiveMd": "Chat ativo → Drive (.md)",
+    "driveActiveZip": "Chat ativo → Drive (.zip)",
+    "driveSelectChatsBtn": "Selecionar chats…",
+    "drivePickerTitle": "Selecionar chats para o Google Drive",
+    "drivePickerSubtitle": "Revise e escolha exatamente quais conversas enviará",
+    "drivePickerSearch": "Filtrar chats salvos por título ou plataforma…",
+    "driveExportSelectedMd": "Exportar {{count}} selecionados (.md)",
+    "driveExportSelectedZip": "Exportar {{count}} selecionados (.zip)",
+    "bulkDriveMd": "Drive .MD",
+    "bulkDriveZip": "Drive .ZIP"
   },
   "fr": {
     "langName": "Français",
@@ -2111,7 +2161,17 @@ const ACO_TRANSLATIONS = {
     "toastTurnUnbookmarked": "Marque-page retiré du tour #{{num}}",
     "noBookmarkedTurns": "Aucun message marqué dans cette discussion. Cliquez sur ☆ sur un message pour le marquer.",
     "reportBookmarkedMsgs": "Messages marqués",
-    "ariaCardBookmarks": "{{count}} messages marqués — cliquer pour voir"
+    "ariaCardBookmarks": "{{count}} messages marqués — cliquer pour voir",
+    "driveActiveMd": "Discussion active → Drive (.md)",
+    "driveActiveZip": "Discussion active → Drive (.zip)",
+    "driveSelectChatsBtn": "Choisir des discussions…",
+    "drivePickerTitle": "Sélectionner les discussions pour Google Drive",
+    "drivePickerSubtitle": "Vérifiez et cochez les conversations exactes à envoyer",
+    "drivePickerSearch": "Filtrer par titre ou plateforme…",
+    "driveExportSelectedMd": "Exporter {{count}} sélectionnée(s) en .md",
+    "driveExportSelectedZip": "Exporter {{count}} sélectionnée(s) en .zip",
+    "bulkDriveMd": "Drive .MD",
+    "bulkDriveZip": "Drive .ZIP"
   },
   "de": {
     "langName": "Deutsch",
@@ -2463,7 +2523,17 @@ const ACO_TRANSLATIONS = {
     "toastTurnUnbookmarked": "Lesezeichen von Nachricht #{{num}} entfernt",
     "noBookmarkedTurns": "Noch keine gemerkten Nachrichten in diesem Chat. Klicke auf ☆ bei einer Nachricht.",
     "reportBookmarkedMsgs": "Gemerkte Nachrichten",
-    "ariaCardBookmarks": "{{count}} gemerkte Nachrichten — klicken zum Anzeigen"
+    "ariaCardBookmarks": "{{count}} gemerkte Nachrichten — klicken zum Anzeigen",
+    "driveActiveMd": "Aktiver Chat → Drive (.md)",
+    "driveActiveZip": "Aktiver Chat → Drive (.zip)",
+    "driveSelectChatsBtn": "Chats auswählen…",
+    "drivePickerTitle": "Chats für Google Drive auswählen",
+    "drivePickerSubtitle": "Prüfe und wähle genau die gespeicherten Chats zum Hochladen aus",
+    "drivePickerSearch": "Gespeicherte Chats nach Titel oder Plattform filtern…",
+    "driveExportSelectedMd": "{{count}} ausgewählte als .md exportieren",
+    "driveExportSelectedZip": "{{count}} ausgewählte als .zip exportieren",
+    "bulkDriveMd": "Drive .MD",
+    "bulkDriveZip": "Drive .ZIP"
   },
   "ja": {
     "langName": "日本語",
@@ -2815,7 +2885,17 @@ const ACO_TRANSLATIONS = {
     "toastTurnUnbookmarked": "#{{num}} のブックマークを解除しました",
     "noBookmarkedTurns": "このチャットにはまだブックマークがありません。各メッセージの ☆ を押して追加できます。",
     "reportBookmarkedMsgs": "ブックマーク済みメッセージ",
-    "ariaCardBookmarks": "{{count}} 件のブックマーク — クリックして表示"
+    "ariaCardBookmarks": "{{count}} 件のブックマーク — クリックして表示",
+    "driveActiveMd": "現在のチャット → Drive (.md)",
+    "driveActiveZip": "現在のチャット → Drive (.zip)",
+    "driveSelectChatsBtn": "チャットを選択…",
+    "drivePickerTitle": "Google ドライブに保存するチャットを選択",
+    "drivePickerSubtitle": "アップロードする保存済み会話を確認して選択してください",
+    "drivePickerSearch": "タイトルやプラットフォームで絞り込み…",
+    "driveExportSelectedMd": "選択した {{count}} 件を .md 出力",
+    "driveExportSelectedZip": "選択した {{count}} 件を .zip 出力",
+    "bulkDriveMd": "Drive .MD",
+    "bulkDriveZip": "Drive .ZIP"
   },
   "ru": {
     "langName": "Русский",
@@ -3167,7 +3247,17 @@ const ACO_TRANSLATIONS = {
     "toastTurnUnbookmarked": "Закладка снята с реплики #{{num}}",
     "noBookmarkedTurns": "В этом чате пока нет закладок. Нажмите ☆ на любом сообщении, чтобы отметить его.",
     "reportBookmarkedMsgs": "Сообщения в закладках",
-    "ariaCardBookmarks": "{{count}} сообщ. в закладках — нажмите для просмотра"
+    "ariaCardBookmarks": "{{count}} сообщ. в закладках — нажмите для просмотра",
+    "driveActiveMd": "Текущий чат → Диск (.md)",
+    "driveActiveZip": "Текущий чат → Диск (.zip)",
+    "driveSelectChatsBtn": "Выбрать чаты…",
+    "drivePickerTitle": "Выбор чатов для Google Диска",
+    "drivePickerSubtitle": "Проверьте и отметьте нужные сохранённые чаты перед загрузкой",
+    "drivePickerSearch": "Фильтр по названию или платформе…",
+    "driveExportSelectedMd": "Экспорт выбранных ({{count}}) в .md",
+    "driveExportSelectedZip": "Экспорт выбранных ({{count}}) в .zip",
+    "bulkDriveMd": "Диск .MD",
+    "bulkDriveZip": "Диск .ZIP"
   },
   "ko": {
     "langName": "한국어",
@@ -3519,7 +3609,17 @@ const ACO_TRANSLATIONS = {
     "toastTurnUnbookmarked": "#{{num}}번 메시지의 북마크를 해제했습니다",
     "noBookmarkedTurns": "이 대화에 북마크된 메시지가 없습니다. 메시지의 ☆ 버튼을 눌러 추가하세요.",
     "reportBookmarkedMsgs": "북마크된 메시지",
-    "ariaCardBookmarks": "북마크 {{count}}개 — 클릭하여 보기"
+    "ariaCardBookmarks": "북마크 {{count}}개 — 클릭하여 보기",
+    "driveActiveMd": "현재 대화 → Drive (.md)",
+    "driveActiveZip": "현재 대화 → Drive (.zip)",
+    "driveSelectChatsBtn": "대화 선택…",
+    "drivePickerTitle": "Google 드라이브로 내보낼 대화 선택",
+    "drivePickerSubtitle": "업로드할 저장된 대화를 직접 확인하고 선택하세요",
+    "drivePickerSearch": "제목 또는 플랫폼으로 검색…",
+    "driveExportSelectedMd": "선택한 {{count}}개 .md로 내보내기",
+    "driveExportSelectedZip": "선택한 {{count}}개 .zip으로 내보내기",
+    "bulkDriveMd": "Drive .MD",
+    "bulkDriveZip": "Drive .ZIP"
   },
   "id": {
     "langName": "Bahasa Indonesia",
@@ -3871,7 +3971,17 @@ const ACO_TRANSLATIONS = {
     "toastTurnUnbookmarked": "Marka dihapus dari giliran #{{num}}",
     "noBookmarkedTurns": "Belum ada pesan yang ditandai di chat ini. Klik ☆ pada pesan mana pun untuk menandainya.",
     "reportBookmarkedMsgs": "Pesan Ditandai",
-    "ariaCardBookmarks": "{{count}} pesan ditandai — klik untuk melihat"
+    "ariaCardBookmarks": "{{count}} pesan ditandai — klik untuk melihat",
+    "driveActiveMd": "Chat Aktif → Drive (.md)",
+    "driveActiveZip": "Chat Aktif → Drive (.zip)",
+    "driveSelectChatsBtn": "Pilih Chat…",
+    "drivePickerTitle": "Pilih Chat untuk Google Drive",
+    "drivePickerSubtitle": "Periksa dan pilih percakapan tersimpan yang akan diunggah",
+    "drivePickerSearch": "Filter chat tersimpan menurut judul atau platform…",
+    "driveExportSelectedMd": "Ekspor {{count}} terpilih ke .md",
+    "driveExportSelectedZip": "Ekspor {{count}} terpilih ke .zip",
+    "bulkDriveMd": "Drive .MD",
+    "bulkDriveZip": "Drive .ZIP"
   },
   "it": {
     "langName": "Italiano",
@@ -4223,7 +4333,17 @@ const ACO_TRANSLATIONS = {
     "toastTurnUnbookmarked": "Segnalibro rimosso dal messaggio #{{num}}",
     "noBookmarkedTurns": "Nessun messaggio nei segnalibri per questa chat. Clicca ☆ su un messaggio per salvarlo.",
     "reportBookmarkedMsgs": "Messaggi nei segnalibri",
-    "ariaCardBookmarks": "{{count}} messaggi nei segnalibri — clicca per vedere"
+    "ariaCardBookmarks": "{{count}} messaggi nei segnalibri — clicca per vedere",
+    "driveActiveMd": "Chat attiva → Drive (.md)",
+    "driveActiveZip": "Chat attiva → Drive (.zip)",
+    "driveSelectChatsBtn": "Seleziona chat…",
+    "drivePickerTitle": "Seleziona chat per Google Drive",
+    "drivePickerSubtitle": "Controlla e scegli le conversazioni salvate da caricare",
+    "drivePickerSearch": "Filtra chat salvate per titolo o piattaforma…",
+    "driveExportSelectedMd": "Esporta {{count}} selezionate in .md",
+    "driveExportSelectedZip": "Esporta {{count}} selezionate in .zip",
+    "bulkDriveMd": "Drive .MD",
+    "bulkDriveZip": "Drive .ZIP"
   },
   "tr": {
     "langName": "Türkçe",
@@ -4575,7 +4695,17 @@ const ACO_TRANSLATIONS = {
     "toastTurnUnbookmarked": "#{{num}} numaralı mesajın yer imi kaldırıldı",
     "noBookmarkedTurns": "Bu sohbette henüz yer imi eklenmiş mesaj yok. Eklemek için herhangi bir mesajdaki ☆ simgesine tıklayın.",
     "reportBookmarkedMsgs": "Yer İmli Mesajlar",
-    "ariaCardBookmarks": "{{count}} yer imli mesaj — görmek için tıklayın"
+    "ariaCardBookmarks": "{{count}} yer imli mesaj — görmek için tıklayın",
+    "driveActiveMd": "Etkin Sohbet → Drive (.md)",
+    "driveActiveZip": "Etkin Sohbet → Drive (.zip)",
+    "driveSelectChatsBtn": "Sohbet Seç…",
+    "drivePickerTitle": "Google Drive için Sohbet Seç",
+    "drivePickerSubtitle": "Yüklenecek kayıtlı sohbetleri gözden geçirin ve seçin",
+    "drivePickerSearch": "Kayıtlı sohbetleri başlık veya platforma göre filtrele…",
+    "driveExportSelectedMd": "Seçili {{count}} sohbeti .md aktar",
+    "driveExportSelectedZip": "Seçili {{count}} sohbeti .zip aktar",
+    "bulkDriveMd": "Drive .MD",
+    "bulkDriveZip": "Drive .ZIP"
   },
   "vi": {
     "langName": "Tiếng Việt",
@@ -4927,9 +5057,20 @@ const ACO_TRANSLATIONS = {
     "toastTurnUnbookmarked": "Đã bỏ đánh dấu lượt #{{num}}",
     "noBookmarkedTurns": "Chưa có tin nhắn nào được đánh dấu trong cuộc trò chuyện này. Nhấn ☆ trên tin nhắn bất kỳ để lưu.",
     "reportBookmarkedMsgs": "Tin nhắn đã đánh dấu",
-    "ariaCardBookmarks": "{{count}} tin nhắn đã đánh dấu — nhấn để xem"
+    "ariaCardBookmarks": "{{count}} tin nhắn đã đánh dấu — nhấn để xem",
+    "driveActiveMd": "Chat hiện tại → Drive (.md)",
+    "driveActiveZip": "Chat hiện tại → Drive (.zip)",
+    "driveSelectChatsBtn": "Chọn cuộc trò chuyện…",
+    "drivePickerTitle": "Chọn cuộc trò chuyện cho Google Drive",
+    "drivePickerSubtitle": "Kiểm tra và chọn chính xác các cuộc trò chuyện đã lưu để tải lên",
+    "drivePickerSearch": "Lọc theo tiêu đề hoặc nền tảng…",
+    "driveExportSelectedMd": "Xuất {{count}} mục đã chọn ra .md",
+    "driveExportSelectedZip": "Xuất {{count}} mục đã chọn ra .zip",
+    "bulkDriveMd": "Drive .MD",
+    "bulkDriveZip": "Drive .ZIP"
   }
 };
+
 
 
 

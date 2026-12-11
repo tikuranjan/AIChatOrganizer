@@ -81,6 +81,8 @@
         <select id="bulk-folder" data-i18n-aria="bulkMoveAria" aria-label="Move selected chats to folder"></select>
         <button type="button" id="btn-bulk-move" class="btn btn-secondary btn-xs" data-i18n="bulkMove">Move</button>
         <button type="button" id="btn-bulk-export" class="btn btn-secondary btn-xs" data-i18n="bulkExport">Export</button>
+        <button type="button" id="btn-bulk-drive-md" class="btn btn-secondary btn-xs" data-i18n="bulkDriveMd">Drive .MD</button>
+        <button type="button" id="btn-bulk-drive-zip" class="btn btn-secondary btn-xs" data-i18n="bulkDriveZip">Drive .ZIP</button>
         <button type="button" id="btn-bulk-delete" class="btn btn-danger btn-xs" data-i18n="bulkDelete">Delete</button>
         <button type="button" id="btn-bulk-clear" class="btn btn-secondary btn-xs" data-i18n="bulkClear">Clear</button>
       </div>
@@ -174,8 +176,22 @@
           <button type="button" id="btn-drive-connect" class="btn btn-secondary btn-sm" data-i18n="driveConnect">Connect Google Drive</button>
         </div>
         <div class="btn-row">
-          <button type="button" id="btn-drive-export-md" class="btn btn-secondary btn-sm" data-i18n="driveExportMd">Export selected chats to .md</button>
-          <button type="button" id="btn-drive-export-zip" class="btn btn-secondary btn-sm" data-i18n="driveExportZip">Export selected chats to .zip</button>
+          <button type="button" id="btn-drive-active-md" class="btn btn-secondary btn-sm" data-i18n="driveActiveMd">Active Chat → Drive (.md)</button>
+          <button type="button" id="btn-drive-active-zip" class="btn btn-secondary btn-sm" data-i18n="driveActiveZip">Active Chat → Drive (.zip)</button>
+        </div>
+        <div class="drive-selection-box">
+          <div class="drive-selection-head">
+            <strong id="drive-selected-summary" aria-live="polite">0 selected</strong>
+            <div class="drive-selection-btns">
+              <button type="button" id="btn-drive-pick-chats" class="btn btn-secondary btn-xs" data-i18n="driveSelectChatsBtn">Select Chats…</button>
+              <button type="button" id="btn-drive-clear-selection" class="btn btn-secondary btn-xs" data-i18n="bulkClear" hidden>Clear</button>
+            </div>
+          </div>
+          <div id="drive-selected-list" class="muted drive-selected-list"></div>
+          <div class="btn-row" style="margin-top:6px;margin-bottom:0;">
+            <button type="button" id="btn-drive-export-md" class="btn btn-secondary btn-sm" data-i18n="driveExportMd" disabled>Export selected chats to .md</button>
+            <button type="button" id="btn-drive-export-zip" class="btn btn-secondary btn-sm" data-i18n="driveExportZip" disabled>Export selected chats to .zip</button>
+          </div>
         </div>
         <label class="field">
           <span data-i18n="drivePassphrase">Passphrase (optional)</span>
@@ -249,10 +265,13 @@
   </dialog>
 
   <dialog id="modal-viewer" class="modal modal-wide" aria-labelledby="viewer-title">
-    <div class="viewer-header">
-      <div style="min-width:0;flex:1;">
-        <h3 id="viewer-title">Chat</h3>
-        <div id="viewer-meta" class="muted"></div>
+    <div class="viewer-header viewer-header-stacked">
+      <div class="viewer-title-row">
+        <div class="viewer-title-wrap">
+          <h3 id="viewer-title">Chat</h3>
+          <div id="viewer-meta" class="muted"></div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-xs" data-close-modal="modal-viewer" data-i18n="close">Close</button>
       </div>
       <div class="viewer-actions">
         <button type="button" id="btn-viewer-bookmarks-filter" class="btn btn-secondary btn-xs">★ Bookmarks (0)</button>
@@ -260,7 +279,6 @@
         <button type="button" id="btn-viewer-drive-md" class="btn btn-secondary btn-xs" data-i18n="driveViewerMd">Save to Drive (.md)</button>
         <button type="button" id="btn-viewer-drive-zip" class="btn btn-secondary btn-xs" data-i18n="driveViewerZip">Save to Drive (.zip)</button>
       </div>
-      <button type="button" class="btn btn-secondary btn-xs" data-close-modal="modal-viewer" data-i18n="close">Close</button>
     </div>
     <div class="viewer-stage">
       <div id="viewer-body" class="viewer-body"></div>
@@ -493,6 +511,29 @@
       <button type="button" id="btn-handoff-copy" class="btn btn-secondary btn-sm" data-i18n="handoffCopyBtn">Copy Handoff Prompt</button>
       <button type="button" id="btn-handoff-launch" class="btn btn-primary btn-sm">Open &amp; Insert ↗</button>
       <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-handoff" data-i18n="close">Close</button>
+    </div>
+  </dialog>
+
+
+  <dialog id="modal-drive-picker" class="modal modal-wide" aria-labelledby="drive-picker-title">
+    <div class="viewer-header viewer-header-stacked">
+      <div class="viewer-title-row">
+        <div class="viewer-title-wrap">
+          <h3 id="drive-picker-title" data-i18n="drivePickerTitle">Select Chats for Google Drive</h3>
+          <div class="muted" data-i18n="drivePickerSubtitle">Review and choose the exact saved conversations to upload</div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-xs" data-close-modal="modal-drive-picker" data-i18n="close">Close</button>
+      </div>
+      <input type="search" id="drive-picker-search" data-i18n-placeholder="drivePickerSearch" placeholder="Filter saved chats by title or platform…" />
+      <div class="btn-row" style="margin-bottom:0;align-items:center;">
+        <span id="drive-picker-count" class="muted" aria-live="polite">0 selected</span>
+        <button type="button" id="btn-drive-picker-all" class="btn btn-secondary btn-xs" data-i18n="bulkSelectAll">Select all shown</button>
+        <button type="button" id="btn-drive-picker-clear" class="btn btn-secondary btn-xs" data-i18n="bulkClear">Clear</button>
+      </div>
+    </div>
+    <div id="drive-picker-list" class="viewer-body drive-picker-list"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary btn-sm" data-close-modal="modal-drive-picker" data-i18n="close">Close</button>
     </div>
   </dialog>
 
