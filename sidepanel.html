@@ -122,6 +122,9 @@
         <div class="btn-row">
           <button id="btn-export-active-zip" class="btn btn-primary btn-block" data-i18n="exportActiveZip">Export Active to .ZIP (+ Media)</button>
         </div>
+        <div class="btn-row">
+          <button type="button" id="btn-export-active-handoff" class="btn btn-secondary btn-block" data-i18n="exportActiveHandoff">Continue Active Chat in Another AI ⇄</button>
+        </div>
       </div>
 
       <div class="panel-box">
@@ -143,14 +146,7 @@
       <div class="panel-box">
         <h3 data-i18n="managePlan">Plan &amp; Billing</h3>
         <p id="plan-status-summary" class="muted"></p>
-        <div class="btn-row">
-          <button id="btn-manage-plan" class="btn btn-secondary btn-sm" data-i18n="upgrade">Upgrade</button>
-          <select id="theme-select" class="theme-select-compact" data-i18n-aria="ariaTheme" aria-label="Theme">
-            <option value="system" data-i18n="themeSystem">System</option>
-            <option value="light" data-i18n="themeLight">Light</option>
-            <option value="dark" data-i18n="themeDark">Dark</option>
-          </select>
-        </div>
+        <button id="btn-manage-plan" class="btn btn-secondary btn-sm" data-i18n="upgrade">Upgrade</button>
       </div>
 
       <div class="panel-box">
@@ -190,7 +186,7 @@
           <button type="button" id="btn-drive-backup" class="btn btn-primary btn-sm" data-i18n="driveBackupBtn">Back up workspace to Drive</button>
         </div>
         <div class="btn-row">
-          <select id="drive-backup-select" aria-label="Google Drive backups"></select>
+          <select id="drive-backup-select" aria-label="Google Drive backups"><option value="" data-i18n="driveNoBackups">No backups found in the ThreadVault folder.</option></select>
           <button type="button" id="btn-drive-refresh" class="btn btn-secondary btn-sm" data-i18n="driveRefresh">Refresh backups</button>
           <button type="button" id="btn-drive-restore" class="btn btn-secondary btn-sm" data-i18n="driveRestoreBtn" disabled>Restore selected backup</button>
         </div>
@@ -254,18 +250,24 @@
 
   <dialog id="modal-viewer" class="modal modal-wide" aria-labelledby="viewer-title">
     <div class="viewer-header">
-      <div>
+      <div style="min-width:0;flex:1;">
         <h3 id="viewer-title">Chat</h3>
         <div id="viewer-meta" class="muted"></div>
       </div>
       <div class="viewer-actions">
+        <button type="button" id="btn-viewer-bookmarks-filter" class="btn btn-secondary btn-xs">★ Bookmarks (0)</button>
+        <button type="button" id="btn-viewer-minimap-toggle" class="btn btn-secondary btn-xs" aria-pressed="true" data-i18n="minimapToggle">Minimap</button>
         <button type="button" id="btn-viewer-drive-md" class="btn btn-secondary btn-xs" data-i18n="driveViewerMd">Save to Drive (.md)</button>
         <button type="button" id="btn-viewer-drive-zip" class="btn btn-secondary btn-xs" data-i18n="driveViewerZip">Save to Drive (.zip)</button>
       </div>
       <button type="button" class="btn btn-secondary btn-xs" data-close-modal="modal-viewer" data-i18n="close">Close</button>
     </div>
-    <div id="viewer-body" class="viewer-body"></div>
-    <div class="modal-actions">
+    <div class="viewer-stage">
+      <div id="viewer-body" class="viewer-body"></div>
+      <nav id="viewer-minimap" class="viewer-minimap" data-i18n-aria="minimapTitle" aria-label="Thread Minimap"></nav>
+    </div>
+    <div class="modal-actions runner-actions">
+      <button type="button" id="btn-viewer-handoff" class="btn btn-secondary btn-sm" data-i18n="handoffBtn">Continue in AI ⇄</button>
       <button type="button" id="btn-viewer-open-url" class="btn btn-secondary btn-sm" data-i18n="openLiveUrl">Open Live URL</button>
       <button type="button" id="btn-viewer-md" class="btn btn-secondary btn-sm" data-i18n="exportMd">Export .MD</button>
       <button type="button" id="btn-viewer-pdf" class="btn btn-secondary btn-sm" data-i18n="exportPdf">Export PDF</button>
@@ -445,6 +447,52 @@
       <button type="button" id="btn-report-md" class="btn btn-secondary btn-sm" data-i18n="reportDownloadMd">Download .MD</button>
       <button type="button" id="btn-report-print" class="btn btn-primary btn-sm" data-i18n="reportPrint">Print / PDF</button>
       <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-report" data-i18n="close">Close</button>
+    </div>
+  </dialog>
+
+
+  <dialog id="modal-handoff" class="modal modal-wide" aria-labelledby="handoff-modal-title">
+    <div class="viewer-header">
+      <div>
+        <h3 id="handoff-modal-title" data-i18n="handoffTitle">Cross-Model Chat Handoff</h3>
+        <div id="handoff-source-meta" class="muted" data-i18n="handoffSubtitle">Transfer this conversation into another AI platform to continue seamlessly</div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-xs" data-close-modal="modal-handoff" data-i18n="close">Close</button>
+    </div>
+    <div class="handoff-controls">
+      <div class="btn-row">
+        <label class="field" style="flex:1;">
+          <span data-i18n="handoffTargetLabel">Target AI Platform</span>
+          <select id="handoff-target-select">
+            <option value="chatgpt">ChatGPT</option>
+            <option value="claude">Claude</option>
+            <option value="gemini">Gemini</option>
+            <option value="grok">Grok</option>
+            <option value="copilot">Copilot</option>
+          </select>
+        </label>
+        <label class="field" style="flex:1;">
+          <span data-i18n="handoffModeLabel">Context Mode</span>
+          <select id="handoff-mode-select">
+            <option value="full" data-i18n="handoffModeFull">Full Transcript</option>
+            <option value="recent" data-i18n="handoffModeRecent">Compact (Opening + Last 6 Turns)</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">
+        <span data-i18n="handoffInstructionLabel">Follow-up Instruction (optional)</span>
+        <input type="text" id="handoff-instruction-input" data-i18n-placeholder="handoffInstructionPlaceholder" placeholder="e.g., Continue from where we left off, or review the solution above..." />
+      </label>
+      <div class="panel-box-header" style="margin-top:4px;margin-bottom:4px;">
+        <span class="muted" data-i18n="handoffPreviewLabel">Handoff Prompt Preview</span>
+        <span id="handoff-stats" class="muted"></span>
+      </div>
+      <textarea id="handoff-preview-text" class="runner-textarea" rows="8"></textarea>
+    </div>
+    <div class="modal-actions runner-actions">
+      <button type="button" id="btn-handoff-copy" class="btn btn-secondary btn-sm" data-i18n="handoffCopyBtn">Copy Handoff Prompt</button>
+      <button type="button" id="btn-handoff-launch" class="btn btn-primary btn-sm">Open &amp; Insert ↗</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-handoff" data-i18n="close">Close</button>
     </div>
   </dialog>
 

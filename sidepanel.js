@@ -1,4 +1,4 @@
-// ThreadVault v1.6.8 — Side Panel Controller (14 Languages + Trial & Subscription)
+// ThreadVault v1.7.3 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -17,7 +17,9 @@ const state = {
   activeVariablePrompt: null,
   activeVariableChain: null,
   activeChainRunner: null,
-  activeViewerChat: null
+  activeViewerChat: null,
+  activeHandoffChat: null,
+  viewerBookmarksOnly: false
 };
 
 function t(key, vars) {
@@ -75,6 +77,9 @@ function sanitizeImportedChat(key, c) {
           messageIndex: Number.isInteger(a.messageIndex) ? a.messageIndex : 0
         }))
     : [];
+  const bookmarks = Array.isArray(c.bookmarks)
+    ? Array.from(new Set(c.bookmarks.filter((i) => Number.isInteger(i) && i >= 0 && i < messages.length))).sort((a, b) => a - b)
+    : [];
   return {
     id: String(key).slice(0, 300),
     platform: safePlatform(c.platform),
@@ -82,6 +87,7 @@ function sanitizeImportedChat(key, c) {
     title: typeof c.title === "string" ? c.title.slice(0, 300) : "Untitled Chat",
     folderId: typeof c.folderId === "string" ? c.folderId.slice(0, 200) : null,
     pinned: Boolean(c.pinned),
+    bookmarks,
     messages,
     assets,
     createdAt: Number(c.createdAt) || Date.now(),
@@ -218,6 +224,14 @@ function applyTranslations() {
   document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
     el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
   });
+
+  const driveSel = document.getElementById("drive-backup-select");
+  if (driveSel && !driveSel.value) {
+    const msg = typeof driveIsConfigured === "function" && !driveIsConfigured()
+      ? t("driveNotConfigured")
+      : t("driveNoBackups");
+    driveSel.innerHTML = `<option value="">${escapeHtml(msg)}</option>`;
+  }
 
   if (typeof acoRenderHelpAccordion === "function") {
     acoRenderHelpAccordion(document.getElementById("help-accordion"), state.lang);
@@ -428,8 +442,9 @@ function chatToMarkdown(chat) {
     "---",
     ""
   ];
-  (chat.messages || []).forEach((m) => {
-    lines.push(`## ${m.role}`, "", m.content, "");
+  const bmSet = new Set(Array.isArray(chat.bookmarks) ? chat.bookmarks : []);
+  (chat.messages || []).forEach((m, idx) => {
+    lines.push(`## ${bmSet.has(idx) ? "★ " : ""}${m.role}`, "", m.content, "");
   });
   return lines.join("\n");
 }
@@ -992,22 +1007,143 @@ function getHighlightedSnippet(chat, words) {
   return (start > 0 ? "..." : "") + highlightText(text.slice(start, end), words) + (end < text.length ? "..." : "");
 }
 
-function openChatViewer(chat) {
+function updateViewerMinimapActive() {
+  const bodyEl = document.getElementById("viewer-body");
+  const mmEl = document.getElementById("viewer-minimap");
+  if (!bodyEl || !mmEl || mmEl.hidden) return;
+  const msgEls = Array.from(bodyEl.querySelectorAll(".viewer-msg[data-turn-idx]"));
+  if (!msgEls.length) return;
+  const bodyTop = bodyEl.getBoundingClientRect().top;
+  let activeTurn = msgEls[0].getAttribute("data-turn-idx");
+  for (const el of msgEls) {
+    if (el.getBoundingClientRect().top - bodyTop <= 48) {
+      activeTurn = el.getAttribute("data-turn-idx");
+    } else {
+      break;
+    }
+  }
+  mmEl.querySelectorAll(".vmm-tick").forEach((tick) => {
+    tick.classList.toggle("active", tick.getAttribute("data-turn-idx") === activeTurn);
+  });
+}
+
+async function toggleViewerMessageBookmark(turnIndex) {
+  const chat = state.activeViewerChat;
+  if (!chat) return;
+  const set = new Set(Array.isArray(chat.bookmarks) ? chat.bookmarks : []);
+  if (set.has(turnIndex)) set.delete(turnIndex);
+  else set.add(turnIndex);
+  chat.bookmarks = Array.from(set).sort((a, b) => a - b);
+  if (state.chats[chat.id]) {
+    state.chats[chat.id].bookmarks = chat.bookmarks;
+    await saveState(["chats"]);
+    renderChats();
+  }
+  renderChatViewerBody();
+}
+
+function renderChatViewerBody() {
+  const chat = state.activeViewerChat;
+  if (!chat) return;
+  const messages = chat.messages || [];
+  const bmSet = new Set(Array.isArray(chat.bookmarks) ? chat.bookmarks : []);
+  const bmCount = Array.from(bmSet).filter((i) => i >= 0 && i < messages.length).length;
+
+  const filterBtn = document.getElementById("btn-viewer-bookmarks-filter");
+  if (filterBtn) {
+    filterBtn.textContent = t("bookmarksFilter", { count: bmCount });
+    filterBtn.classList.toggle("active", state.viewerBookmarksOnly);
+  }
+
+  const items = messages
+    .map((m, idx) => ({ m, idx, isBm: bmSet.has(idx) }))
+    .filter((entry) => !state.viewerBookmarksOnly || entry.isBm);
+
+  const bodyEl = document.getElementById("viewer-body");
+  if (items.length === 0) {
+    bodyEl.innerHTML = `<div class="empty-state">${escapeHtml(t("noBookmarkedTurns"))}</div>`;
+  } else {
+    bodyEl.innerHTML = items
+      .map(
+        ({ m, idx, isBm }) => `
+        <div class="viewer-msg ${m.role.toLowerCase()}${isBm ? " bookmarked" : ""}" data-turn-idx="${idx}">
+          <div class="viewer-msg-head">
+            <div class="viewer-role">#${idx + 1} · ${escapeHtml(m.role)}</div>
+            <button type="button" class="btn-bm-turn${isBm ? " active" : ""}" data-bookmark-idx="${idx}" aria-pressed="${isBm}" aria-label="${escapeHtml(t(isBm ? "unbookmarkTurn" : "bookmarkTurn"))}" title="${escapeHtml(t(isBm ? "unbookmarkTurn" : "bookmarkTurn"))}">${isBm ? "★" : "☆"}</button>
+          </div>
+          <div class="viewer-content">${renderMessageHtml(m.content)}</div>
+        </div>`
+      )
+      .join("");
+  }
+
+  bodyEl.querySelectorAll("[data-bookmark-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-bookmark-idx"));
+      toggleViewerMessageBookmark(idx);
+    });
+  });
+
+  const mmEl = document.getElementById("viewer-minimap");
+  if (mmEl) {
+    mmEl.innerHTML = messages
+      .map((m, idx) => {
+        const isBm = bmSet.has(idx);
+        const preview = (m.content || "").replace(/\s+/g, " ").slice(0, 80);
+        const title = `${isBm ? "★ " : ""}${t("minimapTurnLabel", { num: idx + 1, role: m.role })}: ${preview}`;
+        return `<button type="button" class="vmm-tick ${m.role.toLowerCase()}${isBm ? " bookmarked" : ""}" data-turn-idx="${idx}" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}"></button>`;
+      })
+      .join("");
+
+    mmEl.querySelectorAll(".vmm-tick").forEach((tick) => {
+      tick.addEventListener("click", () => {
+        const idx = tick.getAttribute("data-turn-idx");
+        if (state.viewerBookmarksOnly) {
+          state.viewerBookmarksOnly = false;
+          renderChatViewerBody();
+        }
+        const target = bodyEl.querySelector(`.viewer-msg[data-turn-idx="${idx}"]`);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          target.classList.remove("viewer-pulse");
+          void target.offsetWidth;
+          target.classList.add("viewer-pulse");
+          setTimeout(() => target.classList.remove("viewer-pulse"), 1200);
+        }
+      });
+    });
+    updateViewerMinimapActive();
+  }
+}
+
+function openChatViewer(chat, bookmarksOnly = false) {
   state.activeViewerChat = chat;
+  state.viewerBookmarksOnly = Boolean(bookmarksOnly);
   viewerChat = chat;
   document.getElementById("viewer-title").textContent = chat.title || t("untitledChat");
   document.getElementById("viewer-meta").textContent = `${(chat.platform || "").toUpperCase()} · ${(chat.messages || []).length} msgs`;
-  document.getElementById("viewer-body").innerHTML = (chat.messages || [])
-    .map(
-      (m) => `
-      <div class="viewer-msg ${m.role.toLowerCase()}">
-        <div class="viewer-role">${escapeHtml(m.role)}</div>
-        <div class="viewer-content">${renderMessageHtml(m.content)}</div>
-      </div>`
-    )
-    .join("");
-  document.getElementById("modal-viewer").showModal();
+  renderChatViewerBody();
+  const dialog = document.getElementById("modal-viewer");
+  if (!dialog.open) dialog.showModal();
+  if (!bookmarksOnly && Array.isArray(chat.bookmarks) && chat.bookmarks.length > 0) {
+    const firstBm = chat.bookmarks[0];
+    const target = document.querySelector(`#viewer-body .viewer-msg[data-turn-idx="${firstBm}"]`);
+    if (target) target.scrollIntoView({ block: "nearest" });
+  }
 }
+
+document.getElementById("viewer-body").addEventListener("scroll", updateViewerMinimapActive, { passive: true });
+document.getElementById("btn-viewer-bookmarks-filter").addEventListener("click", () => {
+  state.viewerBookmarksOnly = !state.viewerBookmarksOnly;
+  renderChatViewerBody();
+});
+document.getElementById("btn-viewer-minimap-toggle").addEventListener("click", (e) => {
+  const mmEl = document.getElementById("viewer-minimap");
+  if (!mmEl) return;
+  mmEl.hidden = !mmEl.hidden;
+  e.currentTarget.setAttribute("aria-pressed", String(!mmEl.hidden));
+  if (!mmEl.hidden) updateViewerMinimapActive();
+});
 
 // ---------- Undo bar (deletes apply immediately; Undo restores the saved snapshot) ----------
 let undoTimer = null;
@@ -1063,6 +1199,7 @@ async function driveConnect() {
   try {
     await getDriveToken(true);
     showStatus(t("driveConnected"));
+    await driveRefreshBackups();
   } catch (err) {
     showStatus(driveErrorText(err));
   }
@@ -1118,6 +1255,11 @@ async function driveRefreshBackups() {
       : `<option value="">${escapeHtml(t("driveNoBackups"))}</option>`;
     document.getElementById("btn-drive-restore").disabled = files.length === 0;
   } catch (err) {
+    const fallback = err instanceof DriveError && err.code === "not_configured"
+      ? t("driveNotConfigured")
+      : t("driveNoBackups");
+    select.innerHTML = `<option value="">${escapeHtml(fallback)}</option>`;
+    document.getElementById("btn-drive-restore").disabled = true;
     showStatus(driveErrorText(err));
   }
 }
@@ -1291,7 +1433,7 @@ document.getElementById("btn-bulk-export").addEventListener("click", () => {
   const folderIds = new Set(ids.map((id) => state.chats[id].folderId).filter(Boolean));
   const payload = JSON.stringify(
     {
-      version: "1.6.8",
+      version: "1.7.3",
       exportedAt: new Date().toISOString(),
       selectionOnly: true,
       folders: state.folders.filter((f) => folderIds.has(f.id)),
@@ -1473,6 +1615,7 @@ function renderChats() {
       <div class="card-header">
         <label class="card-check"><input type="checkbox" data-select="${escapeHtml(chat.id)}" aria-label="${escapeHtml(t("ariaSelectChat", { title: chat.title }))}" ${bulkSelection.has(chat.id) ? "checked" : ""}></label>
         <button type="button" class="card-title" data-action="view">${chat.pinned ? '<span aria-hidden="true">★ </span>' : ""}${escapeHtml(chat.title)}</button>
+        ${(Array.isArray(chat.bookmarks) && chat.bookmarks.length > 0) ? `<button type="button" class="badge badge-bm" data-action="view-bookmarks" aria-label="${escapeHtml(t("ariaCardBookmarks", { count: chat.bookmarks.length }))}" title="${escapeHtml(t("ariaCardBookmarks", { count: chat.bookmarks.length }))}">★ ${chat.bookmarks.length}</button>` : ""}
         <span class="badge badge-${safePlatform(chat.platform)}">${safePlatform(chat.platform)}</span>
       </div>
       <div class="snippet">${getHighlightedSnippet(chat, parsed.words)}</div>
@@ -1480,6 +1623,7 @@ function renderChats() {
       <div class="card-meta">
         <select data-action="folder" aria-label="${escapeHtml(t("ariaFolderFor", { title: chat.title }))}">${folderOptions}</select>
         <button type="button" class="btn btn-secondary btn-xs" data-action="view">${escapeHtml(t("read"))}</button>
+        <button type="button" class="btn btn-secondary btn-xs" data-action="handoff" aria-label="${escapeHtml(t("ariaHandoffChat", { title: chat.title }))}" title="${escapeHtml(t("handoffTitle"))}">⇄</button>
         <button type="button" class="btn btn-secondary btn-xs" data-action="open" aria-label="${escapeHtml(t("ariaOpenLive", { title: chat.title }))}">↗</button>
         <button type="button" class="btn btn-secondary btn-xs" data-action="pin" aria-pressed="${Boolean(chat.pinned)}">${escapeHtml(chat.pinned ? t("unpin") : t("pin"))}</button>
         <button type="button" class="btn btn-secondary btn-xs" data-action="md" aria-label="${escapeHtml(t("ariaExportMd", { title: chat.title }))}">.MD</button>
@@ -1489,7 +1633,9 @@ function renderChats() {
       </div>
     `;
 
-    card.querySelectorAll('[data-action="view"]').forEach((el) => el.addEventListener("click", () => openChatViewer(chat)));
+    card.querySelectorAll('[data-action="view"]').forEach((el) => el.addEventListener("click", () => openChatViewer(chat, false)));
+    const bmBadge = card.querySelector('[data-action="view-bookmarks"]');
+    if (bmBadge) bmBadge.addEventListener("click", () => openChatViewer(chat, true));
     const selBox = card.querySelector("[data-select]");
     selBox.addEventListener("change", () => {
       if (selBox.checked) bulkSelection.add(chat.id);
@@ -1497,6 +1643,7 @@ function renderChats() {
       card.classList.toggle("selected", selBox.checked);
       updateBulkBar();
     });
+    card.querySelector('[data-action="handoff"]').addEventListener("click", () => openHandoffModal(chat));
     card.querySelector('[data-action="open"]').addEventListener("click", () => { if (chat.url) chrome.tabs.create({ url: chat.url }); });
     card.querySelector('[data-action="folder"]').addEventListener("change", async (e) => {
       state.chats[chat.id].folderId = e.target.value || null;
@@ -1753,6 +1900,7 @@ async function computeWorkspaceReportData() {
   const totalChats = chatList.length;
   let totalMessages = 0;
   let totalMedia = 0;
+  let totalBookmarkedMsgs = 0;
   let pinnedChats = 0;
   let unsortedChats = 0;
   let latestChatAt = 0;
@@ -1778,6 +1926,7 @@ async function computeWorkspaceReportData() {
     const assets = Array.isArray(c.assets) ? c.assets.length : 0;
     totalMessages += msgs;
     totalMedia += assets;
+    if (Array.isArray(c.bookmarks)) totalBookmarkedMsgs += c.bookmarks.length;
     if (c.pinned) pinnedChats++;
     if (c.folderId && validFolderIds.has(c.folderId)) {
       folderCounts.set(c.folderId, (folderCounts.get(c.folderId) || 0) + 1);
@@ -1838,6 +1987,7 @@ async function computeWorkspaceReportData() {
     pinnedChats,
     unsortedChats,
     totalMedia,
+    totalBookmarkedMsgs,
     storageBytes,
     storageFormatted: formatBytes(storageBytes),
     lastLocalBackupAt: state.settings.lastLocalBackupAt || null,
@@ -1961,6 +2111,10 @@ async function openFullReportModal() {
           <span class="report-kv-val">${r.pinnedChats}</span>
         </div>
         <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportBookmarkedMsgs"))}</span>
+          <span class="report-kv-val">${r.totalBookmarkedMsgs}</span>
+        </div>
+        <div class="report-kv-row">
           <span class="report-kv-key">${escapeHtml(t("reportUnsortedChats"))}</span>
           <span class="report-kv-val">${r.unsortedChats}</span>
         </div>
@@ -2044,6 +2198,7 @@ async function buildWorkspaceReportMarkdown() {
     `- **${t("reportPinnedChats")}:** ${r.pinnedChats}`,
     `- **${t("reportUnsortedChats")}:** ${r.unsortedChats}`,
     `- **${t("reportMediaCount")}:** ${r.totalMedia}`,
+    `- **${t("reportBookmarkedMsgs")}:** ${r.totalBookmarkedMsgs}`,
     `- **${t("reportStorageUsed")}:** ${r.storageFormatted}`,
     "",
     `## ${t("reportSecBackup")}`,
@@ -2094,7 +2249,7 @@ async function printWorkspaceReport() {
 
 function buildWorkspaceBackupObject() {
   return {
-    version: "1.6.8",
+    version: "1.7.3",
     folders: state.folders,
     chats: state.chats,
     prompts: state.prompts,
@@ -2135,8 +2290,6 @@ const THEME_LABEL_KEYS = { system: "themeSystem", light: "themeLight", dark: "th
 function syncThemeControls(pref = "system") {
   const mode = THEME_ORDER.includes(pref) ? pref : "system";
   acoApplyTheme(mode);
-  const sel = document.getElementById("theme-select");
-  if (sel) sel.value = mode;
   const toggleBtn = document.getElementById("btn-theme-toggle");
   if (toggleBtn) {
     toggleBtn.textContent = THEME_ICONS[mode];
@@ -2145,12 +2298,6 @@ function syncThemeControls(pref = "system") {
     toggleBtn.setAttribute("title", label);
   }
 }
-
-document.getElementById("theme-select").addEventListener("change", async (e) => {
-  state.settings = { ...state.settings, theme: e.target.value };
-  await chrome.storage.local.set({ settings: state.settings });
-  syncThemeControls(state.settings.theme);
-});
 
 document.getElementById("btn-theme-toggle").addEventListener("click", async () => {
   const cur = state.settings.theme || "system";
@@ -2285,6 +2432,125 @@ document.getElementById("btn-viewer-pdf").addEventListener("click", () => {
 });
 document.getElementById("btn-viewer-zip").addEventListener("click", () => {
   if (state.activeViewerChat) exportChatAsZip(state.activeViewerChat);
+});
+
+const HANDOFF_PLATFORM_NAMES = {
+  chatgpt: "ChatGPT",
+  claude: "Claude",
+  gemini: "Gemini",
+  grok: "Grok",
+  copilot: "Copilot"
+};
+
+function selectHandoffMessages(chat, mode = "full") {
+  const msgs = Array.isArray(chat.messages) ? chat.messages : [];
+  if (mode !== "recent" || msgs.length <= 7) return msgs;
+  return [msgs[0], ...msgs.slice(-6)];
+}
+
+function buildCrossModelHandoffPrompt(chat, mode = "full", customGoal = "") {
+  const sourceName = HANDOFF_PLATFORM_NAMES[chat.platform] || String(chat.platform || "AI").toUpperCase();
+  const title = (chat.title || t("untitledChat")).trim();
+  const chosen = selectHandoffMessages(chat, mode);
+  const transcript = chosen
+    .map((m) => {
+      const cleanBody = (m.content || "")
+        .replace(/^#{1,6}\s*(You said|Gemini said)\s*/i, "")
+        .trim();
+      return `### ${m.role}\n${cleanBody}`;
+    })
+    .join("\n\n");
+
+  const goal = (customGoal || "").trim() || t("handoffDefaultGoal");
+  return [
+    `I am continuing a conversation originally held on ${sourceName} titled "${title}".`,
+    "",
+    "--- Conversation Context ---",
+    transcript,
+    "--- End of Context ---",
+    "",
+    goal
+  ].join("\n");
+}
+
+function refreshHandoffPreview() {
+  const chat = state.activeHandoffChat;
+  if (!chat) return;
+  const target = document.getElementById("handoff-target-select").value;
+  const mode = document.getElementById("handoff-mode-select").value;
+  const goal = document.getElementById("handoff-instruction-input").value;
+  const promptText = buildCrossModelHandoffPrompt(chat, mode, goal);
+  const includedCount = selectHandoffMessages(chat, mode).length;
+
+  document.getElementById("handoff-preview-text").value = promptText;
+  document.getElementById("handoff-stats").textContent = t("handoffStats", {
+    msgs: includedCount,
+    chars: promptText.length.toLocaleString()
+  });
+  const targetLabel = HANDOFF_PLATFORM_NAMES[target] || target;
+  document.getElementById("btn-handoff-launch").textContent = t("handoffLaunchBtn", { platform: targetLabel });
+}
+
+function openHandoffModal(chat) {
+  if (!chat || !Array.isArray(chat.messages) || chat.messages.length === 0) {
+    return showStatus(t("noMessagesFound"));
+  }
+  state.activeHandoffChat = chat;
+  const sourceName = HANDOFF_PLATFORM_NAMES[chat.platform] || String(chat.platform || "AI").toUpperCase();
+  document.getElementById("handoff-source-meta").textContent = `${sourceName} · ${chat.title || t("untitledChat")}`;
+
+  // Default to a different target platform so 1-click cross-model handoff is immediate
+  const defaultTarget = chat.platform === "chatgpt" ? "claude" : "chatgpt";
+  document.getElementById("handoff-target-select").value = defaultTarget;
+  document.getElementById("handoff-mode-select").value = (chat.messages || []).length > 10 ? "recent" : "full";
+  document.getElementById("handoff-instruction-input").value = "";
+
+  refreshHandoffPreview();
+  document.getElementById("modal-handoff").showModal();
+}
+
+document.getElementById("handoff-target-select").addEventListener("change", refreshHandoffPreview);
+document.getElementById("handoff-mode-select").addEventListener("change", refreshHandoffPreview);
+document.getElementById("handoff-instruction-input").addEventListener("input", refreshHandoffPreview);
+
+document.getElementById("btn-handoff-copy").addEventListener("click", async () => {
+  const text = document.getElementById("handoff-preview-text").value;
+  if (!text.trim()) return;
+  await navigator.clipboard.writeText(text);
+  showStatus(t("handoffCopied"));
+});
+
+document.getElementById("btn-handoff-launch").addEventListener("click", async () => {
+  const target = document.getElementById("handoff-target-select").value;
+  const text = document.getElementById("handoff-preview-text").value;
+  if (!text.trim()) return;
+  const targetLabel = HANDOFF_PLATFORM_NAMES[target] || target;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (_) {}
+  chrome.runtime.sendMessage({ type: "HANDOFF_TO_PLATFORM", payload: { platform: target, text } }, (res) => {
+    if (res && res.ok) {
+      document.getElementById("modal-handoff").close();
+      showStatus(t("handoffLaunched", { platform: targetLabel }), 4500);
+    }
+  });
+});
+
+document.getElementById("btn-viewer-handoff").addEventListener("click", () => {
+  if (!state.activeViewerChat) return;
+  const chat = state.activeViewerChat;
+  document.getElementById("modal-viewer").close();
+  openHandoffModal(chat);
+});
+
+document.getElementById("btn-export-active-handoff").addEventListener("click", async () => {
+  try {
+    const data = await captureActiveTabChat();
+    if (!data.messages.length) return showStatus(t("noMessagesFound"));
+    openHandoffModal(data);
+  } catch (err) {
+    showStatus(err.message);
+  }
 });
 
 document.getElementById("btn-new-folder").addEventListener("click", () => {

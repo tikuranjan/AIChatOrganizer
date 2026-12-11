@@ -1,10 +1,10 @@
-// ThreadVault v1.6.8 — 14-Language Help & Tutorial Content (5 AI Platforms + Full Report)
+// ThreadVault v1.7.3 — 14-Language Help & Tutorial Content (5 AI Platforms + Bookmarks/Minimap + Handoff + Report)
 
 const ACO_HELP_CONTENT = {
   "en": {
     "skipLink": "Skip to guide",
     "tocTitle": "Contents",
-    "offlineBadge": "v1.6.8 · Offline Guide",
+    "offlineBadge": "v1.7.3 · Offline Guide",
     "ariaToc": "Guide sections",
     "sections": [
       {
@@ -27,7 +27,8 @@ const ACO_HELP_CONTENT = {
           "Click Pin to keep important threads at the top, and use the sort menu to order by updated date, oldest, title, or message count.",
           "Accidentally deleted a chat, folder, or prompt? Click Undo in the bottom status bar immediately.",
           "Nested Subfolders & Auto-Folder Rules (Pro): Choose a Parent Folder inside + Folder to build hierarchies (clicking a parent includes all subfolders). Click Rules to auto-sort unsorted chats by keywords or run rules retroactively.",
-          "Bulk Actions: Check multiple chat cards (or click Select all shown) to bulk Move to a folder, Export, or Delete with one-click Undo."
+          "Bulk Actions: Check multiple chat cards (or click Select all shown) to bulk Move to a folder, Export, or Delete with one-click Undo.",
+          "In-Thread Message Bookmarks & Minimap (★): Hover any turn on ChatGPT, Claude, Gemini, Grok, or Copilot (or open the Offline Reader) to star specific messages (☆/★) and jump across long threads using the interactive side Minimap rail."
         ]
       },
       {
@@ -78,7 +79,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. Export (MD, PDF, ZIP + Media) & Offline Reader",
         "bullets": [
           "Offline Reader: Click any chat title or Read to view formatted chats offline; click ↗ to reopen the live URL.",
-          "Inside the Offline Reader, use Save to Drive (.md) or Save to Drive (.zip) to upload that conversation straight to your ThreadVault Google Drive folder."
+          "Inside the Offline Reader, use Save to Drive (.md) or Save to Drive (.zip) to upload that conversation straight to your ThreadVault Google Drive folder.",
+          "Cross-Model Chat Handoff (⇄): Click ⇄ on any chat card, inside the Offline Reader, or in Export & Backup to transfer full or compact context into ChatGPT, Claude, Gemini, Grok, or Copilot—ThreadVault opens the target AI, copies a backup to your clipboard, and auto-inserts the prompt."
         ],
         "table": {
           "headers": [
@@ -190,7 +192,7 @@ const ACO_HELP_CONTENT = {
           "7-Day Full Free Trial starts automatically, then continues on Free Forever (3 folders, 5 prompts, search, MD export & JSON backup). Pro ({{price_mo}}/month or {{price_yr}}/year, save 37%) unlocks unlimited folders, subfolders, auto-rules, prompt chains, and PDF/ZIP export.",
           "Troubleshooting: If indexing asks for a supported tab, refresh the AI page once. For PDF export, allow pop-ups if blocked.",
           "WCAG 2.1 AA compliant: full keyboard navigation, screen-reader ARIA labels, high-contrast dark mode, RTL Arabic, and reduced-motion support.",
-          "Themes & License Activation: Click the header ◐ / ☀ / ☾ icon to cycle System, Light, and Dark themes (or use the Theme menu in Export & Backup). Enter a Pro license key in Upgrade to unlock all features (validated keys work offline for up to 21 days)."
+          "Themes & License Activation: Click the header ◐ / ☀ / ☾ icon to cycle System, Light, and Dark themes. Enter a Pro license key in Upgrade to unlock all features (validated keys work offline for up to 21 days)."
         ]
       }
     ]
@@ -198,7 +200,7 @@ const ACO_HELP_CONTENT = {
   "zh_CN": {
     "skipLink": "跳至指南正文",
     "tocTitle": "目录",
-    "offlineBadge": "v1.6.8 · 离线指南",
+    "offlineBadge": "v1.7.3 · 离线指南",
     "ariaToc": "指南章节",
     "sections": [
       {
@@ -221,7 +223,8 @@ const ACO_HELP_CONTENT = {
           "点击「置顶」将重要对话固定在顶部；使用排序菜单按更新时间、最早、标题或消息数排序。",
           "误删对话、文件夹或提示词时，可立即点击底部状态栏的「撤销」恢复。",
           "嵌套子文件夹与自动规则（专业版）：在「+ 文件夹」中选择父文件夹即可建立层级（点击父文件夹自动包含子文件夹）；点击「自动规则」可按关键词自动归类新对话或一键整理未分类对话。",
-          "批量操作：勾选多个对话卡片（或点击「全选当前」）即可批量移动至文件夹、批量导出或批量删除（支持一键撤销）。"
+          "批量操作：勾选多个对话卡片（或点击「全选当前」）即可批量移动至文件夹、批量导出或批量删除（支持一键撤销）。",
+          "对话内消息书签与缩略导航图（★）：在 ChatGPT、Claude、Gemini、Grok 或 Copilot 页面（或离线阅读器）中悬停任意消息可点击 ☆/★ 收藏重点回复，并通过右侧交互式导航图一键跳转。"
         ]
       },
       {
@@ -272,7 +275,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. 导出（MD/PDF/ZIP 含媒体）与离线阅读",
         "bullets": [
           "离线阅读器：点击对话标题或「阅读」即可在侧边栏离线浏览完整排版；点击 ↗ 在新标签页打开原对话。",
-          "在离线阅读器中，可直接点击「保存到云端硬盘 (.md)」或「保存到云端硬盘 (.zip)」将当前对话上传至 ThreadVault 文件夹。"
+          "在离线阅读器中，可直接点击「保存到云端硬盘 (.md)」或「保存到云端硬盘 (.zip)」将当前对话上传至 ThreadVault 文件夹。",
+          "跨模型对话接力（⇄）：点击任意对话卡片上的 ⇄、离线阅读器或「导出与备份」中的接力按钮，即可将完整或精简上下文转交至 ChatGPT、Claude、Gemini、Grok 或 Copilot，自动打开目标页面并填入提示词。"
         ],
         "table": {
           "headers": [
@@ -384,7 +388,7 @@ const ACO_HELP_CONTENT = {
           "安装即享 7 天全功能免费试用，到期后自动切换为永久免费版（3 个文件夹、5 条提示词、全文搜索、MD 导出与 JSON 备份）。专业版（{{price_mo}}/月 或 {{price_yr}}/年，省 37%）解锁无限文件夹、子文件夹、自动规则、提示词链与 PDF/ZIP 导出。",
           "故障排除：若提示未检测到支持页面，请刷新 AI 网页一次；若无法打开 PDF 窗口，请允许弹出窗口。",
           "符合 WCAG 2.1 AA 无障碍标准：支持完整键盘导航、屏幕阅读器 ARIA 标签、高对比度深色主题及减少动态效果。",
-          "外观主题与密钥激活：点击顶部 ◐ / ☀ / ☾ 图标可切换「跟随系统 / 浅色 / 深色」主题（也可在「导出与备份」中选择）。在「升级」中输入专业版许可证密钥即可激活（已验证密钥支持最长 21 天离线使用）。"
+          "外观主题与密钥激活：点击顶部 ◐ / ☀ / ☾ 图标可切换「跟随系统 / 浅色 / 深色」主题。在「升级」中输入专业版许可证密钥即可激活（已验证密钥支持最长 21 天离线使用）。"
         ]
       }
     ]
@@ -392,7 +396,7 @@ const ACO_HELP_CONTENT = {
   "es": {
     "skipLink": "Ir a la guía",
     "tocTitle": "Contenido",
-    "offlineBadge": "v1.6.8 · Guía sin conexión",
+    "offlineBadge": "v1.7.3 · Guía sin conexión",
     "ariaToc": "Secciones de la guía",
     "sections": [
       {
@@ -415,7 +419,8 @@ const ACO_HELP_CONTENT = {
           "Usa Fijar para mantener hilos clave arriba y el menú de orden para ordenar por fecha, título o cantidad de mensajes.",
           "¿Borraste algo por error? Pulsa Deshacer en la barra inferior al instante.",
           "Subcarpetas anidadas y Reglas automáticas (Pro): elige una Carpeta padre en + Carpeta para crear jerarquías (al abrir una carpeta padre se incluyen sus subcarpetas) y usa Reglas para clasificar chats automáticamente por palabras clave.",
-          "Acciones masivas: marca varias tarjetas de chat (o pulsa Seleccionar todo) para Mover a una carpeta, Exportar o Eliminar en lote con Deshacer."
+          "Acciones masivas: marca varias tarjetas de chat (o pulsa Seleccionar todo) para Mover a una carpeta, Exportar o Eliminar en lote con Deshacer.",
+          "Marcadores de mensajes y minimapa (★): pasa el cursor sobre cualquier mensaje en ChatGPT, Claude, Gemini, Grok o Copilot (o en el Lector offline) para marcar respuestas clave con ☆/★ y saltar por el minimapa lateral."
         ]
       },
       {
@@ -466,7 +471,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. Exportar (MD, PDF, ZIP + Media) y lectura offline",
         "bullets": [
           "Lector offline: pulsa cualquier título o Leer para consultar chats sin conexión; pulsa ↗ para abrir la URL original.",
-          "Dentro del Lector offline, usa Guardar en Drive (.md) o Guardar en Drive (.zip) para subir esa conversación directamente a tu carpeta ThreadVault en Google Drive."
+          "Dentro del Lector offline, usa Guardar en Drive (.md) o Guardar en Drive (.zip) para subir esa conversación directamente a tu carpeta ThreadVault en Google Drive.",
+          "Transferencia entre modelos IA (⇄): pulsa ⇄ en cualquier chat, en el Lector offline o en Exportar y respaldo para llevar el contexto completo o compacto a ChatGPT, Claude, Gemini, Grok o Copilot con inserción automática."
         ],
         "table": {
           "headers": [
@@ -578,7 +584,7 @@ const ACO_HELP_CONTENT = {
           "Incluye 7 días de prueba completa gratis y luego continúa en Gratis para siempre (3 carpetas, 5 prompts, búsqueda, .MD y JSON). Pro ({{price_mo}}/mes o {{price_yr}}/año, ahorra 37%) desbloquea carpetas ilimitadas, subcarpetas, reglas, cadenas y PDF/ZIP.",
           "Solución: si no detecta la página, recarga la pestaña de IA una vez; para PDF, permite ventanas emergentes.",
           "Compatible con WCAG 2.1 AA: navegación completa por teclado, ARIA, alto contraste y preferencia de movimiento reducido.",
-          "Temas y activación Pro: pulsa el icono ◐ / ☀ / ☾ en la cabecera para alternar entre Sistema, Claro y Oscuro (o usa el selector en Exportar y respaldo). Introduce tu clave de licencia en Actualizar para activar Pro (válida sin conexión hasta 21 días)."
+          "Temas y activación Pro: pulsa el icono ◐ / ☀ / ☾ en la cabecera para alternar entre Sistema, Claro y Oscuro. Introduce tu clave de licencia en Actualizar para activar Pro (válida sin conexión hasta 21 días)."
         ]
       }
     ]
@@ -586,7 +592,7 @@ const ACO_HELP_CONTENT = {
   "ar": {
     "skipLink": "تخطي إلى الدليل",
     "tocTitle": "المحتويات",
-    "offlineBadge": "v1.6.8 · دليل بلا إنترنت",
+    "offlineBadge": "v1.7.3 · دليل بلا إنترنت",
     "ariaToc": "أقسام الدليل",
     "sections": [
       {
@@ -609,7 +615,8 @@ const ACO_HELP_CONTENT = {
           "استخدم تثبيت لإبقاء المحادثات المهمة في الأعلى، وقائمة الفرز للترتيب حسب التاريخ أو العنوان أو عدد الرسائل.",
           "هل حذفت شيئاً بالخطأ؟ اضغط تراجع في شريط الحالة السفلي فوراً.",
           "المجلدات الفرعية والقواعد التلقائية (Pro): اختر مجلداً رئيسياً داخل + مجلد لبناء تسلسل هرمي، واستخدم القواعد لفرز المحادثات غير المصنفة تلقائياً بالكلمات المفتاحية.",
-          "إجراءات جماعية: حدّد عدة بطاقات محادثة (أو اضغط تحديد الكل) لنقلها إلى مجلد أو تصديرها أو حذفها دفعة واحدة مع إمكانية التراجع."
+          "إجراءات جماعية: حدّد عدة بطاقات محادثة (أو اضغط تحديد الكل) لنقلها إلى مجلد أو تصديرها أو حذفها دفعة واحدة مع إمكانية التراجع.",
+          "الإشارات المرجعية للرسائل والخريطة المصغّرة (★): مرّر المؤشر فوق أي رسالة في ChatGPT أو Claude أو Gemini أو Grok أو Copilot (أو داخل القارئ بلا إنترنت) لتمييزها بـ ☆/★ والتنقل السريع عبر الخريطة الجانبية."
         ]
       },
       {
@@ -660,7 +667,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. التصدير (MD وPDF وZIP + الوسائط) والقراءة بلا إنترنت",
         "bullets": [
           "القارئ بلا إنترنت: اضغط عنوان أي محادثة أو قراءة لعرضها داخل اللوحة، واضغط ↗ لفتح الرابط الأصلي.",
-          "داخل القارئ بلا إنترنت، استخدم حفظ في Drive (.md) أو حفظ في Drive (.zip) لرفع المحادثة مباشرة إلى مجلد ThreadVault على Google Drive."
+          "داخل القارئ بلا إنترنت، استخدم حفظ في Drive (.md) أو حفظ في Drive (.zip) لرفع المحادثة مباشرة إلى مجلد ThreadVault على Google Drive.",
+          "نقل المحادثة بين النماذج (⇄): اضغط ⇄ على أي بطاقة محادثة أو داخل القارئ بلا إنترنت لنقل السياق الكامل أو المختصر إلى ChatGPT أو Claude أو Gemini أو Grok أو Copilot مع إدراج تلقائي."
         ],
         "table": {
           "headers": [
@@ -780,7 +788,7 @@ const ACO_HELP_CONTENT = {
   "pt_BR": {
     "skipLink": "Ir para o guia",
     "tocTitle": "Conteúdo",
-    "offlineBadge": "v1.6.8 · Guia Offline",
+    "offlineBadge": "v1.7.3 · Guia Offline",
     "ariaToc": "Seções do guia",
     "sections": [
       {
@@ -803,7 +811,8 @@ const ACO_HELP_CONTENT = {
           "Use Fixar para manter conversas importantes no topo e o menu de ordenação para organizar por data, título ou mensagens.",
           "Excluiu algo por engano? Clique em Desfazer na barra inferior imediatamente.",
           "Subpastas aninhadas e Regras automáticas (Pro): selecione uma Pasta pai em + Pasta para criar hierarquias e use Regras para organizar chats sem pasta automaticamente por palavras-chave.",
-          "Ações em lote: marque vários cards de chat (ou clique em Selecionar todos) para Mover para uma pasta, Exportar ou Excluir em massa com Desfazer."
+          "Ações em lote: marque vários cards de chat (ou clique em Selecionar todos) para Mover para uma pasta, Exportar ou Excluir em massa com Desfazer.",
+          "Favoritos de mensagens e minimapa (★): passe o mouse sobre qualquer mensagem no ChatGPT, Claude, Gemini, Grok ou Copilot (ou no Leitor offline) para marcar respostas com ☆/★ e navegar pelo minimapa lateral."
         ]
       },
       {
@@ -854,7 +863,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. Exportar (MD, PDF, ZIP + Mídia) e leitura offline",
         "bullets": [
           "Leitor offline: clique no título ou em Ler para ver chats formatados sem internet; clique em ↗ para abrir a URL original.",
-          "No Leitor offline, clique em Salvar no Drive (.md) ou Salvar no Drive (.zip) para enviar a conversa direto para a pasta ThreadVault no Google Drive."
+          "No Leitor offline, clique em Salvar no Drive (.md) ou Salvar no Drive (.zip) para enviar a conversa direto para a pasta ThreadVault no Google Drive.",
+          "Transferência entre Modelos IA (⇄): clique em ⇄ em qualquer card de chat, no Leitor offline ou em Exportar e Backup para enviar o contexto completo ou compacto para ChatGPT, Claude, Gemini, Grok ou Copilot com inserção automática."
         ],
         "table": {
           "headers": [
@@ -966,7 +976,7 @@ const ACO_HELP_CONTENT = {
           "Inclui 7 dias de teste completo grátis e continua no plano Grátis para sempre (3 pastas, 5 prompts, busca, .MD e JSON). O Pro ({{price_mo}}/mês ou {{price_yr}}/ano, economize 37%) desbloqueia pastas ilimitadas, subpastas, regras, cadeias e PDF/ZIP.",
           "Solução: atualize a aba da IA após instalar; permita pop-ups caso o PDF não abra.",
           "Compatível com WCAG 2.1 AA: navegação completa por teclado, ARIA, alto contraste e movimento reduzido.",
-          "Temas e ativação Pro: clique no ícone ◐ / ☀ / ☾ no topo para alternar entre Sistema, Claro e Escuro (ou use o menu em Exportar e Backup). Insira sua chave em Upgrade para ativar o Pro (funciona offline por até 21 dias)."
+          "Temas e ativação Pro: clique no ícone ◐ / ☀ / ☾ no topo para alternar entre Sistema, Claro e Escuro. Insira sua chave em Upgrade para ativar o Pro (funciona offline por até 21 dias)."
         ]
       }
     ]
@@ -974,7 +984,7 @@ const ACO_HELP_CONTENT = {
   "fr": {
     "skipLink": "Aller au guide",
     "tocTitle": "Sommaire",
-    "offlineBadge": "v1.6.8 · Guide hors ligne",
+    "offlineBadge": "v1.7.3 · Guide hors ligne",
     "ariaToc": "Sections du guide",
     "sections": [
       {
@@ -997,7 +1007,8 @@ const ACO_HELP_CONTENT = {
           "Utilisez Épingler pour garder vos fils importants en haut et le tri par date, titre ou nombre de messages.",
           "Suppression accidentelle ? Cliquez immédiatement sur Annuler dans la barre inférieure.",
           "Sous-dossiers et Règles automatiques (Pro) : choisissez un Dossier parent dans + Dossier pour créer une hiérarchie et utilisez Règles pour classer automatiquement les discussions par mots-clés.",
-          "Actions groupées : cochez plusieurs discussions (ou cliquez sur Tout sélectionner) pour Déplacer, Exporter ou Supprimer en lot avec Annuler."
+          "Actions groupées : cochez plusieurs discussions (ou cliquez sur Tout sélectionner) pour Déplacer, Exporter ou Supprimer en lot avec Annuler.",
+          "Marque-pages de messages et minicarte (★) : survolez un message sur ChatGPT, Claude, Gemini, Grok ou Copilot (ou dans le Lecteur hors ligne) pour le marquer avec ☆/★ et naviguer via la minicarte latérale."
         ]
       },
       {
@@ -1048,7 +1059,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. Export (MD, PDF, ZIP + Médias) et lecture hors ligne",
         "bullets": [
           "Lecteur hors ligne : cliquez sur un titre ou Lire pour consulter vos discussions sans connexion ; ↗ rouvre l'URL d'origine.",
-          "Dans le Lecteur hors ligne, utilisez Enregistrer sur Drive (.md) ou (.zip) pour envoyer la discussion directement dans votre dossier ThreadVault."
+          "Dans le Lecteur hors ligne, utilisez Enregistrer sur Drive (.md) ou (.zip) pour envoyer la discussion directement dans votre dossier ThreadVault.",
+          "Transfert inter-modèles IA (⇄) : cliquez sur ⇄ sur une discussion, dans le Lecteur hors ligne ou dans Export et sauvegarde pour transférer le contexte complet ou compact vers ChatGPT, Claude, Gemini, Grok ou Copilot avec insertion automatique."
         ],
         "table": {
           "headers": [
@@ -1168,7 +1180,7 @@ const ACO_HELP_CONTENT = {
   "de": {
     "skipLink": "Zur Anleitung springen",
     "tocTitle": "Inhalt",
-    "offlineBadge": "v1.6.8 · Offline-Anleitung",
+    "offlineBadge": "v1.7.3 · Offline-Anleitung",
     "ariaToc": "Abschnitte der Anleitung",
     "sections": [
       {
@@ -1191,7 +1203,8 @@ const ACO_HELP_CONTENT = {
           "Hefte wichtige Threads oben an und sortiere nach Datum, Titel oder Nachrichtenanzahl.",
           "Versehentlich gelöscht? Klicke sofort auf Rückgängig in der unteren Statusleiste.",
           "Unterordner & Auto-Ordner-Regeln (Pro): Wähle unter + Ordner einen übergeordneten Ordner für Hierarchien und nutze Regeln, um unsortierte Chats automatisch nach Schlüsselwörtern einzusortieren.",
-          "Sammelaktionen: Markiere mehrere Chats (oder klicke auf Alle angezeigten auswählen), um sie gesammelt zu verschieben, zu exportieren oder mit Rückgängig zu löschen."
+          "Sammelaktionen: Markiere mehrere Chats (oder klicke auf Alle angezeigten auswählen), um sie gesammelt zu verschieben, zu exportieren oder mit Rückgängig zu löschen.",
+          "Nachrichten-Lesezeichen & Minimap (★): Fahre auf ChatGPT, Claude, Gemini, Grok oder Copilot (oder im Offline-Reader) über eine Nachricht, um sie mit ☆/★ zu merken und über die Seiten-Minimap direkt dorthin zu springen."
         ]
       },
       {
@@ -1242,7 +1255,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. Export (MD, PDF, ZIP + Medien) & Offline-Reader",
         "bullets": [
           "Offline-Reader: Klicke auf Titel oder Lesen, um Chats offline zu lesen; ↗ öffnet die Live-URL.",
-          "Im Offline-Reader kannst du Chats über Auf Drive speichern (.md) oder (.zip) direkt in deinen ThreadVault-Ordner hochladen."
+          "Im Offline-Reader kannst du Chats über Auf Drive speichern (.md) oder (.zip) direkt in deinen ThreadVault-Ordner hochladen.",
+          "KI-übergreifende Chat-Übergabe (⇄): Klicke auf ⇄ auf einer Chat-Karte, im Offline-Reader oder unter Export & Backup, um den vollständigen oder kompakten Verlauf in ChatGPT, Claude, Gemini, Grok oder Copilot zu öffnen und automatisch einzufügen."
         ],
         "table": {
           "headers": [
@@ -1362,7 +1376,7 @@ const ACO_HELP_CONTENT = {
   "ja": {
     "skipLink": "ガイド本文へ移動",
     "tocTitle": "目次",
-    "offlineBadge": "v1.6.8 · オフラインガイド",
+    "offlineBadge": "v1.7.3 · オフラインガイド",
     "ariaToc": "ガイドのセクション",
     "sections": [
       {
@@ -1385,7 +1399,8 @@ const ACO_HELP_CONTENT = {
           "「固定」で重要な会話を上部に保持し、並び替えメニューで更新日・タイトル・メッセージ数順に整理できます。",
           "誤って削除しても、下部バーの「元に戻す」ですぐ復元できます。",
           "サブフォルダ＆自動ルール（Pro）：「+ フォルダ」で親フォルダを指定して階層化でき、「自動ルール」でキーワード一致による自動振り分けや未分類の一括整理が可能です。",
-          "一括操作：複数のチャットにチェックを入れる（または「表示中をすべて選択」）と、フォルダ移動・一括エクスポート・一括削除（元に戻す対応）が可能です。"
+          "一括操作：複数のチャットにチェックを入れる（または「表示中をすべて選択」）と、フォルダ移動・一括エクスポート・一括削除（元に戻す対応）が可能です。",
+          "メッセージ別ブックマーク＆ミニマップ（★）：ChatGPT・Claude・Gemini・Grok・Copilot 上やオフラインリーダーで各発言に ☆/★ ブックマークを付け、右端のミニマップから長いスレッド内の任意のターンへ即座にジャンプできます。"
         ]
       },
       {
@@ -1436,7 +1451,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. 出力（MD・PDF・ZIP メディア含む）とオフライン閲覧",
         "bullets": [
           "オフライン閲覧：タイトルまたは「閲覧」をクリックするとサイドパネル内で読めます。↗ で元のURLを開きます。",
-          "オフラインリーダー内の「ドライブに保存 (.md)」または「(.zip)」から、閲覧中の会話を直接 ThreadVault フォルダへ保存できます。"
+          "オフラインリーダー内の「ドライブに保存 (.md)」または「(.zip)」から、閲覧中の会話を直接 ThreadVault フォルダへ保存できます。",
+          "クロスモデル・チャット引き継ぎ（⇄）：チャットカードの ⇄ やオフラインリーダーから、会話の全履歴またはコンパクト要約を ChatGPT・Claude・Gemini・Grok・Copilot へ転送し、自動で入力欄に挿入します。"
         ],
         "table": {
           "headers": [
@@ -1556,7 +1572,7 @@ const ACO_HELP_CONTENT = {
   "ru": {
     "skipLink": "Перейти к руководству",
     "tocTitle": "Содержание",
-    "offlineBadge": "v1.6.8 · Офлайн-справка",
+    "offlineBadge": "v1.7.3 · Офлайн-справка",
     "ariaToc": "Разделы руководства",
     "sections": [
       {
@@ -1579,7 +1595,8 @@ const ACO_HELP_CONTENT = {
           "Закрепляйте важные чаты сверху и сортируйте по дате, названию или числу сообщений.",
           "Удалили случайно? Нажмите Отменить в нижней строке состояния.",
           "Вложенные подпапки и Авто-правила (Pro): выберите родительскую папку в + Папка для иерархии и используйте Правила для автоматической сортировки неразобранных чатов по ключевым словам.",
-          "Массовые действия: отметьте несколько чатов (или нажмите Выбрать все), чтобы массово переместить их в папку, экспортировать или удалить с отменой."
+          "Массовые действия: отметьте несколько чатов (или нажмите Выбрать все), чтобы массово переместить их в папку, экспортировать или удалить с отменой.",
+          "Закладки на сообщения и миникарта (★): наведите курсор на любую реплику в ChatGPT, Claude, Gemini, Grok или Copilot (или в офлайн-просмотрщике), чтобы отметить её ☆/★ и быстро переходить по боковой миникарте."
         ]
       },
       {
@@ -1630,7 +1647,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. Экспорт (MD, PDF, ZIP + Медиа) и офлайн-чтение",
         "bullets": [
           "Офлайн-чтение: нажмите на заголовок или Читать для просмотра в панели; ↗ открывает исходный URL.",
-          "В офлайн-просмотрщике кнопки Сохранить на Диск (.md) и (.zip) загружают чат напрямую в папку ThreadVault на Google Диске."
+          "В офлайн-просмотрщике кнопки Сохранить на Диск (.md) и (.zip) загружают чат напрямую в папку ThreadVault на Google Диске.",
+          "Передача чата между моделями ИИ (⇄): нажмите ⇄ на карточке чата или в офлайн-просмотрщике, чтобы перенести полный или компактный контекст в ChatGPT, Claude, Gemini, Grok или Copilot с автовставкой."
         ],
         "table": {
           "headers": [
@@ -1750,7 +1768,7 @@ const ACO_HELP_CONTENT = {
   "ko": {
     "skipLink": "가이드 본문으로 건너뛰기",
     "tocTitle": "목차",
-    "offlineBadge": "v1.6.8 · 오프라인 가이드",
+    "offlineBadge": "v1.7.3 · 오프라인 가이드",
     "ariaToc": "가이드 섹션",
     "sections": [
       {
@@ -1773,7 +1791,8 @@ const ACO_HELP_CONTENT = {
           "고정으로 중요한 대화를 상단에 유지하고, 정렬 메뉴로 최신순·오래된순·제목순·메시지 수순으로 정렬하세요.",
           "실수로 삭제했다면 하단 상태 표시줄의 실행 취소를 바로 누르세요.",
           "하위 폴더 및 자동 규칙(Pro): + 폴더에서 상위 폴더를 지정해 계층 구조를 만들고, 자동 규칙으로 미분류 대화를 키워드에 따라 자동 분류할 수 있습니다.",
-          "일괄 작업: 여러 대화 카드를 체크하거나 표시된 항목 전체 선택을 눌러 폴더 이동, 일괄 내보내기, 일괄 삭제(실행 취소 지원)를 실행할 수 있습니다."
+          "일괄 작업: 여러 대화 카드를 체크하거나 표시된 항목 전체 선택을 눌러 폴더 이동, 일괄 내보내기, 일괄 삭제(실행 취소 지원)를 실행할 수 있습니다.",
+          "대화 내 메시지 북마크 및 미니맵(★): ChatGPT, Claude, Gemini, Grok, Copilot 화면이나 오프라인 리더에서 개별 메시지에 ☆/★ 북마크를 표시하고 오른쪽 미니맵으로 원하는 위치에 즉시 이동하세요."
         ]
       },
       {
@@ -1824,7 +1843,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. 내보내기(MD, PDF, ZIP + 미디어) 및 오프라인 읽기",
         "bullets": [
           "오프라인 읽기: 대화 제목이나 읽기를 클릭하면 패널 안에서 바로 볼 수 있으며, ↗ 로 원본 URL을 엽니다.",
-          "오프라인 리더 상단의 Drive에 저장 (.md) 또는 (.zip) 버튼으로 현재 대화를 Google 드라이브의 ThreadVault 폴더에 바로 업로드할 수 있습니다."
+          "오프라인 리더 상단의 Drive에 저장 (.md) 또는 (.zip) 버튼으로 현재 대화를 Google 드라이브의 ThreadVault 폴더에 바로 업로드할 수 있습니다.",
+          "크로스 모델 채팅 핸드오프(⇄): 대화 카드의 ⇄ 또는 오프라인 리더에서 전체/요약 맥락을 ChatGPT, Claude, Gemini, Grok, Copilot으로 전송해 새 창에 자동으로 입력할 수 있습니다."
         ],
         "table": {
           "headers": [
@@ -1944,7 +1964,7 @@ const ACO_HELP_CONTENT = {
   "id": {
     "skipLink": "Lompat ke panduan",
     "tocTitle": "Daftar Isi",
-    "offlineBadge": "v1.6.8 · Panduan Offline",
+    "offlineBadge": "v1.7.3 · Panduan Offline",
     "ariaToc": "Bagian panduan",
     "sections": [
       {
@@ -1967,7 +1987,8 @@ const ACO_HELP_CONTENT = {
           "Gunakan Sematkan untuk menahan chat penting di atas dan menu urutkan untuk menyusun ulang.",
           "Terhapus tanpa sengaja? Klik Urungkan di bilah status bawah.",
           "Subfolder & Aturan Otomatis (Pro): pilih Folder Induk di + Folder untuk membuat hierarki dan gunakan Aturan untuk mengelompokkan chat otomatis berdasarkan kata kunci.",
-          "Aksi massal: centang beberapa kartu chat (atau klik Pilih semua yang tampil) untuk Pindah folder, Ekspor, atau Hapus sekaligus dengan Urungkan."
+          "Aksi massal: centang beberapa kartu chat (atau klik Pilih semua yang tampil) untuk Pindah folder, Ekspor, atau Hapus sekaligus dengan Urungkan.",
+          "Marka Pesan & Minimap (★): arahkan kursor ke pesan mana pun di ChatGPT, Claude, Gemini, Grok, atau Copilot (atau di Pembaca Offline) untuk menandai jawaban penting dengan ☆/★ dan melompat cepat lewat minimap samping."
         ]
       },
       {
@@ -2018,7 +2039,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. Ekspor (MD, PDF, ZIP + Media) & Baca Offline",
         "bullets": [
           "Pembaca offline: klik judul chat atau Baca untuk membaca tanpa internet; ↗ membuka URL asli.",
-          "Di dalam Pembaca Offline, klik Simpan ke Drive (.md) atau (.zip) untuk mengunggah percakapan langsung ke folder ThreadVault di Google Drive."
+          "Di dalam Pembaca Offline, klik Simpan ke Drive (.md) atau (.zip) untuk mengunggah percakapan langsung ke folder ThreadVault di Google Drive.",
+          "Estafet Chat Lintas-Model (⇄): klik ⇄ pada kartu chat atau di Pembaca Offline untuk memindahkan konteks lengkap atau ringkas ke ChatGPT, Claude, Gemini, Grok, atau Copilot dengan penyisipan otomatis."
         ],
         "table": {
           "headers": [
@@ -2138,7 +2160,7 @@ const ACO_HELP_CONTENT = {
   "it": {
     "skipLink": "Vai alla guida",
     "tocTitle": "Indice",
-    "offlineBadge": "v1.6.8 · Guida offline",
+    "offlineBadge": "v1.7.3 · Guida offline",
     "ariaToc": "Sezioni della guida",
     "sections": [
       {
@@ -2161,7 +2183,8 @@ const ACO_HELP_CONTENT = {
           "Usa Fissa per tenere in alto le chat importanti e il menu di ordinamento per data, titolo o numero di messaggi.",
           "Eliminato per errore? Clicca subito Annulla nella barra di stato in basso.",
           "Sottocartelle e Regole automatiche (Pro): scegli una Cartella padre in + Cartella per creare gerarchie e usa Regole per ordinare automaticamente le chat per parole chiave.",
-          "Azioni multiple: seleziona più schede chat (o clicca Seleziona tutte) per Spostare, Esportare o Eliminare in blocco con Annulla."
+          "Azioni multiple: seleziona più schede chat (o clicca Seleziona tutte) per Spostare, Esportare o Eliminare in blocco con Annulla.",
+          "Segnalibri dei messaggi e minimappa (★): passa il cursore su un messaggio in ChatGPT, Claude, Gemini, Grok o Copilot (o nel Lettore offline) per salvarlo con ☆/★ e saltare rapidamente tramite la minimappa laterale."
         ]
       },
       {
@@ -2212,7 +2235,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. Esporta (MD, PDF, ZIP + Media) e lettura offline",
         "bullets": [
           "Lettore offline: clicca un titolo o Leggi per consultare le chat senza rete; ↗ riapre l'URL live.",
-          "Nel Lettore offline, usa Salva su Drive (.md) o Salva su Drive (.zip) per caricare la chat direttamente nella cartella ThreadVault su Google Drive."
+          "Nel Lettore offline, usa Salva su Drive (.md) o Salva su Drive (.zip) per caricare la chat direttamente nella cartella ThreadVault su Google Drive.",
+          "Passaggio Chat tra Modelli IA (⇄): clicca ⇄ su una scheda chat o nel Lettore offline per trasferire il contesto completo o compatto in ChatGPT, Claude, Gemini, Grok o Copilot con inserimento automatico."
         ],
         "table": {
           "headers": [
@@ -2332,7 +2356,7 @@ const ACO_HELP_CONTENT = {
   "tr": {
     "skipLink": "Kılavuza geç",
     "tocTitle": "İçindekiler",
-    "offlineBadge": "v1.6.8 · Çevrimdışı Kılavuz",
+    "offlineBadge": "v1.7.3 · Çevrimdışı Kılavuz",
     "ariaToc": "Kılavuz bölümleri",
     "sections": [
       {
@@ -2355,7 +2379,8 @@ const ACO_HELP_CONTENT = {
           "Önemli sohbetleri Sabitle ile üstte tutun; tarih, başlık veya mesaj sayısına göre sıralayın.",
           "Yanlışlıkla sildiyseniz alt çubuktaki Geri Al düğmesine hemen tıklayın.",
           "Alt Klasörler ve Otomatik Kurallar (Pro): + Klasör içinde Üst Klasör seçerek hiyerarşi oluşturun; Kurallar ile klasörsüz sohbetleri anahtar kelimelere göre otomatik sıralayın.",
-          "Toplu işlemler: birden fazla sohbet kartını işaretleyin (veya Gösterilenlerin tümünü seç'e tıklayın) ve Geri Al desteğiyle topluca Taşıyın, Dışa Aktarın veya Silin."
+          "Toplu işlemler: birden fazla sohbet kartını işaretleyin (veya Gösterilenlerin tümünü seç'e tıklayın) ve Geri Al desteğiyle topluca Taşıyın, Dışa Aktarın veya Silin.",
+          "Sohbet İçi Mesaj Yer İmleri ve Mini Harita (★): ChatGPT, Claude, Gemini, Grok veya Copilot üzerinde (ya da Çevrimdışı Okuyucu'da) herhangi bir mesajın üzerine gelerek ☆/★ ile işaretleyin ve yan mini haritadan tek tıkla atlayın."
         ]
       },
       {
@@ -2406,7 +2431,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. Dışa Aktarma (MD, PDF, ZIP + Medya) ve Çevrimdışı Okuma",
         "bullets": [
           "Çevrimdışı Okuyucu: Başlığa veya Oku'ya tıklayarak çevrimdışı okuyun; ↗ ile canlı bağlantıyı açın.",
-          "Çevrimdışı Okuyucu içindeki Drive'a Kaydet (.md) veya (.zip) düğmeleriyle sohbeti doğrudan Google Drive'daki ThreadVault klasörüne yükleyin."
+          "Çevrimdışı Okuyucu içindeki Drive'a Kaydet (.md) veya (.zip) düğmeleriyle sohbeti doğrudan Google Drive'daki ThreadVault klasörüne yükleyin.",
+          "Modeller Arası Sohbet Aktarımı (⇄): herhangi bir sohbet kartındaki veya Çevrimdışı Okuyucu'daki ⇄ düğmesine tıklayarak tam ya da kompakt bağlamı ChatGPT, Claude, Gemini, Grok veya Copilot'a otomatik yapıştırarak aktarın."
         ],
         "table": {
           "headers": [
@@ -2526,7 +2552,7 @@ const ACO_HELP_CONTENT = {
   "vi": {
     "skipLink": "Chuyển đến hướng dẫn",
     "tocTitle": "Mục lục",
-    "offlineBadge": "v1.6.8 · Hướng dẫn ngoại tuyến",
+    "offlineBadge": "v1.7.3 · Hướng dẫn ngoại tuyến",
     "ariaToc": "Các phần hướng dẫn",
     "sections": [
       {
@@ -2549,7 +2575,8 @@ const ACO_HELP_CONTENT = {
           "Dùng Ghim để giữ cuộc trò chuyện quan trọng lên đầu và sắp xếp theo thời gian, tiêu đề hoặc số tin nhắn.",
           "Xóa nhầm? Nhấn ngay Hoàn tác ở thanh trạng thái bên dưới.",
           "Thư mục con & Quy tắc tự động (Pro): chọn Thư mục cha trong + Thư mục để tạo cây phân cấp và dùng Quy tắc để tự động phân loại cuộc trò chuyện theo từ khóa.",
-          "Thao tác hàng loạt: chọn nhiều thẻ trò chuyện (hoặc nhấn Chọn tất cả đang hiện) để Di chuyển thư mục, Xuất hoặc Xóa hàng loạt kèm Hoàn tác."
+          "Thao tác hàng loạt: chọn nhiều thẻ trò chuyện (hoặc nhấn Chọn tất cả đang hiện) để Di chuyển thư mục, Xuất hoặc Xóa hàng loạt kèm Hoàn tác.",
+          "Đánh dấu tin nhắn & Bản đồ thu nhỏ (★): di chuột vào tin nhắn bất kỳ trên ChatGPT, Claude, Gemini, Grok hoặc Copilot (hoặc trong Trình đọc ngoại tuyến) để gắn sao ☆/★ và nhảy nhanh qua bản đồ thu nhỏ bên cạnh."
         ]
       },
       {
@@ -2600,7 +2627,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. Xuất (MD, PDF, ZIP + Media) & Đọc ngoại tuyến",
         "bullets": [
           "Đọc ngoại tuyến: nhấn tiêu đề chat hoặc Đọc để xem trong bảng điều khiển; ↗ mở lại URL gốc.",
-          "Trong Trình đọc ngoại tuyến, nhấn Lưu vào Drive (.md) hoặc (.zip) để tải thẳng cuộc trò chuyện lên thư mục ThreadVault trên Google Drive."
+          "Trong Trình đọc ngoại tuyến, nhấn Lưu vào Drive (.md) hoặc (.zip) để tải thẳng cuộc trò chuyện lên thư mục ThreadVault trên Google Drive.",
+          "Chuyển tiếp Hội thoại Đa Mô hình (⇄): nhấn ⇄ trên thẻ trò chuyện hoặc trong Trình đọc ngoại tuyến để chuyển ngữ cảnh đầy đủ hoặc rút gọn sang ChatGPT, Claude, Gemini, Grok hoặc Copilot với tính năng tự động chèn."
         ],
         "table": {
           "headers": [
@@ -2718,6 +2746,9 @@ const ACO_HELP_CONTENT = {
     ]
   }
 };
+
+
+
 
 
 

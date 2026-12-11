@@ -1,4 +1,4 @@
-// ThreadVault v1.6.8 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
+// ThreadVault v1.7.3 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
 
 (function () {
   if (window.__ACO_LOADED__) return;
@@ -367,25 +367,12 @@
     return arr.filter((el) => !arr.some((other) => other !== el && other.contains(el)));
   }
 
-  function extractMessagesAndAssets(platform) {
-    const messages = [];
-    const assets = [];
-    const seenUrls = new Set();
-    const assetCounter = { n: 0 };
-
-    const pushTurn = (role, el) => {
-      const content = cleanToMarkdown(el);
-      const turnAssets = extractAssetsFromNode(el, messages.length, seenUrls, assetCounter);
-      if (content || turnAssets.length > 0) {
-        messages.push({ role, content: content || "[Media / Attachment]" });
-        assets.push(...turnAssets);
-      }
-    };
-
+  function getTurnNodesAndRoles(platform) {
+    const turns = [];
     if (platform === "chatgpt") {
       filterTopLevelMatches(document.querySelectorAll("[data-message-author-role]")).forEach((el) => {
         const role = el.getAttribute("data-message-author-role") === "user" ? "User" : "Assistant";
-        pushTurn(role, el);
+        turns.push({ role, el });
       });
     } else if (platform === "claude") {
       const raw = document.querySelectorAll(
@@ -395,7 +382,7 @@
         const isUser =
           el.matches('[data-testid="user-message"], .font-user-message') ||
           Boolean(el.closest('[data-testid="user-message"]'));
-        pushTurn(isUser ? "User" : "Assistant", el);
+        turns.push({ role: isUser ? "User" : "Assistant", el });
       });
     } else if (platform === "gemini") {
       const raw = document.querySelectorAll(
@@ -404,7 +391,7 @@
       filterTopLevelMatches(raw).forEach((el) => {
         const tag = el.tagName.toLowerCase();
         const isUser = tag === "user-query" || el.classList.contains("user-query-container");
-        pushTurn(isUser ? "User" : "Assistant", el);
+        turns.push({ role: isUser ? "User" : "Assistant", el });
       });
     } else if (platform === "grok") {
       const raw = document.querySelectorAll(
@@ -419,7 +406,7 @@
           cls.includes("items-end") ||
           parentCls.includes("items-end") ||
           (el.matches(".message-bubble") && !cls.includes("markdown") && idx % 2 === 0);
-        pushTurn(isUser ? "User" : "Assistant", el);
+        turns.push({ role: isUser ? "User" : "Assistant", el });
       });
     } else if (platform === "copilot") {
       const raw = document.querySelectorAll(
@@ -430,16 +417,33 @@
         const dt = (el.getAttribute("data-testid") || "").toLowerCase();
         const cls = String(el.className || "").toLowerCase();
         const isUser = dc.includes("user") || dt.includes("user") || cls.includes("user-message");
-        pushTurn(isUser ? "User" : "Assistant", el);
+        turns.push({ role: isUser ? "User" : "Assistant", el });
       });
     }
 
-    if (messages.length === 0) {
+    if (turns.length === 0) {
       const main = document.querySelector("main") || document.body;
       filterTopLevelMatches(main.querySelectorAll("article")).forEach((art, idx) => {
-        pushTurn(idx % 2 === 0 ? "User" : "Assistant", art);
+        turns.push({ role: idx % 2 === 0 ? "User" : "Assistant", el: art });
       });
     }
+    return turns;
+  }
+
+  function extractMessagesAndAssets(platform) {
+    const messages = [];
+    const assets = [];
+    const seenUrls = new Set();
+    const assetCounter = { n: 0 };
+
+    getTurnNodesAndRoles(platform).forEach(({ role, el }) => {
+      const content = cleanToMarkdown(el);
+      const turnAssets = extractAssetsFromNode(el, messages.length, seenUrls, assetCounter);
+      if (content || turnAssets.length > 0) {
+        messages.push({ role, content: content || "[Media / Attachment]" });
+        assets.push(...turnAssets);
+      }
+    });
 
     return { messages, assets };
   }
@@ -935,6 +939,240 @@
     el.textContent = t("savedAt", { time });
   }
 
+  // ---------- Live In-Thread Message Bookmarks & Minimap ----------
+  let minimapCollapsed = false;
+  let activeChatBookmarks = new Set();
+  let lastMinimapSig = "";
+  let liveTurnRecords = [];
+
+  async function loadBookmarksForCurrentChat() {
+    if (teardownIfInvalid()) return;
+    const platform = detectPlatform();
+    const chatId = getChatId(platform);
+    try {
+      const { chats = {} } = await chrome.storage.local.get("chats");
+      const saved = chats[chatId];
+      activeChatBookmarks = new Set(Array.isArray(saved && saved.bookmarks) ? saved.bookmarks : []);
+    } catch (_) {
+      activeChatBookmarks = new Set();
+    }
+  }
+
+  async function toggleBookmarkForTurn(turnIndex) {
+    if (teardownIfInvalid()) return;
+    const platform = detectPlatform();
+    const chatId = getChatId(platform);
+    try {
+      const data = await chrome.storage.local.get("chats");
+      const chats = data.chats || {};
+      if (!chats[chatId]) {
+        const captured = captureCurrentChat();
+        if (!captured.messages.length) return;
+        await new Promise((resolve) => {
+          chrome.runtime.sendMessage({ type: "UPSERT_CHAT", payload: captured }, () => resolve());
+        });
+      }
+      const fresh = await chrome.storage.local.get("chats");
+      const freshChats = fresh.chats || {};
+      if (!freshChats[chatId]) return;
+      const set = new Set(Array.isArray(freshChats[chatId].bookmarks) ? freshChats[chatId].bookmarks : []);
+      const added = !set.has(turnIndex);
+      if (added) set.add(turnIndex);
+      else set.delete(turnIndex);
+      freshChats[chatId].bookmarks = Array.from(set).sort((a, b) => a - b);
+      await chrome.storage.local.set({ chats: freshChats });
+      activeChatBookmarks = set;
+      lastMinimapSig = "";
+      refreshLiveMinimap();
+      showToast(t(added ? "toastTurnBookmarked" : "toastTurnUnbookmarked", { num: turnIndex + 1 }));
+    } catch (_) {
+      teardownIfInvalid();
+    }
+  }
+
+  function ensureMinimapElements() {
+    let wrap = document.getElementById("aco-minimap");
+    if (!wrap) {
+      wrap = document.createElement("aside");
+      wrap.id = "aco-minimap";
+      wrap.setAttribute("aria-label", t("minimapTitle"));
+
+      const header = document.createElement("button");
+      header.type = "button";
+      header.className = "aco-mm-header";
+      header.addEventListener("click", async () => {
+        minimapCollapsed = !minimapCollapsed;
+        wrap.classList.toggle("aco-mm-collapsed", minimapCollapsed);
+        if (!teardownIfInvalid()) {
+          try {
+            const { settings = {} } = await chrome.storage.local.get("settings");
+            await chrome.storage.local.set({ settings: { ...settings, minimapCollapsed } });
+          } catch (_) {}
+        }
+      });
+
+      const rail = document.createElement("div");
+      rail.className = "aco-mm-rail";
+      rail.setAttribute("role", "navigation");
+      rail.setAttribute("aria-label", t("minimapTitle"));
+
+      wrap.appendChild(header);
+      wrap.appendChild(rail);
+      document.body.appendChild(wrap);
+    }
+
+    let tip = document.getElementById("aco-mm-tooltip");
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.id = "aco-mm-tooltip";
+      tip.setAttribute("role", "tooltip");
+      document.body.appendChild(tip);
+    }
+    return { wrap, tip };
+  }
+
+  function updateMinimapActiveTick() {
+    const rail = document.querySelector("#aco-minimap .aco-mm-rail");
+    if (!rail || liveTurnRecords.length === 0) return;
+    const midY = window.innerHeight * 0.42;
+    let activeIdx = 0;
+    let bestDist = Infinity;
+    liveTurnRecords.forEach((rec, idx) => {
+      if (!rec.el || !rec.el.isConnected) return;
+      const rect = rec.el.getBoundingClientRect();
+      const center = rect.top + Math.min(rect.height, 260) * 0.4;
+      const dist = Math.abs(center - midY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        activeIdx = idx;
+      }
+    });
+    rail.querySelectorAll(".aco-mm-tick").forEach((btn, idx) => {
+      btn.classList.toggle("aco-mm-active", idx === activeIdx);
+    });
+  }
+
+  function refreshLiveMinimap() {
+    if (teardownIfInvalid()) return;
+    const platform = detectPlatform();
+    if (platform === "unknown") return;
+
+    const rawTurns = getTurnNodesAndRoles(platform);
+    const records = [];
+    rawTurns.forEach(({ role, el }) => {
+      const content = cleanToMarkdown(el);
+      if (content || el.querySelector("img, svg, video, audio, a[href]")) {
+        records.push({ role, el, preview: (content || "[Media]").replace(/\s+/g, " ").slice(0, 110) });
+      }
+    });
+    liveTurnRecords = records;
+
+    const { wrap, tip } = ensureMinimapElements();
+    if (records.length < 2) {
+      wrap.hidden = true;
+      tip.classList.remove("aco-open");
+      return;
+    }
+
+    wrap.hidden = false;
+    wrap.classList.toggle("aco-mm-collapsed", minimapCollapsed);
+    wrap.setAttribute("aria-label", t("minimapTitle"));
+
+    const bmSorted = Array.from(activeChatBookmarks).filter((i) => i >= 0 && i < records.length);
+    const sig = `${records.length}:${bmSorted.join(",")}:${currentLang}`;
+    if (sig === lastMinimapSig) {
+      updateMinimapActiveTick();
+      return;
+    }
+    lastMinimapSig = sig;
+
+    const header = wrap.querySelector(".aco-mm-header");
+    header.innerHTML = bmSorted.length > 0
+      ? `<span class="aco-mm-bm-badge">★ ${bmSorted.length}</span><span>· ${records.length}</span>`
+      : `<span>≡ ${records.length}</span>`;
+    header.title = t("minimapTitle");
+
+    // Inject subtle hover bookmark star buttons on each live message turn
+    records.forEach((rec, idx) => {
+      const el = rec.el;
+      if (!el || !el.isConnected) return;
+      if (getComputedStyle(el).position === "static") {
+        el.classList.add("aco-turn-anchor");
+      }
+      let starBtn = el.querySelector(":scope > .aco-turn-star");
+      if (!starBtn) {
+        starBtn = document.createElement("button");
+        starBtn.type = "button";
+        starBtn.className = "aco-turn-star";
+        el.appendChild(starBtn);
+      }
+      const isBm = activeChatBookmarks.has(idx);
+      starBtn.textContent = isBm ? "★" : "☆";
+      starBtn.classList.toggle("aco-bookmarked", isBm);
+      const aria = isBm ? t("unbookmarkTurn") : t("bookmarkTurn");
+      starBtn.setAttribute("aria-label", aria);
+      starBtn.title = aria;
+      starBtn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleBookmarkForTurn(idx);
+      };
+    });
+
+    const rail = wrap.querySelector(".aco-mm-rail");
+    rail.innerHTML = "";
+    records.forEach((rec, idx) => {
+      const isBm = activeChatBookmarks.has(idx);
+      const tick = document.createElement("button");
+      tick.type = "button";
+      tick.className = `aco-mm-tick ${rec.role === "User" ? "aco-mm-user" : "aco-mm-assistant"}${isBm ? " aco-mm-bookmarked" : ""}`;
+      const turnTitle = t("minimapTurnLabel", { num: idx + 1, role: rec.role });
+      tick.setAttribute("aria-label", `${isBm ? "★ " : ""}${turnTitle}: ${rec.preview}`);
+
+      const showTip = () => {
+        const rect = tick.getBoundingClientRect();
+        tip.innerHTML = `
+          <div class="aco-mm-tip-head">
+            <span>${turnTitle}</span>
+            ${isBm ? '<span class="aco-mm-star-tag">★</span>' : ""}
+          </div>
+          <div class="aco-mm-tip-body">${rec.preview.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</div>
+        `;
+        tip.style.top = `${Math.max(12, Math.min(window.innerHeight - 76, rect.top - 14))}px`;
+        tip.classList.add("aco-open");
+      };
+      const hideTip = () => tip.classList.remove("aco-open");
+
+      tick.addEventListener("mouseenter", showTip);
+      tick.addEventListener("focus", showTip);
+      tick.addEventListener("mouseleave", hideTip);
+      tick.addEventListener("blur", hideTip);
+      tick.addEventListener("click", () => {
+        hideTip();
+        if (rec.el && rec.el.isConnected) {
+          rec.el.scrollIntoView({ behavior: "smooth", block: "center" });
+          rec.el.classList.remove("aco-turn-pulse");
+          void rec.el.offsetWidth;
+          rec.el.classList.add("aco-turn-pulse");
+          setTimeout(() => rec.el && rec.el.classList.remove("aco-turn-pulse"), 1400);
+        }
+      });
+      rail.appendChild(tick);
+    });
+
+    updateMinimapActiveTick();
+  }
+
+  let minimapScrollTicking = false;
+  window.addEventListener("scroll", () => {
+    if (minimapScrollTicking) return;
+    minimapScrollTicking = true;
+    requestAnimationFrame(() => {
+      minimapScrollTicking = false;
+      updateMinimapActiveTick();
+    });
+  }, { passive: true, capture: true });
+
   function mountDock() {
     if (document.getElementById("aco-floating-dock")) return;
     const dock = document.createElement("div");
@@ -1006,6 +1244,7 @@
 
   function scheduleAutoSync() {
     if (teardownIfInvalid()) return;
+    refreshLiveMinimap();
     clearTimeout(observerTimer);
     observerTimer = setTimeout(() => {
       if (!teardownIfInvalid()) syncChatToStorage(false);
@@ -1028,26 +1267,68 @@
     observer.observe(target, { childList: true, subtree: true, characterData: true });
   }
 
-  chrome.storage.local.get(["prompts", "settings", "billing"], (data) => {
+  function consumePendingHandoff(pending) {
+    const activePlatform = detectPlatform();
+    if (!pending || pending.platform !== activePlatform) return;
+    if (!pending.text || (pending.expiresAt && Date.now() > pending.expiresAt)) {
+      chrome.storage.local.remove("pendingHandoff").catch(() => {});
+      return;
+    }
+    chrome.storage.local.remove("pendingHandoff").catch(() => {});
+
+    let attempts = 0;
+    const maxAttempts = 34; // ~12 seconds for SPA composer hydration
+    const tryInject = () => {
+      if (teardownIfInvalid()) return;
+      const input = findInputElement(activePlatform);
+      if (input) {
+        const res = insertPromptIntoPage(pending.text);
+        if (res && res.ok) {
+          showToast(t("toastHandoffInserted"), 4200);
+          return;
+        }
+      }
+      attempts++;
+      if (attempts < maxAttempts) {
+        setTimeout(tryInject, 350);
+      }
+    };
+    setTimeout(tryInject, 650);
+  }
+
+  chrome.storage.local.get(["prompts", "settings", "billing", "pendingHandoff"], async (data) => {
     cachedPrompts = data.prompts || [];
     currentBilling = data.billing || {};
     dockCollapsed = Boolean(data.settings && data.settings.dockCollapsed);
+    minimapCollapsed = Boolean(data.settings && data.settings.minimapCollapsed);
     if (data.settings && data.settings.language && ACO_TRANSLATIONS[data.settings.language]) {
       currentLang = data.settings.language;
     }
     mountDock();
+    await loadBookmarksForCurrentChat();
+    refreshLiveMinimap();
     startObserver();
+    if (data.pendingHandoff) consumePendingHandoff(data.pendingHandoff);
   });
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
     if (changes.prompts) cachedPrompts = changes.prompts.newValue || [];
     if (changes.billing) currentBilling = changes.billing.newValue || {};
+    if (changes.chats) {
+      loadBookmarksForCurrentChat().then(() => {
+        lastMinimapSig = "";
+        refreshLiveMinimap();
+      });
+    }
     if (changes.settings && changes.settings.newValue) {
       dockCollapsed = Boolean(changes.settings.newValue.dockCollapsed);
+      minimapCollapsed = Boolean(changes.settings.newValue.minimapCollapsed);
       if (changes.settings.newValue.language && ACO_TRANSLATIONS[changes.settings.newValue.language]) {
         currentLang = changes.settings.newValue.language;
         updateDockLabels();
+        lastMinimapSig = "";
+        refreshLiveMinimap();
       }
       const dock = document.getElementById("aco-floating-dock");
       if (dock) {
@@ -1065,6 +1346,8 @@
     if (window.location.href !== lastUrl) {
       lastUrl = window.location.href;
       lastSavedHash = "";
+      lastMinimapSig = "";
+      loadBookmarksForCurrentChat().then(() => refreshLiveMinimap());
       scheduleAutoSync();
     }
   }, 1500);

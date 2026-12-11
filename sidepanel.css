@@ -662,11 +662,6 @@ dialog.modal::backdrop {
   background: var(--bg) !important;
 }
 
-.theme-select-compact {
-  width: auto !important;
-  padding: 5px 8px !important;
-  font-size: 12px !important;
-}
 
 .pro-pill {
   font-size: 10px;
@@ -1381,4 +1376,145 @@ button.card-title {
   font-size: 11px;
   color: var(--muted);
   text-align: end;
+}
+
+/* v1.7.0 — Cross-Model Chat Handoff Modal */
+.handoff-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* v1.7.1 — Offline Reader Minimap & In-Thread Message Bookmarks */
+.viewer-stage {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.viewer-msg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.viewer-msg-head .viewer-role {
+  margin-bottom: 0;
+}
+
+.viewer-msg.bookmarked {
+  border-color: #f59e0b;
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.25);
+}
+
+.viewer-msg.viewer-pulse {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.btn-bm-turn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.3;
+}
+
+.btn-bm-turn:hover {
+  border-color: #f59e0b;
+  color: var(--text);
+}
+
+.btn-bm-turn.active {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.viewer-minimap {
+  width: 24px;
+  flex-shrink: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.viewer-minimap::-webkit-scrollbar {
+  display: none;
+}
+
+.viewer-minimap[hidden] {
+  display: none !important;
+}
+
+.vmm-tick {
+  width: 10px;
+  height: 5px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(var(--muted-rgb), 0.45);
+  flex-shrink: 0;
+  transition: width 0.12s ease, background 0.12s ease;
+}
+
+.vmm-tick.user {
+  width: 9px;
+  background: rgba(var(--accent-rgb), 0.55);
+}
+
+.vmm-tick.assistant {
+  width: 14px;
+  background: rgba(var(--muted-rgb), 0.55);
+}
+
+.vmm-tick:hover,
+.vmm-tick:focus-visible {
+  width: 16px;
+  background: var(--text);
+}
+
+.vmm-tick.active {
+  width: 16px;
+  background: var(--primary);
+}
+
+.vmm-tick.bookmarked {
+  width: 15px;
+  height: 6px;
+  background: #f59e0b;
+}
+
+.badge-bm {
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.badge-bm:hover {
+  background: rgba(245, 158, 11, 0.32);
+}
+
+#btn-viewer-bookmarks-filter.active {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: #f59e0b;
+  color: #f59e0b;
 }

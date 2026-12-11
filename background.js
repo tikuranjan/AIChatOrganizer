@@ -1,4 +1,4 @@
-// ThreadVault v1.6.8 — Background Service Worker (Manifest V3)
+// ThreadVault v1.7.3 — Background Service Worker (Manifest V3)
 // Includes Nested Subfolders, Auto-Folder Keyword Rules, and Prompt Chains.
 
 const TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -166,11 +166,39 @@ chrome.commands.onCommand.addListener(async (command) => {
   }
 });
 
+const HANDOFF_TARGET_URLS = {
+  chatgpt: "https://chatgpt.com/",
+  claude: "https://claude.ai/new",
+  gemini: "https://gemini.google.com/app",
+  grok: "https://grok.com/",
+  copilot: "https://copilot.microsoft.com/"
+};
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === "OPEN_SIDE_PANEL") {
     if (sender.tab && sender.tab.id) chrome.sidePanel.open({ tabId: sender.tab.id }).catch(() => {});
     sendResponse({ ok: true });
     return false;
+  }
+  if (message.type === "HANDOFF_TO_PLATFORM") {
+    const { platform, text } = message.payload || {};
+    const targetUrl = HANDOFF_TARGET_URLS[platform];
+    if (!targetUrl || typeof text !== "string" || !text.trim()) {
+      sendResponse({ ok: false, error: "Invalid handoff target." });
+      return false;
+    }
+    chrome.storage.local
+      .set({
+        pendingHandoff: {
+          platform,
+          text,
+          expiresAt: Date.now() + 45000
+        }
+      })
+      .then(() => chrome.tabs.create({ url: targetUrl }))
+      .then(() => sendResponse({ ok: true }))
+      .catch((err) => sendResponse({ ok: false, error: err.message }));
+    return true;
   }
   if (message.type === "UPSERT_CHAT") {
     upsertChat(message.payload)
@@ -218,6 +246,11 @@ async function doUpsertChat(chatData) {
     );
   }
 
+  const prevBookmarks = Array.isArray(existing.bookmarks) ? existing.bookmarks : [];
+  const nextBookmarks = Array.isArray(chatData.bookmarks)
+    ? chatData.bookmarks.filter((i) => Number.isInteger(i) && i >= 0 && i < nextMessages.length)
+    : prevBookmarks.filter((i) => Number.isInteger(i) && i >= 0 && i < nextMessages.length);
+
   const merged = {
     id: chatData.id,
     platform: chatData.platform,
@@ -225,6 +258,7 @@ async function doUpsertChat(chatData) {
     title,
     folderId,
     pinned: Boolean(existing.pinned),
+    bookmarks: Array.from(new Set(nextBookmarks)).sort((a, b) => a - b),
     messages: nextMessages,
     assets: nextAssets,
     createdAt: existing.createdAt || Date.now(),
