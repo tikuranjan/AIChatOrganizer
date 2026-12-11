@@ -1,10 +1,10 @@
-// ThreadVault v1.7.6 — 14-Language Help & Tutorial Content (5 AI Platforms + Bookmarks/Minimap + Handoff + Report)
+// ThreadVault v1.7.7 — 14-Language Help & Tutorial Content (5 AI Platforms + Active-AI Auto-Sort + Bookmarks + Handoff + Report)
 
 const ACO_HELP_CONTENT = {
   "en": {
     "skipLink": "Skip to guide",
     "tocTitle": "Contents",
-    "offlineBadge": "v1.7.6 · Offline Guide",
+    "offlineBadge": "v1.7.7 · Offline Guide",
     "ariaToc": "Guide sections",
     "sections": [
       {
@@ -28,7 +28,8 @@ const ACO_HELP_CONTENT = {
           "Accidentally deleted a chat, folder, or prompt? Click Undo in the bottom status bar immediately.",
           "Nested Subfolders & Auto-Folder Rules (Pro): Choose a Parent Folder inside + Folder to build hierarchies (clicking a parent includes all subfolders). Click Rules to auto-sort unsorted chats by keywords or run rules retroactively.",
           "Bulk Actions: Check multiple chat cards (or click Select all shown) to bulk Move to a folder, Export, or Delete with one-click Undo.",
-          "In-Thread Message Bookmarks & Minimap (★): Hover any turn on ChatGPT, Claude, Gemini, Grok, or Copilot (or open the Offline Reader) to star specific messages (☆/★) and jump across long threads using the interactive side Minimap rail."
+          "In-Thread Message Bookmarks & Minimap (★): Hover any turn on ChatGPT, Claude, Gemini, Grok, or Copilot (or open the Offline Reader) to star specific messages (☆/★) and jump across long threads using the interactive side Minimap rail.",
+          "Active-AI Auto-Sort: When you open ChatGPT, Claude, Gemini, Grok, or Copilot, ThreadVault automatically prioritizes conversations and matching folders for that AI at the top (toggleable in Filters)."
         ]
       },
       {
@@ -200,7 +201,7 @@ const ACO_HELP_CONTENT = {
   "zh_CN": {
     "skipLink": "跳至指南正文",
     "tocTitle": "目录",
-    "offlineBadge": "v1.7.6 · 离线指南",
+    "offlineBadge": "v1.7.7 · 离线指南",
     "ariaToc": "指南章节",
     "sections": [
       {
@@ -224,7 +225,8 @@ const ACO_HELP_CONTENT = {
           "误删对话、文件夹或提示词时，可立即点击底部状态栏的「撤销」恢复。",
           "嵌套子文件夹与自动规则（专业版）：在「+ 文件夹」中选择父文件夹即可建立层级（点击父文件夹自动包含子文件夹）；点击「自动规则」可按关键词自动归类新对话或一键整理未分类对话。",
           "批量操作：勾选多个对话卡片（或点击「全选当前」）即可批量移动至文件夹、批量导出或批量删除（支持一键撤销）。",
-          "对话内消息书签与缩略导航图（★）：在 ChatGPT、Claude、Gemini、Grok 或 Copilot 页面（或离线阅读器）中悬停任意消息可点击 ☆/★ 收藏重点回复，并通过右侧交互式导航图一键跳转。"
+          "对话内消息书签与缩略导航图（★）：在 ChatGPT、Claude、Gemini、Grok 或 Copilot 页面（或离线阅读器）中悬停任意消息可点击 ☆/★ 收藏重点回复，并通过右侧交互式导航图一键跳转。",
+          "当前 AI 智能置顶排序：当你在浏览器中打开 ChatGPT、Claude、Gemini、Grok 或 Copilot 时，ThreadVault 会自动将该 AI 相关的文件夹与对话置顶显示（可在「筛选」中开关）。"
         ]
       },
       {
@@ -396,7 +398,7 @@ const ACO_HELP_CONTENT = {
   "es": {
     "skipLink": "Ir a la guía",
     "tocTitle": "Contenido",
-    "offlineBadge": "v1.7.6 · Guía sin conexión",
+    "offlineBadge": "v1.7.7 · Guía sin conexión",
     "ariaToc": "Secciones de la guía",
     "sections": [
       {
@@ -420,7 +422,8 @@ const ACO_HELP_CONTENT = {
           "¿Borraste algo por error? Pulsa Deshacer en la barra inferior al instante.",
           "Subcarpetas anidadas y Reglas automáticas (Pro): elige una Carpeta padre en + Carpeta para crear jerarquías (al abrir una carpeta padre se incluyen sus subcarpetas) y usa Reglas para clasificar chats automáticamente por palabras clave.",
           "Acciones masivas: marca varias tarjetas de chat (o pulsa Seleccionar todo) para Mover a una carpeta, Exportar o Eliminar en lote con Deshacer.",
-          "Marcadores de mensajes y minimapa (★): pasa el cursor sobre cualquier mensaje en ChatGPT, Claude, Gemini, Grok o Copilot (o en el Lector offline) para marcar respuestas clave con ☆/★ y saltar por el minimapa lateral."
+          "Marcadores de mensajes y minimapa (★): pasa el cursor sobre cualquier mensaje en ChatGPT, Claude, Gemini, Grok o Copilot (o en el Lector offline) para marcar respuestas clave con ☆/★ y saltar por el minimapa lateral.",
+          "Orden automático según la IA abierta: al abrir ChatGPT, Claude, Gemini, Grok o Copilot, ThreadVault coloca arriba las carpetas y chats de esa IA (configurable en Filtros)."
         ]
       },
       {
@@ -592,7 +595,7 @@ const ACO_HELP_CONTENT = {
   "ar": {
     "skipLink": "تخطي إلى الدليل",
     "tocTitle": "المحتويات",
-    "offlineBadge": "v1.7.6 · دليل بلا إنترنت",
+    "offlineBadge": "v1.7.7 · دليل بلا إنترنت",
     "ariaToc": "أقسام الدليل",
     "sections": [
       {
@@ -616,7 +619,8 @@ const ACO_HELP_CONTENT = {
           "هل حذفت شيئاً بالخطأ؟ اضغط تراجع في شريط الحالة السفلي فوراً.",
           "المجلدات الفرعية والقواعد التلقائية (Pro): اختر مجلداً رئيسياً داخل + مجلد لبناء تسلسل هرمي، واستخدم القواعد لفرز المحادثات غير المصنفة تلقائياً بالكلمات المفتاحية.",
           "إجراءات جماعية: حدّد عدة بطاقات محادثة (أو اضغط تحديد الكل) لنقلها إلى مجلد أو تصديرها أو حذفها دفعة واحدة مع إمكانية التراجع.",
-          "الإشارات المرجعية للرسائل والخريطة المصغّرة (★): مرّر المؤشر فوق أي رسالة في ChatGPT أو Claude أو Gemini أو Grok أو Copilot (أو داخل القارئ بلا إنترنت) لتمييزها بـ ☆/★ والتنقل السريع عبر الخريطة الجانبية."
+          "الإشارات المرجعية للرسائل والخريطة المصغّرة (★): مرّر المؤشر فوق أي رسالة في ChatGPT أو Claude أو Gemini أو Grok أو Copilot (أو داخل القارئ بلا إنترنت) لتمييزها بـ ☆/★ والتنقل السريع عبر الخريطة الجانبية.",
+          "الترتيب التلقائي حسب الذكاء المفتوح: عند فتح ChatGPT أو Claude أو Gemini أو Grok أو Copilot، يضع ThreadVault المجلدات والمحادثات الخاصة به في المقدمة تلقائياً (يمكن التحكم به من الفلاتر)."
         ]
       },
       {
@@ -788,7 +792,7 @@ const ACO_HELP_CONTENT = {
   "pt_BR": {
     "skipLink": "Ir para o guia",
     "tocTitle": "Conteúdo",
-    "offlineBadge": "v1.7.6 · Guia Offline",
+    "offlineBadge": "v1.7.7 · Guia Offline",
     "ariaToc": "Seções do guia",
     "sections": [
       {
@@ -812,7 +816,8 @@ const ACO_HELP_CONTENT = {
           "Excluiu algo por engano? Clique em Desfazer na barra inferior imediatamente.",
           "Subpastas aninhadas e Regras automáticas (Pro): selecione uma Pasta pai em + Pasta para criar hierarquias e use Regras para organizar chats sem pasta automaticamente por palavras-chave.",
           "Ações em lote: marque vários cards de chat (ou clique em Selecionar todos) para Mover para uma pasta, Exportar ou Excluir em massa com Desfazer.",
-          "Favoritos de mensagens e minimapa (★): passe o mouse sobre qualquer mensagem no ChatGPT, Claude, Gemini, Grok ou Copilot (ou no Leitor offline) para marcar respostas com ☆/★ e navegar pelo minimapa lateral."
+          "Favoritos de mensagens e minimapa (★): passe o mouse sobre qualquer mensagem no ChatGPT, Claude, Gemini, Grok ou Copilot (ou no Leitor offline) para marcar respostas com ☆/★ e navegar pelo minimapa lateral.",
+          "Ordenação automática pela IA aberta: ao abrir ChatGPT, Claude, Gemini, Grok ou Copilot, o ThreadVault coloca pastas e chats dessa IA no topo automaticamente (ajustável em Filtros)."
         ]
       },
       {
@@ -984,7 +989,7 @@ const ACO_HELP_CONTENT = {
   "fr": {
     "skipLink": "Aller au guide",
     "tocTitle": "Sommaire",
-    "offlineBadge": "v1.7.6 · Guide hors ligne",
+    "offlineBadge": "v1.7.7 · Guide hors ligne",
     "ariaToc": "Sections du guide",
     "sections": [
       {
@@ -1008,7 +1013,8 @@ const ACO_HELP_CONTENT = {
           "Suppression accidentelle ? Cliquez immédiatement sur Annuler dans la barre inférieure.",
           "Sous-dossiers et Règles automatiques (Pro) : choisissez un Dossier parent dans + Dossier pour créer une hiérarchie et utilisez Règles pour classer automatiquement les discussions par mots-clés.",
           "Actions groupées : cochez plusieurs discussions (ou cliquez sur Tout sélectionner) pour Déplacer, Exporter ou Supprimer en lot avec Annuler.",
-          "Marque-pages de messages et minicarte (★) : survolez un message sur ChatGPT, Claude, Gemini, Grok ou Copilot (ou dans le Lecteur hors ligne) pour le marquer avec ☆/★ et naviguer via la minicarte latérale."
+          "Marque-pages de messages et minicarte (★) : survolez un message sur ChatGPT, Claude, Gemini, Grok ou Copilot (ou dans le Lecteur hors ligne) pour le marquer avec ☆/★ et naviguer via la minicarte latérale.",
+          "Tri automatique selon l'IA ouverte : lorsque vous ouvrez ChatGPT, Claude, Gemini, Grok ou Copilot, ThreadVault place en tête les dossiers et discussions liés à cette IA (réglable dans Filtres)."
         ]
       },
       {
@@ -1180,7 +1186,7 @@ const ACO_HELP_CONTENT = {
   "de": {
     "skipLink": "Zur Anleitung springen",
     "tocTitle": "Inhalt",
-    "offlineBadge": "v1.7.6 · Offline-Anleitung",
+    "offlineBadge": "v1.7.7 · Offline-Anleitung",
     "ariaToc": "Abschnitte der Anleitung",
     "sections": [
       {
@@ -1204,7 +1210,8 @@ const ACO_HELP_CONTENT = {
           "Versehentlich gelöscht? Klicke sofort auf Rückgängig in der unteren Statusleiste.",
           "Unterordner & Auto-Ordner-Regeln (Pro): Wähle unter + Ordner einen übergeordneten Ordner für Hierarchien und nutze Regeln, um unsortierte Chats automatisch nach Schlüsselwörtern einzusortieren.",
           "Sammelaktionen: Markiere mehrere Chats (oder klicke auf Alle angezeigten auswählen), um sie gesammelt zu verschieben, zu exportieren oder mit Rückgängig zu löschen.",
-          "Nachrichten-Lesezeichen & Minimap (★): Fahre auf ChatGPT, Claude, Gemini, Grok oder Copilot (oder im Offline-Reader) über eine Nachricht, um sie mit ☆/★ zu merken und über die Seiten-Minimap direkt dorthin zu springen."
+          "Nachrichten-Lesezeichen & Minimap (★): Fahre auf ChatGPT, Claude, Gemini, Grok oder Copilot (oder im Offline-Reader) über eine Nachricht, um sie mit ☆/★ zu merken und über die Seiten-Minimap direkt dorthin zu springen.",
+          "Automatische Sortierung nach aktiver KI: Wenn du ChatGPT, Claude, Gemini, Grok oder Copilot öffnest, setzt ThreadVault passende Ordner und Chats automatisch nach oben (unter Filter umschaltbar)."
         ]
       },
       {
@@ -1376,7 +1383,7 @@ const ACO_HELP_CONTENT = {
   "ja": {
     "skipLink": "ガイド本文へ移動",
     "tocTitle": "目次",
-    "offlineBadge": "v1.7.6 · オフラインガイド",
+    "offlineBadge": "v1.7.7 · オフラインガイド",
     "ariaToc": "ガイドのセクション",
     "sections": [
       {
@@ -1400,7 +1407,8 @@ const ACO_HELP_CONTENT = {
           "誤って削除しても、下部バーの「元に戻す」ですぐ復元できます。",
           "サブフォルダ＆自動ルール（Pro）：「+ フォルダ」で親フォルダを指定して階層化でき、「自動ルール」でキーワード一致による自動振り分けや未分類の一括整理が可能です。",
           "一括操作：複数のチャットにチェックを入れる（または「表示中をすべて選択」）と、フォルダ移動・一括エクスポート・一括削除（元に戻す対応）が可能です。",
-          "メッセージ別ブックマーク＆ミニマップ（★）：ChatGPT・Claude・Gemini・Grok・Copilot 上やオフラインリーダーで各発言に ☆/★ ブックマークを付け、右端のミニマップから長いスレッド内の任意のターンへ即座にジャンプできます。"
+          "メッセージ別ブックマーク＆ミニマップ（★）：ChatGPT・Claude・Gemini・Grok・Copilot 上やオフラインリーダーで各発言に ☆/★ ブックマークを付け、右端のミニマップから長いスレッド内の任意のターンへ即座にジャンプできます。",
+          "開いている AI に合わせた自動優先並べ替え：ChatGPT・Claude・Gemini・Grok・Copilot を開くと、その AI に関連するフォルダとチャットが自動的に最上部へ並び替わります（「フィルタ」で切替可能）。"
         ]
       },
       {
@@ -1572,7 +1580,7 @@ const ACO_HELP_CONTENT = {
   "ru": {
     "skipLink": "Перейти к руководству",
     "tocTitle": "Содержание",
-    "offlineBadge": "v1.7.6 · Офлайн-справка",
+    "offlineBadge": "v1.7.7 · Офлайн-справка",
     "ariaToc": "Разделы руководства",
     "sections": [
       {
@@ -1596,7 +1604,8 @@ const ACO_HELP_CONTENT = {
           "Удалили случайно? Нажмите Отменить в нижней строке состояния.",
           "Вложенные подпапки и Авто-правила (Pro): выберите родительскую папку в + Папка для иерархии и используйте Правила для автоматической сортировки неразобранных чатов по ключевым словам.",
           "Массовые действия: отметьте несколько чатов (или нажмите Выбрать все), чтобы массово переместить их в папку, экспортировать или удалить с отменой.",
-          "Закладки на сообщения и миникарта (★): наведите курсор на любую реплику в ChatGPT, Claude, Gemini, Grok или Copilot (или в офлайн-просмотрщике), чтобы отметить её ☆/★ и быстро переходить по боковой миникарте."
+          "Закладки на сообщения и миникарта (★): наведите курсор на любую реплику в ChatGPT, Claude, Gemini, Grok или Copilot (или в офлайн-просмотрщике), чтобы отметить её ☆/★ и быстро переходить по боковой миникарте.",
+          "Автосортировка по активной ИИ: при открытии ChatGPT, Claude, Gemini, Grok или Copilot связанные папки и чаты автоматически поднимаются наверх (настраивается в Фильтрах)."
         ]
       },
       {
@@ -1768,7 +1777,7 @@ const ACO_HELP_CONTENT = {
   "ko": {
     "skipLink": "가이드 본문으로 건너뛰기",
     "tocTitle": "목차",
-    "offlineBadge": "v1.7.6 · 오프라인 가이드",
+    "offlineBadge": "v1.7.7 · 오프라인 가이드",
     "ariaToc": "가이드 섹션",
     "sections": [
       {
@@ -1792,7 +1801,8 @@ const ACO_HELP_CONTENT = {
           "실수로 삭제했다면 하단 상태 표시줄의 실행 취소를 바로 누르세요.",
           "하위 폴더 및 자동 규칙(Pro): + 폴더에서 상위 폴더를 지정해 계층 구조를 만들고, 자동 규칙으로 미분류 대화를 키워드에 따라 자동 분류할 수 있습니다.",
           "일괄 작업: 여러 대화 카드를 체크하거나 표시된 항목 전체 선택을 눌러 폴더 이동, 일괄 내보내기, 일괄 삭제(실행 취소 지원)를 실행할 수 있습니다.",
-          "대화 내 메시지 북마크 및 미니맵(★): ChatGPT, Claude, Gemini, Grok, Copilot 화면이나 오프라인 리더에서 개별 메시지에 ☆/★ 북마크를 표시하고 오른쪽 미니맵으로 원하는 위치에 즉시 이동하세요."
+          "대화 내 메시지 북마크 및 미니맵(★): ChatGPT, Claude, Gemini, Grok, Copilot 화면이나 오프라인 리더에서 개별 메시지에 ☆/★ 북마크를 표시하고 오른쪽 미니맵으로 원하는 위치에 즉시 이동하세요.",
+          "활성 AI 자동 상단 정렬: ChatGPT, Claude, Gemini, Grok, Copilot 탭을 열면 해당 AI 관련 폴더와 대화가 자동으로 맨 위에 정렬됩니다(필터에서 켜고 끌 수 있음)."
         ]
       },
       {
@@ -1964,7 +1974,7 @@ const ACO_HELP_CONTENT = {
   "id": {
     "skipLink": "Lompat ke panduan",
     "tocTitle": "Daftar Isi",
-    "offlineBadge": "v1.7.6 · Panduan Offline",
+    "offlineBadge": "v1.7.7 · Panduan Offline",
     "ariaToc": "Bagian panduan",
     "sections": [
       {
@@ -1988,7 +1998,8 @@ const ACO_HELP_CONTENT = {
           "Terhapus tanpa sengaja? Klik Urungkan di bilah status bawah.",
           "Subfolder & Aturan Otomatis (Pro): pilih Folder Induk di + Folder untuk membuat hierarki dan gunakan Aturan untuk mengelompokkan chat otomatis berdasarkan kata kunci.",
           "Aksi massal: centang beberapa kartu chat (atau klik Pilih semua yang tampil) untuk Pindah folder, Ekspor, atau Hapus sekaligus dengan Urungkan.",
-          "Marka Pesan & Minimap (★): arahkan kursor ke pesan mana pun di ChatGPT, Claude, Gemini, Grok, atau Copilot (atau di Pembaca Offline) untuk menandai jawaban penting dengan ☆/★ dan melompat cepat lewat minimap samping."
+          "Marka Pesan & Minimap (★): arahkan kursor ke pesan mana pun di ChatGPT, Claude, Gemini, Grok, atau Copilot (atau di Pembaca Offline) untuk menandai jawaban penting dengan ☆/★ dan melompat cepat lewat minimap samping.",
+          "Urut Otomatis AI Aktif: Saat membuka ChatGPT, Claude, Gemini, Grok, atau Copilot, ThreadVault otomatis menempatkan folder dan chat untuk AI tersebut di urutan teratas (dapat diatur di Filter)."
         ]
       },
       {
@@ -2160,7 +2171,7 @@ const ACO_HELP_CONTENT = {
   "it": {
     "skipLink": "Vai alla guida",
     "tocTitle": "Indice",
-    "offlineBadge": "v1.7.6 · Guida offline",
+    "offlineBadge": "v1.7.7 · Guida offline",
     "ariaToc": "Sezioni della guida",
     "sections": [
       {
@@ -2184,7 +2195,8 @@ const ACO_HELP_CONTENT = {
           "Eliminato per errore? Clicca subito Annulla nella barra di stato in basso.",
           "Sottocartelle e Regole automatiche (Pro): scegli una Cartella padre in + Cartella per creare gerarchie e usa Regole per ordinare automaticamente le chat per parole chiave.",
           "Azioni multiple: seleziona più schede chat (o clicca Seleziona tutte) per Spostare, Esportare o Eliminare in blocco con Annulla.",
-          "Segnalibri dei messaggi e minimappa (★): passa il cursore su un messaggio in ChatGPT, Claude, Gemini, Grok o Copilot (o nel Lettore offline) per salvarlo con ☆/★ e saltare rapidamente tramite la minimappa laterale."
+          "Segnalibri dei messaggi e minimappa (★): passa il cursore su un messaggio in ChatGPT, Claude, Gemini, Grok o Copilot (o nel Lettore offline) per salvarlo con ☆/★ e saltare rapidamente tramite la minimappa laterale.",
+          "Ordinamento automatico per IA aperta: quando apri ChatGPT, Claude, Gemini, Grok o Copilot, ThreadVault porta automaticamente in cima cartelle e chat di quella IA (regolabile in Filtri)."
         ]
       },
       {
@@ -2356,7 +2368,7 @@ const ACO_HELP_CONTENT = {
   "tr": {
     "skipLink": "Kılavuza geç",
     "tocTitle": "İçindekiler",
-    "offlineBadge": "v1.7.6 · Çevrimdışı Kılavuz",
+    "offlineBadge": "v1.7.7 · Çevrimdışı Kılavuz",
     "ariaToc": "Kılavuz bölümleri",
     "sections": [
       {
@@ -2380,7 +2392,8 @@ const ACO_HELP_CONTENT = {
           "Yanlışlıkla sildiyseniz alt çubuktaki Geri Al düğmesine hemen tıklayın.",
           "Alt Klasörler ve Otomatik Kurallar (Pro): + Klasör içinde Üst Klasör seçerek hiyerarşi oluşturun; Kurallar ile klasörsüz sohbetleri anahtar kelimelere göre otomatik sıralayın.",
           "Toplu işlemler: birden fazla sohbet kartını işaretleyin (veya Gösterilenlerin tümünü seç'e tıklayın) ve Geri Al desteğiyle topluca Taşıyın, Dışa Aktarın veya Silin.",
-          "Sohbet İçi Mesaj Yer İmleri ve Mini Harita (★): ChatGPT, Claude, Gemini, Grok veya Copilot üzerinde (ya da Çevrimdışı Okuyucu'da) herhangi bir mesajın üzerine gelerek ☆/★ ile işaretleyin ve yan mini haritadan tek tıkla atlayın."
+          "Sohbet İçi Mesaj Yer İmleri ve Mini Harita (★): ChatGPT, Claude, Gemini, Grok veya Copilot üzerinde (ya da Çevrimdışı Okuyucu'da) herhangi bir mesajın üzerine gelerek ☆/★ ile işaretleyin ve yan mini haritadan tek tıkla atlayın.",
+          "Etkin YZ Otomatik Sıralama: ChatGPT, Claude, Gemini, Grok veya Copilot'u açtığınızda ThreadVault o yapay zekaya ait klasör ve sohbetleri otomatik olarak en üste taşır (Filtreler'den açılıp kapatılabilir)."
         ]
       },
       {
@@ -2552,7 +2565,7 @@ const ACO_HELP_CONTENT = {
   "vi": {
     "skipLink": "Chuyển đến hướng dẫn",
     "tocTitle": "Mục lục",
-    "offlineBadge": "v1.7.6 · Hướng dẫn ngoại tuyến",
+    "offlineBadge": "v1.7.7 · Hướng dẫn ngoại tuyến",
     "ariaToc": "Các phần hướng dẫn",
     "sections": [
       {
@@ -2576,7 +2589,8 @@ const ACO_HELP_CONTENT = {
           "Xóa nhầm? Nhấn ngay Hoàn tác ở thanh trạng thái bên dưới.",
           "Thư mục con & Quy tắc tự động (Pro): chọn Thư mục cha trong + Thư mục để tạo cây phân cấp và dùng Quy tắc để tự động phân loại cuộc trò chuyện theo từ khóa.",
           "Thao tác hàng loạt: chọn nhiều thẻ trò chuyện (hoặc nhấn Chọn tất cả đang hiện) để Di chuyển thư mục, Xuất hoặc Xóa hàng loạt kèm Hoàn tác.",
-          "Đánh dấu tin nhắn & Bản đồ thu nhỏ (★): di chuột vào tin nhắn bất kỳ trên ChatGPT, Claude, Gemini, Grok hoặc Copilot (hoặc trong Trình đọc ngoại tuyến) để gắn sao ☆/★ và nhảy nhanh qua bản đồ thu nhỏ bên cạnh."
+          "Đánh dấu tin nhắn & Bản đồ thu nhỏ (★): di chuột vào tin nhắn bất kỳ trên ChatGPT, Claude, Gemini, Grok hoặc Copilot (hoặc trong Trình đọc ngoại tuyến) để gắn sao ☆/★ và nhảy nhanh qua bản đồ thu nhỏ bên cạnh.",
+          "Tự động ưu tiên AI đang mở: Khi mở ChatGPT, Claude, Gemini, Grok hoặc Copilot, ThreadVault tự động đưa thư mục và cuộc trò chuyện thuộc AI đó lên đầu (có thể bật/tắt trong Bộ lọc)."
         ]
       },
       {
@@ -2746,6 +2760,7 @@ const ACO_HELP_CONTENT = {
     ]
   }
 };
+
 
 
 

@@ -1,4 +1,4 @@
-// ThreadVault v1.7.6 — Side Panel Controller (14 Languages + Trial & Subscription)
+// ThreadVault v1.7.7 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -19,7 +19,8 @@ const state = {
   activeChainRunner: null,
   activeViewerChat: null,
   activeHandoffChat: null,
-  viewerBookmarksOnly: false
+  viewerBookmarksOnly: false,
+  activeAiPlatform: null
 };
 
 function t(key, vars) {
@@ -393,6 +394,9 @@ async function loadState() {
       await chrome.storage.local.set({ billing: refreshed });
     }
   } catch (_) {}
+  const autoAiChk = document.getElementById("chk-auto-sort-ai");
+  if (autoAiChk) autoAiChk.checked = isAutoSortByAiEnabled();
+  await syncActiveAiPlatform(false);
   renderBillingState();
   renderOfferBanner();
   renderAll();
@@ -433,9 +437,56 @@ async function saveState(keys) {
   await chrome.storage.local.set(payload);
 }
 
+const AI_PLATFORM_DISPLAY = {
+  chatgpt: "ChatGPT",
+  claude: "Claude",
+  gemini: "Gemini",
+  grok: "Grok",
+  copilot: "Copilot"
+};
+
+function detectPlatformFromUrl(rawUrl = "") {
+  if (!rawUrl || typeof rawUrl !== "string") return null;
+  try {
+    const u = new URL(rawUrl);
+    const host = u.hostname.toLowerCase();
+    const path = (u.pathname || "").toLowerCase();
+    if (host.includes("chatgpt.com") || host.includes("chat.openai.com")) return "chatgpt";
+    if (host.includes("claude.ai")) return "claude";
+    if (host.includes("gemini.google.com")) return "gemini";
+    if (host.includes("grok.com") || (host.includes("x.com") && path.startsWith("/i/grok"))) return "grok";
+    if (host.includes("copilot.microsoft.com") || host.includes("m365.cloud.microsoft")) return "copilot";
+  } catch (_) {}
+  return null;
+}
+
+function isAutoSortByAiEnabled() {
+  return !(state.settings && state.settings.autoSortByActiveAi === false);
+}
+
+function getEffectiveActiveAi() {
+  if (!isAutoSortByAiEnabled()) return null;
+  if (state.selectedPlatform && state.selectedPlatform !== "all") return null;
+  return state.activeAiPlatform || null;
+}
+
 async function getActiveTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   return tab;
+}
+
+async function syncActiveAiPlatform(shouldRender = true) {
+  try {
+    const tab = await getActiveTab();
+    const detected = detectPlatformFromUrl(tab && tab.url);
+    if (detected !== state.activeAiPlatform) {
+      state.activeAiPlatform = detected;
+      if (shouldRender) {
+        renderFolders();
+        renderChats();
+      }
+    }
+  } catch (_) {}
 }
 
 async function captureActiveTabChat() {
@@ -919,7 +970,66 @@ function parseSearchQuery(raw) {
 
 
 // ---------- Nested Subfolder Tree Helpers (v1.4.0) ----------
+function computeFolderAiRelevanceMap(activeAi) {
+  const map = new Map();
+  if (!activeAi) return map;
+  const aiNeedle = activeAi.toLowerCase();
+  const aiDisplayNeedle = (AI_PLATFORM_DISPLAY[activeAi] || activeAi).toLowerCase();
+
+  // Direct chat stats per folder
+  const directCount = new Map();
+  const directLatest = new Map();
+  Object.values(state.chats || {}).forEach((c) => {
+    if (!c || !c.folderId || c.platform !== activeAi) return;
+    directCount.set(c.folderId, (directCount.get(c.folderId) || 0) + 1);
+    const ts = Number(c.updatedAt || c.createdAt || 0);
+    if (ts > (directLatest.get(c.folderId) || 0)) directLatest.set(c.folderId, ts);
+  });
+
+  // Enabled auto-folder rules targeting this AI platform
+  const ruleFolderIds = new Set();
+  (state.rules || []).forEach((r) => {
+    if (r && r.enabled && r.folderId && r.platform === activeAi) {
+      ruleFolderIds.add(r.folderId);
+    }
+  });
+
+  state.folders.forEach((f) => {
+    const subtree = getFolderAndDescendantIds(f.id);
+    let aiChatCount = 0;
+    let latestAiUpdatedAt = 0;
+    let hasRule = false;
+    subtree.forEach((fid) => {
+      aiChatCount += directCount.get(fid) || 0;
+      const ts = directLatest.get(fid) || 0;
+      if (ts > latestAiUpdatedAt) latestAiUpdatedAt = ts;
+      if (ruleFolderIds.has(fid)) hasRule = true;
+    });
+    const nameText = `${f.name || ""} ${acoLocalizeFolderName(f, state.lang)}`.toLowerCase();
+    const hasNameMatch = nameText.includes(aiNeedle) || nameText.includes(aiDisplayNeedle);
+    const isRelated = aiChatCount > 0 || hasRule || hasNameMatch;
+    map.set(f.id, { isRelated, aiChatCount, latestAiUpdatedAt, hasRule, hasNameMatch });
+  });
+  return map;
+}
+
 function getOrderedFolderTree() {
+  const activeAi = getEffectiveActiveAi();
+  const relevanceMap = computeFolderAiRelevanceMap(activeAi);
+  const originalIndex = new Map(state.folders.map((f, idx) => [f.id, idx]));
+
+  const sortSiblings = (list) => {
+    if (!activeAi) return list;
+    return [...list].sort((a, b) => {
+      const ra = relevanceMap.get(a.id) || { isRelated: false, aiChatCount: 0, latestAiUpdatedAt: 0 };
+      const rb = relevanceMap.get(b.id) || { isRelated: false, aiChatCount: 0, latestAiUpdatedAt: 0 };
+      if (ra.isRelated !== rb.isRelated) return rb.isRelated ? 1 : -1;
+      if (ra.aiChatCount !== rb.aiChatCount) return rb.aiChatCount - ra.aiChatCount;
+      if (ra.latestAiUpdatedAt !== rb.latestAiUpdatedAt) return rb.latestAiUpdatedAt - ra.latestAiUpdatedAt;
+      return (originalIndex.get(a.id) || 0) - (originalIndex.get(b.id) || 0);
+    });
+  };
+
   const byId = new Map(state.folders.map((f) => [f.id, f]));
   const childrenMap = new Map();
   state.folders.forEach((f) => {
@@ -931,17 +1041,20 @@ function getOrderedFolderTree() {
   const ordered = [];
   const visited = new Set();
   function walk(parentId, depth, prefixParts) {
-    const list = childrenMap.get(parentId) || [];
+    const list = sortSiblings(childrenMap.get(parentId) || []);
     for (const f of list) {
       if (visited.has(f.id)) continue;
       visited.add(f.id);
       const localName = acoLocalizeFolderName(f, state.lang);
       const pathParts = [...prefixParts, localName];
+      const rel = relevanceMap.get(f.id) || { isRelated: false, aiChatCount: 0 };
       ordered.push({
         folder: f,
         depth,
         localName,
-        fullPath: pathParts.join(" / ")
+        fullPath: pathParts.join(" / "),
+        aiRelated: rel.isRelated,
+        aiChatCount: rel.aiChatCount
       });
       walk(f.id, depth + 1, pathParts);
     }
@@ -950,7 +1063,15 @@ function getOrderedFolderTree() {
   state.folders.forEach((f) => {
     if (!visited.has(f.id)) {
       const localName = acoLocalizeFolderName(f, state.lang);
-      ordered.push({ folder: f, depth: 0, localName, fullPath: localName });
+      const rel = relevanceMap.get(f.id) || { isRelated: false, aiChatCount: 0 };
+      ordered.push({
+        folder: f,
+        depth: 0,
+        localName,
+        fullPath: localName,
+        aiRelated: rel.isRelated,
+        aiChatCount: rel.aiChatCount
+      });
     }
   });
   return ordered;
@@ -1011,7 +1132,16 @@ function getFilteredChats() {
       }
       return true;
     })
-    .sort((a, b) => Number(b.pinned) - Number(a.pinned) || chatComparator(getSortMode())(a, b));
+    .sort((a, b) => {
+      const pinDiff = Number(b.pinned) - Number(a.pinned);
+      if (pinDiff !== 0) return pinDiff;
+      const activeAi = getEffectiveActiveAi();
+      if (activeAi) {
+        const aiDiff = (b.platform === activeAi ? 1 : 0) - (a.platform === activeAi ? 1 : 0);
+        if (aiDiff !== 0) return aiDiff;
+      }
+      return chatComparator(getSortMode())(a, b);
+    });
 }
 
 const CHAT_SORTERS = {
@@ -1469,6 +1599,24 @@ function renderFilterUI() {
     const opt = document.querySelector(`#sort-select option[value="${getSortMode()}"]`);
     addChip(opt ? opt.textContent : getSortMode(), () => setSortMode("updated"));
   }
+  const activeAi = getEffectiveActiveAi();
+  if (activeAi) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "filter-chip filter-chip-ai";
+    const label = t("autoSortChip", { platform: AI_PLATFORM_DISPLAY[activeAi] || activeAi });
+    chip.textContent = `${label} ×`;
+    chip.setAttribute("aria-label", t("ariaRemoveFilter", { name: label }));
+    chip.addEventListener("click", async () => {
+      state.settings = { ...state.settings, autoSortByActiveAi: false };
+      const chk = document.getElementById("chk-auto-sort-ai");
+      if (chk) chk.checked = false;
+      await chrome.storage.local.set({ settings: state.settings });
+      renderFolders();
+      renderChats();
+    });
+    chips.appendChild(chip);
+  }
   document.getElementById("btn-filters-clear").disabled = n === 0;
 }
 
@@ -1571,7 +1719,7 @@ document.getElementById("btn-bulk-export").addEventListener("click", () => {
   const folderIds = new Set(ids.map((id) => state.chats[id].folderId).filter(Boolean));
   const payload = JSON.stringify(
     {
-      version: "1.7.6",
+      version: "1.7.7",
       exportedAt: new Date().toISOString(),
       selectionOnly: true,
       folders: state.folders.filter((f) => folderIds.has(f.id)),
@@ -1681,8 +1829,19 @@ function renderFolders() {
   };
   container.appendChild(makeChip("all", t("folderAll"), null));
   container.appendChild(makeChip("unsorted", t("folderUnsorted"), "#64748b"));
-  getOrderedFolderTree().forEach(({ folder, depth, localName, fullPath }) => {
-    container.appendChild(makeChip(folder.id, localName, folder.color, true, depth, fullPath));
+  const activeAi = getEffectiveActiveAi();
+  const aiDisplayName = activeAi ? (AI_PLATFORM_DISPLAY[activeAi] || activeAi) : "";
+  getOrderedFolderTree().forEach(({ folder, depth, localName, fullPath, aiRelated, aiChatCount }) => {
+    const group = makeChip(folder.id, localName, folder.color, true, depth, fullPath);
+    if (aiRelated && activeAi) {
+      group.classList.add("chip-ai-boosted");
+      const btn = group.querySelector(".chip");
+      if (btn) {
+        const boostHint = t("ariaFolderAiBoost", { platform: aiDisplayName, count: aiChatCount });
+        btn.title = btn.title ? `${btn.title} · ${boostHint}` : boostHint;
+      }
+    }
+    container.appendChild(group);
   });
 }
 
@@ -2422,7 +2581,7 @@ async function printWorkspaceReport() {
 
 function buildWorkspaceBackupObject() {
   return {
-    version: "1.7.6",
+    version: "1.7.7",
     folders: state.folders,
     chats: state.chats,
     prompts: state.prompts,
@@ -2561,6 +2720,34 @@ document.getElementById("sort-select").addEventListener("change", async (e) => {
   await chrome.storage.local.set({ settings: state.settings });
   renderChats();
 });
+
+const autoSortAiCheckbox = document.getElementById("chk-auto-sort-ai");
+if (autoSortAiCheckbox) {
+  autoSortAiCheckbox.addEventListener("change", async (e) => {
+    state.settings = { ...state.settings, autoSortByActiveAi: Boolean(e.target.checked) };
+    await chrome.storage.local.set({ settings: state.settings });
+    if (e.target.checked) await syncActiveAiPlatform(false);
+    renderFolders();
+    renderChats();
+  });
+}
+
+// Re-sort chats & folders live whenever the user switches browser tabs or navigates to another AI
+try {
+  chrome.tabs.onActivated.addListener(() => {
+    syncActiveAiPlatform(true);
+  });
+  chrome.tabs.onUpdated.addListener((_tabId, changeInfo, tab) => {
+    if (tab && tab.active && (changeInfo.url || changeInfo.status === "complete")) {
+      syncActiveAiPlatform(true);
+    }
+  });
+  chrome.windows.onFocusChanged.addListener((windowId) => {
+    if (windowId !== chrome.windows.WINDOW_ID_NONE) {
+      syncActiveAiPlatform(true);
+    }
+  });
+} catch (_) {}
 document.getElementById("prompt-search").addEventListener("input", (e) => { state.promptQuery = e.target.value; renderPrompts(); renderChains(); });
 
 document.getElementById("btn-sync-active").addEventListener("click", async () => {

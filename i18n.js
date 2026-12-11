@@ -1,4 +1,4 @@
-// ThreadVault v1.7.6 — 14-Language Runtime i18n Module (ChatGPT, Claude, Gemini, Grok, Copilot)
+// ThreadVault v1.7.7 — 14-Language Runtime i18n Module (ChatGPT, Claude, Gemini, Grok, Copilot)
 
 const ACO_TRANSLATIONS = {
   "en": {
@@ -361,7 +361,10 @@ const ACO_TRANSLATIONS = {
     "driveExportSelectedMd": "Export {{count}} selected to .md",
     "driveExportSelectedZip": "Export {{count}} selected to .zip",
     "bulkDriveMd": "Drive .MD",
-    "bulkDriveZip": "Drive .ZIP"
+    "bulkDriveZip": "Drive .ZIP",
+    "autoSortActiveAiLabel": "Prioritize open AI tab first (chats & folders)",
+    "autoSortChip": "Active AI top: {{platform}}",
+    "ariaFolderAiBoost": "Prioritized for {{platform}} ({{count}} chats)"
   },
   "zh_CN": {
     "langName": "简体中文",
@@ -723,7 +726,10 @@ const ACO_TRANSLATIONS = {
     "driveExportSelectedMd": "导出已选 {{count}} 项为 .md",
     "driveExportSelectedZip": "导出已选 {{count}} 项为 .zip",
     "bulkDriveMd": "云盘 .MD",
-    "bulkDriveZip": "云盘 .ZIP"
+    "bulkDriveZip": "云盘 .ZIP",
+    "autoSortActiveAiLabel": "优先置顶当前打开的 AI 平台（对话与文件夹）",
+    "autoSortChip": "当前 AI 置顶：{{platform}}",
+    "ariaFolderAiBoost": "已为 {{platform}} 优先排序（{{count}} 个对话）"
   },
   "es": {
     "langName": "Español",
@@ -1085,7 +1091,10 @@ const ACO_TRANSLATIONS = {
     "driveExportSelectedMd": "Exportar {{count}} seleccionados a .md",
     "driveExportSelectedZip": "Exportar {{count}} seleccionados a .zip",
     "bulkDriveMd": "Drive .MD",
-    "bulkDriveZip": "Drive .ZIP"
+    "bulkDriveZip": "Drive .ZIP",
+    "autoSortActiveAiLabel": "Priorizar arriba la IA abierta (chats y carpetas)",
+    "autoSortChip": "IA activa arriba: {{platform}}",
+    "ariaFolderAiBoost": "Priorizada para {{platform}} ({{count}} chats)"
   },
   "ar": {
     "langName": "العربية",
@@ -1447,7 +1456,10 @@ const ACO_TRANSLATIONS = {
     "driveExportSelectedMd": "تصدير {{count}} محدد إلى .md",
     "driveExportSelectedZip": "تصدير {{count}} محدد إلى .zip",
     "bulkDriveMd": "Drive .MD",
-    "bulkDriveZip": "Drive .ZIP"
+    "bulkDriveZip": "Drive .ZIP",
+    "autoSortActiveAiLabel": "إظهار محادثات ومجلدات الذكاء المفتوح أولاً",
+    "autoSortChip": "أولوية الذكاء النشط: {{platform}}",
+    "ariaFolderAiBoost": "مُرتّب أولاً لـ {{platform}} ({{count}} محادثات)"
   },
   "pt_BR": {
     "langName": "Português",
@@ -1809,7 +1821,10 @@ const ACO_TRANSLATIONS = {
     "driveExportSelectedMd": "Exportar {{count}} selecionados (.md)",
     "driveExportSelectedZip": "Exportar {{count}} selecionados (.zip)",
     "bulkDriveMd": "Drive .MD",
-    "bulkDriveZip": "Drive .ZIP"
+    "bulkDriveZip": "Drive .ZIP",
+    "autoSortActiveAiLabel": "Priorizar IA aberta no topo (chats e pastas)",
+    "autoSortChip": "IA ativa no topo: {{platform}}",
+    "ariaFolderAiBoost": "Priorizada para {{platform}} ({{count}} chats)"
   },
   "fr": {
     "langName": "Français",
@@ -2171,7 +2186,10 @@ const ACO_TRANSLATIONS = {
     "driveExportSelectedMd": "Exporter {{count}} sélectionnée(s) en .md",
     "driveExportSelectedZip": "Exporter {{count}} sélectionnée(s) en .zip",
     "bulkDriveMd": "Drive .MD",
-    "bulkDriveZip": "Drive .ZIP"
+    "bulkDriveZip": "Drive .ZIP",
+    "autoSortActiveAiLabel": "Placer l'IA ouverte en tête (discussions et dossiers)",
+    "autoSortChip": "IA active en tête : {{platform}}",
+    "ariaFolderAiBoost": "Priorisé pour {{platform}} ({{count}} discussions)"
   },
   "de": {
     "langName": "Deutsch",
@@ -2533,7 +2551,10 @@ const ACO_TRANSLATIONS = {
     "driveExportSelectedMd": "{{count}} ausgewählte als .md exportieren",
     "driveExportSelectedZip": "{{count}} ausgewählte als .zip exportieren",
     "bulkDriveMd": "Drive .MD",
-    "bulkDriveZip": "Drive .ZIP"
+    "bulkDriveZip": "Drive .ZIP",
+    "autoSortActiveAiLabel": "Geöffnete KI zuerst anzeigen (Chats & Ordner)",
+    "autoSortChip": "Aktive KI oben: {{platform}}",
+    "ariaFolderAiBoost": "Priorisiert für {{platform}} ({{count}} Chats)"
   },
   "ja": {
     "langName": "日本語",
@@ -2895,7 +2916,10 @@ const ACO_TRANSLATIONS = {
     "driveExportSelectedMd": "選択した {{count}} 件を .md 出力",
     "driveExportSelectedZip": "選択した {{count}} 件を .zip 出力",
     "bulkDriveMd": "Drive .MD",
-    "bulkDriveZip": "Drive .ZIP"
+    "bulkDriveZip": "Drive .ZIP",
+    "autoSortActiveAiLabel": "開いている AI のチャットとフォルダを最上部に自動並べ替え",
+    "autoSortChip": "表示中の AI を優先: {{platform}}",
+    "ariaFolderAiBoost": "{{platform}} 向けに優先表示（{{count}} 件）"
   },
   "ru": {
     "langName": "Русский",
@@ -3257,7 +3281,10 @@ const ACO_TRANSLATIONS = {
     "driveExportSelectedMd": "Экспорт выбранных ({{count}}) в .md",
     "driveExportSelectedZip": "Экспорт выбранных ({{count}}) в .zip",
     "bulkDriveMd": "Диск .MD",
-    "bulkDriveZip": "Диск .ZIP"
+    "bulkDriveZip": "Диск .ZIP",
+    "autoSortActiveAiLabel": "Поднимать открытую ИИ наверх (чаты и папки)",
+    "autoSortChip": "Активная ИИ сверху: {{platform}}",
+    "ariaFolderAiBoost": "Приоритет для {{platform}} ({{count}} чатов)"
   },
   "ko": {
     "langName": "한국어",
@@ -3619,7 +3646,10 @@ const ACO_TRANSLATIONS = {
     "driveExportSelectedMd": "선택한 {{count}}개 .md로 내보내기",
     "driveExportSelectedZip": "선택한 {{count}}개 .zip으로 내보내기",
     "bulkDriveMd": "Drive .MD",
-    "bulkDriveZip": "Drive .ZIP"
+    "bulkDriveZip": "Drive .ZIP",
+    "autoSortActiveAiLabel": "열려 있는 AI 탭 기준으로 대화·폴더 상단 자동 정렬",
+    "autoSortChip": "활성 AI 상단 고정: {{platform}}",
+    "ariaFolderAiBoost": "{{platform}} 우선 정렬됨 ({{count}}개 대화)"
   },
   "id": {
     "langName": "Bahasa Indonesia",
@@ -3981,7 +4011,10 @@ const ACO_TRANSLATIONS = {
     "driveExportSelectedMd": "Ekspor {{count}} terpilih ke .md",
     "driveExportSelectedZip": "Ekspor {{count}} terpilih ke .zip",
     "bulkDriveMd": "Drive .MD",
-    "bulkDriveZip": "Drive .ZIP"
+    "bulkDriveZip": "Drive .ZIP",
+    "autoSortActiveAiLabel": "Prioritaskan AI yang sedang dibuka di atas (chat & folder)",
+    "autoSortChip": "AI aktif di atas: {{platform}}",
+    "ariaFolderAiBoost": "Diprioritaskan untuk {{platform}} ({{count}} chat)"
   },
   "it": {
     "langName": "Italiano",
@@ -4343,7 +4376,10 @@ const ACO_TRANSLATIONS = {
     "driveExportSelectedMd": "Esporta {{count}} selezionate in .md",
     "driveExportSelectedZip": "Esporta {{count}} selezionate in .zip",
     "bulkDriveMd": "Drive .MD",
-    "bulkDriveZip": "Drive .ZIP"
+    "bulkDriveZip": "Drive .ZIP",
+    "autoSortActiveAiLabel": "Metti in cima l'IA aperta (chat e cartelle)",
+    "autoSortChip": "IA attiva in cima: {{platform}}",
+    "ariaFolderAiBoost": "Priorità per {{platform}} ({{count}} chat)"
   },
   "tr": {
     "langName": "Türkçe",
@@ -4705,7 +4741,10 @@ const ACO_TRANSLATIONS = {
     "driveExportSelectedMd": "Seçili {{count}} sohbeti .md aktar",
     "driveExportSelectedZip": "Seçili {{count}} sohbeti .zip aktar",
     "bulkDriveMd": "Drive .MD",
-    "bulkDriveZip": "Drive .ZIP"
+    "bulkDriveZip": "Drive .ZIP",
+    "autoSortActiveAiLabel": "Açık yapay zeka sekmesini en üste al (sohbet ve klasörler)",
+    "autoSortChip": "Etkin YZ en üstte: {{platform}}",
+    "ariaFolderAiBoost": "{{platform}} için öne çıkarıldı ({{count}} sohbet)"
   },
   "vi": {
     "langName": "Tiếng Việt",
@@ -5067,9 +5106,13 @@ const ACO_TRANSLATIONS = {
     "driveExportSelectedMd": "Xuất {{count}} mục đã chọn ra .md",
     "driveExportSelectedZip": "Xuất {{count}} mục đã chọn ra .zip",
     "bulkDriveMd": "Drive .MD",
-    "bulkDriveZip": "Drive .ZIP"
+    "bulkDriveZip": "Drive .ZIP",
+    "autoSortActiveAiLabel": "Ưu tiên AI đang mở lên đầu (trò chuyện & thư mục)",
+    "autoSortChip": "AI đang mở lên đầu: {{platform}}",
+    "ariaFolderAiBoost": "Ưu tiên cho {{platform}} ({{count}} trò chuyện)"
   }
 };
+
 
 
 
