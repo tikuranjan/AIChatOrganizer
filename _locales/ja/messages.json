@@ -3,6 +3,6 @@
     "message": "AIチャット整理ツール — フォルダ・全文検索・プロンプト・出力"
   },
   "extDesc": {
-    "message": "ChatGPT・Claude・Geminiの会話をフォルダ管理、全文検索、プロンプト集、Markdown/PDF出力で整理します。"
+    "message": "ChatGPT・Claude・Gemini・Grok・Copilotの会話をフォルダ管理、全文検索、プロンプト集、Markdown/PDF出力で整理します。"
   }
 }

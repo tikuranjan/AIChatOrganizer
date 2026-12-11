@@ -1,17 +1,17 @@
-// AI Chat Organizer v1.3.16 — 14-Language Help & Tutorial Content + Rich Formatter
+// AI Chat Organizer v1.5.12 — 14-Language Help & Tutorial Content (5 AI Platforms)
 
 const ACO_HELP_CONTENT = {
   "en": {
     "skipLink": "Skip to guide",
     "tocTitle": "Contents",
-    "offlineBadge": "v1.3.16 · Offline Guide",
+    "offlineBadge": "v1.5.12 · Offline Guide",
     "ariaToc": "Guide sections",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Quick Start & Auto-Save",
         "bullets": [
-          "Pin AI Chat Organizer in Chrome's toolbar, then open chatgpt.com, claude.ai, or gemini.google.com (refresh any already-open tab once).",
+          "Pin AI Chat Organizer in Chrome's toolbar, then open chatgpt.com, claude.ai, gemini.google.com, grok.com, or copilot.microsoft.com (refresh any already-open tab once).",
           "Open the Side Panel via the toolbar icon, the floating Organizer button, or Alt+Shift+O.",
           "Conversations auto-index a few seconds after the AI finishes streaming.",
           "Save manually anytime via + Index Chat, the floating Save Chat button, or Alt+Shift+S.",
@@ -23,9 +23,10 @@ const ACO_HELP_CONTENT = {
         "title": "2. Folders, Pinning & Undo",
         "bullets": [
           "Click + Folder to create color-coded folders and assign chats from each card's folder dropdown.",
-          "Filter by folder chips (All, Unsorted, custom) and combine with the platform filter (ChatGPT, Claude, Gemini).",
+          "Filter by folder chips (All, Unsorted, custom) and combine with the platform filter (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Click Pin to keep important threads at the top, and use the sort menu to order by updated date, oldest, title, or message count.",
-          "Accidentally deleted a chat, folder, or prompt? Click Undo in the bottom status bar immediately."
+          "Accidentally deleted a chat, folder, or prompt? Click Undo in the bottom status bar immediately.",
+          "Nested Subfolders & Auto-Folder Rules (Pro): Choose a Parent Folder inside + Folder to build hierarchies (clicking a parent includes all subfolders). Click Rules to auto-sort unsorted chats by keywords or run rules retroactively."
         ]
       },
       {
@@ -63,8 +64,9 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Open Prompt Library and click + Prompt to save reusable templates with {{variable}} placeholders (e.g. {{language}}, {{topic}}, {{code}}).",
           "Click Insert to paste directly into the active AI chat box, or Copy to copy to clipboard.",
-          "Type / directly inside ChatGPT, Claude, or Gemini to open inline prompt autocomplete.",
-          "Use ↑/↓ to select, Enter or Tab to insert, and Esc to close. Templates with {{variables}} open a quick fill-in dialog first."
+          "Type / directly inside ChatGPT, Claude, Gemini, Grok, or Copilot to open inline prompt autocomplete.",
+          "Use ↑/↓ to select, Enter or Tab to insert, and Esc to close. Templates with {{variables}} open a quick fill-in dialog first.",
+          "Prompt Chains (Pro): Switch to Prompt Chains to build multi-step workflows with shared {{variables}}, then click Run Chain to step through and insert each prompt in order."
         ]
       },
       {
@@ -145,7 +147,7 @@ const ACO_HELP_CONTENT = {
           ]
         },
         "bullets": [
-          "2-Day Free Trial starts automatically; Pro is $8/month or $60/year (save 37%). Exporting JSON Backup stays free forever.",
+          "7-Day Full Free Trial starts automatically, then continues on Free Forever (3 folders, 5 prompts, search, MD export & JSON backup). Pro ({{price_mo}}/month or {{price_yr}}/year, save 37%) unlocks unlimited folders, subfolders, auto-rules, prompt chains, and PDF/ZIP export.",
           "Troubleshooting: If indexing asks for a supported tab, refresh the AI page once. For PDF export, allow pop-ups if blocked.",
           "WCAG 2.1 AA compliant: full keyboard navigation, screen-reader ARIA labels, high-contrast dark mode, RTL Arabic, and reduced-motion support."
         ]
@@ -155,14 +157,14 @@ const ACO_HELP_CONTENT = {
   "zh_CN": {
     "skipLink": "跳至指南正文",
     "tocTitle": "目录",
-    "offlineBadge": "v1.3.16 · 离线指南",
+    "offlineBadge": "v1.5.12 · 离线指南",
     "ariaToc": "指南章节",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. 快速上手与自动保存",
         "bullets": [
-          "在 Chrome 工具栏固定 AI 聊天整理器，然后打开 chatgpt.com、claude.ai 或 gemini.google.com（已打开的标签页请刷新一次）。",
+          "在 Chrome 工具栏固定 AI 聊天整理器，然后打开 chatgpt.com、claude.ai、gemini.google.com、grok.com 或 copilot.microsoft.com（已打开的标签页请刷新一次）。",
           "点击工具栏图标、页面右下角悬浮按钮「整理器」，或按 Alt+Shift+O 打开侧边栏。",
           "AI 回复生成完毕数秒后，扩展会自动将最新对话收录到本地索引。",
           "随时可点击「+ 收录对话」、悬浮按钮「保存对话」或按 Alt+Shift+S 手动保存。",
@@ -174,9 +176,10 @@ const ACO_HELP_CONTENT = {
         "title": "2. 文件夹、置顶与撤销",
         "bullets": [
           "点击「+ 文件夹」创建彩色文件夹，并在对话卡片的下拉菜单中分配文件夹。",
-          "点击文件夹标签（全部、未分类或自定义文件夹），并可结合平台筛选器（ChatGPT、Claude、Gemini）过滤。",
+          "点击文件夹标签（全部、未分类或自定义文件夹），并可结合平台筛选器（ChatGPT、Claude、Gemini、Grok、Copilot）过滤。",
           "点击「置顶」将重要对话固定在顶部；使用排序菜单按更新时间、最早、标题或消息数排序。",
-          "误删对话、文件夹或提示词时，可立即点击底部状态栏的「撤销」恢复。"
+          "误删对话、文件夹或提示词时，可立即点击底部状态栏的「撤销」恢复。",
+          "嵌套子文件夹与自动规则（专业版）：在「+ 文件夹」中选择父文件夹即可建立层级（点击父文件夹自动包含子文件夹）；点击「自动规则」可按关键词自动归类新对话或一键整理未分类对话。"
         ]
       },
       {
@@ -214,8 +217,9 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "在「提示词库」中点击「+ 提示词」，使用 {{变量}} 占位符（如 {{语言}}、{{代码}}）保存常用模板。",
           "点击「插入」直接填入当前 AI 输入框，或点击「复制」到剪贴板。",
-          "在 ChatGPT、Claude 或 Gemini 输入框直接键入 / 即可唤出提示词自动补全菜单。",
-          "使用 ↑/↓ 选择，按 Enter 或 Tab 插入，按 Esc 关闭；包含 {{变量}} 的模板会自动弹出填写框。"
+          "在 ChatGPT、Claude、Gemini、Grok 或 Copilot 输入框直接键入 / 即可唤出提示词自动补全菜单。",
+          "使用 ↑/↓ 选择，按 Enter 或 Tab 插入，按 Esc 关闭；包含 {{变量}} 的模板会自动弹出填写框。",
+          "提示词工作流（专业版）：切换至「提示词工作流」创建带共享 {{变量}} 的多步骤流程，点击「运行链」即可按步骤依次插入到对话中。"
         ]
       },
       {
@@ -296,7 +300,7 @@ const ACO_HELP_CONTENT = {
           ]
         },
         "bullets": [
-          "安装即享 2 天全功能免费试用；专业版 $8/月 或 $60/年（省 37%）。导出 JSON 备份永久免费。",
+          "安装即享 7 天全功能免费试用，到期后自动切换为永久免费版（3 个文件夹、5 条提示词、全文搜索、MD 导出与 JSON 备份）。专业版（{{price_mo}}/月 或 {{price_yr}}/年，省 37%）解锁无限文件夹、子文件夹、自动规则、提示词链与 PDF/ZIP 导出。",
           "故障排除：若提示未检测到支持页面，请刷新 AI 网页一次；若无法打开 PDF 窗口，请允许弹出窗口。",
           "符合 WCAG 2.1 AA 无障碍标准：支持完整键盘导航、屏幕阅读器 ARIA 标签、高对比度深色主题及减少动态效果。"
         ]
@@ -306,14 +310,14 @@ const ACO_HELP_CONTENT = {
   "es": {
     "skipLink": "Ir a la guía",
     "tocTitle": "Contenido",
-    "offlineBadge": "v1.3.16 · Guía sin conexión",
+    "offlineBadge": "v1.5.12 · Guía sin conexión",
     "ariaToc": "Secciones de la guía",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Inicio rápido y autoguardado",
         "bullets": [
-          "Fija AI Chat Organizer en Chrome y abre chatgpt.com, claude.ai o gemini.google.com (recarga una vez las pestañas ya abiertas).",
+          "Fija AI Chat Organizer en Chrome y abre chatgpt.com, claude.ai, gemini.google.com, grok.com o copilot.microsoft.com (recarga una vez las pestañas ya abiertas).",
           "Abre el panel lateral desde el icono de Chrome, el botón flotante Organizador o con Alt+Shift+O.",
           "Las conversaciones se indexan automáticamente unos segundos después de que la IA termina de responder.",
           "Guarda manualmente en cualquier momento con + Indexar Chat, Guardar chat o Alt+Shift+S.",
@@ -325,9 +329,10 @@ const ACO_HELP_CONTENT = {
         "title": "2. Carpetas, fijar y deshacer",
         "bullets": [
           "Pulsa + Carpeta para crear carpetas con color y asigna chats desde el menú de cada tarjeta.",
-          "Filtra por carpeta (Todos, Sin carpeta, personalizadas) y combínalo con el filtro de plataforma (ChatGPT, Claude, Gemini).",
+          "Filtra por carpeta (Todos, Sin carpeta, personalizadas) y combínalo con el filtro de plataforma (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Usa Fijar para mantener hilos clave arriba y el menú de orden para ordenar por fecha, título o cantidad de mensajes.",
-          "¿Borraste algo por error? Pulsa Deshacer en la barra inferior al instante."
+          "¿Borraste algo por error? Pulsa Deshacer en la barra inferior al instante.",
+          "Subcarpetas anidadas y Reglas automáticas (Pro): elige una Carpeta padre en + Carpeta para crear jerarquías (al abrir una carpeta padre se incluyen sus subcarpetas) y usa Reglas para clasificar chats automáticamente por palabras clave."
         ]
       },
       {
@@ -365,8 +370,9 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "En Prompts, pulsa + Prompt para guardar plantillas con variables {{variable}} (ej. {{lenguaje}}, {{código}}).",
           "Pulsa Insertar para pegar directamente en el chat activo o Copiar para el portapapeles.",
-          "Escribe / en el cuadro de ChatGPT, Claude o Gemini para abrir el autocompletado de prompts.",
-          "Navega con ↑/↓, confirma con Enter o Tab y cierra con Esc. Las plantillas con {{variables}} abren un formulario rápido."
+          "Escribe / en el cuadro de ChatGPT, Claude, Gemini, Grok o Copilot para abrir el autocompletado de prompts.",
+          "Navega con ↑/↓, confirma con Enter o Tab y cierra con Esc. Las plantillas con {{variables}} abren un formulario rápido.",
+          "Cadenas de prompts (Pro): cambia a Cadenas para crear flujos multipaso con {{variables}} compartidas y pulsa Ejecutar para insertar cada paso en orden."
         ]
       },
       {
@@ -447,7 +453,7 @@ const ACO_HELP_CONTENT = {
           ]
         },
         "bullets": [
-          "Prueba gratuita de 2 días incluida; Pro cuesta $8/mes o $60/año (ahorra 37%). El respaldo JSON es siempre gratis.",
+          "Incluye 7 días de prueba completa gratis y luego continúa en Gratis para siempre (3 carpetas, 5 prompts, búsqueda, .MD y JSON). Pro ({{price_mo}}/mes o {{price_yr}}/año, ahorra 37%) desbloquea carpetas ilimitadas, subcarpetas, reglas, cadenas y PDF/ZIP.",
           "Solución: si no detecta la página, recarga la pestaña de IA una vez; para PDF, permite ventanas emergentes.",
           "Compatible con WCAG 2.1 AA: navegación completa por teclado, ARIA, alto contraste y preferencia de movimiento reducido."
         ]
@@ -457,14 +463,14 @@ const ACO_HELP_CONTENT = {
   "ar": {
     "skipLink": "تخطي إلى الدليل",
     "tocTitle": "المحتويات",
-    "offlineBadge": "v1.3.16 · دليل بلا إنترنت",
+    "offlineBadge": "v1.5.12 · دليل بلا إنترنت",
     "ariaToc": "أقسام الدليل",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. البدء السريع والحفظ التلقائي",
         "bullets": [
-          "ثبّت الإضافة في شريط Chrome، ثم افتح chatgpt.com أو claude.ai أو gemini.google.com (حدّث الصفحة مرة واحدة إذا كانت مفتوحة مسبقاً).",
+          "ثبّت الإضافة في شريط Chrome، ثم افتح chatgpt.com أو claude.ai أو gemini.google.com أو grok.com أو copilot.microsoft.com (حدّث الصفحة مرة واحدة إذا كانت مفتوحة مسبقاً).",
           "افتح اللوحة الجانبية من أيقونة الإضافة أو زر المنظم العائم أو بالاختصار Alt+Shift+O.",
           "تُفهرَس المحادثات تلقائياً بعد انتهاء الذكاء الاصطناعي من الكتابة ببضع ثوانٍ.",
           "احفظ يدوياً في أي وقت عبر + فهرسة المحادثة أو حفظ المحادثة أو Alt+Shift+S.",
@@ -476,9 +482,10 @@ const ACO_HELP_CONTENT = {
         "title": "2. المجلدات والتثبيت والتراجع",
         "bullets": [
           "اضغط + مجلد لإنشاء مجلدات ملونة وتصنيف المحادثات من قائمة كل بطاقة.",
-          "صفّ المحادثات حسب المجلد والمنصة (ChatGPT وClaude وGemini).",
+          "صفّ المحادثات حسب المجلد والمنصة (ChatGPT وClaude وGemini وGrok وCopilot).",
           "استخدم تثبيت لإبقاء المحادثات المهمة في الأعلى، وقائمة الفرز للترتيب حسب التاريخ أو العنوان أو عدد الرسائل.",
-          "هل حذفت شيئاً بالخطأ؟ اضغط تراجع في شريط الحالة السفلي فوراً."
+          "هل حذفت شيئاً بالخطأ؟ اضغط تراجع في شريط الحالة السفلي فوراً.",
+          "المجلدات الفرعية والقواعد التلقائية (Pro): اختر مجلداً رئيسياً داخل + مجلد لبناء تسلسل هرمي، واستخدم القواعد لفرز المحادثات غير المصنفة تلقائياً بالكلمات المفتاحية."
         ]
       },
       {
@@ -517,7 +524,8 @@ const ACO_HELP_CONTENT = {
           "افتح مكتبة القوالب واضغط + قالب لحفظ قوالب تحتوي على متغيرات مثل {{اللغة}} و{{الكود}}.",
           "اضغط إدراج للصق القالب مباشرة في مربع الدردشة النشط، أو نسخ لحفظه في الحافظة.",
           "اكتب / مباشرة داخل مربع الدردشة لفتح قائمة القوالب التلقائية.",
-          "تنقّل بـ ↑/↓ واختر بـ Enter أو Tab وأغلق بـ Esc."
+          "تنقّل بـ ↑/↓ واختر بـ Enter أو Tab وأغلق بـ Esc.",
+          "سلاسل القوالب (Pro): انتقل إلى سلاسل القوالب لإنشاء مسارات متعددة الخطوات مع {{متغيرات}} مشتركة، ثم اضغط تشغيل السلسلة لإدراج كل خطوة بالترتيب."
         ]
       },
       {
@@ -598,7 +606,7 @@ const ACO_HELP_CONTENT = {
           ]
         },
         "bullets": [
-          "تجربة مجانية ليومين، ثم الاشتراك Pro مقابل $8/شهر أو $60/سنة (وفر 37%). تصدير نسخة JSON مجاني دائماً.",
+          "تبدأ تجربة مجانية كاملة لمدة 7 أيام تلقائياً، ثم تستمر على الخطة المجانية للأبد (3 مجلدات، 5 قوالب، البحث، MD وJSON). تفتح خطة Pro ({{price_mo}}/شهر أو {{price_yr}}/سنة) المجلدات الفرعية والقواعد التلقائية والسلاسل وتصدير PDF/ZIP بلا حدود.",
           "حل المشكلات: حدّث تبويب الدردشة مرة واحدة بعد التثبيت؛ واسمح بالنوافذ المنبثقة لطباعة PDF.",
           "متوافق مع WCAG 2.1 AA مع دعم كامل للوحة المفاتيح وقارئات الشاشة واتجاه RTL."
         ]
@@ -608,14 +616,14 @@ const ACO_HELP_CONTENT = {
   "pt_BR": {
     "skipLink": "Ir para o guia",
     "tocTitle": "Conteúdo",
-    "offlineBadge": "v1.3.16 · Guia Offline",
+    "offlineBadge": "v1.5.12 · Guia Offline",
     "ariaToc": "Seções do guia",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Início rápido e salvamento automático",
         "bullets": [
-          "Fixe o AI Chat Organizer na barra do Chrome e abra chatgpt.com, claude.ai ou gemini.google.com (atualize abas já abertas).",
+          "Fixe o AI Chat Organizer na barra do Chrome e abra chatgpt.com, claude.ai, gemini.google.com, grok.com ou copilot.microsoft.com (atualize abas já abertas).",
           "Abra o painel lateral pelo ícone da barra, pelo botão flutuante Organizador ou com Alt+Shift+O.",
           "As conversas são indexadas automaticamente alguns segundos após o fim da resposta da IA.",
           "Salve manualmente quando quiser com + Indexar Chat, Salvar Chat ou Alt+Shift+S.",
@@ -627,9 +635,10 @@ const ACO_HELP_CONTENT = {
         "title": "2. Pastas, fixação e desfazer",
         "bullets": [
           "Clique em + Pasta para criar pastas coloridas e atribua chats pelo menu de cada cartão.",
-          "Filtre por pasta (Todos, Sem pasta, personalizadas) e combine com a plataforma (ChatGPT, Claude, Gemini).",
+          "Filtre por pasta (Todos, Sem pasta, personalizadas) e combine com a plataforma (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Use Fixar para manter conversas importantes no topo e o menu de ordenação para organizar por data, título ou mensagens.",
-          "Excluiu algo por engano? Clique em Desfazer na barra inferior imediatamente."
+          "Excluiu algo por engano? Clique em Desfazer na barra inferior imediatamente.",
+          "Subpastas aninhadas e Regras automáticas (Pro): selecione uma Pasta pai em + Pasta para criar hierarquias e use Regras para organizar chats sem pasta automaticamente por palavras-chave."
         ]
       },
       {
@@ -667,8 +676,9 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Em Prompts, clique em + Prompt para criar modelos com {{variavel}} (ex.: {{linguagem}}, {{código}}).",
           "Clique em Inserir para enviar ao campo de chat ativo ou Copiar para a área de transferência.",
-          "Digite / diretamente no ChatGPT, Claude ou Gemini para abrir o autocompletar de prompts.",
-          "Navegue com ↑/↓, confirme com Enter ou Tab e feche com Esc."
+          "Digite / diretamente no ChatGPT, Claude, Gemini, Grok ou Copilot para abrir o autocompletar de prompts.",
+          "Navegue com ↑/↓, confirme com Enter ou Tab e feche com Esc.",
+          "Cadeias de prompts (Pro): alterne para Cadeias para criar fluxos em etapas com {{variaveis}} compartilhadas e clique em Executar para inserir cada passo em ordem."
         ]
       },
       {
@@ -749,7 +759,7 @@ const ACO_HELP_CONTENT = {
           ]
         },
         "bullets": [
-          "Teste grátis de 2 dias automático; Pro por $8/mês ou $60/ano (economize 37%). O Backup JSON é sempre gratuito.",
+          "Inclui 7 dias de teste completo grátis e continua no plano Grátis para sempre (3 pastas, 5 prompts, busca, .MD e JSON). O Pro ({{price_mo}}/mês ou {{price_yr}}/ano, economize 37%) desbloqueia pastas ilimitadas, subpastas, regras, cadeias e PDF/ZIP.",
           "Solução: atualize a aba da IA após instalar; permita pop-ups caso o PDF não abra.",
           "Compatível com WCAG 2.1 AA: navegação completa por teclado, ARIA, alto contraste e movimento reduzido."
         ]
@@ -759,14 +769,14 @@ const ACO_HELP_CONTENT = {
   "fr": {
     "skipLink": "Aller au guide",
     "tocTitle": "Sommaire",
-    "offlineBadge": "v1.3.16 · Guide hors ligne",
+    "offlineBadge": "v1.5.12 · Guide hors ligne",
     "ariaToc": "Sections du guide",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Démarrage rapide et sauvegarde auto",
         "bullets": [
-          "Épinglez AI Chat Organizer dans Chrome puis ouvrez chatgpt.com, claude.ai ou gemini.google.com (actualisez les onglets déjà ouverts).",
+          "Épinglez AI Chat Organizer dans Chrome puis ouvrez chatgpt.com, claude.ai, gemini.google.com, grok.com ou copilot.microsoft.com (actualisez les onglets déjà ouverts).",
           "Ouvrez le panneau latéral via l'icône, le bouton flottant Organisateur ou Alt+Shift+O.",
           "Les discussions s'indexent automatiquement quelques secondes après la fin de la réponse de l'IA.",
           "Enregistrez manuellement à tout moment avec + Indexer, Enregistrer ou Alt+Shift+S.",
@@ -778,9 +788,10 @@ const ACO_HELP_CONTENT = {
         "title": "2. Dossiers, épinglage et annulation",
         "bullets": [
           "Cliquez sur + Dossier pour créer des dossiers colorés et classer chaque discussion.",
-          "Filtrez par dossier (Tous, Non classés, personnalisés) et par plateforme (ChatGPT, Claude, Gemini).",
+          "Filtrez par dossier (Tous, Non classés, personnalisés) et par plateforme (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Utilisez Épingler pour garder vos fils importants en haut et le tri par date, titre ou nombre de messages.",
-          "Suppression accidentelle ? Cliquez immédiatement sur Annuler dans la barre inférieure."
+          "Suppression accidentelle ? Cliquez immédiatement sur Annuler dans la barre inférieure.",
+          "Sous-dossiers et Règles automatiques (Pro) : choisissez un Dossier parent dans + Dossier pour créer une hiérarchie et utilisez Règles pour classer automatiquement les discussions par mots-clés."
         ]
       },
       {
@@ -818,8 +829,9 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Dans Prompts, cliquez sur + Prompt pour enregistrer des modèles avec {{variable}} (ex. {{langage}}, {{code}}).",
           "Cliquez sur Insérer pour coller dans la zone de chat active, ou Copier.",
-          "Tapez / directement dans ChatGPT, Claude ou Gemini pour afficher vos prompts.",
-          "Naviguez avec ↑/↓, validez avec Entrée ou Tab, fermez avec Échap."
+          "Tapez / directement dans ChatGPT, Claude, Gemini, Grok ou Copilot pour afficher vos prompts.",
+          "Naviguez avec ↑/↓, validez avec Entrée ou Tab, fermez avec Échap.",
+          "Chaînes de prompts (Pro) : passez à Chaînes pour créer des flux multi-étapes avec {{variables}} partagées, puis cliquez sur Lancer pour insérer chaque étape dans l'ordre."
         ]
       },
       {
@@ -900,7 +912,7 @@ const ACO_HELP_CONTENT = {
           ]
         },
         "bullets": [
-          "Essai gratuit de 2 jours ; Pro à 8 $/mois ou 60 $/an (-37 %). La sauvegarde JSON reste toujours gratuite.",
+          "Essai complet gratuit de 7 jours, puis passage automatique en Gratuit à vie (3 dossiers, 5 prompts, recherche, .MD et JSON). Pro ({{price_mo}}/mois ou {{price_yr}}/an, -37 %) débloque dossiers illimités, sous-dossiers, règles auto, chaînes et PDF/ZIP.",
           "Dépannage : actualisez l'onglet IA après installation ; autorisez les pop-ups pour l'export PDF.",
           "Conforme WCAG 2.1 AA : navigation clavier complète, ARIA, contraste élevé et réduction des animations."
         ]
@@ -910,14 +922,14 @@ const ACO_HELP_CONTENT = {
   "de": {
     "skipLink": "Zur Anleitung springen",
     "tocTitle": "Inhalt",
-    "offlineBadge": "v1.3.16 · Offline-Anleitung",
+    "offlineBadge": "v1.5.12 · Offline-Anleitung",
     "ariaToc": "Abschnitte der Anleitung",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Schnellstart & automatisches Speichern",
         "bullets": [
-          "Hefte AI Chat Organizer in Chrome an und öffne chatgpt.com, claude.ai oder gemini.google.com (bereits offene Tabs einmal neu laden).",
+          "Hefte AI Chat Organizer in Chrome an und öffne chatgpt.com, claude.ai, gemini.google.com, grok.com oder copilot.microsoft.com (bereits offene Tabs einmal neu laden).",
           "Öffne das Seitenpanel über das Symbol, den schwebenden Organizer-Button oder Alt+Shift+O.",
           "Chats werden automatisch wenige Sekunden nach Ende der KI-Antwort lokal indexiert.",
           "Manuell jederzeit über + Indexieren, Chat speichern oder Alt+Shift+S speichern.",
@@ -929,9 +941,10 @@ const ACO_HELP_CONTENT = {
         "title": "2. Ordner, Anheften & Rückgängig",
         "bullets": [
           "Erstelle mit + Ordner farbige Ordner und ordne Chats über das Dropdown jeder Karte zu.",
-          "Filtere nach Ordnern (Alle, Unsortiert, eigene) und Plattformen (ChatGPT, Claude, Gemini).",
+          "Filtere nach Ordnern (Alle, Unsortiert, eigene) und Plattformen (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Hefte wichtige Threads oben an und sortiere nach Datum, Titel oder Nachrichtenanzahl.",
-          "Versehentlich gelöscht? Klicke sofort auf Rückgängig in der unteren Statusleiste."
+          "Versehentlich gelöscht? Klicke sofort auf Rückgängig in der unteren Statusleiste.",
+          "Unterordner & Auto-Ordner-Regeln (Pro): Wähle unter + Ordner einen übergeordneten Ordner für Hierarchien und nutze Regeln, um unsortierte Chats automatisch nach Schlüsselwörtern einzusortieren."
         ]
       },
       {
@@ -969,8 +982,9 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Speichere unter Prompts mit + Prompt wiederverwendbare Vorlagen mit {{variable}} (z. B. {{sprache}}, {{code}}).",
           "Nutze Einfügen für direktes Einsetzen im aktiven Chat oder Kopieren.",
-          "Tippe / direkt in ChatGPT, Claude oder Gemini für die Inline-Prompt-Vorschläge.",
-          "Mit ↑/↓ wählen, Enter oder Tab einfügen, Esc schließen."
+          "Tippe / direkt in ChatGPT, Claude, Gemini, Grok oder Copilot für die Inline-Prompt-Vorschläge.",
+          "Mit ↑/↓ wählen, Enter oder Tab einfügen, Esc schließen.",
+          "Prompt-Ketten (Pro): Wechsle zu Prompt-Ketten für mehrstufige Workflows mit gemeinsamen {{Variablen}} und klicke auf Starten, um jeden Schritt der Reihe nach einzufügen."
         ]
       },
       {
@@ -1051,7 +1065,7 @@ const ACO_HELP_CONTENT = {
           ]
         },
         "bullets": [
-          "2 Tage kostenlos testen; Pro kostet $8/Monat oder $60/Jahr (37 % sparen). JSON-Backup bleibt immer gratis.",
+          "7 Tage kostenlos testen, danach dauerhaft kostenlos (3 Ordner, 5 Prompts, Suche, .MD & JSON). Pro ({{price_mo}}/Monat oder {{price_yr}}/Jahr, 37 % sparen) schaltet unbegrenzte Ordner, Unterordner, Auto-Regeln, Ketten und PDF/ZIP frei.",
           "Hilfe: Nach Installation KI-Tab einmal neu laden; für PDF Pop-ups zulassen.",
           "WCAG 2.1 AA: volle Tastaturnavigation, ARIA-Labels, hoher Kontrast und reduzierte Bewegung."
         ]
@@ -1061,14 +1075,14 @@ const ACO_HELP_CONTENT = {
   "ja": {
     "skipLink": "ガイド本文へ移動",
     "tocTitle": "目次",
-    "offlineBadge": "v1.3.16 · オフラインガイド",
+    "offlineBadge": "v1.5.12 · オフラインガイド",
     "ariaToc": "ガイドのセクション",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. クイックスタートと自動保存",
         "bullets": [
-          "Chromeツールバーにピン留めし、chatgpt.com / claude.ai / gemini.google.com を開きます（既に開いているタブは一度再読み込み）。",
+          "Chromeツールバーにピン留めし、chatgpt.com / claude.ai / gemini.google.com / grok.com / copilot.microsoft.com を開きます（既に開いているタブは一度再読み込み）。",
           "ツールバーアイコン、右下のフローティングボタン、または Alt+Shift+O でサイドパネルを開きます。",
           "AIの応答完了から数秒後に自動でローカル保存されます。",
           "「+ 会話を保存」、フローティングの「会話を保存」、または Alt+Shift+S でいつでも手動保存できます。",
@@ -1080,9 +1094,10 @@ const ACO_HELP_CONTENT = {
         "title": "2. フォルダ・固定・元に戻す",
         "bullets": [
           "「+ フォルダ」で色分けフォルダを作成し、各チャットカードから分類できます。",
-          "フォルダチップとプラットフォーム（ChatGPT / Claude / Gemini）を組み合わせて絞り込めます。",
+          "フォルダチップとプラットフォーム（ChatGPT / Claude / Gemini / Grok / Copilot）を組み合わせて絞り込めます。",
           "「固定」で重要な会話を上部に保持し、並び替えメニューで更新日・タイトル・メッセージ数順に整理できます。",
-          "誤って削除しても、下部バーの「元に戻す」ですぐ復元できます。"
+          "誤って削除しても、下部バーの「元に戻す」ですぐ復元できます。",
+          "サブフォルダ＆自動ルール（Pro）：「+ フォルダ」で親フォルダを指定して階層化でき、「自動ルール」でキーワード一致による自動振り分けや未分類の一括整理が可能です。"
         ]
       },
       {
@@ -1120,8 +1135,9 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "「プロンプト集」で「+ プロンプト」を押し、{{変数}}（例：{{言語}}、{{コード}}）付きテンプレートを登録できます。",
           "「挿入」で入力欄へ直接反映、「コピー」でクリップボードにコピーできます。",
-          "ChatGPT・Claude・Geminiの入力欄で / を入力すると候補メニューが表示されます。",
-          "↑/↓ で選択、Enter または Tab で挿入、Esc で閉じます。"
+          "ChatGPT・Claude・Gemini・Grok・Copilotの入力欄で / を入力すると候補メニューが表示されます。",
+          "↑/↓ で選択、Enter または Tab で挿入、Esc で閉じます。",
+          "プロンプトチェーン（Pro）：「プロンプトチェーン」に切り替えて共有{{変数}}付きの連続ステップを作成し、「実行」で順番に挿入できます。"
         ]
       },
       {
@@ -1202,7 +1218,7 @@ const ACO_HELP_CONTENT = {
           ]
         },
         "bullets": [
-          "2日間無料トライアル付き。Proは $8/月 または $60/年（37%お得）。JSONバックアップは永久無料です。",
+          "7日間の全機能無料トライアル後、永久無料プラン（フォルダ3個・プロンプト5件・検索・MD・JSON）で継続可能。Pro（{{price_mo}}/月 または {{price_yr}}/年、37%お得）で無制限フォルダ、サブフォルダ、自動ルール、チェーン、PDF/ZIPを解放。",
           "対処：インストール直後はAIタブを再読み込みしてください。PDFが開かない場合はポップアップを許可してください。",
           "WCAG 2.1 AA準拠：キーボード操作、ARIAラベル、高コントラスト、動きの軽減設定に対応。"
         ]
@@ -1212,14 +1228,14 @@ const ACO_HELP_CONTENT = {
   "ru": {
     "skipLink": "Перейти к руководству",
     "tocTitle": "Содержание",
-    "offlineBadge": "v1.3.16 · Офлайн-справка",
+    "offlineBadge": "v1.5.12 · Офлайн-справка",
     "ariaToc": "Разделы руководства",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Быстрый старт и автосохранение",
         "bullets": [
-          "Закрепите расширение в Chrome и откройте chatgpt.com, claude.ai или gemini.google.com (обновите уже открытую вкладку).",
+          "Закрепите расширение в Chrome и откройте chatgpt.com, claude.ai, gemini.google.com, grok.com или copilot.microsoft.com (обновите уже открытую вкладку).",
           "Откройте боковую панель через значок, плавающую кнопку Органайзер или Alt+Shift+O.",
           "Диалоги автоматически индексируются через несколько секунд после завершения ответа ИИ.",
           "Сохраняйте вручную через + Сохранить чат или Alt+Shift+S.",
@@ -1231,9 +1247,10 @@ const ACO_HELP_CONTENT = {
         "title": "2. Папки, закрепление и отмена",
         "bullets": [
           "Нажмите + Папка, чтобы создать цветные папки и распределить чаты.",
-          "Фильтруйте по папкам и платформам (ChatGPT, Claude, Gemini).",
+          "Фильтруйте по папкам и платформам (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Закрепляйте важные чаты сверху и сортируйте по дате, названию или числу сообщений.",
-          "Удалили случайно? Нажмите Отменить в нижней строке состояния."
+          "Удалили случайно? Нажмите Отменить в нижней строке состояния.",
+          "Вложенные подпапки и Авто-правила (Pro): выберите родительскую папку в + Папка для иерархии и используйте Правила для автоматической сортировки неразобранных чатов по ключевым словам."
         ]
       },
       {
@@ -1271,8 +1288,9 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Создавайте шаблоны в Промптах с переменными {{variable}} (напр. {{язык}}, {{код}}).",
           "Нажмите Вставить для отправки в активное поле чата или Копир.",
-          "Введите / в поле ChatGPT, Claude или Gemini для быстрого выбора промпта.",
-          "Используйте ↑/↓, Enter или Tab для вставки, Esc для закрытия."
+          "Введите / в поле ChatGPT, Claude, Gemini, Grok или Copilot для быстрого выбора промпта.",
+          "Используйте ↑/↓, Enter или Tab для вставки, Esc для закрытия.",
+          "Цепочки промптов (Pro): перейдите в Цепочки для многошаговых сценариев с общими {{переменными}} и нажмите Запустить для пошаговой вставки."
         ]
       },
       {
@@ -1353,7 +1371,7 @@ const ACO_HELP_CONTENT = {
           ]
         },
         "bullets": [
-          "2 дня бесплатного триала; Pro — $8/мес или $60/год (выгода 37%). Экспорт JSON-бэкапа бесплатен всегда.",
+          "7 дней полного бесплатного триала, затем бесплатный тариф навсегда (3 папки, 5 промптов, поиск, .MD и JSON). Pro ({{price_mo}}/мес или {{price_yr}}/год, выгода 37%) открывает безлимит папок, подпапки, автоправила, цепочки и PDF/ZIP.",
           "Решение проблем: обновите вкладку ИИ после установки; разрешите всплывающие окна для PDF.",
           "Соответствует WCAG 2.1 AA: полная навигация с клавиатуры, ARIA, высокий контраст и режим уменьшенного движения."
         ]
@@ -1363,14 +1381,14 @@ const ACO_HELP_CONTENT = {
   "ko": {
     "skipLink": "가이드 본문으로 건너뛰기",
     "tocTitle": "목차",
-    "offlineBadge": "v1.3.16 · 오프라인 가이드",
+    "offlineBadge": "v1.5.12 · 오프라인 가이드",
     "ariaToc": "가이드 섹션",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. 빠른 시작 및 자동 저장",
         "bullets": [
-          "Chrome 도구 모음에 고정한 뒤 chatgpt.com, claude.ai 또는 gemini.google.com을 여세요(이미 열려 있던 탭은 한 번 새로고침).",
+          "Chrome 도구 모음에 고정한 뒤 chatgpt.com, claude.ai, gemini.google.com, grok.com 또는 copilot.microsoft.com을 여세요(이미 열려 있던 탭은 한 번 새로고침).",
           "툴바 아이콘, 화면 오른쪽 하단 플로팅 버튼 또는 Alt+Shift+O로 사이드 패널을 여세요.",
           "AI 응답이 끝나고 몇 초가 지나면 대화가 자동으로 로컬에 색인됩니다.",
           "+ 대화 저장, 플로팅 대화 저장 버튼 또는 Alt+Shift+S로 언제든 수동 저장할 수 있습니다.",
@@ -1382,9 +1400,10 @@ const ACO_HELP_CONTENT = {
         "title": "2. 폴더, 고정 및 실행 취소",
         "bullets": [
           "+ 폴더를 눌러 색상별 폴더를 만들고 각 대화 카드에서 폴더를 지정하세요.",
-          "폴더 칩(전체, 미분류, 사용자 폴더)과 플랫폼 필터(ChatGPT, Claude, Gemini)를 함께 사용할 수 있습니다.",
+          "폴더 칩(전체, 미분류, 사용자 폴더)과 플랫폼 필터(ChatGPT, Claude, Gemini, Grok, Copilot)를 함께 사용할 수 있습니다.",
           "고정으로 중요한 대화를 상단에 유지하고, 정렬 메뉴로 최신순·오래된순·제목순·메시지 수순으로 정렬하세요.",
-          "실수로 삭제했다면 하단 상태 표시줄의 실행 취소를 바로 누르세요."
+          "실수로 삭제했다면 하단 상태 표시줄의 실행 취소를 바로 누르세요.",
+          "하위 폴더 및 자동 규칙(Pro): + 폴더에서 상위 폴더를 지정해 계층 구조를 만들고, 자동 규칙으로 미분류 대화를 키워드에 따라 자동 분류할 수 있습니다."
         ]
       },
       {
@@ -1422,8 +1441,9 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "프롬프트 탭에서 + 프롬프트를 눌러 {{언어}}, {{코드}} 같은 {{변수}} 템플릿을 저장하세요.",
           "삽입을 누르면 현재 AI 입력창에 바로 들어가며, 복사로 클립보드에 복사할 수 있습니다.",
-          "ChatGPT, Claude, Gemini 입력창에 / 를 입력하면 인라인 프롬프트 자동완성이 열립니다.",
-          "↑/↓ 로 이동하고 Enter 또는 Tab으로 삽입, Esc로 닫을 수 있습니다."
+          "ChatGPT, Claude, Gemini, Grok, Copilot 입력창에 / 를 입력하면 인라인 프롬프트 자동완성이 열립니다.",
+          "↑/↓ 로 이동하고 Enter 또는 Tab으로 삽입, Esc로 닫을 수 있습니다.",
+          "프롬프트 체인(Pro): 프롬프트 체인 탭에서 공유 {{변수}}가 포함된 다단계 워크플로를 만들고 실행 버튼으로 순서대로 삽입하세요."
         ]
       },
       {
@@ -1504,7 +1524,7 @@ const ACO_HELP_CONTENT = {
           ]
         },
         "bullets": [
-          "2일 무료 체험이 자동 시작되며 Pro는 월 $8 또는 연 $60(37% 절약)입니다. JSON 백업은 평생 무료입니다.",
+          "7일 전체 무료 체험 후 평생 무료 플랜(폴더 3개, 프롬프트 5개, 검색, .MD, JSON)으로 계속 사용할 수 있습니다. Pro(월 {{price_mo}} 또는 연 {{price_yr}}, 37% 절약)에서 무제한 폴더, 하위 폴더, 자동 규칙, 체인, PDF/ZIP이 열립니다.",
           "문제 해결: 설치 직후 AI 탭을 한 번 새로고침하세요. PDF 창이 안 열리면 팝업 차단을 허용하세요.",
           "WCAG 2.1 AA 준수: 전체 키보드 탐색, 스크린 리더 ARIA, 고대비 다크 모드 및 동작 줄이기 지원."
         ]
@@ -1514,14 +1534,14 @@ const ACO_HELP_CONTENT = {
   "id": {
     "skipLink": "Lompat ke panduan",
     "tocTitle": "Daftar Isi",
-    "offlineBadge": "v1.3.16 · Panduan Offline",
+    "offlineBadge": "v1.5.12 · Panduan Offline",
     "ariaToc": "Bagian panduan",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Mulai Cepat & Simpan Otomatis",
         "bullets": [
-          "Sematkan AI Chat Organizer di Chrome lalu buka chatgpt.com, claude.ai, atau gemini.google.com (muat ulang tab yang sudah terbuka).",
+          "Sematkan AI Chat Organizer di Chrome lalu buka chatgpt.com, claude.ai, gemini.google.com, grok.com, atau copilot.microsoft.com (muat ulang tab yang sudah terbuka).",
           "Buka panel samping lewat ikon ekstensi, tombol mengambang Pengatur, atau Alt+Shift+O.",
           "Percakapan terindeks otomatis beberapa detik setelah AI selesai menjawab.",
           "Simpan manual kapan saja lewat + Simpan Chat atau Alt+Shift+S.",
@@ -1533,9 +1553,10 @@ const ACO_HELP_CONTENT = {
         "title": "2. Folder, Sematkan & Urungkan",
         "bullets": [
           "Klik + Folder untuk membuat folder berwarna dan atur chat dari dropdown di setiap kartu.",
-          "Filter berdasarkan folder dan platform (ChatGPT, Claude, Gemini).",
+          "Filter berdasarkan folder dan platform (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Gunakan Sematkan untuk menahan chat penting di atas dan menu urutkan untuk menyusun ulang.",
-          "Terhapus tanpa sengaja? Klik Urungkan di bilah status bawah."
+          "Terhapus tanpa sengaja? Klik Urungkan di bilah status bawah.",
+          "Subfolder & Aturan Otomatis (Pro): pilih Folder Induk di + Folder untuk membuat hierarki dan gunakan Aturan untuk mengelompokkan chat otomatis berdasarkan kata kunci."
         ]
       },
       {
@@ -1573,8 +1594,9 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Di tab Prompt, klik + Prompt untuk menyimpan template dengan {{variabel}} seperti {{bahasa}} atau {{kode}}.",
           "Klik Sisipkan untuk langsung mengisi kotak chat aktif, atau Salin.",
-          "Ketik / di kotak chat ChatGPT, Claude, atau Gemini untuk pelengkapan otomatis prompt.",
-          "Navigasi dengan ↑/↓, sisipkan dengan Enter atau Tab, tutup dengan Esc."
+          "Ketik / di kotak chat ChatGPT, Claude, Gemini, Grok, atau Copilot untuk pelengkapan otomatis prompt.",
+          "Navigasi dengan ↑/↓, sisipkan dengan Enter atau Tab, tutup dengan Esc.",
+          "Rantai Prompt (Pro): beralih ke Rantai Prompt untuk membuat alur kerja bertahap dengan {{variabel}} bersama, lalu klik Jalankan untuk menyisipkan tiap langkah berurutan."
         ]
       },
       {
@@ -1655,7 +1677,7 @@ const ACO_HELP_CONTENT = {
           ]
         },
         "bullets": [
-          "Uji coba gratis 2 hari; Pro $8/bulan atau $60/tahun (hemat 37%). Cadangan JSON selalu gratis.",
+          "Uji coba penuh 7 hari otomatis, lalu berlanjut ke Gratis Selamanya (3 folder, 5 prompt, pencarian, .MD & JSON). Pro ({{price_mo}}/bln atau {{price_yr}}/thn, hemat 37%) membuka folder tak terbatas, subfolder, aturan otomatis, rantai prompt & PDF/ZIP.",
           "Pemecahan masalah: muat ulang tab AI setelah memasang; izinkan pop-up untuk PDF.",
           "Mendukung WCAG 2.1 AA: navigasi keyboard penuh, ARIA, kontras tinggi, dan pengurangan gerak."
         ]
@@ -1665,14 +1687,14 @@ const ACO_HELP_CONTENT = {
   "it": {
     "skipLink": "Vai alla guida",
     "tocTitle": "Indice",
-    "offlineBadge": "v1.3.16 · Guida offline",
+    "offlineBadge": "v1.5.12 · Guida offline",
     "ariaToc": "Sezioni della guida",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Avvio rapido e salvataggio automatico",
         "bullets": [
-          "Fissa AI Chat Organizer in Chrome e apri chatgpt.com, claude.ai o gemini.google.com (ricarica una volta le schede già aperte).",
+          "Fissa AI Chat Organizer in Chrome e apri chatgpt.com, claude.ai, gemini.google.com, grok.com o copilot.microsoft.com (ricarica una volta le schede già aperte).",
           "Apri il pannello laterale dall'icona, dal pulsante flottante Organizzatore o con Alt+Shift+O.",
           "Le chat vengono indicizzate automaticamente pochi secondi dopo la fine della risposta dell'IA.",
           "Salva manualmente quando vuoi con + Salva Chat o Alt+Shift+S.",
@@ -1684,9 +1706,10 @@ const ACO_HELP_CONTENT = {
         "title": "2. Cartelle, fissaggio e annulla",
         "bullets": [
           "Clicca + Cartella per creare cartelle colorate e assegnare le chat dal menu di ogni scheda.",
-          "Filtra per cartella e piattaforma (ChatGPT, Claude, Gemini).",
+          "Filtra per cartella e piattaforma (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Usa Fissa per tenere in alto le chat importanti e il menu di ordinamento per data, titolo o numero di messaggi.",
-          "Eliminato per errore? Clicca subito Annulla nella barra di stato in basso."
+          "Eliminato per errore? Clicca subito Annulla nella barra di stato in basso.",
+          "Sottocartelle e Regole automatiche (Pro): scegli una Cartella padre in + Cartella per creare gerarchie e usa Regole per ordinare automaticamente le chat per parole chiave."
         ]
       },
       {
@@ -1724,8 +1747,9 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "In Prompt, clicca + Prompt per salvare modelli con {{variabile}} (es. {{linguaggio}}, {{codice}}).",
           "Clicca Inserisci per incollare nella chat attiva o Copia negli appunti.",
-          "Digita / direttamente in ChatGPT, Claude o Gemini per l'autocompletamento dei prompt.",
-          "Usa ↑/↓ per scegliere, Invio o Tab per inserire, Esc per chiudere."
+          "Digita / direttamente in ChatGPT, Claude, Gemini, Grok o Copilot per l'autocompletamento dei prompt.",
+          "Usa ↑/↓ per scegliere, Invio o Tab per inserire, Esc per chiudere.",
+          "Catene di prompt (Pro): passa a Catene per creare flussi multi-step con {{variabili}} condivise e clicca Avvia per inserire ogni passaggio in sequenza."
         ]
       },
       {
@@ -1806,7 +1830,7 @@ const ACO_HELP_CONTENT = {
           ]
         },
         "bullets": [
-          "Prova gratuita di 2 giorni; Pro a $8/mese o $60/anno (risparmia 37%). Il Backup JSON è sempre gratis.",
+          "7 giorni di prova completa gratis, poi continua con Gratis per sempre (3 cartelle, 5 prompt, ricerca, .MD e JSON). Pro ({{price_mo}}/mese o {{price_yr}}/anno, risparmia 37%) sblocca cartelle illimitate, sottocartelle, regole, catene e PDF/ZIP.",
           "Risoluzione: ricarica la scheda IA dopo l'installazione; consenti i pop-up per il PDF.",
           "Conforme WCAG 2.1 AA: navigazione completa da tastiera, ARIA, alto contrasto e riduzione animazioni."
         ]
@@ -1816,14 +1840,14 @@ const ACO_HELP_CONTENT = {
   "tr": {
     "skipLink": "Kılavuza geç",
     "tocTitle": "İçindekiler",
-    "offlineBadge": "v1.3.16 · Çevrimdışı Kılavuz",
+    "offlineBadge": "v1.5.12 · Çevrimdışı Kılavuz",
     "ariaToc": "Kılavuz bölümleri",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Hızlı Başlangıç ve Otomatik Kayıt",
         "bullets": [
-          "AI Chat Organizer'ı Chrome araç çubuğuna sabitleyin ve chatgpt.com, claude.ai veya gemini.google.com açın (açık sekmeyi bir kez yenileyin).",
+          "AI Chat Organizer'ı Chrome araç çubuğuna sabitleyin ve chatgpt.com, claude.ai, gemini.google.com, grok.com veya copilot.microsoft.com açın (açık sekmeyi bir kez yenileyin).",
           "Yan paneli simgeden, yüzen Düzenleyici düğmesinden veya Alt+Shift+O ile açın.",
           "Yapay zeka yanıtı bittikten birkaç saniye sonra sohbet otomatik kaydedilir.",
           "+ Sohbeti Kaydet veya Alt+Shift+S ile istediğiniz zaman manuel kaydedebilirsiniz.",
@@ -1835,9 +1859,10 @@ const ACO_HELP_CONTENT = {
         "title": "2. Klasörler, Sabitleme ve Geri Alma",
         "bullets": [
           "+ Klasör ile renkli klasörler oluşturun ve her karttan sohbetleri atayın.",
-          "Klasör ve platforma (ChatGPT, Claude, Gemini) göre filtreleyin.",
+          "Klasör ve platforma (ChatGPT, Claude, Gemini, Grok, Copilot) göre filtreleyin.",
           "Önemli sohbetleri Sabitle ile üstte tutun; tarih, başlık veya mesaj sayısına göre sıralayın.",
-          "Yanlışlıkla sildiyseniz alt çubuktaki Geri Al düğmesine hemen tıklayın."
+          "Yanlışlıkla sildiyseniz alt çubuktaki Geri Al düğmesine hemen tıklayın.",
+          "Alt Klasörler ve Otomatik Kurallar (Pro): + Klasör içinde Üst Klasör seçerek hiyerarşi oluşturun; Kurallar ile klasörsüz sohbetleri anahtar kelimelere göre otomatik sıralayın."
         ]
       },
       {
@@ -1875,8 +1900,9 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "İstem Kütüphanesinde + İstem ile {{dil}}, {{kod}} gibi {{değişken}} şablonları kaydedin.",
           "Ekle ile doğrudan aktif sohbet kutusuna yapıştırın veya Kopyala'yı kullanın.",
-          "ChatGPT, Claude veya Gemini kutusuna / yazarak anında istem seçiciyi açın.",
-          "↑/↓ ile gezin, Enter veya Tab ile ekleyin, Esc ile kapatın."
+          "ChatGPT, Claude, Gemini, Grok veya Copilot kutusuna / yazarak anında istem seçiciyi açın.",
+          "↑/↓ ile gezin, Enter veya Tab ile ekleyin, Esc ile kapatın.",
+          "İstem Zincirleri (Pro): Ortak {{değişkenler}} içeren çok adımlı iş akışları için İstem Zincirleri'ne geçin ve Çalıştır ile her adımı sırayla ekleyin."
         ]
       },
       {
@@ -1957,7 +1983,7 @@ const ACO_HELP_CONTENT = {
           ]
         },
         "bullets": [
-          "2 günlük ücretsiz deneme dahildir; Pro ayda $8 veya yılda $60 (%37 tasarruf). JSON Yedekleme her zaman ücretsizdir.",
+          "7 günlük tam ücretsiz deneme sonrası Sonsuza Dek Ücretsiz (3 klasör, 5 istem, arama, .MD ve JSON) olarak devam eder. Pro ({{price_mo}}/ay veya {{price_yr}}/yıl, %37 tasarruf) sınırsız klasör, alt klasör, kurallar, zincirler ve PDF/ZIP açar.",
           "Sorun giderme: Kurulum sonrası AI sekmesini yenileyin; PDF için açılır pencerelere izin verin.",
           "WCAG 2.1 AA uyumlu: tam klavye desteği, ARIA, yüksek kontrast ve azaltılmış hareket."
         ]
@@ -1967,14 +1993,14 @@ const ACO_HELP_CONTENT = {
   "vi": {
     "skipLink": "Chuyển đến hướng dẫn",
     "tocTitle": "Mục lục",
-    "offlineBadge": "v1.3.16 · Hướng dẫn ngoại tuyến",
+    "offlineBadge": "v1.5.12 · Hướng dẫn ngoại tuyến",
     "ariaToc": "Các phần hướng dẫn",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Bắt đầu nhanh & Tự động lưu",
         "bullets": [
-          "Ghim AI Chat Organizer trên Chrome, sau đó mở chatgpt.com, claude.ai hoặc gemini.google.com (tải lại tab đang mở một lần).",
+          "Ghim AI Chat Organizer trên Chrome, sau đó mở chatgpt.com, claude.ai, gemini.google.com, grok.com hoặc copilot.microsoft.com (tải lại tab đang mở một lần).",
           "Mở bảng điều khiển bằng biểu tượng trên thanh công cụ, nút nổi Quản lý hoặc phím Alt+Shift+O.",
           "Cuộc trò chuyện tự động lưu sau vài giây khi AI trả lời xong.",
           "Lưu thủ công bất cứ lúc nào bằng + Lưu Chat hoặc Alt+Shift+S.",
@@ -1986,9 +2012,10 @@ const ACO_HELP_CONTENT = {
         "title": "2. Thư mục, Ghim & Hoàn tác",
         "bullets": [
           "Nhấn + Thư mục để tạo thư mục nhiều màu và phân loại chat trên từng thẻ.",
-          "Lọc theo thư mục (Tất cả, Chưa phân loại, tùy chỉnh) kết hợp với nền tảng (ChatGPT, Claude, Gemini).",
+          "Lọc theo thư mục (Tất cả, Chưa phân loại, tùy chỉnh) kết hợp với nền tảng (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Dùng Ghim để giữ cuộc trò chuyện quan trọng lên đầu và sắp xếp theo thời gian, tiêu đề hoặc số tin nhắn.",
-          "Xóa nhầm? Nhấn ngay Hoàn tác ở thanh trạng thái bên dưới."
+          "Xóa nhầm? Nhấn ngay Hoàn tác ở thanh trạng thái bên dưới.",
+          "Thư mục con & Quy tắc tự động (Pro): chọn Thư mục cha trong + Thư mục để tạo cây phân cấp và dùng Quy tắc để tự động phân loại cuộc trò chuyện theo từ khóa."
         ]
       },
       {
@@ -2026,8 +2053,9 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Trong Thư viện Prompt, nhấn + Prompt để lưu mẫu có biến {{biến}} (vd: {{ngôn_ngữ}}, {{mã}}).",
           "Nhấn Chèn để điền trực tiếp vào ô chat đang mở, hoặc Sao chép.",
-          "Gõ / ngay trong ChatGPT, Claude hoặc Gemini để mở gợi ý prompt nhanh.",
-          "Dùng ↑/↓ để chọn, Enter hoặc Tab để chèn, Esc để đóng."
+          "Gõ / ngay trong ChatGPT, Claude, Gemini, Grok hoặc Copilot để mở gợi ý prompt nhanh.",
+          "Dùng ↑/↓ để chọn, Enter hoặc Tab để chèn, Esc để đóng.",
+          "Chuỗi Prompt (Pro): chuyển sang Chuỗi Prompt để tạo quy trình nhiều bước dùng chung {{biến}}, sau đó nhấn Chạy chuỗi để chèn từng bước theo thứ tự."
         ]
       },
       {
@@ -2108,7 +2136,7 @@ const ACO_HELP_CONTENT = {
           ]
         },
         "bullets": [
-          "Miễn phí dùng thử 2 ngày; Pro giá $8/tháng hoặc $60/năm (tiết kiệm 37%). Sao lưu JSON luôn miễn phí.",
+          "Dùng thử đầy đủ 7 ngày miễn phí, sau đó tiếp tục dùng Miễn phí trọn đời (3 thư mục, 5 prompt, tìm kiếm, .MD & JSON). Pro ({{price_mo}}/tháng hoặc {{price_yr}}/năm, tiết kiệm 37%) mở khóa không giới hạn thư mục, thư mục con, quy tắc, chuỗi & PDF/ZIP.",
           "Khắc phục: tải lại trang AI sau khi cài đặt; cho phép cửa sổ bật lên khi xuất PDF.",
           "Chuẩn WCAG 2.1 AA: hỗ trợ đầy đủ bàn phím, ARIA, độ tương phản cao và giảm chuyển động."
         ]
@@ -2116,6 +2144,10 @@ const ACO_HELP_CONTENT = {
     ]
   }
 };
+
+
+
+
 
 function acoEscapeHelpHtml(str = "") {
   return String(str)
@@ -2126,6 +2158,7 @@ function acoEscapeHelpHtml(str = "") {
 }
 
 function acoFormatHelpText(str = "") {
+  // Substitute prices before escaping so the {{...}} styling below does not touch them.
   let html = acoEscapeHelpHtml(str);
 
   // Style keyboard shortcuts as <kbd>
@@ -2137,7 +2170,7 @@ function acoFormatHelpText(str = "") {
 
   // Style template variables {{...}}, operators (platform:..., in:...), domains, and file/folder names as <code>
   html = html.replace(
-    /(\{\{[^}]+\}\}|\b(?:platform|in):[^\s,。、；)]+|\b(?:chatgpt\.com|claude\.ai|gemini\.google\.com|chat\.md|chat\.html|metadata\.json|unlimitedStorage|media\/|attachments\/))/g,
+    /(\{\{[^}]+\}\}|\b(?:platform|in):[^\s,。、；)]+|\b(?:chatgpt\.com|claude\.ai|gemini\.google\.com|grok\.com|copilot\.microsoft\.com|chat\.md|chat\.html|metadata\.json|unlimitedStorage|media\/|attachments\/))/g,
     "<code>$1</code>"
   );
 
@@ -2145,7 +2178,17 @@ function acoFormatHelpText(str = "") {
 }
 
 function acoGetHelpContent(lang) {
-  return ACO_HELP_CONTENT[lang] || ACO_HELP_CONTENT.en;
+  const raw = ACO_HELP_CONTENT[lang] || ACO_HELP_CONTENT.en;
+  const vars = acoPriceVars(lang);
+  const fill = (v) => {
+    if (typeof v === "string") {
+      return Object.entries(vars).reduce((s, [k, val]) => s.split(`{{${k}}}`).join(val), v);
+    }
+    if (Array.isArray(v)) return v.map(fill);
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x)]));
+    return v;
+  };
+  return fill(raw);
 }
 
 function acoRenderHelpSectionInner(sec) {

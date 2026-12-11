@@ -1,9 +1,11 @@
-// AI Chat Organizer v1.3.9 — Side Panel Controller (14 Languages + 2-Day Trial & Subscription)
+// AI Chat Organizer v1.5.12 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
   chats: {},
   prompts: [],
+  rules: [],
+  chains: [],
   billing: {},
   settings: {},
   lang: detectDefaultLocale(),
@@ -11,7 +13,10 @@ const state = {
   selectedPlatform: "all",
   chatQuery: "",
   promptQuery: "",
+  activePromptSubtab: "prompts",
   activeVariablePrompt: null,
+  activeVariableChain: null,
+  activeChainRunner: null,
   activeViewerChat: null
 };
 
@@ -35,7 +40,7 @@ function escapeHtml(str = "") {
     .replace(/"/g, "&quot;");
 }
 
-const KNOWN_PLATFORMS = ["chatgpt", "claude", "gemini"];
+const KNOWN_PLATFORMS = ["chatgpt", "claude", "gemini", "grok", "copilot"];
 function safePlatform(p) {
   return KNOWN_PLATFORMS.includes(p) ? p : "unknown";
 }
@@ -59,7 +64,9 @@ function sanitizeImportedChat(key, c) {
   const url = typeof c.url === "string" && /^https?:\/\//i.test(c.url) ? c.url.slice(0, 2000) : "";
   const assets = Array.isArray(c.assets)
     ? c.assets
-        .filter((a) => a && typeof a.url === "string" && /^(https?:|data:)/i.test(a.url))
+        // Only self-contained data: URLs survive restore. Remote URLs from a backup file would be
+        // fetched automatically (privacy leak / probing), so they are dropped.
+        .filter((a) => a && typeof a.url === "string" && /^data:/i.test(a.url))
         .map((a) => ({
           kind: a.kind === "attachment" ? "attachment" : "media",
           mediaType: String(a.mediaType || "file").slice(0, 20),
@@ -91,7 +98,8 @@ function sanitizeImport(parsed) {
       folders.push({
         id: f.id.slice(0, 200),
         name: f.name.slice(0, 100),
-        color: isHexColor(f.color) ? f.color : "#4f46e5"
+        color: isHexColor(f.color) ? f.color : "#4f46e5",
+        parentId: typeof f.parentId === "string" && f.parentId && f.parentId !== f.id ? f.parentId.slice(0, 200) : null
       });
     } else {
       skipped++;
@@ -112,13 +120,44 @@ function sanitizeImport(parsed) {
         id: p.id.slice(0, 200),
         title: p.title.slice(0, 200),
         category: typeof p.category === "string" ? p.category.slice(0, 100) : "",
-        content: p.content.slice(0, 20000)
+        content: p.content.slice(0, 20000),
+        customized: Boolean(p.customized)
       });
     } else {
       skipped++;
     }
   });
-  return { folders, chats, prompts, skipped };
+  const rules = [];
+  (Array.isArray(parsed.rules) ? parsed.rules : []).forEach((r) => {
+    if (r && typeof r.id === "string" && Array.isArray(r.keywords) && typeof r.folderId === "string") {
+      const keywords = r.keywords.map((k) => String(k || "").trim().slice(0, 60)).filter(Boolean);
+      if (keywords.length > 0) {
+        rules.push({
+          id: r.id.slice(0, 200),
+          keywords,
+          platform: ["all", "chatgpt", "claude", "gemini", "grok", "copilot"].includes(r.platform) ? r.platform : "all",
+          folderId: r.folderId.slice(0, 200),
+          enabled: r.enabled !== false
+        });
+      }
+    }
+  });
+  const chains = [];
+  (Array.isArray(parsed.chains) ? parsed.chains : []).forEach((ch) => {
+    if (ch && typeof ch.id === "string" && typeof ch.title === "string" && Array.isArray(ch.steps)) {
+      const steps = ch.steps.map((s) => String(s || "").trim().slice(0, 20000)).filter(Boolean);
+      if (ch.title.trim() && steps.length > 0) {
+        chains.push({
+          id: ch.id.slice(0, 200),
+          title: ch.title.slice(0, 200),
+          category: typeof ch.category === "string" ? ch.category.slice(0, 100) : "",
+          steps,
+          customized: Boolean(ch.customized)
+        });
+      }
+    }
+  });
+  return { folders, chats, prompts, rules, chains, skipped };
 }
 
 function sanitizeFilename(name = "chat") {
@@ -185,23 +224,44 @@ function applyTranslations() {
   }
 }
 
+function hasProAccess() {
+  return computeLicenseStatus(state.billing).hasProAccess;
+}
+
+function openUpgradeModal(reasonText = "") {
+  const reasonEl = document.getElementById("upgrade-reason");
+  if (reasonEl) {
+    if (reasonText) {
+      reasonEl.textContent = reasonText;
+      reasonEl.hidden = false;
+    } else {
+      reasonEl.textContent = "";
+      reasonEl.hidden = true;
+    }
+  }
+  const errEl = document.getElementById("modal-upgrade-error");
+  if (errEl) errEl.textContent = "";
+  document.getElementById("modal-upgrade").showModal();
+}
+
 function renderBillingState() {
   const status = computeLicenseStatus(state.billing);
   const banner = document.getElementById("billing-banner");
   const bannerText = document.getElementById("billing-banner-text");
-  const paywall = document.getElementById("paywall-screen");
   const workspace = document.getElementById("main-workspace");
   const syncBtn = document.getElementById("btn-sync-active");
   const proPill = document.getElementById("pro-pill");
   const planSummary = document.getElementById("plan-status-summary");
 
+  // Workspace is ALWAYS accessible (7-day full trial -> Free Forever with 3 folders & 5 prompts)
+  workspace.hidden = false;
+  syncBtn.disabled = false;
+
   if (status.state === "pro") {
     proPill.hidden = false;
     proPill.textContent = t("proBadge");
     banner.hidden = true;
-    paywall.hidden = true;
-    workspace.hidden = false;
-    syncBtn.disabled = false;
+    banner.classList.remove("expired", "free-tier");
     const monthlyTag = `${t("priceMonthly")} ${t("perMonth")}`;
     const yearlyTag = `${t("priceYearly")} ${t("perYear")}`;
     const planLabel = status.plan === "monthly" ? `${t("planMonthly")} (${monthlyTag})` : `${t("planYearly")} (${yearlyTag})`;
@@ -209,29 +269,24 @@ function renderBillingState() {
   } else if (status.state === "trial") {
     proPill.hidden = true;
     banner.hidden = false;
-    banner.classList.remove("expired");
+    banner.classList.remove("expired", "free-tier");
     const rem = formatRemainingTime(status.remainingMs, state.lang);
     bannerText.textContent = t("trialBanner", { time: rem });
-    paywall.hidden = true;
-    workspace.hidden = false;
-    syncBtn.disabled = false;
     planSummary.textContent = `${t("trialBanner", { time: rem })} · ${t("priceMonthly")}${t("perMonth")} ${t("orWord")} ${t("priceYearly")}${t("perYear")}`;
   } else {
     proPill.hidden = true;
     banner.hidden = false;
-    banner.classList.add("expired");
-    bannerText.textContent = t("trialExpiredBanner");
-    paywall.hidden = false;
-    workspace.hidden = true;
-    syncBtn.disabled = true;
-    planSummary.textContent = t("trialExpiredBanner");
+    banner.classList.remove("expired");
+    banner.classList.add("free-tier");
+    bannerText.textContent = t("freePlanBanner");
+    planSummary.textContent = `${t("freePlanBanner")} · ${t("priceMonthly")}${t("perMonth")} ${t("orWord")} ${t("priceYearly")}${t("perYear")}`;
   }
 }
 
 function openCheckout(planId) {
   const plan = ACO_BILLING_CONFIG.PLANS[planId];
   // Refuse placeholder URLs instead of sending users to a dead page.
-  if (!plan || !plan.checkoutUrl || /example\.com/.test(plan.checkoutUrl)) {
+  if (!plan || !plan.checkoutUrl || /example\.com|REPLACE_WITH/.test(plan.checkoutUrl)) {
     return showStatus(t("statusNotConfigured"));
   }
   chrome.tabs.create({ url: plan.checkoutUrl });
@@ -254,18 +309,31 @@ async function handleActivateKey(inputId, errorId, closeModalId = null) {
 }
 
 async function loadState() {
-  const data = await chrome.storage.local.get(["folders", "chats", "prompts", "billing", "settings"]);
+  const data = await chrome.storage.local.get(["folders", "chats", "prompts", "rules", "chains", "billing", "settings"]);
   state.folders = data.folders || [];
   state.chats = data.chats || {};
   state.prompts = data.prompts || [];
+  state.rules = data.rules || [];
+  state.chains = data.chains || [];
   state.settings = data.settings || {};
   document.getElementById("sort-select").value = getSortMode();
 
-  if (!data.billing || !data.billing.trialStartAt) {
-    state.billing = { trialStartAt: Date.now(), isPro: false, plan: null, licenseKey: null, expiresAt: null };
+  const startsOnInstall = ACO_BILLING_CONFIG.TRIAL_START_MODE === "install";
+  if (!data.billing) {
+    state.billing = {
+      trialStartAt: startsOnInstall ? Date.now() : null,
+      isPro: false,
+      plan: null,
+      licenseKey: null,
+      expiresAt: null
+    };
     await chrome.storage.local.set({ billing: state.billing });
   } else {
     state.billing = data.billing;
+    if (startsOnInstall && !state.billing.trialStartAt) {
+      state.billing.trialStartAt = Date.now();
+      await chrome.storage.local.set({ billing: state.billing });
+    }
   }
 
   if (state.settings.language && ACO_TRANSLATIONS[state.settings.language]) {
@@ -276,8 +344,39 @@ async function loadState() {
 
   populateLanguageSelect();
   applyTranslations();
+  // Re-check the Polar license when it is due (cancellations and expiry show up here as "not found").
+  try {
+    const refreshed = await refreshLicenseIfDue(state.billing);
+    if (JSON.stringify(refreshed) !== JSON.stringify(state.billing)) {
+      state.billing = refreshed;
+      await chrome.storage.local.set({ billing: refreshed });
+    }
+  } catch (_) {}
   renderBillingState();
+  renderOfferBanner();
   renderAll();
+}
+
+function renderOfferBanner() {
+  const box = document.getElementById("offer-banner");
+  if (!box) return;
+  if (!offerIsActive()) {
+    box.hidden = true;
+    return;
+  }
+  const o = ACO_BILLING_CONFIG.OFFER;
+  const p = offerPrices(state.lang);
+  document.getElementById("offer-title").textContent = t("offerBadge", {
+    percent: o.percent,
+    price_mo_offer: p.monthly,
+    price_yr_offer: p.yearly
+  });
+  const note = document.getElementById("offer-note");
+  note.textContent = o.endsAt
+    ? t("offerNote", { date: formatChatDate(Date.parse(o.endsAt)) })
+    : t("offerNoteOpen");
+  note.hidden = false;
+  box.hidden = false;
 }
 
 async function saveState(keys) {
@@ -459,6 +558,7 @@ function renderMessageHtml(text = "") {
 }
 
 function exportChatAsPDF(chat) {
+  if (!hasProAccess()) return openUpgradeModal(t("proFeatureExport"));
   const win = window.open("", "_blank");
   if (!win) {
     showStatus(t("popupBlocked"));
@@ -520,7 +620,7 @@ function base64ToUint8Array(b64) {
 }
 
 function makeUniquePath(usedSet, folder, rawName) {
-  const safe = (rawName || "file.bin").replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80);
+  const safe = (rawName || "file.bin").replace(/[^a-zA-Z0-9._-]/g, "_").replace(/^\.+/, "").slice(0, 80) || "file.bin";
   let candidate = `${folder}/${safe}`;
   if (!usedSet.has(candidate)) {
     usedSet.add(candidate);
@@ -586,6 +686,7 @@ async function fetchAssetsForZip(assets = [], chatUrl = "") {
 }
 
 async function exportChatAsZip(chat) {
+  if (!hasProAccess()) return openUpgradeModal(t("proFeatureExport"));
   showStatus(t("exportingZip"), 6000);
   const zip = new MiniZipWriter();
   const usedPaths = new Set();
@@ -733,18 +834,92 @@ function parseSearchQuery(raw) {
   return { platformFilter, folderFilter, words };
 }
 
+
+// ---------- Nested Subfolder Tree Helpers (v1.4.0) ----------
+function getOrderedFolderTree() {
+  const byId = new Map(state.folders.map((f) => [f.id, f]));
+  const childrenMap = new Map();
+  state.folders.forEach((f) => {
+    const pid = f.parentId && byId.has(f.parentId) && f.parentId !== f.id ? f.parentId : null;
+    if (!childrenMap.has(pid)) childrenMap.set(pid, []);
+    childrenMap.get(pid).push(f);
+  });
+
+  const ordered = [];
+  const visited = new Set();
+  function walk(parentId, depth, prefixParts) {
+    const list = childrenMap.get(parentId) || [];
+    for (const f of list) {
+      if (visited.has(f.id)) continue;
+      visited.add(f.id);
+      const localName = acoLocalizeFolderName(f, state.lang);
+      const pathParts = [...prefixParts, localName];
+      ordered.push({
+        folder: f,
+        depth,
+        localName,
+        fullPath: pathParts.join(" / ")
+      });
+      walk(f.id, depth + 1, pathParts);
+    }
+  }
+  walk(null, 0, []);
+  state.folders.forEach((f) => {
+    if (!visited.has(f.id)) {
+      const localName = acoLocalizeFolderName(f, state.lang);
+      ordered.push({ folder: f, depth: 0, localName, fullPath: localName });
+    }
+  });
+  return ordered;
+}
+
+function getFolderAndDescendantIds(rootId) {
+  const set = new Set([rootId]);
+  let added = true;
+  while (added) {
+    added = false;
+    state.folders.forEach((f) => {
+      if (f.parentId && set.has(f.parentId) && !set.has(f.id)) {
+        set.add(f.id);
+        added = true;
+      }
+    });
+  }
+  return set;
+}
+
+function buildFolderSelectOptions(selectedId = "", includeEmptyLabel = null) {
+  const tree = getOrderedFolderTree();
+  const opts = [];
+  if (includeEmptyLabel !== null) {
+    opts.push(`<option value="">${escapeHtml(includeEmptyLabel)}</option>`);
+  }
+  tree.forEach(({ folder, depth, localName }) => {
+    const indent = depth > 0 ? "— ".repeat(depth) : "";
+    opts.push(
+      `<option value="${escapeHtml(folder.id)}" ${selectedId === folder.id ? "selected" : ""}>${indent}${escapeHtml(localName)}</option>`
+    );
+  });
+  return opts.join("");
+}
+
 function getFilteredChats() {
   const parsed = parseSearchQuery(state.chatQuery);
-  const folderNameById = Object.fromEntries(state.folders.map((f) => [f.id, acoLocalizeFolderName(f, state.lang).toLowerCase()]));
+  const tree = getOrderedFolderTree();
+  const folderPathById = Object.fromEntries(tree.map((n) => [n.folder.id, n.fullPath.toLowerCase()]));
+  const selectedFolderSet =
+    state.selectedFolder !== "all" && state.selectedFolder !== "unsorted"
+      ? getFolderAndDescendantIds(state.selectedFolder)
+      : null;
 
   return Object.values(state.chats)
     .filter((c) => {
       if (state.selectedPlatform !== "all" && c.platform !== state.selectedPlatform) return false;
       if (parsed.platformFilter && c.platform !== parsed.platformFilter) return false;
       if (state.selectedFolder === "unsorted" && c.folderId) return false;
-      if (state.selectedFolder !== "all" && state.selectedFolder !== "unsorted" && c.folderId !== state.selectedFolder) return false;
+      if (selectedFolderSet && !selectedFolderSet.has(c.folderId)) return false;
       if (parsed.folderFilter) {
-        const fname = c.folderId ? folderNameById[c.folderId] || "" : "unsorted";
+        const fname = c.folderId ? folderPathById[c.folderId] || "" : "unsorted";
         if (!fname.includes(parsed.folderFilter)) return false;
       }
       if (parsed.words.length > 0) {
@@ -858,23 +1033,27 @@ function renderAll() {
   renderFolders();
   renderChats();
   renderPrompts();
+  renderChains();
+  renderRules();
   renderStats();
 }
 
 function renderFolders() {
   const container = document.getElementById("folder-chips");
   container.innerHTML = "";
-  const makeChip = (id, label, rawColor, deletable = false) => {
+  const makeChip = (id, label, rawColor, deletable = false, depth = 0, fullPath = "") => {
     const color = isHexColor(rawColor) ? rawColor : null;
     const isActive = state.selectedFolder === id;
     const group = document.createElement("div");
-    group.className = "chip-group" + (isActive ? " active" : "");
+    group.className = "chip-group" + (isActive ? " active" : "") + (depth > 0 ? " chip-nested" : "");
 
     const chipBtn = document.createElement("button");
     chipBtn.type = "button";
     chipBtn.className = "chip";
     chipBtn.setAttribute("aria-pressed", String(isActive));
-    chipBtn.innerHTML = `${color ? `<span class="chip-dot" aria-hidden="true" style="background:${color}"></span>` : ""}<span>${escapeHtml(label)}</span>`;
+    if (fullPath && depth > 0) chipBtn.title = fullPath;
+    const prefix = depth > 0 ? `<span class="chip-indent" aria-hidden="true">${"↳".repeat(Math.min(depth, 3))}</span>` : "";
+    chipBtn.innerHTML = `${prefix}${color ? `<span class="chip-dot" aria-hidden="true" style="background:${color}"></span>` : ""}<span>${escapeHtml(label)}</span>`;
     chipBtn.addEventListener("click", () => {
       state.selectedFolder = id;
       renderFolders();
@@ -892,18 +1071,25 @@ function renderFolders() {
         e.stopPropagation();
         const idx = state.folders.findIndex((f) => f.id === id);
         const folder = { ...state.folders[idx] };
-        const affected = Object.values(state.chats).filter((c) => c.folderId === id).map((c) => c.id);
-        state.folders = state.folders.filter((f) => f.id !== id);
-        affected.forEach((cid) => { state.chats[cid].folderId = null; });
+        const affectedChats = Object.values(state.chats).filter((c) => c.folderId === id).map((c) => c.id);
+        const childFolderIds = state.folders.filter((f) => f.parentId === id).map((f) => f.id);
+        const nextParent = folder.parentId || null;
+
+        state.folders = state.folders
+          .filter((f) => f.id !== id)
+          .map((f) => (f.parentId === id ? { ...f, parentId: nextParent } : f));
+        affectedChats.forEach((cid) => { state.chats[cid].folderId = nextParent; });
         if (state.selectedFolder === id) state.selectedFolder = "all";
         await saveState(["folders", "chats"]);
         renderAll();
+
         showUndo(t("undoFolderDeleted"), async () => {
           if (!state.folders.some((f) => f.id === folder.id)) {
             state.folders.splice(Math.min(idx < 0 ? state.folders.length : idx, state.folders.length), 0, folder);
           }
-          affected.forEach((cid) => {
-            if (state.chats[cid] && !state.chats[cid].folderId) state.chats[cid].folderId = folder.id;
+          state.folders = state.folders.map((f) => (childFolderIds.includes(f.id) ? { ...f, parentId: folder.id } : f));
+          affectedChats.forEach((cid) => {
+            if (state.chats[cid] && state.chats[cid].folderId === nextParent) state.chats[cid].folderId = folder.id;
           });
           await saveState(["folders", "chats"]);
           renderAll();
@@ -915,7 +1101,9 @@ function renderFolders() {
   };
   container.appendChild(makeChip("all", t("folderAll"), null));
   container.appendChild(makeChip("unsorted", t("folderUnsorted"), "#64748b"));
-  state.folders.forEach((f) => container.appendChild(makeChip(f.id, acoLocalizeFolderName(f, state.lang), f.color, true)));
+  getOrderedFolderTree().forEach(({ folder, depth, localName, fullPath }) => {
+    container.appendChild(makeChip(folder.id, localName, folder.color, true, depth, fullPath));
+  });
 }
 
 // Localized short date for card stamps, e.g. "Dec 10, 2026" (en) or "10 déc. 2026" (fr).
@@ -942,12 +1130,7 @@ function renderChats() {
   items.forEach((chat) => {
     const card = document.createElement("div");
     card.className = "card";
-    const folderOptions = [
-      `<option value="">${escapeHtml(t("noFolder"))}</option>`,
-      ...state.folders.map(
-        (f) => `<option value="${escapeHtml(f.id)}" ${chat.folderId === f.id ? "selected" : ""}>${escapeHtml(f.name)}</option>`
-      )
-    ].join("");
+    const folderOptions = buildFolderSelectOptions(chat.folderId || "", t("noFolder"));
 
     card.innerHTML = `
       <div class="card-header">
@@ -1109,7 +1292,15 @@ function renderStats() {
 
 function exportWorkspaceBackup() {
   const payload = JSON.stringify(
-    { version: "1.3.9", folders: state.folders, chats: state.chats, prompts: state.prompts, exportedAt: new Date().toISOString() },
+    {
+      version: "1.5.12",
+      folders: state.folders,
+      chats: state.chats,
+      prompts: state.prompts,
+      rules: state.rules,
+      chains: state.chains,
+      exportedAt: new Date().toISOString()
+    },
     null,
     2
   );
@@ -1147,18 +1338,12 @@ document.getElementById("btn-manage-plan").addEventListener("click", () => {
   document.getElementById("modal-upgrade").showModal();
 });
 
-document.getElementById("btn-sub-monthly").addEventListener("click", () => openCheckout("monthly"));
-document.getElementById("btn-sub-yearly").addEventListener("click", () => openCheckout("yearly"));
 document.getElementById("btn-modal-sub-monthly").addEventListener("click", () => openCheckout("monthly"));
 document.getElementById("btn-modal-sub-yearly").addEventListener("click", () => openCheckout("yearly"));
 
-document.getElementById("btn-paywall-activate").addEventListener("click", () =>
-  handleActivateKey("paywall-key-input", "paywall-error")
-);
 document.getElementById("btn-modal-activate").addEventListener("click", () =>
   handleActivateKey("modal-key-input", "modal-upgrade-error", "modal-upgrade")
 );
-document.getElementById("btn-paywall-backup").addEventListener("click", exportWorkspaceBackup);
 
 const tabButtons = Array.from(document.querySelectorAll(".tab"));
 function activateTab(btn, moveFocus = false) {
@@ -1209,7 +1394,7 @@ document.getElementById("sort-select").addEventListener("change", async (e) => {
   await chrome.storage.local.set({ settings: state.settings });
   renderChats();
 });
-document.getElementById("prompt-search").addEventListener("input", (e) => { state.promptQuery = e.target.value; renderPrompts(); });
+document.getElementById("prompt-search").addEventListener("input", (e) => { state.promptQuery = e.target.value; renderPrompts(); renderChains(); });
 
 document.getElementById("btn-sync-active").addEventListener("click", async () => {
   if (!computeLicenseStatus(state.billing).allowed) return renderBillingState();
@@ -1230,6 +1415,7 @@ document.getElementById("btn-sync-active").addEventListener("click", async () =>
 });
 
 document.getElementById("btn-export-folder").addEventListener("click", () => {
+  if (!hasProAccess()) return openUpgradeModal(t("proFeatureExport"));
   const items = getFilteredChats();
   if (items.length === 0) return showStatus(t("noChatsToExport"));
   const folderObj = state.folders.find((f) => f.id === state.selectedFolder);
@@ -1255,7 +1441,22 @@ document.getElementById("btn-viewer-zip").addEventListener("click", () => {
 });
 
 document.getElementById("btn-new-folder").addEventListener("click", () => {
+  if (!hasProAccess() && state.folders.length >= ACO_BILLING_CONFIG.FREE_LIMITS.maxFolders) {
+    openUpgradeModal(t("limitFoldersReached"));
+    return;
+  }
   document.getElementById("folder-name-input").value = "";
+  const parentSel = document.getElementById("folder-parent-input");
+  if (hasProAccess()) {
+    parentSel.disabled = false;
+    parentSel.innerHTML = buildFolderSelectOptions(
+      state.selectedFolder !== "all" && state.selectedFolder !== "unsorted" ? state.selectedFolder : "",
+      t("topLevelFolder")
+    );
+  } else {
+    parentSel.disabled = true;
+    parentSel.innerHTML = `<option value="">${escapeHtml(t("topLevelFolder"))} (${escapeHtml(t("proFeatureSubfolders"))})</option>`;
+  }
   document.getElementById("modal-folder").showModal();
 });
 
@@ -1263,14 +1464,19 @@ document.getElementById("form-folder").addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = document.getElementById("folder-name-input").value.trim();
   const color = document.getElementById("folder-color-input").value;
+  const parentId = document.getElementById("folder-parent-input").value || null;
   if (!name) return;
-  state.folders.push({ id: "folder_" + Date.now(), name, color });
+  state.folders.push({ id: "folder_" + Date.now(), name, color, parentId });
   await saveState(["folders"]);
   document.getElementById("modal-folder").close();
   renderAll();
 });
 
 document.getElementById("btn-new-prompt").addEventListener("click", () => {
+  if (!hasProAccess() && state.prompts.length >= ACO_BILLING_CONFIG.FREE_LIMITS.maxPrompts) {
+    openUpgradeModal(t("limitPromptsReached"));
+    return;
+  }
   document.getElementById("modal-prompt-title").textContent = t("newPrompt");
   document.getElementById("prompt-id-input").value = "";
   document.getElementById("prompt-title-input").value = "";
@@ -1299,12 +1505,50 @@ document.getElementById("form-prompt").addEventListener("submit", async (e) => {
 
 document.getElementById("form-variables").addEventListener("submit", (e) => {
   e.preventDefault();
+  if (state.activeVariableChain) {
+    const values = {};
+    document.querySelectorAll("#variables-fields [data-var]").forEach((input) => {
+      values[input.getAttribute("data-var")] = input.value;
+    });
+    const chain = state.activeVariableChain;
+    state.activeVariableChain = null;
+    const filledSteps = chain.steps.map((step) => {
+      let s = step;
+      Object.entries(values).forEach(([k, v]) => {
+        s = s.split(`{{${k}}}`).join(v);
+      });
+      return s;
+    });
+    document.getElementById("modal-variables").close();
+    openChainRunner(chain.title, filledSteps);
+    return;
+  }
   const filled = buildFilledPrompt();
   document.getElementById("modal-variables").close();
   dispatchPromptText(filled, "insert");
 });
 
 document.getElementById("btn-vars-copy").addEventListener("click", () => {
+  if (state.activeVariableChain) {
+    const values = {};
+    document.querySelectorAll("#variables-fields [data-var]").forEach((input) => {
+      values[input.getAttribute("data-var")] = input.value;
+    });
+    const chain = state.activeVariableChain;
+    state.activeVariableChain = null;
+    const joined = chain.steps
+      .map((step, i) => {
+        let s = step;
+        Object.entries(values).forEach(([k, v]) => {
+          s = s.split(`{{${k}}}`).join(v);
+        });
+        return `${t("chainStepHeader", { n: i + 1 })}\n${s}`;
+      })
+      .join("\n\n");
+    document.getElementById("modal-variables").close();
+    dispatchPromptText(joined, "copy");
+    return;
+  }
   const filled = buildFilledPrompt();
   document.getElementById("modal-variables").close();
   dispatchPromptText(filled, "copy");
@@ -1336,6 +1580,19 @@ document.getElementById("btn-export-active-zip").addEventListener("click", async
 
 document.getElementById("btn-backup-json").addEventListener("click", exportWorkspaceBackup);
 
+// Free-tier limits (folders/prompts) apply to restores too, not just to manual creation.
+function applyFreeLimit(existingItems, incomingItems, max, replaceAll) {
+  if (replaceAll) {
+    return { kept: incomingItems.slice(0, max), skipped: Math.max(0, incomingItems.length - max) };
+  }
+  const existingIds = new Set(existingItems.map((x) => x.id));
+  const room = Math.max(0, max - existingItems.length);
+  const updates = incomingItems.filter((x) => existingIds.has(x.id));
+  const newOnes = incomingItems.filter((x) => !existingIds.has(x.id));
+  const kept = newOnes.slice(0, room);
+  return { kept: [...kept, ...updates], skipped: newOnes.length - kept.length };
+}
+
 document.getElementById("input-restore-json").addEventListener("change", async (e) => {
   const file = e.target.files[0];
   e.target.value = "";
@@ -1351,15 +1608,30 @@ document.getElementById("input-restore-json").addEventListener("change", async (
   const total = clean ? clean.folders.length + Object.keys(clean.chats).length + clean.prompts.length : 0;
   if (!clean || total === 0) return showStatus(t("invalidBackup"));
 
-  if (mode === "replace") {
-    if (!confirm(t("confirmReplace"))) return;
+  const limited = !hasProAccess();
+  const maxFolders = ACO_BILLING_CONFIG.FREE_LIMITS.maxFolders;
+  const maxPrompts = ACO_BILLING_CONFIG.FREE_LIMITS.maxPrompts;
+  const isReplace = mode === "replace";
+  if (isReplace && !confirm(t("confirmReplace"))) return;
+
+  const folderPlan = limited
+    ? applyFreeLimit(isReplace ? [] : state.folders, clean.folders, maxFolders, isReplace)
+    : { kept: clean.folders, skipped: 0 };
+  const promptPlan = limited
+    ? applyFreeLimit(isReplace ? [] : state.prompts, clean.prompts, maxPrompts, isReplace)
+    : { kept: clean.prompts, skipped: 0 };
+  const limitSkipped = folderPlan.skipped + promptPlan.skipped;
+
+  if (isReplace) {
     exportWorkspaceBackup(); // safety copy of the current data before anything is overwritten
-    state.folders = clean.folders;
+    state.folders = folderPlan.kept;
     state.chats = clean.chats;
-    state.prompts = clean.prompts;
+    state.prompts = promptPlan.kept;
+    state.rules = clean.rules;
+    state.chains = clean.chains;
   } else {
     const folderMap = new Map(state.folders.map((f) => [f.id, f]));
-    clean.folders.forEach((f) => folderMap.set(f.id, f));
+    folderPlan.kept.forEach((f) => folderMap.set(f.id, f));
     state.folders = Array.from(folderMap.values());
 
     const mergedChats = { ...state.chats };
@@ -1371,19 +1643,30 @@ document.getElementById("input-restore-json").addEventListener("change", async (
     state.chats = mergedChats;
 
     const promptMap = new Map(state.prompts.map((p) => [p.id, p]));
-    clean.prompts.forEach((p) => promptMap.set(p.id, p));
+    promptPlan.kept.forEach((p) => promptMap.set(p.id, p));
     state.prompts = Array.from(promptMap.values());
+
+    const ruleMap = new Map(state.rules.map((r) => [r.id, r]));
+    clean.rules.forEach((r) => ruleMap.set(r.id, r));
+    state.rules = Array.from(ruleMap.values());
+
+    const chainMap = new Map(state.chains.map((c) => [c.id, c]));
+    clean.chains.forEach((c) => chainMap.set(c.id, c));
+    state.chains = Array.from(chainMap.values());
   }
 
-  await saveState(["folders", "chats", "prompts"]);
+  await saveState(["folders", "chats", "prompts", "rules", "chains"]);
   renderAll();
   let msg = t("restoreDone", {
     chats: Object.keys(clean.chats).length,
-    folders: clean.folders.length,
-    prompts: clean.prompts.length
+    folders: folderPlan.kept.length,
+    prompts: promptPlan.kept.length
   });
   if (clean.skipped > 0) msg += " " + t("restoreSkipped", { count: clean.skipped });
-  showStatus(msg, 4500);
+  if (limitSkipped > 0) {
+    msg += " " + t("restoreLimitSkipped", { count: limitSkipped, folders: maxFolders, prompts: maxPrompts });
+  }
+  showStatus(msg, 6000);
 });
 
 setInterval(() => renderBillingState(), 60000);
@@ -1394,6 +1677,351 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") return;
   clearTimeout(reloadTimer);
   reloadTimer = setTimeout(loadState, 400);
+});
+
+
+// =====================================================================
+// v1.4.0 — Auto-Folder Keyword Rules & Prompt Chaining
+// =====================================================================
+
+function renderRules() {
+  const folderSel = document.getElementById("rule-folder-input");
+  if (folderSel) {
+    const prev = folderSel.value;
+    folderSel.innerHTML = buildFolderSelectOptions(prev, null);
+  }
+  const container = document.getElementById("rules-list");
+  if (!container) return;
+
+  if (!state.rules.length) {
+    container.innerHTML = `<div class="empty-state">${escapeHtml(t("emptyRules"))}</div>`;
+    return;
+  }
+
+  const folderPathById = Object.fromEntries(getOrderedFolderTree().map((n) => [n.folder.id, n.fullPath]));
+  container.innerHTML = "";
+
+  state.rules.forEach((rule) => {
+    const card = document.createElement("div");
+    card.className = "rule-card" + (rule.enabled ? "" : " rule-disabled");
+    const targetName = folderPathById[rule.folderId] || t("noFolder");
+    const platLabel = rule.platform === "all" ? t("allPlatforms") : rule.platform.toUpperCase();
+    const pills = (rule.keywords || []).map((kw) => `<span class="kw-pill">${escapeHtml(kw)}</span>`).join("");
+
+    card.innerHTML = `
+      <div class="rule-top">
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;font-weight:600;">
+          <input type="checkbox" data-action="toggle" ${rule.enabled ? "checked" : ""} />
+          <span>→ ${escapeHtml(targetName)}</span>
+        </label>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="badge badge-cat">${escapeHtml(platLabel)}</span>
+          <button type="button" class="btn btn-danger btn-xs" data-action="delete">${escapeHtml(t("del"))}</button>
+        </div>
+      </div>
+      <div class="rule-kw-list">${pills}</div>
+    `;
+
+    card.querySelector('[data-action="toggle"]').addEventListener("change", async (e) => {
+      rule.enabled = e.target.checked;
+      await saveState(["rules"]);
+      renderRules();
+    });
+
+    card.querySelector('[data-action="delete"]').addEventListener("click", async () => {
+      const idx = state.rules.findIndex((r) => r.id === rule.id);
+      const snapshot = { ...rule, keywords: [...rule.keywords] };
+      state.rules = state.rules.filter((r) => r.id !== rule.id);
+      await saveState(["rules"]);
+      renderRules();
+      showUndo(t("undoRuleDeleted"), async () => {
+        if (!state.rules.some((r) => r.id === snapshot.id)) {
+          state.rules.splice(Math.min(idx < 0 ? state.rules.length : idx, state.rules.length), 0, snapshot);
+        }
+        await saveState(["rules"]);
+        renderRules();
+      });
+    });
+
+    container.appendChild(card);
+  });
+}
+
+document.getElementById("btn-open-rules").addEventListener("click", () => {
+  if (!hasProAccess()) return openUpgradeModal(t("proFeatureRules"));
+  renderRules();
+  document.getElementById("modal-rules").showModal();
+});
+
+document.getElementById("form-rule").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const kwRaw = document.getElementById("rule-keywords-input").value;
+  const keywords = kwRaw.split(",").map((k) => k.trim()).filter(Boolean);
+  const platform = document.getElementById("rule-platform-input").value || "all";
+  const folderId = document.getElementById("rule-folder-input").value;
+  if (!keywords.length || !folderId) return;
+
+  state.rules.unshift({
+    id: "rule_" + Date.now(),
+    keywords,
+    platform,
+    folderId,
+    enabled: true
+  });
+  document.getElementById("rule-keywords-input").value = "";
+  await saveState(["rules"]);
+  renderRules();
+});
+
+document.getElementById("btn-run-rules-now").addEventListener("click", async () => {
+  const validFolderIds = new Set(state.folders.map((f) => f.id));
+  let matchedCount = 0;
+
+  Object.values(state.chats).forEach((chat) => {
+    if (chat.folderId) return;
+    const haystack = `${chat.title || ""}\n${getChatPlainText(chat)}`.toLowerCase();
+    for (const rule of state.rules) {
+      if (!rule.enabled || !validFolderIds.has(rule.folderId)) continue;
+      if (rule.platform !== "all" && rule.platform !== chat.platform) continue;
+      if ((rule.keywords || []).some((kw) => kw && haystack.includes(kw.toLowerCase()))) {
+        chat.folderId = rule.folderId;
+        matchedCount++;
+        break;
+      }
+    }
+  });
+
+  if (matchedCount > 0) {
+    await saveState(["chats"]);
+    renderAll();
+    showStatus(t("rulesApplied", { count: matchedCount }));
+  } else {
+    showStatus(t("rulesNoneMatched"));
+  }
+});
+
+function switchPromptSubtab(subtab) {
+  state.activePromptSubtab = subtab;
+  const isChains = subtab === "chains";
+  document.getElementById("subtab-btn-prompts").classList.toggle("active", !isChains);
+  document.getElementById("subtab-btn-prompts").setAttribute("aria-selected", String(!isChains));
+  document.getElementById("subtab-btn-chains").classList.toggle("active", isChains);
+  document.getElementById("subtab-btn-chains").setAttribute("aria-selected", String(isChains));
+
+  document.getElementById("prompt-list").hidden = isChains;
+  document.getElementById("chain-list").hidden = !isChains;
+  document.getElementById("btn-new-prompt").hidden = isChains;
+  document.getElementById("btn-new-chain").hidden = !isChains;
+}
+
+document.getElementById("subtab-btn-prompts").addEventListener("click", () => switchPromptSubtab("prompts"));
+document.getElementById("subtab-btn-chains").addEventListener("click", () => switchPromptSubtab("chains"));
+
+function renderChains() {
+  const container = document.getElementById("chain-list");
+  if (!container) return;
+  const q = state.promptQuery.trim().toLowerCase();
+  const localizedChains = state.chains.map((raw) => (typeof acoLocalizeChain === "function" ? acoLocalizeChain(raw, state.lang) : raw));
+  const items = localizedChains.filter((ch) => {
+    if (!q) return true;
+    return (
+      ch.title.toLowerCase().includes(q) ||
+      (ch.category || "").toLowerCase().includes(q) ||
+      (ch.steps || []).some((s) => s.toLowerCase().includes(q))
+    );
+  });
+
+  if (items.length === 0) {
+    container.innerHTML = `<div class="empty-state">${escapeHtml(t("emptyChains"))}</div>`;
+    return;
+  }
+
+  container.innerHTML = "";
+  items.forEach((ch) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const preview = (ch.steps || []).map((s, i) => `${i + 1}. ${s.replace(/\s+/g, " ").slice(0, 58)}`).join("\n");
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="card-title">${escapeHtml(ch.title)}</span>
+        <div style="display:flex;gap:4px;align-items:center;">
+          <span class="badge badge-cat">${escapeHtml(t("chainStepsCount", { count: (ch.steps || []).length }))}</span>
+          ${ch.category ? `<span class="badge badge-cat">${escapeHtml(ch.category)}</span>` : ""}
+        </div>
+      </div>
+      <div class="snippet">${escapeHtml(preview)}</div>
+      <div class="card-meta">
+        <button type="button" class="btn btn-primary btn-xs" data-action="run">${escapeHtml(t("runChain"))}</button>
+        <button type="button" class="btn btn-secondary btn-xs" data-action="edit">${escapeHtml(t("edit"))}</button>
+        <button type="button" class="btn btn-danger btn-xs" data-action="delete">${escapeHtml(t("del"))}</button>
+      </div>
+    `;
+
+    card.querySelector('[data-action="run"]').addEventListener("click", () => startChainExecution(ch));
+    card.querySelector('[data-action="edit"]').addEventListener("click", () => openChainEditor(ch));
+    card.querySelector('[data-action="delete"]').addEventListener("click", async () => {
+      const idx = state.chains.findIndex((x) => x.id === ch.id);
+      const snapshot = { ...ch, steps: [...ch.steps] };
+      state.chains = state.chains.filter((x) => x.id !== ch.id);
+      await saveState(["chains"]);
+      renderChains();
+      showUndo(t("undoChainDeleted"), async () => {
+        if (!state.chains.some((x) => x.id === snapshot.id)) {
+          state.chains.splice(Math.min(idx < 0 ? state.chains.length : idx, state.chains.length), 0, snapshot);
+        }
+        await saveState(["chains"]);
+        renderChains();
+      });
+    });
+
+    container.appendChild(card);
+  });
+}
+
+function addChainStepRow(initialText = "") {
+  const editor = document.getElementById("chain-steps-editor");
+  const row = document.createElement("div");
+  row.className = "chain-step-row";
+  const stepNum = editor.children.length + 1;
+  row.innerHTML = `
+    <div class="chain-step-row-header">
+      <span class="step-label">#${stepNum}</span>
+      <button type="button" class="btn btn-danger btn-xs" data-action="remove-step">${escapeHtml(t("del"))}</button>
+    </div>
+    <textarea rows="3" required></textarea>
+  `;
+  row.querySelector("textarea").value = initialText;
+  row.querySelector('[data-action="remove-step"]').addEventListener("click", () => {
+    if (editor.children.length <= 1) return;
+    row.remove();
+    Array.from(editor.children).forEach((el, i) => {
+      const lbl = el.querySelector(".step-label");
+      if (lbl) lbl.textContent = `#${i + 1}`;
+    });
+  });
+  editor.appendChild(row);
+}
+
+function openChainEditor(chain = null) {
+  const editor = document.getElementById("chain-steps-editor");
+  editor.innerHTML = "";
+  if (chain) {
+    document.getElementById("modal-chain-title").textContent = t("editChain");
+    document.getElementById("chain-id-input").value = chain.id;
+    document.getElementById("chain-title-input").value = chain.title;
+    document.getElementById("chain-category-input").value = chain.category || "";
+    (chain.steps || [""]).forEach((s) => addChainStepRow(s));
+  } else {
+    document.getElementById("modal-chain-title").textContent = t("createChain");
+    document.getElementById("chain-id-input").value = "";
+    document.getElementById("chain-title-input").value = "";
+    document.getElementById("chain-category-input").value = "";
+    addChainStepRow("");
+    addChainStepRow("");
+  }
+  document.getElementById("modal-chain").showModal();
+}
+
+document.getElementById("btn-new-chain").addEventListener("click", () => {
+  if (!hasProAccess()) return openUpgradeModal(t("proFeatureChains"));
+  openChainEditor(null);
+});
+document.getElementById("btn-add-chain-step").addEventListener("click", () => addChainStepRow(""));
+
+document.getElementById("form-chain").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const id = document.getElementById("chain-id-input").value;
+  const title = document.getElementById("chain-title-input").value.trim();
+  const category = document.getElementById("chain-category-input").value.trim();
+  const steps = Array.from(document.querySelectorAll("#chain-steps-editor textarea"))
+    .map((ta) => ta.value.trim())
+    .filter(Boolean);
+  if (!title || steps.length === 0) return;
+
+  if (id) {
+    const idx = state.chains.findIndex((c) => c.id === id);
+    if (idx !== -1) state.chains[idx] = { id, title, category, steps, customized: true };
+  } else {
+    state.chains.unshift({ id: "chain_" + Date.now(), title, category, steps });
+  }
+  await saveState(["chains"]);
+  document.getElementById("modal-chain").close();
+  renderChains();
+});
+
+function startChainExecution(chain) {
+  if (!hasProAccess()) return openUpgradeModal(t("proFeatureChains"));
+  const allVars = [...new Set((chain.steps || []).flatMap((s) => extractVariables(s)))];
+  if (allVars.length > 0) {
+    state.activeVariablePrompt = null;
+    state.activeVariableChain = chain;
+    document.getElementById("modal-vars-title").textContent = chain.title;
+    document.getElementById("variables-fields").innerHTML = allVars
+      .map((v) => `<label class="field"><span>${escapeHtml(v)}</span><textarea rows="2" data-var="${escapeHtml(v)}"></textarea></label>`)
+      .join("");
+    document.getElementById("modal-variables").showModal();
+    return;
+  }
+  openChainRunner(chain.title, [...(chain.steps || [])]);
+}
+
+function openChainRunner(title, steps) {
+  state.activeChainRunner = { title, steps, index: 0 };
+  renderChainRunnerStep();
+  document.getElementById("modal-chain-runner").showModal();
+}
+
+function renderChainRunnerStep() {
+  const r = state.activeChainRunner;
+  if (!r || !r.steps.length) return;
+  const total = r.steps.length;
+  const current = r.index + 1;
+
+  document.getElementById("runner-title").textContent = r.title;
+  document.getElementById("runner-progress-text").textContent = t("chainStepProgress", { current, total });
+  document.getElementById("runner-bar-fill").style.width = `${Math.round((current / total) * 100)}%`;
+  document.getElementById("runner-step-text").value = r.steps[r.index] || "";
+
+  document.getElementById("btn-runner-prev").disabled = r.index <= 0;
+  document.getElementById("btn-runner-next").disabled = r.index >= total - 1;
+  document.getElementById("btn-runner-insert").textContent =
+    r.index >= total - 1 ? t("insertFinalStep") : t("insertAndNext");
+}
+
+document.getElementById("runner-step-text").addEventListener("input", (e) => {
+  if (state.activeChainRunner) {
+    state.activeChainRunner.steps[state.activeChainRunner.index] = e.target.value;
+  }
+});
+
+document.getElementById("btn-runner-prev").addEventListener("click", () => {
+  if (!state.activeChainRunner || state.activeChainRunner.index <= 0) return;
+  state.activeChainRunner.index -= 1;
+  renderChainRunnerStep();
+});
+
+document.getElementById("btn-runner-next").addEventListener("click", () => {
+  if (!state.activeChainRunner || state.activeChainRunner.index >= state.activeChainRunner.steps.length - 1) return;
+  state.activeChainRunner.index += 1;
+  renderChainRunnerStep();
+});
+
+document.getElementById("btn-runner-copy").addEventListener("click", () => {
+  const txt = document.getElementById("runner-step-text").value;
+  dispatchPromptText(txt, "copy");
+});
+
+document.getElementById("btn-runner-insert").addEventListener("click", () => {
+  const r = state.activeChainRunner;
+  if (!r) return;
+  const txt = document.getElementById("runner-step-text").value;
+  dispatchPromptText(txt, "insert");
+  if (r.index < r.steps.length - 1) {
+    r.index += 1;
+    renderChainRunnerStep();
+  } else {
+    showStatus(t("chainDone"));
+  }
 });
 
 loadState();

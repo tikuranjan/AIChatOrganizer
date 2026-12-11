@@ -1,6 +1,41 @@
-# AI Chat Organizer v1.3.9 — Chrome Extension (Manifest V3)
+# AI Chat Organizer v1.5.12 — Chrome Extension (Manifest V3)
 
-Organize **ChatGPT**, **Claude**, and **Gemini** conversations with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **2-day free trial + Pro subscription ($8/month or $60/year)**.
+Organize **ChatGPT**, **Claude**, and **Gemini** conversations with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **7-day free trial, then a free plan (3 folders, 5 prompts) or Pro ($8/month or $60/year)**.
+
+## What's New in v1.5.12
+- **Tax note in the upgrade dialog:** "Prices include tax" (translated in all 14 languages). Polar's products must use the Inclusive tax setting for this to be accurate; see `POLAR_SETUP.md`.
+
+## What's New in v1.5.11
+- **Prices follow each language's format.** French shows "8 $" and "60 $" (with a non-breaking space), and decimal separators follow the language (for example "$6,40" in German). Other languages keep the symbol first.
+- **No prices in the static page markup.** Prices come from `ACO_PRICES` only.
+
+## What's New in v1.5.10
+- **First-100 offer has no time limit.** It is 20% off every payment until 100 customers have redeemed it. The offer banner stays up until you turn it off in `licensing.js`.
+
+## What's New in v1.5.9
+- **Polar.sh licensing.** Pro keys are checked with Polar's public validation endpoint (no secret ships in the extension). A key is accepted only when it is granted and belongs to one of your two products.
+- **Automatic re-checks.** Pro is re-checked with Polar every 7 days. A cancelled subscription ends Pro at the next check. If Polar is unreachable, Pro continues for 14 more days.
+- **First-100 offer.** An optional banner in the upgrade dialog shows the 20% price, until the offer end date. Configure it in `licensing.js`. The 100-customer cap is enforced by the Polar discount itself.
+- **Prices and checkout** are configured in `licensing.js` (see `POLAR_SETUP.md`).
+
+## What's New in v1.5.8
+- **Prices are set in one place.** `ACO_PRICES` in `i18n.js` holds the monthly and yearly prices. Every translated string and the help guide read from it, so a price change is a one-line edit.
+
+## What's New in v1.5.7
+- **Trial wording is 7 days everywhere**, including the README introduction. The trial length is unchanged.
+
+## What's New in v1.5.6
+- **Removed the unused paywall screen.** The workspace was always accessible, so the paywall never appeared. Its stale "2-day trial" wording is gone from all 14 languages. Upgrading still works from the Upgrade dialog, which shows the correct Free Forever and Pro details.
+
+## What's New in v1.5.5
+- **Free-plan limits apply to restores.** A backup restore keeps at most 3 folders and 5 prompts on the Free plan and reports how many items were skipped. Pro and trial accounts are unaffected.
+- **Backups no longer trigger network requests.** Only self-contained `data:` media survives a restore; remote media links in a backup file are dropped instead of being fetched when you export.
+- **Safer ZIP entry names.** Filenames cannot start with dots.
+- **Help page shows the correct version.**
+
+## What's New in v1.5.4
+- **Trial start is configurable.** `TRIAL_START_MODE` (in both `licensing.js` and `background.js`, which must match) sets when the free trial begins: `"install"` (default, unchanged) or `"first_use"`, when the first chat is saved. Opening the side panel no longer starts the trial in `first_use` mode.
+- Existing Pro billing details are kept when the install hook runs.
 
 ## What's New in v1.3.9
 - **Save confirmation:** the floating dock shows the time of the last successful save ("Saved 10:42"), so you can see captures are working.
@@ -51,7 +86,7 @@ Organize **ChatGPT**, **Claude**, and **Gemini** conversations with folders, mul
     - `attachments/` (downloadable files & `.zip` packages returned in AI responses, fetched in page context so authenticated & `blob:` links work)
 
 ## Installation (Load Unpacked)
-1. Unzip `ai-chat-organizer-extension-v1.3.9.zip`.
+1. Unzip `ai-chat-organizer-extension-v1.5.12.zip`.
 2. Open Chrome → `chrome://extensions` → enable **Developer mode**.
 3. Click **Load unpacked** and select the extracted `ai-chat-organizer-extension` folder.
 4. Refresh any open ChatGPT, Claude, or Gemini tab.

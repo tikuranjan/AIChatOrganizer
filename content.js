@@ -1,4 +1,4 @@
-// AI Chat Organizer v1.3.9 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
+// AI Chat Organizer v1.5.12 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
 
 (function () {
   if (window.__ACO_LOADED__) return;
@@ -41,20 +41,28 @@
   }
 
   function hasAccess() {
-    return computeLicenseStatus(currentBilling).allowed;
+    return true; // Core chat saving & slash prompts (up to 5 on Free) are always available
+  }
+
+  function hasProAccess() {
+    return computeLicenseStatus(currentBilling).hasProAccess;
   }
 
   function detectPlatform() {
     const host = window.location.hostname;
+    const path = window.location.pathname || "";
     if (host.includes("chatgpt.com") || host.includes("chat.openai.com")) return "chatgpt";
     if (host.includes("claude.ai")) return "claude";
     if (host.includes("gemini.google.com")) return "gemini";
+    if (host.includes("grok.com") || (host.includes("x.com") && path.startsWith("/i/grok"))) return "grok";
+    if (host.includes("copilot.microsoft.com") || host.includes("m365.cloud.microsoft")) return "copilot";
     return "unknown";
   }
 
   function getChatId(platform) {
     const path = window.location.pathname.replace(/\/+$/, "");
     const parts = path.split("/").filter(Boolean);
+    const params = new URLSearchParams(window.location.search || "");
     if (platform === "chatgpt") {
       const idx = parts.indexOf("c");
       if (idx !== -1 && parts[idx + 1]) return `chatgpt:${parts[idx + 1]}`;
@@ -64,6 +72,18 @@
     } else if (platform === "gemini") {
       const idx = parts.indexOf("app");
       if (idx !== -1 && parts[idx + 1]) return `gemini:${parts[idx + 1]}`;
+    } else if (platform === "grok") {
+      const convParam = params.get("conversation");
+      if (convParam) return `grok:${convParam}`;
+      const cIdx = parts.indexOf("c");
+      if (cIdx !== -1 && parts[cIdx + 1]) return `grok:${parts[cIdx + 1]}`;
+      const chatIdx = parts.indexOf("chat");
+      if (chatIdx !== -1 && parts[chatIdx + 1]) return `grok:${parts[chatIdx + 1]}`;
+    } else if (platform === "copilot") {
+      const chatsIdx = parts.indexOf("chats");
+      if (chatsIdx !== -1 && parts[chatsIdx + 1]) return `copilot:${parts[chatsIdx + 1]}`;
+      const convParam = params.get("conversationId") || params.get("chatId");
+      if (convParam) return `copilot:${convParam}`;
     }
     return `${platform}:${path || "home"}`;
   }
@@ -385,6 +405,32 @@
         const isUser = tag === "user-query" || el.classList.contains("user-query-container");
         pushTurn(isUser ? "User" : "Assistant", el);
       });
+    } else if (platform === "grok") {
+      const raw = document.querySelectorAll(
+        '[data-testid="user-message"], [data-testid="assistant-message"], [data-testid="grok-message"], .message-bubble, [class*="response-content-markdown"]'
+      );
+      filterTopLevelMatches(raw).forEach((el, idx) => {
+        const dt = (el.getAttribute("data-testid") || "").toLowerCase();
+        const cls = String(el.className || "").toLowerCase();
+        const parentCls = String((el.parentElement && el.parentElement.className) || "").toLowerCase();
+        const isUser =
+          dt.includes("user") ||
+          cls.includes("items-end") ||
+          parentCls.includes("items-end") ||
+          (el.matches(".message-bubble") && !cls.includes("markdown") && idx % 2 === 0);
+        pushTurn(isUser ? "User" : "Assistant", el);
+      });
+    } else if (platform === "copilot") {
+      const raw = document.querySelectorAll(
+        '[data-content="user-message"], [data-content="ai-message"], [data-testid="user-message"], [data-testid="ai-message"], [data-testid="copilot-message"], .user-message, .ai-message'
+      );
+      filterTopLevelMatches(raw).forEach((el) => {
+        const dc = (el.getAttribute("data-content") || "").toLowerCase();
+        const dt = (el.getAttribute("data-testid") || "").toLowerCase();
+        const cls = String(el.className || "").toLowerCase();
+        const isUser = dc.includes("user") || dt.includes("user") || cls.includes("user-message");
+        pushTurn(isUser ? "User" : "Assistant", el);
+      });
     }
 
     if (messages.length === 0) {
@@ -399,9 +445,9 @@
 
   function extractTitle(platform, messages) {
     let docTitle = (document.title || "")
-      .replace(/\s*[-|–]\s*(ChatGPT|Claude|Google Gemini|Gemini).*$/i, "")
+      .replace(/\s*[-|–]\s*(ChatGPT|Claude|Google Gemini|Gemini|Grok|Microsoft Copilot|Copilot).*$/i, "")
       .trim();
-    if (!docTitle || /^(ChatGPT|Claude|Gemini|New chat)$/i.test(docTitle)) {
+    if (!docTitle || /^(ChatGPT|Claude|Gemini|Grok|Microsoft Copilot|Copilot|New chat)$/i.test(docTitle)) {
       const firstUser = messages.find((m) => m.role === "User");
       if (firstUser) {
         docTitle = firstUser.content.replace(/[#*`>_]/g, "").split("\n")[0].slice(0, 72).trim();
@@ -519,10 +565,6 @@
   }
 
   function syncChatToStorage(notify = false) {
-    if (!hasAccess()) {
-      if (notify) showToast(t("toastTrialExpired"));
-      return Promise.resolve({ ok: false, code: "TRIAL_EXPIRED" });
-    }
     const data = captureCurrentChat();
     if (!data.messages || data.messages.length === 0) {
       if (notify) showToast(t("toastNoMessages"));
@@ -536,8 +578,7 @@
       if (res && res.ok) lastSavedHash = hash;
       if (res && res.ok) showSavedStatus(new Date());
       if (notify) {
-        if (res && res.code === "TRIAL_EXPIRED") showToast(t("toastTrialExpired"));
-        else if (res && res.ok) showToast(t("toastSaved", { title: data.title.slice(0, 30), count: data.messages.length }));
+        if (res && res.ok) showToast(t("toastSaved", { title: data.title.slice(0, 30), count: data.messages.length }));
         else showToast(t("toastSaveFailed"));
       }
       return res || { ok: false };
@@ -548,7 +589,9 @@
     const selectors = {
       chatgpt: ["#prompt-textarea", 'textarea[data-id="root"]', 'div[contenteditable="true"]#prompt-textarea'],
       claude: ['div.ProseMirror[contenteditable="true"]', 'div[contenteditable="true"][data-placeholder]', "textarea"],
-      gemini: ['div.ql-editor[contenteditable="true"]', 'rich-textarea div[contenteditable="true"]', "textarea"]
+      gemini: ['div.ql-editor[contenteditable="true"]', 'rich-textarea div[contenteditable="true"]', "textarea"],
+      grok: ['textarea[aria-label*="Grok" i]', 'div.ProseMirror[contenteditable="true"]', 'textarea[placeholder]', 'div[contenteditable="true"]', "textarea"],
+      copilot: ['textarea#userInput', 'textarea[data-testid="composer-input"]', 'textarea[aria-label*="Copilot" i]', 'textarea[placeholder]', 'div[contenteditable="true"]', "textarea"]
     };
     const list = selectors[platform] || ["textarea", 'div[contenteditable="true"]'];
     for (const sel of list) {
@@ -566,10 +609,6 @@
   }
 
   function insertPromptIntoPage(text) {
-    if (!hasAccess()) {
-      showToast(t("toastTrialExpired"));
-      return { ok: false, code: "TRIAL_EXPIRED" };
-    }
     const input = findInputElement(detectPlatform());
     if (!input) return { ok: false, error: "Input box not found." };
 
@@ -738,7 +777,6 @@
 
   function applySlashPrompt(promptObj) {
     closeSlashMenu();
-    if (!hasAccess()) return showToast(t("toastTrialExpired"));
     const vars = extractVariables(promptObj.content);
     if (vars.length > 0) openInPageVarModal(promptObj);
     else insertPromptIntoPage(promptObj.content);
@@ -747,7 +785,10 @@
   function renderSlashMenu(inputEl, query) {
     if (!hasAccess()) return closeSlashMenu();
     const q = query.toLowerCase();
-    slashMatches = cachedPrompts
+    const availablePrompts = hasProAccess()
+      ? cachedPrompts
+      : cachedPrompts.slice(0, ACO_BILLING_CONFIG.FREE_LIMITS.maxPrompts);
+    slashMatches = availablePrompts
       .map((p) => (typeof acoLocalizePrompt === "function" ? acoLocalizePrompt(p, currentLang) : p))
       .filter(
         (p) =>

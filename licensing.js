@@ -1,68 +1,88 @@
-// AI Chat Organizer v1.3.9 — Licensing & 2-Day Free Trial Engine
-
-const ACO_BILLING_CONFIG = {
-  TRIAL_DURATION_MS: 2 * 24 * 60 * 60 * 1000, // 2 days (48 hours)
-  PLANS: {
-    monthly: {
-      id: "monthly",
-      priceUsd: 8,
-      interval: "month",
-      // Replace with your live Stripe Payment Link or Lemon Squeezy Checkout URL.
-      // Placeholder URLs (example.com) are refused by the side panel.
-      checkoutUrl: "https://your-checkout-provider.example.com/buy/monthly-8usd"
-    },
-    yearly: {
-      id: "yearly",
-      priceUsd: 60,
-      interval: "year",
-      checkoutUrl: "https://your-checkout-provider.example.com/buy/yearly-60usd"
-    }
-  },
-  // REQUIRED for production: POST { licenseKey } -> { valid: true, plan: "monthly"|"yearly", expiresAt: ms }
-  // The server is the only source of truth for Pro status.
-  VERIFY_API_URL: "",
-  // Development only. Must stay false in any build you ship. Enables local format-only keys.
-  ALLOW_LOCAL_KEYS: false
-};
+// AI Chat Organizer v1.5.12 — Licensing: 7-day trial + Free Forever + Polar.sh Pro
 
 const ACO_DAY_MS = 24 * 60 * 60 * 1000;
-// Fallback expiry used only when the server omits expiresAt. Ideally the server always sends it.
+
+const ACO_BILLING_CONFIG = {
+  TRIAL_DURATION_MS: 7 * ACO_DAY_MS, // 7 days full access
+  // When the free trial starts:
+  //   "install"   - at extension install (current behaviour)
+  //   "first_use" - when the first chat is saved
+  // Must match TRIAL_START_MODE in background.js (the service worker cannot read this file).
+  TRIAL_START_MODE: "install",
+  FREE_LIMITS: { maxFolders: 3, maxPrompts: 5 },
+
+  // ---- Polar.sh (merchant of record + license keys) ----
+  // The validation endpoint needs NO token, so these values are safe to ship.
+  POLAR: {
+    API_BASE: "https://api.polar.sh/v1/customer-portal/license-keys", // sandbox: https://sandbox-api.polar.sh/v1/customer-portal/license-keys
+    ORGANIZATION_ID: "REPLACE_WITH_POLAR_ORGANIZATION_ID",
+    // License-key benefit of each product -> plan. Keys from other products are rejected.
+    BENEFIT_PLANS: {
+      "REPLACE_WITH_MONTHLY_BENEFIT_ID": "monthly",
+      "REPLACE_WITH_YEARLY_BENEFIT_ID": "yearly"
+    },
+    REVALIDATE_DAYS: 7,      // re-check the key with Polar this often (when online)
+    OFFLINE_GRACE_DAYS: 14   // keep Pro this long without a successful re-check
+  },
+
+  // Checkout links from Polar. Attach the 20% discount to each link (pinned), so no code is needed.
+  PLANS: {
+    monthly: { id: "monthly", interval: "month", checkoutUrl: "https://buy.polar.sh/REPLACE_WITH_MONTHLY_CHECKOUT_LINK" },
+    yearly: { id: "yearly", interval: "year", checkoutUrl: "https://buy.polar.sh/REPLACE_WITH_YEARLY_CHECKOUT_LINK" }
+  },
+
+  // First-100 offer: 20% off forever (no time limit), until 100 customers have redeemed it.
+  // Polar enforces the 100-redemption cap on the discount. The extension cannot see the remaining
+  // count, so set enabled to false yourself once the 100 are gone.
+  OFFER: {
+    enabled: false,
+    percent: 20,
+    startsAt: null,               // optional date, e.g. "2027-01-01T00:00:00Z"
+    endsAt: null,                 // leave null: the offer has no time limit
+    prices: { monthly: 8, yearly: 60 } // list prices, used for the offer price display only
+  }
+};
+
 const ACO_SUBSCRIPTION_DAYS = { monthly: 31, yearly: 366 };
+
+function polarIsConfigured() {
+  const p = ACO_BILLING_CONFIG.POLAR;
+  return Boolean(p.ORGANIZATION_ID) && !/REPLACE_WITH/.test(p.ORGANIZATION_ID) &&
+    !Object.keys(p.BENEFIT_PLANS).some((id) => /REPLACE_WITH/.test(id));
+}
 
 function computeLicenseStatus(billing = {}) {
   const now = Date.now();
 
-  // Active paid subscription
+  // 1. Active paid Pro subscription (validated with Polar; offline grace applies)
   if (billing.isPro) {
-    if (!billing.expiresAt || billing.expiresAt > now) {
+    const cfg = ACO_BILLING_CONFIG.POLAR;
+    const graceEnd = billing.validatedAt
+      ? billing.validatedAt + (cfg.REVALIDATE_DAYS + cfg.OFFLINE_GRACE_DAYS) * ACO_DAY_MS
+      : Infinity; // activations stored before validation tracking existed keep working
+    const notExpired = !billing.expiresAt || billing.expiresAt > now;
+    if (notExpired && now <= graceEnd) {
       return {
         state: "pro",
         allowed: true,
+        hasProAccess: true,
         plan: billing.plan || "yearly",
         remainingMs: billing.expiresAt ? billing.expiresAt - now : Infinity
       };
     }
   }
 
+  // 2. 7-day full-access free trial
   const trialStart = billing.trialStartAt || now;
   const trialEndsAt = trialStart + ACO_BILLING_CONFIG.TRIAL_DURATION_MS;
   const remainingMs = Math.max(0, trialEndsAt - now);
 
   if (remainingMs > 0) {
-    return {
-      state: "trial",
-      allowed: true,
-      trialEndsAt,
-      remainingMs
-    };
+    return { state: "trial", allowed: true, hasProAccess: true, trialEndsAt, remainingMs };
   }
 
-  return {
-    state: "expired",
-    allowed: false,
-    trialEndsAt,
-    remainingMs: 0
-  };
+  // 3. Free Forever tier
+  return { state: "free", allowed: true, hasProAccess: false, trialEndsAt, remainingMs: 0 };
 }
 
 function formatRemainingTime(ms, lang = "en") {
@@ -78,49 +98,96 @@ function formatRemainingTime(ms, lang = "en") {
   return `${mins}${uM}`;
 }
 
+// ---- Polar validation ----
+// Returns {ok:true, plan, expiresAt, keyId, benefitId, validatedAt}
+// or {ok:false, errorKey, network} where network=true means "could not reach Polar" (not a verdict on the key).
+async function validatePolarKey(key) {
+  const cfg = ACO_BILLING_CONFIG.POLAR;
+  let resp;
+  try {
+    resp = await fetch(`${cfg.API_BASE}/validate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ key, organization_id: cfg.ORGANIZATION_ID })
+    });
+  } catch (_) {
+    return { ok: false, network: true, errorKey: "errLicenseServer" };
+  }
+  // 404 = not found, revoked, disabled or expired (Polar's documented meaning)
+  if (resp.status === 404) return { ok: false, errorKey: "errInvalidKey" };
+  if (resp.status >= 500 || resp.status === 429) return { ok: false, network: true, errorKey: "errLicenseServer" };
+  if (!resp.ok) return { ok: false, errorKey: "errInvalidKey" };
+
+  let data;
+  try {
+    data = await resp.json();
+  } catch (_) {
+    return { ok: false, network: true, errorKey: "errLicenseServer" };
+  }
+  if (!data || data.status !== "granted") return { ok: false, errorKey: "errInvalidKey" };
+
+  const plan = cfg.BENEFIT_PLANS[data.benefit_id];
+  if (!plan) return { ok: false, errorKey: "errWrongProduct" };
+
+  const expiresAt = data.expires_at ? Date.parse(data.expires_at) : null;
+  if (expiresAt && expiresAt <= Date.now()) return { ok: false, errorKey: "errInvalidKey" };
+
+  return { ok: true, plan, expiresAt, keyId: data.id, benefitId: data.benefit_id, validatedAt: Date.now() };
+}
+
 async function storeActivatedBilling(fields) {
   const { billing = {} } = await chrome.storage.local.get("billing");
-  const updated = { ...billing, isPro: true, activatedAt: Date.now(), ...fields };
+  const updated = { ...billing, isPro: true, activatedAt: billing.activatedAt || Date.now(), ...fields };
   await chrome.storage.local.set({ billing: updated });
   return { ok: true, billing: updated };
 }
 
 async function verifyAndActivateLicenseKey(rawKey) {
-  const key = (rawKey || "").trim().toUpperCase();
+  const key = (rawKey || "").trim();
   if (!key) return { ok: false, errorKey: "errEnterKey", error: "Please enter a license key." };
-
-  // 1. Server verification (the only production path)
-  if (ACO_BILLING_CONFIG.VERIFY_API_URL) {
-    let data;
-    try {
-      const resp = await fetch(ACO_BILLING_CONFIG.VERIFY_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ licenseKey: key })
-      });
-      data = await resp.json();
-      if (!resp.ok || !data || !data.valid) {
-        return { ok: false, errorKey: data && data.error ? null : "errInvalidKey", error: (data && data.error) || "Invalid or expired license key." };
-      }
-    } catch (err) {
-      return { ok: false, errorKey: "errLicenseServer", error: "Could not reach license server. Please try again." };
-    }
-    const plan = data.plan === "monthly" ? "monthly" : "yearly";
-    const expiresAt =
-      typeof data.expiresAt === "number" ? data.expiresAt : Date.now() + ACO_SUBSCRIPTION_DAYS[plan] * ACO_DAY_MS;
-    return storeActivatedBilling({ plan, licenseKey: key, expiresAt });
-  }
-
-  // 2. No server configured: refuse by default. Local keys are dev-only.
-  if (!ACO_BILLING_CONFIG.ALLOW_LOCAL_KEYS) {
+  if (!polarIsConfigured()) {
     return { ok: false, errorKey: "errLicensingNotConfigured", error: "Licensing is not configured yet. Please try again later." };
   }
-  const validPattern = /^(PRO|YEAR|MONTH)-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
-  if (!validPattern.test(key) && key !== "DEMO-PRO-2026") {
-    return { ok: false, errorKey: "errInvalidKeyFormat", error: "Invalid key format. Use PRO-XXXX-XXXX-XXXX." };
+  const result = await validatePolarKey(key);
+  if (!result.ok) return { ok: false, errorKey: result.errorKey, error: result.errorKey };
+  return storeActivatedBilling({
+    plan: result.plan,
+    licenseKey: key,
+    expiresAt: result.expiresAt,
+    validatedAt: result.validatedAt,
+    polarKeyId: result.keyId,
+    polarBenefitId: result.benefitId
+  });
+}
+
+// Re-checks a stored key with Polar when due. Subscription cancellations appear here as a 404.
+// Returns the billing object to store (unchanged when nothing changed or Polar was unreachable).
+async function refreshLicenseIfDue(billing, now = Date.now()) {
+  if (!billing || !billing.isPro || !billing.licenseKey || !polarIsConfigured()) return billing;
+  const due = !billing.validatedAt || now - billing.validatedAt > ACO_BILLING_CONFIG.POLAR.REVALIDATE_DAYS * ACO_DAY_MS;
+  if (!due) return billing;
+  const result = await validatePolarKey(billing.licenseKey);
+  if (result.ok) {
+    return { ...billing, plan: result.plan, expiresAt: result.expiresAt, validatedAt: result.validatedAt,
+      polarKeyId: result.keyId, polarBenefitId: result.benefitId };
   }
-  const plan = key.startsWith("MONTH-") ? "monthly" : "yearly";
-  return storeActivatedBilling({ plan, licenseKey: key, expiresAt: null });
+  if (result.network) return billing; // offline: keep access until the grace period ends
+  return { ...billing, isPro: false, revokedAt: now, revokeReason: result.errorKey };
+}
+
+// ---- First-100 offer ----
+function offerIsActive(now = Date.now()) {
+  const o = ACO_BILLING_CONFIG.OFFER;
+  if (!o.enabled) return false;
+  if (o.startsAt && now < Date.parse(o.startsAt)) return false;
+  if (o.endsAt && now >= Date.parse(o.endsAt)) return false;
+  return true;
+}
+
+function offerPrices(lang = "en") {
+  const o = ACO_BILLING_CONFIG.OFFER;
+  const f = (price) => acoFormatPrice(lang, Math.round(price * (100 - o.percent)) / 100, 2);
+  return { monthly: f(o.prices.monthly), yearly: f(o.prices.yearly) };
 }
 
 if (typeof window !== "undefined") {
@@ -128,4 +195,8 @@ if (typeof window !== "undefined") {
   window.computeLicenseStatus = computeLicenseStatus;
   window.formatRemainingTime = formatRemainingTime;
   window.verifyAndActivateLicenseKey = verifyAndActivateLicenseKey;
+  window.refreshLicenseIfDue = refreshLicenseIfDue;
+  window.offerIsActive = offerIsActive;
+  window.offerPrices = offerPrices;
+  window.polarIsConfigured = polarIsConfigured;
 }

@@ -30,7 +30,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px;
+  gap: 8px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
 }
@@ -38,19 +39,25 @@ body {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .brand-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  flex-shrink: 0;
 }
 
 .app-header h1 {
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ver {
@@ -147,7 +154,13 @@ textarea:focus {
   margin-bottom: 10px;
 }
 
-.filter-row select,
+.filter-row select {
+  flex: 1 1 120px;
+  min-width: 110px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
 .toolbar-row input {
   flex: 1;
 }
@@ -329,6 +342,8 @@ kbd {
 .badge-chatgpt { background: #10a37f33; color: #34d399; }
 .badge-claude { background: #d9770633; color: #fbbf24; }
 .badge-gemini { background: #3b82f633; color: #60a5fa; }
+.badge-grok { background: #94a3b833; color: #f1f5f9; }
+.badge-copilot { background: #06b6d433; color: #22d3ee; }
 .badge-cat { background: #6366f133; color: #a5b4fc; }
 
 .snippet {
@@ -550,13 +565,14 @@ dialog.modal::backdrop {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
 .lang-select {
   width: auto !important;
-  max-width: 105px;
-  padding: 5px 6px !important;
+  max-width: 84px;
+  padding: 4px 5px !important;
   font-size: 11px !important;
   background: var(--bg) !important;
 }
@@ -591,11 +607,6 @@ dialog.modal::backdrop {
 }
 
 .billing-banner[hidden],
-.paywall-screen[hidden],
-#main-workspace[hidden] {
-  display: none !important;
-}
-
 .btn-upgrade {
   background: #f59e0b;
   color: #0f172a;
@@ -608,36 +619,6 @@ dialog.modal::backdrop {
 
 .btn-block {
   width: 100%;
-}
-
-.paywall-screen {
-  padding: 16px 14px 48px;
-}
-
-.paywall-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-  text-align: center;
-}
-
-.paywall-badge {
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  color: #fecaca;
-  background: rgba(239, 68, 68, 0.2);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  padding: 3px 8px;
-  border-radius: 999px;
-  margin-bottom: 8px;
-}
-
-.paywall-card h2 {
-  margin: 0 0 6px;
-  font-size: 16px;
 }
 
 .pricing-grid {
@@ -706,12 +687,6 @@ dialog.modal::backdrop {
   font-size: 11.5px;
   min-height: 16px;
   margin-top: 4px;
-}
-
-.paywall-footer {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
 }
 
 html[dir="rtl"] .viewer-msg.user {
@@ -968,3 +943,180 @@ button.card-title {
 .help-section-body code {
   word-break: break-word;
 }
+
+/* v1.4.0 — Nested Subfolders, Auto-Rules, Prompt Chains & Runner */
+.chip-group.chip-nested {
+  border-style: dashed;
+}
+
+.chip-indent {
+  color: #a5b4fc;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.subtab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  padding: 4px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+
+.subtab {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.subtab.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+#prompt-list[hidden],
+#chain-list[hidden],
+#btn-new-prompt[hidden],
+#btn-new-chain[hidden] {
+  display: none !important;
+}
+
+.rule-form {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.rule-card {
+  flex-shrink: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rule-card.rule-disabled {
+  opacity: 0.55;
+}
+
+.rule-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rule-kw-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.kw-pill {
+  background: rgba(79, 70, 229, 0.2);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #e0e7ff;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.chain-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.chain-steps-editor {
+  gap: 8px;
+}
+
+.chain-step-row {
+  flex-shrink: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chain-step-row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #a5b4fc;
+}
+
+.runner-bar-track {
+  height: 6px;
+  background: var(--bg);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.runner-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4f46e5, #10b981);
+  width: 0%;
+  transition: width 0.2s ease;
+}
+
+.runner-textarea {
+  width: 100%;
+  min-height: 170px;
+  resize: vertical;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.runner-actions {
+  flex-wrap: wrap;
+}
+
+/* v1.4.1 — Free Forever Banner & Upgrade Reason Callout */
+.billing-banner.free-tier {
+  background: rgba(30, 41, 59, 0.95);
+  border-bottom-color: var(--border);
+  color: #cbd5e1;
+}
+
+.upgrade-reason {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.upgrade-reason[hidden] {
+  display: none !important;
+}
+
+/* v1.5.9: first-100 offer banner in the upgrade dialog */
+.offer-banner { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; margin: 8px 0; border: 1px solid var(--primary, #6366f1); border-radius: 8px; background: rgba(99, 102, 241, 0.12); }
+.offer-banner[hidden], #offer-note[hidden] { display: none; }
+
+/* v1.5.12: tax note in the upgrade dialog */
+.tax-note { margin: 4px 0 8px; font-size: 12px; }
