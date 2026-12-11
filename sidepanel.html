@@ -164,8 +164,12 @@
       </div>
 
       <div class="panel-box stats-box">
-        <h3 data-i18n="statsTitle">Archive Stats</h3>
+        <div class="panel-box-header">
+          <h3 data-i18n="statsTitle">Archive Stats</h3>
+          <button type="button" id="btn-open-report" class="btn btn-secondary btn-xs" data-i18n="viewFullReport">Full Report ↗</button>
+        </div>
         <div id="stats-summary" class="stats-grid"></div>
+        <div id="stats-quick-meta" class="stats-quick-meta"></div>
       </div>
 
       <div class="panel-box" id="drive-box">
@@ -423,6 +427,24 @@
       <button type="button" id="btn-runner-copy" class="btn btn-secondary btn-sm" data-i18n="copy">Copy</button>
       <button type="button" id="btn-runner-next" class="btn btn-secondary btn-sm" data-i18n="nextStep">Next</button>
       <button type="button" id="btn-runner-insert" class="btn btn-primary btn-sm" data-i18n="insertAndNext">Insert Step &amp; Next</button>
+    </div>
+  </dialog>
+
+
+  <dialog id="modal-report" class="modal modal-wide" aria-labelledby="report-modal-title">
+    <div class="viewer-header">
+      <div>
+        <h3 id="report-modal-title" data-i18n="reportTitle">Workspace Report &amp; Analysis</h3>
+        <div class="muted" data-i18n="reportSubtitle">Live summary of saved chats, storage, backups, and plan limits</div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-xs" data-close-modal="modal-report" data-i18n="close">Close</button>
+    </div>
+    <div id="report-body" class="viewer-body report-body"></div>
+    <div class="modal-actions runner-actions">
+      <button type="button" id="btn-report-copy" class="btn btn-secondary btn-sm" data-i18n="reportCopyMd">Copy Report (.MD)</button>
+      <button type="button" id="btn-report-md" class="btn btn-secondary btn-sm" data-i18n="reportDownloadMd">Download .MD</button>
+      <button type="button" id="btn-report-print" class="btn btn-primary btn-sm" data-i18n="reportPrint">Print / PDF</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-report" data-i18n="close">Close</button>
     </div>
   </dialog>
 

@@ -1,4 +1,4 @@
-// ThreadVault v1.6.6 — Side Panel Controller (14 Languages + Trial & Subscription)
+// ThreadVault v1.6.8 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -1099,6 +1099,9 @@ async function driveBackupWorkspace() {
     const name = `${DRIVE_CONFIG.BACKUP_PREFIX}${driveStamp()}${passphrase ? ".enc" : ""}.json`;
     const file = await uploadDriveFile(name, "application/json", encrypted || text);
     document.getElementById("drive-passphrase").value = "";
+    state.settings = { ...state.settings, lastDriveBackupAt: Date.now() };
+    await chrome.storage.local.set({ settings: state.settings });
+    renderStats();
     showStatus(t("driveBackupSaved", { name: file.name || name }));
     driveRefreshBackups();
   } catch (err) {
@@ -1288,7 +1291,7 @@ document.getElementById("btn-bulk-export").addEventListener("click", () => {
   const folderIds = new Set(ids.map((id) => state.chats[id].folderId).filter(Boolean));
   const payload = JSON.stringify(
     {
-      version: "1.6.6",
+      version: "1.6.8",
       exportedAt: new Date().toISOString(),
       selectionOnly: true,
       folders: state.folders.filter((f) => folderIds.has(f.id)),
@@ -1681,17 +1684,417 @@ function buildFilledPrompt() {
   return text;
 }
 
+function formatBytes(bytes) {
+  const n = Number(bytes) || 0;
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function formatReportTimestamp(ms, emptyKey = "reportNever") {
+  if (!ms) return t(emptyKey);
+  return `${formatRelativeDate(ms)} (${formatChatDateTime(ms)})`;
+}
+
+async function getLocalStorageBytes() {
+  try {
+    if (chrome.storage && chrome.storage.local && typeof chrome.storage.local.getBytesInUse === "function") {
+      return await new Promise((resolve) => chrome.storage.local.getBytesInUse(null, (b) => resolve(b || 0)));
+    }
+  } catch (_) {}
+  return new Blob([JSON.stringify(buildWorkspaceBackupObject())]).size;
+}
+
+function getPlanLimitSummaryText() {
+  const status = computeLicenseStatus(state.billing);
+  const fCount = state.folders.length;
+  const pCount = state.prompts.length;
+  if (status.state === "pro") {
+    return `${t("proBadge")} · ${fCount} ${t("statFolders")}, ${pCount} ${t("statPrompts")}`;
+  }
+  if (status.state === "trial") {
+    const rem = formatRemainingTime(status.remainingMs, state.lang);
+    return t("trialBanner", { time: rem });
+  }
+  return `${fCount}/${ACO_BILLING_CONFIG.FREE_LIMITS.maxFolders} ${t("statFolders")} · ${pCount}/${ACO_BILLING_CONFIG.FREE_LIMITS.maxPrompts} ${t("statPrompts")}`;
+}
+
 function renderStats() {
+  const chatsCount = Object.keys(state.chats).length;
+  const foldersCount = state.folders.length;
+  const promptsCount = state.prompts.length;
   document.getElementById("stats-summary").innerHTML = `
-    <div class="stat-item"><div class="stat-num">${Object.keys(state.chats).length}</div><div class="stat-label">${escapeHtml(t("statChats"))}</div></div>
-    <div class="stat-item"><div class="stat-num">${state.folders.length}</div><div class="stat-label">${escapeHtml(t("statFolders"))}</div></div>
-    <div class="stat-item"><div class="stat-num">${state.prompts.length}</div><div class="stat-label">${escapeHtml(t("statPrompts"))}</div></div>
+    <div class="stat-item"><div class="stat-num">${chatsCount}</div><div class="stat-label">${escapeHtml(t("statChats"))}</div></div>
+    <div class="stat-item"><div class="stat-num">${foldersCount}</div><div class="stat-label">${escapeHtml(t("statFolders"))}</div></div>
+    <div class="stat-item"><div class="stat-num">${promptsCount}</div><div class="stat-label">${escapeHtml(t("statPrompts"))}</div></div>
   `;
+  const quickEl = document.getElementById("stats-quick-meta");
+  if (quickEl) {
+    const lastLocal = state.settings.lastLocalBackupAt || 0;
+    const lastDrive = state.settings.lastDriveBackupAt || 0;
+    const latestBackup = Math.max(lastLocal, lastDrive);
+    const backupVal = latestBackup ? formatRelativeDate(latestBackup) : t("reportNever");
+    const backupTitle = latestBackup ? formatChatDateTime(latestBackup) : t("reportNever");
+    quickEl.innerHTML = `
+      <div class="report-kv-row">
+        <span class="report-kv-key">${escapeHtml(t("reportLastBackup"))}</span>
+        <span class="report-kv-val" title="${escapeHtml(backupTitle)}">${escapeHtml(backupVal)}</span>
+      </div>
+      <div class="report-kv-row">
+        <span class="report-kv-key">${escapeHtml(t("reportPlanLabel"))}</span>
+        <span class="report-kv-val">${escapeHtml(getPlanLimitSummaryText())}</span>
+      </div>
+    `;
+  }
+}
+
+async function computeWorkspaceReportData() {
+  const chatList = Object.values(state.chats || {});
+  const totalChats = chatList.length;
+  let totalMessages = 0;
+  let totalMedia = 0;
+  let pinnedChats = 0;
+  let unsortedChats = 0;
+  let latestChatAt = 0;
+  let earliestChatAt = Infinity;
+
+  const validFolderIds = new Set(state.folders.map((f) => f.id));
+  const folderCounts = new Map(state.folders.map((f) => [f.id, 0]));
+  const platformIds = ["chatgpt", "claude", "gemini", "grok", "copilot"];
+  const platformLabels = {
+    chatgpt: "ChatGPT",
+    claude: "Claude",
+    gemini: "Gemini",
+    grok: "Grok",
+    copilot: "Copilot"
+  };
+  const platformStats = {};
+  platformIds.forEach((p) => {
+    platformStats[p] = { id: p, label: platformLabels[p], chats: 0, messages: 0 };
+  });
+
+  chatList.forEach((c) => {
+    const msgs = Array.isArray(c.messages) ? c.messages.length : 0;
+    const assets = Array.isArray(c.assets) ? c.assets.length : 0;
+    totalMessages += msgs;
+    totalMedia += assets;
+    if (c.pinned) pinnedChats++;
+    if (c.folderId && validFolderIds.has(c.folderId)) {
+      folderCounts.set(c.folderId, (folderCounts.get(c.folderId) || 0) + 1);
+    } else {
+      unsortedChats++;
+    }
+    const upd = Number(c.updatedAt || c.createdAt || 0);
+    const crt = Number(c.createdAt || c.updatedAt || 0);
+    if (upd > latestChatAt) latestChatAt = upd;
+    if (crt > 0 && crt < earliestChatAt) earliestChatAt = crt;
+
+    if (platformStats[c.platform]) {
+      platformStats[c.platform].chats++;
+      platformStats[c.platform].messages += msgs;
+    }
+  });
+
+  const status = computeLicenseStatus(state.billing);
+  const proActive = status.hasProAccess;
+  const maxFolders = ACO_BILLING_CONFIG.FREE_LIMITS.maxFolders;
+  const maxPrompts = ACO_BILLING_CONFIG.FREE_LIMITS.maxPrompts;
+  const activeRules = state.rules.filter((r) => r && r.enabled).length;
+  const storageBytes = await getLocalStorageBytes();
+
+  let planName = t("freePlanBanner");
+  if (status.state === "pro") {
+    planName = `${t("proBadge")} (${status.plan === "monthly" ? t("planMonthly") : t("planYearly")})`;
+  } else if (status.state === "trial") {
+    planName = t("trialBanner", { time: formatRemainingTime(status.remainingMs, state.lang) });
+  }
+
+  const orderedFolders = typeof getOrderedFolders === "function"
+    ? getOrderedFolders()
+    : state.folders.map((f) => ({ folder: f, depth: 0, path: f.name }));
+  const folderBreakdown = orderedFolders.map(({ folder, path }) => ({
+    id: folder.id,
+    name: path || folder.name,
+    color: folder.color,
+    count: folderCounts.get(folder.id) || 0
+  }));
+
+  return {
+    generatedAt: Date.now(),
+    planName,
+    planState: status.state,
+    proActive,
+    foldersUsed: state.folders.length,
+    foldersMax: proActive ? null : maxFolders,
+    promptsUsed: state.prompts.length,
+    promptsMax: proActive ? null : maxPrompts,
+    activeRules,
+    totalRules: state.rules.length,
+    totalChains: state.chains.length,
+    driveConfigured: typeof driveIsConfigured === "function" && driveIsConfigured(),
+    totalChats,
+    totalMessages,
+    avgMessages: totalChats > 0 ? (totalMessages / totalChats).toFixed(1) : "0",
+    pinnedChats,
+    unsortedChats,
+    totalMedia,
+    storageBytes,
+    storageFormatted: formatBytes(storageBytes),
+    lastLocalBackupAt: state.settings.lastLocalBackupAt || null,
+    lastDriveBackupAt: state.settings.lastDriveBackupAt || null,
+    lastRestoreAt: state.settings.lastRestoreAt || null,
+    latestChatAt: latestChatAt || null,
+    earliestChatAt: earliestChatAt !== Infinity ? earliestChatAt : null,
+    platforms: platformIds.map((id) => ({
+      ...platformStats[id],
+      pct: totalChats > 0 ? Math.round((platformStats[id].chats / totalChats) * 100) : 0
+    })),
+    folders: folderBreakdown
+  };
+}
+
+async function openFullReportModal() {
+  const r = await computeWorkspaceReportData();
+  const body = document.getElementById("report-body");
+
+  const folderQuotaText = r.foldersMax === null
+    ? `${r.foldersUsed} / ${t("reportUnlimited")}`
+    : `${r.foldersUsed} / ${r.foldersMax}`;
+  const promptQuotaText = r.promptsMax === null
+    ? `${r.promptsUsed} / ${t("reportUnlimited")}`
+    : `${r.promptsUsed} / ${r.promptsMax}`;
+
+  const folderPct = r.foldersMax ? Math.min(100, Math.round((r.foldersUsed / r.foldersMax) * 100)) : 0;
+  const promptPct = r.promptsMax ? Math.min(100, Math.round((r.promptsUsed / r.promptsMax) * 100)) : 0;
+
+  const platformRowsHtml = r.platforms
+    .map(
+      (p) => `
+      <div class="report-bar-row">
+        <div class="report-bar-head">
+          <span><strong>${escapeHtml(p.label)}</strong></span>
+          <span class="muted">${p.chats} (${p.pct}%) · ${p.messages} msgs</span>
+        </div>
+        <div class="report-bar-track"><div class="report-bar-fill" style="width:${p.pct}%"></div></div>
+      </div>`
+    )
+    .join("");
+
+  const folderRowsHtml = r.folders
+    .map(
+      (f) => `
+      <div class="report-kv-row">
+        <span class="report-kv-key">${escapeHtml(f.name)}</span>
+        <span class="report-kv-val">${f.count}</span>
+      </div>`
+    )
+    .join("");
+
+  body.innerHTML = `
+    <section class="report-section">
+      <h4 class="report-section-title">${escapeHtml(t("reportSecPlan"))}</h4>
+      <div class="report-kv-list">
+        <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportPlanLabel"))}</span>
+          <span class="report-kv-val">${escapeHtml(r.planName)}</span>
+        </div>
+        <div class="report-meter">
+          <div class="report-kv-row">
+            <span class="report-kv-key">${escapeHtml(t("reportFoldersUsage"))}</span>
+            <span class="report-kv-val">${escapeHtml(folderQuotaText)}</span>
+          </div>
+          ${r.foldersMax ? `<div class="report-meter-track"><div class="report-meter-fill ${folderPct >= 100 ? "warn" : ""}" style="width:${folderPct}%"></div></div>` : ""}
+        </div>
+        <div class="report-meter">
+          <div class="report-kv-row">
+            <span class="report-kv-key">${escapeHtml(t("reportPromptsUsage"))}</span>
+            <span class="report-kv-val">${escapeHtml(promptQuotaText)}</span>
+          </div>
+          ${r.promptsMax ? `<div class="report-meter-track"><div class="report-meter-fill ${promptPct >= 100 ? "warn" : ""}" style="width:${promptPct}%"></div></div>` : ""}
+        </div>
+        <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportSubfolders"))}</span>
+          <span class="report-kv-val">${escapeHtml(r.proActive ? t("reportIncluded") : t("reportProOnly"))}</span>
+        </div>
+        <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportAutoRules"))}</span>
+          <span class="report-kv-val">${escapeHtml(r.proActive ? t("reportActiveOfTotal", { active: r.activeRules, total: r.totalRules }) : t("reportProOnly"))}</span>
+        </div>
+        <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportChains"))}</span>
+          <span class="report-kv-val">${escapeHtml(r.proActive ? String(r.totalChains) : t("reportProOnly"))}</span>
+        </div>
+        <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportDriveStatus"))}</span>
+          <span class="report-kv-val">${escapeHtml(r.driveConfigured ? t("reportConfigured") : t("reportNotConfigured"))}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="report-section">
+      <h4 class="report-section-title">${escapeHtml(t("reportSecOverview"))}</h4>
+      <div class="report-kpi-grid">
+        <div class="report-kpi">
+          <div class="report-kpi-val">${r.totalChats}</div>
+          <div class="report-kpi-lbl">${escapeHtml(t("reportSavedChats"))}</div>
+        </div>
+        <div class="report-kpi">
+          <div class="report-kpi-val">${r.totalMessages}</div>
+          <div class="report-kpi-lbl">${escapeHtml(t("reportTotalMessages"))}</div>
+        </div>
+        <div class="report-kpi">
+          <div class="report-kpi-val">${escapeHtml(r.storageFormatted)}</div>
+          <div class="report-kpi-lbl">${escapeHtml(t("reportStorageUsed"))}</div>
+        </div>
+        <div class="report-kpi">
+          <div class="report-kpi-val">${r.totalMedia}</div>
+          <div class="report-kpi-lbl">${escapeHtml(t("reportMediaCount"))}</div>
+        </div>
+      </div>
+      <div class="report-kv-list" style="margin-top:8px;">
+        <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportAvgMessages"))}</span>
+          <span class="report-kv-val">${escapeHtml(r.avgMessages)}</span>
+        </div>
+        <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportPinnedChats"))}</span>
+          <span class="report-kv-val">${r.pinnedChats}</span>
+        </div>
+        <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportUnsortedChats"))}</span>
+          <span class="report-kv-val">${r.unsortedChats}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="report-section">
+      <h4 class="report-section-title">${escapeHtml(t("reportSecBackup"))}</h4>
+      <div class="report-kv-list">
+        <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportLastLocalBackup"))}</span>
+          <span class="report-kv-val">${escapeHtml(formatReportTimestamp(r.lastLocalBackupAt, "reportNever"))}</span>
+        </div>
+        <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportLastDriveBackup"))}</span>
+          <span class="report-kv-val">${escapeHtml(formatReportTimestamp(r.lastDriveBackupAt, "reportNever"))}</span>
+        </div>
+        <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportLastRestore"))}</span>
+          <span class="report-kv-val">${escapeHtml(formatReportTimestamp(r.lastRestoreAt, "reportNone"))}</span>
+        </div>
+        <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportLatestChat"))}</span>
+          <span class="report-kv-val">${escapeHtml(formatReportTimestamp(r.latestChatAt, "reportNone"))}</span>
+        </div>
+        <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportEarliestChat"))}</span>
+          <span class="report-kv-val">${escapeHtml(formatReportTimestamp(r.earliestChatAt, "reportNone"))}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="report-section">
+      <h4 class="report-section-title">${escapeHtml(t("reportSecPlatforms"))}</h4>
+      ${platformRowsHtml}
+    </section>
+
+    <section class="report-section">
+      <h4 class="report-section-title">${escapeHtml(t("reportSecFolders"))}</h4>
+      <div class="report-kv-list">
+        ${folderRowsHtml}
+        <div class="report-kv-row">
+          <span class="report-kv-key">${escapeHtml(t("reportUnsortedChats"))}</span>
+          <span class="report-kv-val">${r.unsortedChats}</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="report-footer-note">${escapeHtml(t("reportGeneratedAt"))}: ${escapeHtml(formatChatDateTime(r.generatedAt))}</div>
+  `;
+
+  document.getElementById("modal-report").showModal();
+}
+
+async function buildWorkspaceReportMarkdown() {
+  const r = await computeWorkspaceReportData();
+  const folderQuotaText = r.foldersMax === null
+    ? `${r.foldersUsed} / ${t("reportUnlimited")}`
+    : `${r.foldersUsed} / ${r.foldersMax}`;
+  const promptQuotaText = r.promptsMax === null
+    ? `${r.promptsUsed} / ${t("reportUnlimited")}`
+    : `${r.promptsUsed} / ${r.promptsMax}`;
+
+  const lines = [
+    `# ${t("appTitle")} — ${t("reportTitle")}`,
+    `_${t("reportGeneratedAt")}: ${formatChatDateTime(r.generatedAt)}_`,
+    "",
+    `## ${t("reportSecPlan")}`,
+    `- **${t("reportPlanLabel")}:** ${r.planName}`,
+    `- **${t("reportFoldersUsage")}:** ${folderQuotaText}`,
+    `- **${t("reportPromptsUsage")}:** ${promptQuotaText}`,
+    `- **${t("reportSubfolders")}:** ${r.proActive ? t("reportIncluded") : t("reportProOnly")}`,
+    `- **${t("reportAutoRules")}:** ${r.proActive ? t("reportActiveOfTotal", { active: r.activeRules, total: r.totalRules }) : t("reportProOnly")}`,
+    `- **${t("reportChains")}:** ${r.proActive ? r.totalChains : t("reportProOnly")}`,
+    `- **${t("reportDriveStatus")}:** ${r.driveConfigured ? t("reportConfigured") : t("reportNotConfigured")}`,
+    "",
+    `## ${t("reportSecOverview")}`,
+    `- **${t("reportSavedChats")}:** ${r.totalChats}`,
+    `- **${t("reportTotalMessages")}:** ${r.totalMessages}`,
+    `- **${t("reportAvgMessages")}:** ${r.avgMessages}`,
+    `- **${t("reportPinnedChats")}:** ${r.pinnedChats}`,
+    `- **${t("reportUnsortedChats")}:** ${r.unsortedChats}`,
+    `- **${t("reportMediaCount")}:** ${r.totalMedia}`,
+    `- **${t("reportStorageUsed")}:** ${r.storageFormatted}`,
+    "",
+    `## ${t("reportSecBackup")}`,
+    `- **${t("reportLastLocalBackup")}:** ${formatReportTimestamp(r.lastLocalBackupAt, "reportNever")}`,
+    `- **${t("reportLastDriveBackup")}:** ${formatReportTimestamp(r.lastDriveBackupAt, "reportNever")}`,
+    `- **${t("reportLastRestore")}:** ${formatReportTimestamp(r.lastRestoreAt, "reportNone")}`,
+    `- **${t("reportLatestChat")}:** ${formatReportTimestamp(r.latestChatAt, "reportNone")}`,
+    `- **${t("reportEarliestChat")}:** ${formatReportTimestamp(r.earliestChatAt, "reportNone")}`,
+    "",
+    `## ${t("reportSecPlatforms")}`,
+    ...r.platforms.map((p) => `- **${p.label}:** ${p.chats} (${p.pct}%) · ${p.messages} msgs`),
+    "",
+    `## ${t("reportSecFolders")}`,
+    ...r.folders.map((f) => `- **${f.name}:** ${f.count}`),
+    `- **${t("reportUnsortedChats")}:** ${r.unsortedChats}`
+  ];
+  return lines.join("\n");
+}
+
+async function printWorkspaceReport() {
+  const md = await buildWorkspaceReportMarkdown();
+  const win = window.open("", "_blank");
+  if (!win) {
+    showStatus(t("popupBlocked"));
+    return;
+  }
+  const dir = (ACO_TRANSLATIONS[state.lang] || ACO_TRANSLATIONS.en).dir || "ltr";
+  win.document.write(`<!DOCTYPE html>
+<html dir="${dir}">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(t("appTitle"))} — ${escapeHtml(t("reportTitle"))}</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; max-width: 760px; margin: 28px auto; padding: 0 20px; line-height: 1.55; }
+    h1 { font-size: 20px; margin: 0 0 4px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: #4338ca; margin: 18px 0 6px; }
+    ul { margin: 4px 0 12px; padding-inline-start: 20px; }
+    li { margin-bottom: 4px; font-size: 13px; }
+    p { font-size: 12px; color: #475569; margin: 4px 0 12px; }
+  </style>
+</head>
+<body>${renderMessageHtml(md)}</body>
+</html>`);
+  win.document.close();
+  win.focus();
+  setTimeout(() => win.print(), 250);
 }
 
 function buildWorkspaceBackupObject() {
   return {
-    version: "1.6.6",
+    version: "1.6.8",
     folders: state.folders,
     chats: state.chats,
     prompts: state.prompts,
@@ -1701,9 +2104,14 @@ function buildWorkspaceBackupObject() {
   };
 }
 
-function exportWorkspaceBackup() {
+async function exportWorkspaceBackup(recordTimestamp = true) {
   const payload = JSON.stringify(buildWorkspaceBackupObject(), null, 2);
   downloadBlobFile(payload, `threadvault-backup-${Date.now()}.json`, "application/json");
+  if (recordTimestamp) {
+    state.settings = { ...state.settings, lastLocalBackupAt: Date.now() };
+    await chrome.storage.local.set({ settings: state.settings });
+    renderStats();
+  }
   showStatus(t("backupDownloaded"));
 }
 
@@ -2017,7 +2425,19 @@ document.getElementById("btn-export-active-zip").addEventListener("click", async
   } catch (err) { showStatus(err.message); }
 });
 
-document.getElementById("btn-backup-json").addEventListener("click", exportWorkspaceBackup);
+document.getElementById("btn-backup-json").addEventListener("click", () => exportWorkspaceBackup(true));
+document.getElementById("btn-open-report").addEventListener("click", openFullReportModal);
+document.getElementById("btn-report-copy").addEventListener("click", async () => {
+  const md = await buildWorkspaceReportMarkdown();
+  await navigator.clipboard.writeText(md);
+  showStatus(t("reportCopied"));
+});
+document.getElementById("btn-report-md").addEventListener("click", async () => {
+  const md = await buildWorkspaceReportMarkdown();
+  const stamp = new Date().toISOString().slice(0, 10);
+  downloadBlobFile(md, `threadvault-report-${stamp}.md`, "text/markdown;charset=utf-8");
+});
+document.getElementById("btn-report-print").addEventListener("click", printWorkspaceReport);
 
 // Free-tier limits (folders/prompts) apply to restores too, not just to manual creation.
 function applyFreeLimit(existingItems, incomingItems, max, replaceAll) {
@@ -2049,7 +2469,7 @@ async function applyImportedBackup(clean, mode) {
   const limitSkipped = folderPlan.skipped + promptPlan.skipped;
 
   if (isReplace) {
-    exportWorkspaceBackup(); // safety copy of the current data before anything is overwritten
+    await exportWorkspaceBackup(false); // safety copy of the current data before anything is overwritten
     state.folders = folderPlan.kept;
     state.chats = clean.chats;
     state.prompts = promptPlan.kept;
@@ -2081,7 +2501,8 @@ async function applyImportedBackup(clean, mode) {
     state.chains = Array.from(chainMap.values());
   }
 
-  await saveState(["folders", "chats", "prompts", "rules", "chains"]);
+  state.settings = { ...state.settings, lastRestoreAt: Date.now() };
+  await saveState(["folders", "chats", "prompts", "rules", "chains", "settings"]);
   renderAll();
   let msg = t("restoreDone", {
     chats: Object.keys(clean.chats).length,

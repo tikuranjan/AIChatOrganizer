@@ -2,7 +2,7 @@
 
 Organize **ChatGPT**, **Claude**, and **Gemini** conversations with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **7-day free trial, then a free plan (3 folders, 5 prompts) or Pro ($8/month or $60/year)**.
 
-## What's New in v1.6.6
+## What's New in v1.6.8
 - **Privacy wording corrected.** The help guide and the Export & Backup tab no longer say everything is local without exception. They now say data stays on your device unless you choose to send it, and describe Google Drive and optional passphrase encryption.
 
 ## What's New in v1.6.3

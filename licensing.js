@@ -1,4 +1,4 @@
-// ThreadVault v1.6.6 — Licensing: 7-day trial + Free Forever + Polar.sh Pro
+// ThreadVault v1.6.8 — Licensing: 7-day trial + Free Forever + Polar.sh Pro
 
 const ACO_DAY_MS = 24 * 60 * 60 * 1000;
 

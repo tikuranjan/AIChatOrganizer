@@ -1,10 +1,10 @@
-// ThreadVault v1.6.6 — 14-Language Help & Tutorial Content (5 AI Platforms)
+// ThreadVault v1.6.8 — 14-Language Help & Tutorial Content (5 AI Platforms + Full Report)
 
 const ACO_HELP_CONTENT = {
   "en": {
     "skipLink": "Skip to guide",
     "tocTitle": "Contents",
-    "offlineBadge": "v1.6.6 · Offline Guide",
+    "offlineBadge": "v1.6.8 · Offline Guide",
     "ariaToc": "Guide sections",
     "sections": [
       {
@@ -26,7 +26,8 @@ const ACO_HELP_CONTENT = {
           "Filter by folder chips (All, Unsorted, custom) and combine with the platform filter (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Click Pin to keep important threads at the top, and use the sort menu to order by updated date, oldest, title, or message count.",
           "Accidentally deleted a chat, folder, or prompt? Click Undo in the bottom status bar immediately.",
-          "Nested Subfolders & Auto-Folder Rules (Pro): Choose a Parent Folder inside + Folder to build hierarchies (clicking a parent includes all subfolders). Click Rules to auto-sort unsorted chats by keywords or run rules retroactively."
+          "Nested Subfolders & Auto-Folder Rules (Pro): Choose a Parent Folder inside + Folder to build hierarchies (clicking a parent includes all subfolders). Click Rules to auto-sort unsorted chats by keywords or run rules retroactively.",
+          "Bulk Actions: Check multiple chat cards (or click Select all shown) to bulk Move to a folder, Export, or Delete with one-click Undo."
         ]
       },
       {
@@ -56,7 +57,10 @@ const ACO_HELP_CONTENT = {
               "platform:gemini in:research summary"
             ]
           ]
-        }
+        },
+        "bullets": [
+          "Filters Panel & Active Chips: Click Filters to toggle platform, folder, and sort controls, and click × on any active filter chip to clear it immediately."
+        ]
       },
       {
         "id": "prompts",
@@ -73,7 +77,8 @@ const ACO_HELP_CONTENT = {
         "id": "export",
         "title": "5. Export (MD, PDF, ZIP + Media) & Offline Reader",
         "bullets": [
-          "Offline Reader: Click any chat title or Read to view formatted chats offline; click ↗ to reopen the live URL."
+          "Offline Reader: Click any chat title or Read to view formatted chats offline; click ↗ to reopen the live URL.",
+          "Inside the Offline Reader, use Save to Drive (.md) or Save to Drive (.zip) to upload that conversation straight to your ThreadVault Google Drive folder."
         ],
         "table": {
           "headers": [
@@ -110,16 +115,49 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Backup, Restore & Local Privacy",
         "bullets": [
-            "Your data stays on your device unless you choose to send it. Nothing is uploaded automatically.",
-            "Click Backup JSON to download a portable archive of your entire workspace.",
-            "Click Restore JSON and choose Merge with existing (safe combine) or Replace all.",
-            "Google Drive (optional): connect it in Export & Backup. Exports and backups go to a ThreadVault folder in your Drive; ThreadVault only sees files it created.",
-            "Add a passphrase to encrypt Drive backups (AES-256-GCM). Without one the file is plain text, and a forgotten passphrase cannot be recovered."
+          "Your data stays on your device unless you choose to send it. Nothing is uploaded automatically.",
+          "Click Backup JSON to download a portable archive of your entire workspace.",
+          "Click Restore JSON and choose Merge with existing (safe combine) or Replace all.",
+          "Google Drive (optional): connect it in Export & Backup. Exports and backups go to a ThreadVault folder in your Drive; ThreadVault only sees files it created.",
+          "Add a passphrase to encrypt Drive backups (AES-256-GCM). Without one the file is plain text, and a forgotten passphrase cannot be recovered.",
+          "Click Full Report ↗ in Archive Stats to inspect saved chat counts, platform/folder breakdowns, storage size, last backup times, and plan usage limits—or export/print the report as Markdown or PDF."
+        ]
+      },
+      {
+        "id": "report",
+        "title": "7. Workspace Report & Analysis",
+        "intro": "Archive Stats shows your latest backup timestamp and plan quota at a glance. Click Full Report ↗ for a complete live audit of your workspace:",
+        "bullets": [
+          "Export & Share: Click Copy Report (.MD), Download .MD, or Print / PDF inside the Full Report dialog to save or share your workspace summary."
+        ],
+        "table": {
+          "headers": [
+            "Report Section",
+            "What It Tracks"
+          ],
+          "rows": [
+            [
+              "Plan & Usage Limits",
+              "Current plan tier, folder & prompt quota progress meters (3 folders / 5 prompts on Free vs. Unlimited on Pro), subfolders, active/total auto-rules, prompt chains, and Google Drive readiness."
+            ],
+            [
+              "Archive & Storage Overview",
+              "Saved chats, total messages, average messages/chat, live chrome.storage.local byte usage, media & attachment count, pinned chats, and unsorted chats."
+            ],
+            [
+              "Backup & Activity Health",
+              "Timestamps for Last Local JSON Backup, Last Google Drive Backup, Last Workspace Restore, Latest Chat Indexed, and Oldest Archived Chat."
+            ],
+            [
+              "Platform & Folder Breakdowns",
+              "Percentage bars across ChatGPT, Claude, Gemini, Grok, and Copilot, plus per-folder chat counts (including nested subfolder paths)."
+            ]
           ]
+        }
       },
       {
         "id": "shortcuts",
-        "title": "7. Shortcuts, Trial & Troubleshooting",
+        "title": "8. Shortcuts, Themes & Trial",
         "table": {
           "headers": [
             "Shortcut",
@@ -151,7 +189,8 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "7-Day Full Free Trial starts automatically, then continues on Free Forever (3 folders, 5 prompts, search, MD export & JSON backup). Pro ({{price_mo}}/month or {{price_yr}}/year, save 37%) unlocks unlimited folders, subfolders, auto-rules, prompt chains, and PDF/ZIP export.",
           "Troubleshooting: If indexing asks for a supported tab, refresh the AI page once. For PDF export, allow pop-ups if blocked.",
-          "WCAG 2.1 AA compliant: full keyboard navigation, screen-reader ARIA labels, high-contrast dark mode, RTL Arabic, and reduced-motion support."
+          "WCAG 2.1 AA compliant: full keyboard navigation, screen-reader ARIA labels, high-contrast dark mode, RTL Arabic, and reduced-motion support.",
+          "Themes & License Activation: Click the header ◐ / ☀ / ☾ icon to cycle System, Light, and Dark themes (or use the Theme menu in Export & Backup). Enter a Pro license key in Upgrade to unlock all features (validated keys work offline for up to 21 days)."
         ]
       }
     ]
@@ -159,7 +198,7 @@ const ACO_HELP_CONTENT = {
   "zh_CN": {
     "skipLink": "跳至指南正文",
     "tocTitle": "目录",
-    "offlineBadge": "v1.6.6 · 离线指南",
+    "offlineBadge": "v1.6.8 · 离线指南",
     "ariaToc": "指南章节",
     "sections": [
       {
@@ -181,7 +220,8 @@ const ACO_HELP_CONTENT = {
           "点击文件夹标签（全部、未分类或自定义文件夹），并可结合平台筛选器（ChatGPT、Claude、Gemini、Grok、Copilot）过滤。",
           "点击「置顶」将重要对话固定在顶部；使用排序菜单按更新时间、最早、标题或消息数排序。",
           "误删对话、文件夹或提示词时，可立即点击底部状态栏的「撤销」恢复。",
-          "嵌套子文件夹与自动规则（专业版）：在「+ 文件夹」中选择父文件夹即可建立层级（点击父文件夹自动包含子文件夹）；点击「自动规则」可按关键词自动归类新对话或一键整理未分类对话。"
+          "嵌套子文件夹与自动规则（专业版）：在「+ 文件夹」中选择父文件夹即可建立层级（点击父文件夹自动包含子文件夹）；点击「自动规则」可按关键词自动归类新对话或一键整理未分类对话。",
+          "批量操作：勾选多个对话卡片（或点击「全选当前」）即可批量移动至文件夹、批量导出或批量删除（支持一键撤销）。"
         ]
       },
       {
@@ -211,7 +251,10 @@ const ACO_HELP_CONTENT = {
               "platform:gemini in:研究 总结"
             ]
           ]
-        }
+        },
+        "bullets": [
+          "筛选面板与快捷标签：点击「筛选」展开平台、文件夹与排序下拉框；点击顶部已选筛选标签上的 × 可一键清除对应条件。"
+        ]
       },
       {
         "id": "prompts",
@@ -228,7 +271,8 @@ const ACO_HELP_CONTENT = {
         "id": "export",
         "title": "5. 导出（MD/PDF/ZIP 含媒体）与离线阅读",
         "bullets": [
-          "离线阅读器：点击对话标题或「阅读」即可在侧边栏离线浏览完整排版；点击 ↗ 在新标签页打开原对话。"
+          "离线阅读器：点击对话标题或「阅读」即可在侧边栏离线浏览完整排版；点击 ↗ 在新标签页打开原对话。",
+          "在离线阅读器中，可直接点击「保存到云端硬盘 (.md)」或「保存到云端硬盘 (.zip)」将当前对话上传至 ThreadVault 文件夹。"
         ],
         "table": {
           "headers": [
@@ -265,16 +309,49 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. 备份、恢复与本地隐私",
         "bullets": [
-            "数据默认只保存在你的设备上，除非你选择发送，否则不会上传。",
-            "点击「备份 JSON」将整个工作区导出为单个可移植文件。",
-            "点击「恢复 JSON」时可选择「与现有数据合并」或「全部替换」。",
-            "Google Drive（可选）：在“导出与备份”中连接。导出和备份会保存到你 Drive 中的 ThreadVault 文件夹；ThreadVault 只能访问它自己创建的文件。",
-            "为 Drive 备份设置密码短语即可加密（AES-256-GCM）。不设置则为明文，忘记密码短语将无法恢复。"
+          "数据默认只保存在你的设备上，除非你选择发送，否则不会上传。",
+          "点击「备份 JSON」将整个工作区导出为单个可移植文件。",
+          "点击「恢复 JSON」时可选择「与现有数据合并」或「全部替换」。",
+          "Google Drive（可选）：在“导出与备份”中连接。导出和备份会保存到你 Drive 中的 ThreadVault 文件夹；ThreadVault 只能访问它自己创建的文件。",
+          "为 Drive 备份设置密码短语即可加密（AES-256-GCM）。不设置则为明文，忘记密码短语将无法恢复。",
+          "点击「归档统计」中的「完整报告 ↗」可查看已保存对话数、平台与文件夹分布、存储占用、最近备份时间及套餐限额，并支持导出 Markdown 或打印 PDF。"
+        ]
+      },
+      {
+        "id": "report",
+        "title": "7. 工作区分析与完整报告",
+        "intro": "「归档统计」卡片实时显示最近备份时间与套餐限额；点击「完整报告 ↗」可查看工作区的全面分析：",
+        "bullets": [
+          "导出与分享：在完整报告弹窗中可点击「复制报告 (.MD)」、「下载 .MD」或「打印 / PDF」保存或分享统计报告。"
+        ],
+        "table": {
+          "headers": [
+            "报告模块",
+            "分析内容"
+          ],
+          "rows": [
+            [
+              "套餐与使用限额",
+              "当前套餐状态、文件夹与提示词配额进度条（免费版 3 个文件夹 / 5 条提示词，专业版无限制）、子文件夹、启用/总自动规则数、提示词工作流与 Google 云端硬盘状态。"
+            ],
+            [
+              "归档与存储概览",
+              "已保存对话数、总消息数、平均消息数/对话、本地存储实际占用字节数、媒体与附件数、已置顶与未分类对话数。"
+            ],
+            [
+              "备份与活动记录",
+              "最近本地 JSON 备份、最近 Google 云端硬盘备份、最近恢复记录、最新索引对话与最早归档对话的时间戳。"
+            ],
+            [
+              "平台与文件夹分布",
+              "ChatGPT、Claude、Gemini、Grok、Copilot 的占比进度条，以及各文件夹（含子文件夹路径）的对话数量统计。"
+            ]
           ]
+        }
       },
       {
         "id": "shortcuts",
-        "title": "7. 快捷键、试用与故障排除",
+        "title": "8. 快捷键、主题与试用说明",
         "table": {
           "headers": [
             "快捷键",
@@ -306,7 +383,8 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "安装即享 7 天全功能免费试用，到期后自动切换为永久免费版（3 个文件夹、5 条提示词、全文搜索、MD 导出与 JSON 备份）。专业版（{{price_mo}}/月 或 {{price_yr}}/年，省 37%）解锁无限文件夹、子文件夹、自动规则、提示词链与 PDF/ZIP 导出。",
           "故障排除：若提示未检测到支持页面，请刷新 AI 网页一次；若无法打开 PDF 窗口，请允许弹出窗口。",
-          "符合 WCAG 2.1 AA 无障碍标准：支持完整键盘导航、屏幕阅读器 ARIA 标签、高对比度深色主题及减少动态效果。"
+          "符合 WCAG 2.1 AA 无障碍标准：支持完整键盘导航、屏幕阅读器 ARIA 标签、高对比度深色主题及减少动态效果。",
+          "外观主题与密钥激活：点击顶部 ◐ / ☀ / ☾ 图标可切换「跟随系统 / 浅色 / 深色」主题（也可在「导出与备份」中选择）。在「升级」中输入专业版许可证密钥即可激活（已验证密钥支持最长 21 天离线使用）。"
         ]
       }
     ]
@@ -314,7 +392,7 @@ const ACO_HELP_CONTENT = {
   "es": {
     "skipLink": "Ir a la guía",
     "tocTitle": "Contenido",
-    "offlineBadge": "v1.6.6 · Guía sin conexión",
+    "offlineBadge": "v1.6.8 · Guía sin conexión",
     "ariaToc": "Secciones de la guía",
     "sections": [
       {
@@ -336,7 +414,8 @@ const ACO_HELP_CONTENT = {
           "Filtra por carpeta (Todos, Sin carpeta, personalizadas) y combínalo con el filtro de plataforma (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Usa Fijar para mantener hilos clave arriba y el menú de orden para ordenar por fecha, título o cantidad de mensajes.",
           "¿Borraste algo por error? Pulsa Deshacer en la barra inferior al instante.",
-          "Subcarpetas anidadas y Reglas automáticas (Pro): elige una Carpeta padre en + Carpeta para crear jerarquías (al abrir una carpeta padre se incluyen sus subcarpetas) y usa Reglas para clasificar chats automáticamente por palabras clave."
+          "Subcarpetas anidadas y Reglas automáticas (Pro): elige una Carpeta padre en + Carpeta para crear jerarquías (al abrir una carpeta padre se incluyen sus subcarpetas) y usa Reglas para clasificar chats automáticamente por palabras clave.",
+          "Acciones masivas: marca varias tarjetas de chat (o pulsa Seleccionar todo) para Mover a una carpeta, Exportar o Eliminar en lote con Deshacer."
         ]
       },
       {
@@ -366,7 +445,10 @@ const ACO_HELP_CONTENT = {
               "platform:gemini in:investigación resumen"
             ]
           ]
-        }
+        },
+        "bullets": [
+          "Panel de filtros y etiquetas activas: pulsa Filtros para desplegar plataforma, carpeta y orden, y pulsa × en cualquier chip activo para quitarlo al instante."
+        ]
       },
       {
         "id": "prompts",
@@ -383,7 +465,8 @@ const ACO_HELP_CONTENT = {
         "id": "export",
         "title": "5. Exportar (MD, PDF, ZIP + Media) y lectura offline",
         "bullets": [
-          "Lector offline: pulsa cualquier título o Leer para consultar chats sin conexión; pulsa ↗ para abrir la URL original."
+          "Lector offline: pulsa cualquier título o Leer para consultar chats sin conexión; pulsa ↗ para abrir la URL original.",
+          "Dentro del Lector offline, usa Guardar en Drive (.md) o Guardar en Drive (.zip) para subir esa conversación directamente a tu carpeta ThreadVault en Google Drive."
         ],
         "table": {
           "headers": [
@@ -420,16 +503,49 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Respaldo, restauración y privacidad",
         "bullets": [
-            "Tus datos se quedan en tu dispositivo salvo que decidas enviarlos. Nada se sube automáticamente.",
-            "Usa Respaldar JSON para descargar una copia completa de carpetas, chats y prompts.",
-            "Al restaurar JSON puedes elegir Combinar con existentes o Reemplazar todo.",
-            "Google Drive (opcional): conéctalo en Exportar y copia de seguridad. Las exportaciones y copias se guardan en una carpeta ThreadVault de tu Drive; ThreadVault solo ve los archivos que crea.",
-            "Añade una frase de contraseña para cifrar las copias en Drive (AES-256-GCM). Sin ella, el archivo es texto plano y una frase olvidada no se puede recuperar."
+          "Tus datos se quedan en tu dispositivo salvo que decidas enviarlos. Nada se sube automáticamente.",
+          "Usa Respaldar JSON para descargar una copia completa de carpetas, chats y prompts.",
+          "Al restaurar JSON puedes elegir Combinar con existentes o Reemplazar todo.",
+          "Google Drive (opcional): conéctalo en Exportar y copia de seguridad. Las exportaciones y copias se guardan en una carpeta ThreadVault de tu Drive; ThreadVault solo ve los archivos que crea.",
+          "Añade una frase de contraseña para cifrar las copias en Drive (AES-256-GCM). Sin ella, el archivo es texto plano y una frase olvidada no se puede recuperar.",
+          "Pulsa Informe completo ↗ en Estadísticas para revisar el total de chats, desglose por plataforma/carpeta, espacio usado, últimos respaldos y límites del plan, o exportarlo en .MD o PDF."
+        ]
+      },
+      {
+        "id": "report",
+        "title": "7. Informe y análisis del espacio",
+        "intro": "Estadísticas muestra de un vistazo la última copia y el límite de tu plan. Pulsa Informe completo ↗ para abrir el análisis detallado:",
+        "bullets": [
+          "Exportar y compartir: pulsa Copiar informe (.MD), Descargar .MD o Imprimir / PDF dentro del diálogo para guardar o compartir tu resumen."
+        ],
+        "table": {
+          "headers": [
+            "Sección del informe",
+            "Qué analiza"
+          ],
+          "rows": [
+            [
+              "Plan y límites de uso",
+              "Plan activo, barras de cuota de carpetas y prompts (3 carpetas / 5 prompts en Gratis vs. Ilimitado en Pro), subcarpetas, reglas activas/totales, cadenas y estado de Google Drive."
+            ],
+            [
+              "Resumen de archivo y almacenamiento",
+              "Chats guardados, mensajes totales, promedio por chat, bytes reales en chrome.storage.local, archivos/multimedia, chats fijados y sin carpeta."
+            ],
+            [
+              "Estado de copias y actividad",
+              "Fechas exactas del último respaldo JSON local, último respaldo en Google Drive, última restauración, último chat indexado y chat más antiguo."
+            ],
+            [
+              "Desglose por plataforma y carpeta",
+              "Barras de porcentaje entre ChatGPT, Claude, Gemini, Grok y Copilot, además del conteo de chats por carpeta y subcarpeta."
+            ]
           ]
+        }
       },
       {
         "id": "shortcuts",
-        "title": "7. Atajos, prueba y solución de problemas",
+        "title": "8. Atajos, temas y prueba gratuita",
         "table": {
           "headers": [
             "Atajo",
@@ -461,7 +577,8 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Incluye 7 días de prueba completa gratis y luego continúa en Gratis para siempre (3 carpetas, 5 prompts, búsqueda, .MD y JSON). Pro ({{price_mo}}/mes o {{price_yr}}/año, ahorra 37%) desbloquea carpetas ilimitadas, subcarpetas, reglas, cadenas y PDF/ZIP.",
           "Solución: si no detecta la página, recarga la pestaña de IA una vez; para PDF, permite ventanas emergentes.",
-          "Compatible con WCAG 2.1 AA: navegación completa por teclado, ARIA, alto contraste y preferencia de movimiento reducido."
+          "Compatible con WCAG 2.1 AA: navegación completa por teclado, ARIA, alto contraste y preferencia de movimiento reducido.",
+          "Temas y activación Pro: pulsa el icono ◐ / ☀ / ☾ en la cabecera para alternar entre Sistema, Claro y Oscuro (o usa el selector en Exportar y respaldo). Introduce tu clave de licencia en Actualizar para activar Pro (válida sin conexión hasta 21 días)."
         ]
       }
     ]
@@ -469,7 +586,7 @@ const ACO_HELP_CONTENT = {
   "ar": {
     "skipLink": "تخطي إلى الدليل",
     "tocTitle": "المحتويات",
-    "offlineBadge": "v1.6.6 · دليل بلا إنترنت",
+    "offlineBadge": "v1.6.8 · دليل بلا إنترنت",
     "ariaToc": "أقسام الدليل",
     "sections": [
       {
@@ -491,7 +608,8 @@ const ACO_HELP_CONTENT = {
           "صفّ المحادثات حسب المجلد والمنصة (ChatGPT وClaude وGemini وGrok وCopilot).",
           "استخدم تثبيت لإبقاء المحادثات المهمة في الأعلى، وقائمة الفرز للترتيب حسب التاريخ أو العنوان أو عدد الرسائل.",
           "هل حذفت شيئاً بالخطأ؟ اضغط تراجع في شريط الحالة السفلي فوراً.",
-          "المجلدات الفرعية والقواعد التلقائية (Pro): اختر مجلداً رئيسياً داخل + مجلد لبناء تسلسل هرمي، واستخدم القواعد لفرز المحادثات غير المصنفة تلقائياً بالكلمات المفتاحية."
+          "المجلدات الفرعية والقواعد التلقائية (Pro): اختر مجلداً رئيسياً داخل + مجلد لبناء تسلسل هرمي، واستخدم القواعد لفرز المحادثات غير المصنفة تلقائياً بالكلمات المفتاحية.",
+          "إجراءات جماعية: حدّد عدة بطاقات محادثة (أو اضغط تحديد الكل) لنقلها إلى مجلد أو تصديرها أو حذفها دفعة واحدة مع إمكانية التراجع."
         ]
       },
       {
@@ -521,7 +639,10 @@ const ACO_HELP_CONTENT = {
               "platform:gemini in:بحث ملخص"
             ]
           ]
-        }
+        },
+        "bullets": [
+          "لوحة الفلاتر والشارات النشطة: اضغط الفلاتر لإظهار خيارات المنصة والمجلد والفرز، واضغط × على أي شارة نشطة لإزالتها فوراً."
+        ]
       },
       {
         "id": "prompts",
@@ -538,7 +659,8 @@ const ACO_HELP_CONTENT = {
         "id": "export",
         "title": "5. التصدير (MD وPDF وZIP + الوسائط) والقراءة بلا إنترنت",
         "bullets": [
-          "القارئ بلا إنترنت: اضغط عنوان أي محادثة أو قراءة لعرضها داخل اللوحة، واضغط ↗ لفتح الرابط الأصلي."
+          "القارئ بلا إنترنت: اضغط عنوان أي محادثة أو قراءة لعرضها داخل اللوحة، واضغط ↗ لفتح الرابط الأصلي.",
+          "داخل القارئ بلا إنترنت، استخدم حفظ في Drive (.md) أو حفظ في Drive (.zip) لرفع المحادثة مباشرة إلى مجلد ThreadVault على Google Drive."
         ],
         "table": {
           "headers": [
@@ -575,16 +697,49 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. النسخ الاحتياطي والاستعادة والخصوصية",
         "bullets": [
-            "تبقى بياناتك على جهازك ما لم تقرر إرسالها، ولا يُرفع شيء تلقائياً.",
-            "استخدم نسخ احتياطي JSON لحفظ كل مجلداتك ومحادثاتك وقوالبك.",
-            "عند الاستعادة اختر الدمج مع الموجود أو استبدال الكل.",
-            "Google Drive (اختياري): اربطه من «التصدير والنسخ الاحتياطي». تُحفظ الملفات والنسخ في مجلد ThreadVault داخل Drive، ولا يرى ThreadVault إلا الملفات التي ينشئها.",
-            "أضف عبارة مرور لتشفير النسخ في Drive (AES-256-GCM). بدونها يكون الملف نصاً عادياً، ولا يمكن استرداد عبارة مرور منسية."
+          "تبقى بياناتك على جهازك ما لم تقرر إرسالها، ولا يُرفع شيء تلقائياً.",
+          "استخدم نسخ احتياطي JSON لحفظ كل مجلداتك ومحادثاتك وقوالبك.",
+          "عند الاستعادة اختر الدمج مع الموجود أو استبدال الكل.",
+          "Google Drive (اختياري): اربطه من «التصدير والنسخ الاحتياطي». تُحفظ الملفات والنسخ في مجلد ThreadVault داخل Drive، ولا يرى ThreadVault إلا الملفات التي ينشئها.",
+          "أضف عبارة مرور لتشفير النسخ في Drive (AES-256-GCM). بدونها يكون الملف نصاً عادياً، ولا يمكن استرداد عبارة مرور منسية.",
+          "اضغط التقرير الكامل ↗ في إحصاءات الأرشيف لعرض عدد المحادثات والتوزيع حسب المنصة والمجلد ومساحة التخزين وآخر نسخ احتياطي وحدود الخطة، أو تصديره كـ Markdown أو PDF."
+        ]
+      },
+      {
+        "id": "report",
+        "title": "7. تقرير وتحليل مساحة العمل",
+        "intro": "تعرض إحصاءات الأرشيف وقت آخر نسخة احتياطية وحدود خطتك مباشرة. اضغط التقرير الكامل ↗ لعرض تحليل شامل:",
+        "bullets": [
+          "تصدير ومشاركة التقرير: اضغط نسخ التقرير (.MD) أو تنزيل .MD أو طباعة / PDF لحفظ ملخص مساحة العمل أو مشاركته."
+        ],
+        "table": {
+          "headers": [
+            "قسم التقرير",
+            "ما يعرضه"
+          ],
+          "rows": [
+            [
+              "الخطة وحدود الاستخدام",
+              "الخطة الحالية، مؤشرات استهلاك المجلدات والقوالب (3 مجلدات / 5 قوالب مجاناً مقابل غير محدود في Pro)، المجلدات الفرعية، القواعد النشطة، السلاسل وحالة Google Drive."
+            ],
+            [
+              "نظرة عامة على الأرشيف والتخزين",
+              "عدد المحادثات المحفوظة، إجمالي الرسائل، متوسط الرسائل لكل محادثة، المساحة الفعلية في chrome.storage.local، الوسائط والمرفقات، والمحادثات المثبتة وغير المصنفة."
+            ],
+            [
+              "حالة النسخ الاحتياطي والنشاط",
+              "توقيت آخر نسخة JSON محلية، آخر نسخة على Google Drive، آخر استعادة، أحدث محادثة محفوظة وأقدم محادثة."
+            ],
+            [
+              "التوزيع حسب المنصة والمجلد",
+              "نسب الاستخدام عبر ChatGPT وClaude وGemini وGrok وCopilot، وعدد المحادثات في كل مجلد ومجلد فرعي."
+            ]
           ]
+        }
       },
       {
         "id": "shortcuts",
-        "title": "7. الاختصارات والتجربة وحل المشكلات",
+        "title": "8. الاختصارات والمظهر والتجربة",
         "table": {
           "headers": [
             "الاختصار",
@@ -616,7 +771,8 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "تبدأ تجربة مجانية كاملة لمدة 7 أيام تلقائياً، ثم تستمر على الخطة المجانية للأبد (3 مجلدات، 5 قوالب، البحث، MD وJSON). تفتح خطة Pro ({{price_mo}}/شهر أو {{price_yr}}/سنة) المجلدات الفرعية والقواعد التلقائية والسلاسل وتصدير PDF/ZIP بلا حدود.",
           "حل المشكلات: حدّث تبويب الدردشة مرة واحدة بعد التثبيت؛ واسمح بالنوافذ المنبثقة لطباعة PDF.",
-          "متوافق مع WCAG 2.1 AA مع دعم كامل للوحة المفاتيح وقارئات الشاشة واتجاه RTL."
+          "متوافق مع WCAG 2.1 AA مع دعم كامل للوحة المفاتيح وقارئات الشاشة واتجاه RTL.",
+          "المظهر وتفعيل الترخيص: اضغط أيقونة ◐ / ☀ / ☾ في الشريط العلوي للتبديل بين النظام والفاتح والداكن. أدخل مفتاح ترخيص Pro في الترقية لتفعيل جميع الميزات (يعمل دون إنترنت حتى 21 يوماً)."
         ]
       }
     ]
@@ -624,7 +780,7 @@ const ACO_HELP_CONTENT = {
   "pt_BR": {
     "skipLink": "Ir para o guia",
     "tocTitle": "Conteúdo",
-    "offlineBadge": "v1.6.6 · Guia Offline",
+    "offlineBadge": "v1.6.8 · Guia Offline",
     "ariaToc": "Seções do guia",
     "sections": [
       {
@@ -646,7 +802,8 @@ const ACO_HELP_CONTENT = {
           "Filtre por pasta (Todos, Sem pasta, personalizadas) e combine com a plataforma (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Use Fixar para manter conversas importantes no topo e o menu de ordenação para organizar por data, título ou mensagens.",
           "Excluiu algo por engano? Clique em Desfazer na barra inferior imediatamente.",
-          "Subpastas aninhadas e Regras automáticas (Pro): selecione uma Pasta pai em + Pasta para criar hierarquias e use Regras para organizar chats sem pasta automaticamente por palavras-chave."
+          "Subpastas aninhadas e Regras automáticas (Pro): selecione uma Pasta pai em + Pasta para criar hierarquias e use Regras para organizar chats sem pasta automaticamente por palavras-chave.",
+          "Ações em lote: marque vários cards de chat (ou clique em Selecionar todos) para Mover para uma pasta, Exportar ou Excluir em massa com Desfazer."
         ]
       },
       {
@@ -676,7 +833,10 @@ const ACO_HELP_CONTENT = {
               "platform:gemini in:pesquisa resumo"
             ]
           ]
-        }
+        },
+        "bullets": [
+          "Painel de filtros e chips ativos: clique em Filtros para exibir plataforma, pasta e ordenação, e clique no × de qualquer chip ativo para limpar."
+        ]
       },
       {
         "id": "prompts",
@@ -693,7 +853,8 @@ const ACO_HELP_CONTENT = {
         "id": "export",
         "title": "5. Exportar (MD, PDF, ZIP + Mídia) e leitura offline",
         "bullets": [
-          "Leitor offline: clique no título ou em Ler para ver chats formatados sem internet; clique em ↗ para abrir a URL original."
+          "Leitor offline: clique no título ou em Ler para ver chats formatados sem internet; clique em ↗ para abrir a URL original.",
+          "No Leitor offline, clique em Salvar no Drive (.md) ou Salvar no Drive (.zip) para enviar a conversa direto para a pasta ThreadVault no Google Drive."
         ],
         "table": {
           "headers": [
@@ -730,16 +891,49 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Backup, restauração e privacidade",
         "bullets": [
-            "Seus dados ficam no seu dispositivo, a menos que você decida enviá-los. Nada é enviado automaticamente.",
-            "Use Backup JSON para salvar todas as pastas, chats e prompts.",
-            "Em Restaurar JSON, escolha Mesclar com existentes ou Substituir tudo.",
-            "Google Drive (opcional): conecte em Exportar e Backup. Exportações e backups vão para uma pasta ThreadVault no seu Drive; o ThreadVault só vê os arquivos que cria.",
-            "Adicione uma senha para criptografar os backups no Drive (AES-256-GCM). Sem ela, o arquivo fica em texto simples, e uma senha esquecida não pode ser recuperada."
+          "Seus dados ficam no seu dispositivo, a menos que você decida enviá-los. Nada é enviado automaticamente.",
+          "Use Backup JSON para salvar todas as pastas, chats e prompts.",
+          "Em Restaurar JSON, escolha Mesclar com existentes ou Substituir tudo.",
+          "Google Drive (opcional): conecte em Exportar e Backup. Exportações e backups vão para uma pasta ThreadVault no seu Drive; o ThreadVault só vê os arquivos que cria.",
+          "Adicione uma senha para criptografar os backups no Drive (AES-256-GCM). Sem ela, o arquivo fica em texto simples, e uma senha esquecida não pode ser recuperada.",
+          "Clique em Relatório completo ↗ nas Estatísticas para ver total de chats, divisão por plataforma/pasta, armazenamento, últimos backups e limites do plano, ou exportar em .MD ou PDF."
+        ]
+      },
+      {
+        "id": "report",
+        "title": "7. Relatório e Análise do Workspace",
+        "intro": "As Estatísticas mostram o último backup e o limite do plano. Clique em Relatório completo ↗ para abrir a análise completa:",
+        "bullets": [
+          "Exportar e compartilhar: clique em Copiar Relatório (.MD), Baixar .MD ou Imprimir / PDF para salvar ou compartilhar o resumo."
+        ],
+        "table": {
+          "headers": [
+            "Seção do Relatório",
+            "O que analisa"
+          ],
+          "rows": [
+            [
+              "Plano e Limites de Uso",
+              "Plano ativo, barras de cota de pastas e prompts (3 pastas / 5 prompts no Grátis vs. Ilimitado no Pro), subpastas, regras ativas/totais, cadeias e status do Google Drive."
+            ],
+            [
+              "Visão Geral do Arquivo e Armazenamento",
+              "Chats salvos, total de mensagens, média por chat, bytes usados no chrome.storage.local, mídia e anexos, chats fixados e sem pasta."
+            ],
+            [
+              "Saúde de Backup e Atividade",
+              "Datas do último backup JSON local, último backup no Google Drive, última restauração, último chat indexado e chat mais antigo."
+            ],
+            [
+              "Distribuição por Plataforma e Pasta",
+              "Barras percentuais entre ChatGPT, Claude, Gemini, Grok e Copilot, além da contagem por pasta e subpasta."
+            ]
           ]
+        }
       },
       {
         "id": "shortcuts",
-        "title": "7. Atalhos, teste e solução de problemas",
+        "title": "8. Atalhos, Temas e Teste Grátis",
         "table": {
           "headers": [
             "Atalho",
@@ -771,7 +965,8 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Inclui 7 dias de teste completo grátis e continua no plano Grátis para sempre (3 pastas, 5 prompts, busca, .MD e JSON). O Pro ({{price_mo}}/mês ou {{price_yr}}/ano, economize 37%) desbloqueia pastas ilimitadas, subpastas, regras, cadeias e PDF/ZIP.",
           "Solução: atualize a aba da IA após instalar; permita pop-ups caso o PDF não abra.",
-          "Compatível com WCAG 2.1 AA: navegação completa por teclado, ARIA, alto contraste e movimento reduzido."
+          "Compatível com WCAG 2.1 AA: navegação completa por teclado, ARIA, alto contraste e movimento reduzido.",
+          "Temas e ativação Pro: clique no ícone ◐ / ☀ / ☾ no topo para alternar entre Sistema, Claro e Escuro (ou use o menu em Exportar e Backup). Insira sua chave em Upgrade para ativar o Pro (funciona offline por até 21 dias)."
         ]
       }
     ]
@@ -779,7 +974,7 @@ const ACO_HELP_CONTENT = {
   "fr": {
     "skipLink": "Aller au guide",
     "tocTitle": "Sommaire",
-    "offlineBadge": "v1.6.6 · Guide hors ligne",
+    "offlineBadge": "v1.6.8 · Guide hors ligne",
     "ariaToc": "Sections du guide",
     "sections": [
       {
@@ -801,7 +996,8 @@ const ACO_HELP_CONTENT = {
           "Filtrez par dossier (Tous, Non classés, personnalisés) et par plateforme (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Utilisez Épingler pour garder vos fils importants en haut et le tri par date, titre ou nombre de messages.",
           "Suppression accidentelle ? Cliquez immédiatement sur Annuler dans la barre inférieure.",
-          "Sous-dossiers et Règles automatiques (Pro) : choisissez un Dossier parent dans + Dossier pour créer une hiérarchie et utilisez Règles pour classer automatiquement les discussions par mots-clés."
+          "Sous-dossiers et Règles automatiques (Pro) : choisissez un Dossier parent dans + Dossier pour créer une hiérarchie et utilisez Règles pour classer automatiquement les discussions par mots-clés.",
+          "Actions groupées : cochez plusieurs discussions (ou cliquez sur Tout sélectionner) pour Déplacer, Exporter ou Supprimer en lot avec Annuler."
         ]
       },
       {
@@ -831,7 +1027,10 @@ const ACO_HELP_CONTENT = {
               "platform:gemini in:recherche résumé"
             ]
           ]
-        }
+        },
+        "bullets": [
+          "Panneau de filtres et puces actives : cliquez sur Filtres pour afficher plateforme, dossier et tri, et cliquez sur × sur une puce active pour la retirer."
+        ]
       },
       {
         "id": "prompts",
@@ -848,7 +1047,8 @@ const ACO_HELP_CONTENT = {
         "id": "export",
         "title": "5. Export (MD, PDF, ZIP + Médias) et lecture hors ligne",
         "bullets": [
-          "Lecteur hors ligne : cliquez sur un titre ou Lire pour consulter vos discussions sans connexion ; ↗ rouvre l'URL d'origine."
+          "Lecteur hors ligne : cliquez sur un titre ou Lire pour consulter vos discussions sans connexion ; ↗ rouvre l'URL d'origine.",
+          "Dans le Lecteur hors ligne, utilisez Enregistrer sur Drive (.md) ou (.zip) pour envoyer la discussion directement dans votre dossier ThreadVault."
         ],
         "table": {
           "headers": [
@@ -885,16 +1085,49 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Sauvegarde, restauration et confidentialité",
         "bullets": [
-            "Vos données restent sur votre appareil, sauf si vous décidez de les envoyer. Rien n'est envoyé automatiquement.",
-            "Sauvegarder JSON exporte dossiers, chats et prompts dans un seul fichier.",
-            "Restaurer JSON permet de Fusionner ou Tout remplacer.",
-            "Google Drive (facultatif) : connectez-le dans Export et sauvegarde. Les exports et sauvegardes vont dans un dossier ThreadVault de votre Drive ; ThreadVault ne voit que les fichiers qu'il crée.",
-            "Ajoutez une phrase secrète pour chiffrer les sauvegardes Drive (AES-256-GCM). Sans elle, le fichier est en clair, et une phrase secrète oubliée ne peut pas être récupérée."
+          "Vos données restent sur votre appareil, sauf si vous décidez de les envoyer. Rien n'est envoyé automatiquement.",
+          "Sauvegarder JSON exporte dossiers, chats et prompts dans un seul fichier.",
+          "Restaurer JSON permet de Fusionner ou Tout remplacer.",
+          "Google Drive (facultatif) : connectez-le dans Export et sauvegarde. Les exports et sauvegardes vont dans un dossier ThreadVault de votre Drive ; ThreadVault ne voit que les fichiers qu'il crée.",
+          "Ajoutez une phrase secrète pour chiffrer les sauvegardes Drive (AES-256-GCM). Sans elle, le fichier est en clair, et une phrase secrète oubliée ne peut pas être récupérée.",
+          "Cliquez sur Rapport complet ↗ dans Statistiques pour consulter le nombre de discussions, la répartition par plateforme/dossier, le stockage, les sauvegardes et les limites, ou exporter en .MD ou PDF."
+        ]
+      },
+      {
+        "id": "report",
+        "title": "7. Rapport et analyse de l'espace",
+        "intro": "Les Statistiques affichent la dernière sauvegarde et vos limites d'offre. Cliquez sur Rapport complet ↗ pour une analyse détaillée :",
+        "bullets": [
+          "Exporter et partager : cliquez sur Copier le rapport (.MD), Télécharger .MD ou Imprimer / PDF pour conserver ou partager votre synthèse."
+        ],
+        "table": {
+          "headers": [
+            "Section du rapport",
+            "Données analysées"
+          ],
+          "rows": [
+            [
+              "Offre et limites d'utilisation",
+              "Offre active, jauges de quotas dossiers et prompts (3 dossiers / 5 prompts en Gratuit vs Illimité en Pro), sous-dossiers, règles actives/totales, chaînes et état Google Drive."
+            ],
+            [
+              "Archive et stockage",
+              "Discussions enregistrées, total des messages, moyenne par discussion, octets utilisés dans chrome.storage.local, médias/pièces jointes, épinglées et non classées."
+            ],
+            [
+              "Sauvegardes et activité",
+              "Horodatage de la dernière sauvegarde JSON locale, dernière sauvegarde Google Drive, dernière restauration, dernière discussion indexée et plus ancienne."
+            ],
+            [
+              "Répartition par plateforme et dossier",
+              "Barres de répartition entre ChatGPT, Claude, Gemini, Grok et Copilot, et nombre de discussions par dossier et sous-dossier."
+            ]
           ]
+        }
       },
       {
         "id": "shortcuts",
-        "title": "7. Raccourcis, essai et dépannage",
+        "title": "8. Raccourcis, thèmes et essai",
         "table": {
           "headers": [
             "Raccourci",
@@ -926,7 +1159,8 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Essai complet gratuit de 7 jours, puis passage automatique en Gratuit à vie (3 dossiers, 5 prompts, recherche, .MD et JSON). Pro ({{price_mo}}/mois ou {{price_yr}}/an, -37 %) débloque dossiers illimités, sous-dossiers, règles auto, chaînes et PDF/ZIP.",
           "Dépannage : actualisez l'onglet IA après installation ; autorisez les pop-ups pour l'export PDF.",
-          "Conforme WCAG 2.1 AA : navigation clavier complète, ARIA, contraste élevé et réduction des animations."
+          "Conforme WCAG 2.1 AA : navigation clavier complète, ARIA, contraste élevé et réduction des animations.",
+          "Thèmes et activation Pro : cliquez sur l'icône ◐ / ☀ / ☾ en haut pour alterner Système, Clair et Sombre. Saisissez votre clé de licence dans Passer à Pro (valide hors ligne jusqu'à 21 jours)."
         ]
       }
     ]
@@ -934,7 +1168,7 @@ const ACO_HELP_CONTENT = {
   "de": {
     "skipLink": "Zur Anleitung springen",
     "tocTitle": "Inhalt",
-    "offlineBadge": "v1.6.6 · Offline-Anleitung",
+    "offlineBadge": "v1.6.8 · Offline-Anleitung",
     "ariaToc": "Abschnitte der Anleitung",
     "sections": [
       {
@@ -956,7 +1190,8 @@ const ACO_HELP_CONTENT = {
           "Filtere nach Ordnern (Alle, Unsortiert, eigene) und Plattformen (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Hefte wichtige Threads oben an und sortiere nach Datum, Titel oder Nachrichtenanzahl.",
           "Versehentlich gelöscht? Klicke sofort auf Rückgängig in der unteren Statusleiste.",
-          "Unterordner & Auto-Ordner-Regeln (Pro): Wähle unter + Ordner einen übergeordneten Ordner für Hierarchien und nutze Regeln, um unsortierte Chats automatisch nach Schlüsselwörtern einzusortieren."
+          "Unterordner & Auto-Ordner-Regeln (Pro): Wähle unter + Ordner einen übergeordneten Ordner für Hierarchien und nutze Regeln, um unsortierte Chats automatisch nach Schlüsselwörtern einzusortieren.",
+          "Sammelaktionen: Markiere mehrere Chats (oder klicke auf Alle angezeigten auswählen), um sie gesammelt zu verschieben, zu exportieren oder mit Rückgängig zu löschen."
         ]
       },
       {
@@ -986,7 +1221,10 @@ const ACO_HELP_CONTENT = {
               "platform:gemini in:recherche zusammenfassung"
             ]
           ]
-        }
+        },
+        "bullets": [
+          "Filterbereich & aktive Chips: Klicke auf Filter für Plattform-, Ordner- und Sortieroptionen; ein Klick auf × entfernt einzelne aktive Filter-Chips sofort."
+        ]
       },
       {
         "id": "prompts",
@@ -1003,7 +1241,8 @@ const ACO_HELP_CONTENT = {
         "id": "export",
         "title": "5. Export (MD, PDF, ZIP + Medien) & Offline-Reader",
         "bullets": [
-          "Offline-Reader: Klicke auf Titel oder Lesen, um Chats offline zu lesen; ↗ öffnet die Live-URL."
+          "Offline-Reader: Klicke auf Titel oder Lesen, um Chats offline zu lesen; ↗ öffnet die Live-URL.",
+          "Im Offline-Reader kannst du Chats über Auf Drive speichern (.md) oder (.zip) direkt in deinen ThreadVault-Ordner hochladen."
         ],
         "table": {
           "headers": [
@@ -1040,16 +1279,49 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Backup, Wiederherstellung & Datenschutz",
         "bullets": [
-            "Deine Daten bleiben auf deinem Gerät, sofern du sie nicht bewusst sendest. Es wird nichts automatisch hochgeladen.",
-            "JSON sichern exportiert alle Ordner, Chats und Prompts.",
-            "Beim Laden kannst du Zusammenführen oder Alles ersetzen wählen.",
-            "Google Drive (optional): verbinde es unter Export & Backup. Exporte und Backups landen in einem Ordner ThreadVault in deinem Drive; ThreadVault sieht nur Dateien, die es selbst erstellt.",
-            "Füge eine Passphrase hinzu, um Drive-Backups zu verschlüsseln (AES-256-GCM). Ohne sie ist die Datei Klartext, und eine vergessene Passphrase lässt sich nicht wiederherstellen."
+          "Deine Daten bleiben auf deinem Gerät, sofern du sie nicht bewusst sendest. Es wird nichts automatisch hochgeladen.",
+          "JSON sichern exportiert alle Ordner, Chats und Prompts.",
+          "Beim Laden kannst du Zusammenführen oder Alles ersetzen wählen.",
+          "Google Drive (optional): verbinde es unter Export & Backup. Exporte und Backups landen in einem Ordner ThreadVault in deinem Drive; ThreadVault sieht nur Dateien, die es selbst erstellt.",
+          "Füge eine Passphrase hinzu, um Drive-Backups zu verschlüsseln (AES-256-GCM). Ohne sie ist die Datei Klartext, und eine vergessene Passphrase lässt sich nicht wiederherstellen.",
+          "Klicke unter Archivstatistik auf Gesamtbericht ↗, um Chat-Anzahl, Plattform-/Ordnerverteilung, Speicherbedarf, letzte Backups und Tariflimits einzusehen oder als .MD/PDF zu exportieren."
+        ]
+      },
+      {
+        "id": "report",
+        "title": "7. Workspace-Bericht & Analyse",
+        "intro": "Die Archivstatistik zeigt letztes Backup und Tariflimits auf einen Blick. Klicke auf Gesamtbericht ↗ für die vollständige Live-Auswertung:",
+        "bullets": [
+          "Exportieren & Teilen: Nutze Bericht kopieren (.MD), .MD herunterladen oder Drucken / PDF im Berichtsdialog."
+        ],
+        "table": {
+          "headers": [
+            "Berichtsabschnitt",
+            "Erfasste Kennzahlen"
+          ],
+          "rows": [
+            [
+              "Tarif & Nutzungslimits",
+              "Aktiver Tarif, Fortschrittsbalken für Ordner- & Prompt-Kontingente (3 Ordner / 5 Prompts kostenlos vs. Unbegrenzt in Pro), Unterordner, aktive/gesamte Regeln, Ketten und Google Drive-Status."
+            ],
+            [
+              "Archiv- & Speicherübersicht",
+              "Gespeicherte Chats, Gesamtnachrichten, Ø Nachrichten/Chat, belegte Bytes in chrome.storage.local, Medien/Anhänge, angeheftete und unsortierte Chats."
+            ],
+            [
+              "Backup- & Aktivitätsstatus",
+              "Zeitstempel für letztes lokales JSON-Backup, letztes Google Drive-Backup, letzte Wiederherstellung, zuletzt indexierten und ältesten Chat."
+            ],
+            [
+              "Plattform- & Ordnerverteilung",
+              "Prozentbalken für ChatGPT, Claude, Gemini, Grok und Copilot sowie Chat-Anzahl pro Ordner und Unterordner."
+            ]
           ]
+        }
       },
       {
         "id": "shortcuts",
-        "title": "7. Tastenkürzel, Testphase & Fehlerbehebung",
+        "title": "8. Tastenkürzel, Designs & Testphase",
         "table": {
           "headers": [
             "Kürzel",
@@ -1081,7 +1353,8 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "7 Tage kostenlos testen, danach dauerhaft kostenlos (3 Ordner, 5 Prompts, Suche, .MD & JSON). Pro ({{price_mo}}/Monat oder {{price_yr}}/Jahr, 37 % sparen) schaltet unbegrenzte Ordner, Unterordner, Auto-Regeln, Ketten und PDF/ZIP frei.",
           "Hilfe: Nach Installation KI-Tab einmal neu laden; für PDF Pop-ups zulassen.",
-          "WCAG 2.1 AA: volle Tastaturnavigation, ARIA-Labels, hoher Kontrast und reduzierte Bewegung."
+          "WCAG 2.1 AA: volle Tastaturnavigation, ARIA-Labels, hoher Kontrast und reduzierte Bewegung.",
+          "Designs & Pro-Aktivierung: Klicke oben auf ◐ / ☀ / ☾ für System, Hell oder Dunkel. Gib unter Upgrade deinen Pro-Lizenzschlüssel ein (bis zu 21 Tage offline nutzbar)."
         ]
       }
     ]
@@ -1089,7 +1362,7 @@ const ACO_HELP_CONTENT = {
   "ja": {
     "skipLink": "ガイド本文へ移動",
     "tocTitle": "目次",
-    "offlineBadge": "v1.6.6 · オフラインガイド",
+    "offlineBadge": "v1.6.8 · オフラインガイド",
     "ariaToc": "ガイドのセクション",
     "sections": [
       {
@@ -1111,7 +1384,8 @@ const ACO_HELP_CONTENT = {
           "フォルダチップとプラットフォーム（ChatGPT / Claude / Gemini / Grok / Copilot）を組み合わせて絞り込めます。",
           "「固定」で重要な会話を上部に保持し、並び替えメニューで更新日・タイトル・メッセージ数順に整理できます。",
           "誤って削除しても、下部バーの「元に戻す」ですぐ復元できます。",
-          "サブフォルダ＆自動ルール（Pro）：「+ フォルダ」で親フォルダを指定して階層化でき、「自動ルール」でキーワード一致による自動振り分けや未分類の一括整理が可能です。"
+          "サブフォルダ＆自動ルール（Pro）：「+ フォルダ」で親フォルダを指定して階層化でき、「自動ルール」でキーワード一致による自動振り分けや未分類の一括整理が可能です。",
+          "一括操作：複数のチャットにチェックを入れる（または「表示中をすべて選択」）と、フォルダ移動・一括エクスポート・一括削除（元に戻す対応）が可能です。"
         ]
       },
       {
@@ -1141,7 +1415,10 @@ const ACO_HELP_CONTENT = {
               "platform:gemini in:調査 要約"
             ]
           ]
-        }
+        },
+        "bullets": [
+          "フィルタパネルと有効チップ：「フィルタ」でプラットフォーム・フォルダ・並び順を開閉でき、表示中のチップの × を押すと個別解除できます。"
+        ]
       },
       {
         "id": "prompts",
@@ -1158,7 +1435,8 @@ const ACO_HELP_CONTENT = {
         "id": "export",
         "title": "5. 出力（MD・PDF・ZIP メディア含む）とオフライン閲覧",
         "bullets": [
-          "オフライン閲覧：タイトルまたは「閲覧」をクリックするとサイドパネル内で読めます。↗ で元のURLを開きます。"
+          "オフライン閲覧：タイトルまたは「閲覧」をクリックするとサイドパネル内で読めます。↗ で元のURLを開きます。",
+          "オフラインリーダー内の「ドライブに保存 (.md)」または「(.zip)」から、閲覧中の会話を直接 ThreadVault フォルダへ保存できます。"
         ],
         "table": {
           "headers": [
@@ -1195,16 +1473,49 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. バックアップ・復元・プライバシー",
         "bullets": [
-            "データはお使いの端末に保存され、送信を選んだ場合を除き外部に出ません。自動でアップロードされることはありません。",
-            "「JSONバックアップ」でフォルダ・会話・プロンプトを1ファイルに保存できます。",
-            "復元時は「既存データと結合」または「すべて置換」を選択できます。",
-            "Googleドライブ（任意）：「エクスポートとバックアップ」から接続します。エクスポートとバックアップはドライブ内の ThreadVault フォルダに保存され、ThreadVault が見られるのは自分で作成したファイルだけです。",
-            "Driveのバックアップはパスフレーズで暗号化できます（AES-256-GCM）。設定しない場合は平文になり、忘れたパスフレーズは復元できません。"
+          "データはお使いの端末に保存され、送信を選んだ場合を除き外部に出ません。自動でアップロードされることはありません。",
+          "「JSONバックアップ」でフォルダ・会話・プロンプトを1ファイルに保存できます。",
+          "復元時は「既存データと結合」または「すべて置換」を選択できます。",
+          "Googleドライブ（任意）：「エクスポートとバックアップ」から接続します。エクスポートとバックアップはドライブ内の ThreadVault フォルダに保存され、ThreadVault が見られるのは自分で作成したファイルだけです。",
+          "Driveのバックアップはパスフレーズで暗号化できます（AES-256-GCM）。設定しない場合は平文になり、忘れたパスフレーズは復元できません。",
+          "アーカイブ統計の「詳細レポート ↗」から、保存チャット数・プラットフォーム/フォルダ別内訳・使用容量・最終バックアップ日時・プラン上限を確認し、.MD出力やPDF印刷が可能です。"
+        ]
+      },
+      {
+        "id": "report",
+        "title": "7. ワークスペース分析・詳細レポート",
+        "intro": "アーカイブ統計には最終バックアップ日時とプラン上限が表示されます。「詳細レポート ↗」から全項目のリアルタイム分析を確認できます：",
+        "bullets": [
+          "出力・共有：レポート画面の「レポートをコピー (.MD)」「.MD をダウンロード」「印刷 / PDF」で保存・共有できます。"
+        ],
+        "table": {
+          "headers": [
+            "レポート項目",
+            "分析内容"
+          ],
+          "rows": [
+            [
+              "プランと利用上限",
+              "現在のプラン、フォルダ・プロンプト使用率メーター（無料版 3フォルダ / 5プロンプト、Pro 無制限）、サブフォルダ、有効/全自動ルール数、チェーン数、Google ドライブ連携状態。"
+            ],
+            [
+              "アーカイブとストレージ概要",
+              "保存チャット数、総メッセージ数、平均メッセージ数、chrome.storage.local の実使用バイト数、メディア・添付数、ピン留め・未分類数。"
+            ],
+            [
+              "バックアップとアクティビティ状況",
+              "最終ローカル JSON バックアップ、最終 Google ドライブバックアップ、最終復元日時、最新インデックス日時、最古のアーカイブ日時。"
+            ],
+            [
+              "プラットフォーム・フォルダ別内訳",
+              "ChatGPT・Claude・Gemini・Grok・Copilot の割合バーと、各フォルダ（サブフォルダ含む）のチャット数。"
+            ]
           ]
+        }
       },
       {
         "id": "shortcuts",
-        "title": "7. ショートカット・試用・トラブル対処",
+        "title": "8. ショートカット・テーマ・試用",
         "table": {
           "headers": [
             "ショートカット",
@@ -1236,7 +1547,8 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "7日間の全機能無料トライアル後、永久無料プラン（フォルダ3個・プロンプト5件・検索・MD・JSON）で継続可能。Pro（{{price_mo}}/月 または {{price_yr}}/年、37%お得）で無制限フォルダ、サブフォルダ、自動ルール、チェーン、PDF/ZIPを解放。",
           "対処：インストール直後はAIタブを再読み込みしてください。PDFが開かない場合はポップアップを許可してください。",
-          "WCAG 2.1 AA準拠：キーボード操作、ARIAラベル、高コントラスト、動きの軽減設定に対応。"
+          "WCAG 2.1 AA準拠：キーボード操作、ARIAラベル、高コントラスト、動きの軽減設定に対応。",
+          "テーマ切替とライセンス認証：ヘッダーの ◐ / ☀ / ☾ ボタンで「システム / ライト / ダーク」を切替可能。「アップグレード」にライセンスキーを入力すると Pro が有効化されます（最大21日間オフライン利用可）。"
         ]
       }
     ]
@@ -1244,7 +1556,7 @@ const ACO_HELP_CONTENT = {
   "ru": {
     "skipLink": "Перейти к руководству",
     "tocTitle": "Содержание",
-    "offlineBadge": "v1.6.6 · Офлайн-справка",
+    "offlineBadge": "v1.6.8 · Офлайн-справка",
     "ariaToc": "Разделы руководства",
     "sections": [
       {
@@ -1266,7 +1578,8 @@ const ACO_HELP_CONTENT = {
           "Фильтруйте по папкам и платформам (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Закрепляйте важные чаты сверху и сортируйте по дате, названию или числу сообщений.",
           "Удалили случайно? Нажмите Отменить в нижней строке состояния.",
-          "Вложенные подпапки и Авто-правила (Pro): выберите родительскую папку в + Папка для иерархии и используйте Правила для автоматической сортировки неразобранных чатов по ключевым словам."
+          "Вложенные подпапки и Авто-правила (Pro): выберите родительскую папку в + Папка для иерархии и используйте Правила для автоматической сортировки неразобранных чатов по ключевым словам.",
+          "Массовые действия: отметьте несколько чатов (или нажмите Выбрать все), чтобы массово переместить их в папку, экспортировать или удалить с отменой."
         ]
       },
       {
@@ -1296,7 +1609,10 @@ const ACO_HELP_CONTENT = {
               "platform:gemini in:исследования резюме"
             ]
           ]
-        }
+        },
+        "bullets": [
+          "Панель фильтров и активные чипы: нажмите Фильтры для выбора платформы, папки и сортировки; крестик × на чипе мгновенно сбрасывает фильтр."
+        ]
       },
       {
         "id": "prompts",
@@ -1313,7 +1629,8 @@ const ACO_HELP_CONTENT = {
         "id": "export",
         "title": "5. Экспорт (MD, PDF, ZIP + Медиа) и офлайн-чтение",
         "bullets": [
-          "Офлайн-чтение: нажмите на заголовок или Читать для просмотра в панели; ↗ открывает исходный URL."
+          "Офлайн-чтение: нажмите на заголовок или Читать для просмотра в панели; ↗ открывает исходный URL.",
+          "В офлайн-просмотрщике кнопки Сохранить на Диск (.md) и (.zip) загружают чат напрямую в папку ThreadVault на Google Диске."
         ],
         "table": {
           "headers": [
@@ -1350,16 +1667,49 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Бэкап, восстановление и приватность",
         "bullets": [
-            "Данные остаются на вашем устройстве, пока вы сами не решите их отправить. Ничего не загружается автоматически.",
-            "Бэкап JSON сохраняет все папки, чаты и промпты в один файл.",
-            "При восстановлении выберите Объединить или Заменить всё.",
-            "Google Drive (необязательно): подключите его в разделе «Экспорт и резервная копия». Экспорты и копии сохраняются в папке ThreadVault на вашем Диске; ThreadVault видит только файлы, которые сам создал.",
-            "Добавьте парольную фразу, чтобы шифровать копии на Диске (AES-256-GCM). Без неё файл хранится в открытом виде, а забытую фразу восстановить нельзя."
+          "Данные остаются на вашем устройстве, пока вы сами не решите их отправить. Ничего не загружается автоматически.",
+          "Бэкап JSON сохраняет все папки, чаты и промпты в один файл.",
+          "При восстановлении выберите Объединить или Заменить всё.",
+          "Google Drive (необязательно): подключите его в разделе «Экспорт и резервная копия». Экспорты и копии сохраняются в папке ThreadVault на вашем Диске; ThreadVault видит только файлы, которые сам создал.",
+          "Добавьте парольную фразу, чтобы шифровать копии на Диске (AES-256-GCM). Без неё файл хранится в открытом виде, а забытую фразу восстановить нельзя.",
+          "Нажмите Полный отчёт ↗ в разделе статистики, чтобы увидеть число чатов, разбивку по платформам и папкам, объём памяти, время последних бэкапов и лимиты тарифа, а также сохранить отчёт в .MD или PDF."
+        ]
+      },
+      {
+        "id": "report",
+        "title": "7. Полный отчёт и аналитика",
+        "intro": "В блоке статистики видны время последнего бэкапа и лимиты тарифа. Нажмите Полный отчёт ↗ для подробной сводки:",
+        "bullets": [
+          "Экспорт отчёта: используйте Копировать отчёт (.MD), Скачать .MD или Печать / PDF для сохранения или отправки сводки."
+        ],
+        "table": {
+          "headers": [
+            "Раздел отчёта",
+            "Что отслеживается"
+          ],
+          "rows": [
+            [
+              "Тариф и лимиты использования",
+              "Активный тариф, шкалы квот папок и промптов (3 папки / 5 промптов бесплатно vs Безлимит в Pro), подпапки, активные/все правила, цепочки и статус Google Диска."
+            ],
+            [
+              "Архив и использование памяти",
+              "Число чатов, всего сообщений, среднее на чат, точный объём в chrome.storage.local, медиа/вложения, закреплённые и чаты без папки."
+            ],
+            [
+              "Резервные копии и активность",
+              "Время последнего локального JSON-бэкапа, бэкапа на Google Диск, последнего восстановления, самого нового и самого старого чата."
+            ],
+            [
+              "По платформам и папкам",
+              "Доли ChatGPT, Claude, Gemini, Grok и Copilot, а также количество чатов по каждой папке и подпапке."
+            ]
           ]
+        }
       },
       {
         "id": "shortcuts",
-        "title": "7. Горячие клавиши, триал и помощь",
+        "title": "8. Горячие клавиши, темы и триал",
         "table": {
           "headers": [
             "Клавиши",
@@ -1391,7 +1741,8 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "7 дней полного бесплатного триала, затем бесплатный тариф навсегда (3 папки, 5 промптов, поиск, .MD и JSON). Pro ({{price_mo}}/мес или {{price_yr}}/год, выгода 37%) открывает безлимит папок, подпапки, автоправила, цепочки и PDF/ZIP.",
           "Решение проблем: обновите вкладку ИИ после установки; разрешите всплывающие окна для PDF.",
-          "Соответствует WCAG 2.1 AA: полная навигация с клавиатуры, ARIA, высокий контраст и режим уменьшенного движения."
+          "Соответствует WCAG 2.1 AA: полная навигация с клавиатуры, ARIA, высокий контраст и режим уменьшенного движения.",
+          "Темы и активация Pro: значок ◐ / ☀ / ☾ в шапке переключает Системную, Светлую и Тёмную темы. Введите лицензионный ключ в окне Обновить (работает офлайн до 21 дня)."
         ]
       }
     ]
@@ -1399,7 +1750,7 @@ const ACO_HELP_CONTENT = {
   "ko": {
     "skipLink": "가이드 본문으로 건너뛰기",
     "tocTitle": "목차",
-    "offlineBadge": "v1.6.6 · 오프라인 가이드",
+    "offlineBadge": "v1.6.8 · 오프라인 가이드",
     "ariaToc": "가이드 섹션",
     "sections": [
       {
@@ -1421,7 +1772,8 @@ const ACO_HELP_CONTENT = {
           "폴더 칩(전체, 미분류, 사용자 폴더)과 플랫폼 필터(ChatGPT, Claude, Gemini, Grok, Copilot)를 함께 사용할 수 있습니다.",
           "고정으로 중요한 대화를 상단에 유지하고, 정렬 메뉴로 최신순·오래된순·제목순·메시지 수순으로 정렬하세요.",
           "실수로 삭제했다면 하단 상태 표시줄의 실행 취소를 바로 누르세요.",
-          "하위 폴더 및 자동 규칙(Pro): + 폴더에서 상위 폴더를 지정해 계층 구조를 만들고, 자동 규칙으로 미분류 대화를 키워드에 따라 자동 분류할 수 있습니다."
+          "하위 폴더 및 자동 규칙(Pro): + 폴더에서 상위 폴더를 지정해 계층 구조를 만들고, 자동 규칙으로 미분류 대화를 키워드에 따라 자동 분류할 수 있습니다.",
+          "일괄 작업: 여러 대화 카드를 체크하거나 표시된 항목 전체 선택을 눌러 폴더 이동, 일괄 내보내기, 일괄 삭제(실행 취소 지원)를 실행할 수 있습니다."
         ]
       },
       {
@@ -1451,7 +1803,10 @@ const ACO_HELP_CONTENT = {
               "platform:gemini in:리서치 요약"
             ]
           ]
-        }
+        },
+        "bullets": [
+          "필터 패널 및 활성 칩: 필터 버튼을 눌러 플랫폼·폴더·정렬 옵션을 열고, 상단 활성 칩의 ×를 눌러 개별 필터를 즉시 해제하세요."
+        ]
       },
       {
         "id": "prompts",
@@ -1468,7 +1823,8 @@ const ACO_HELP_CONTENT = {
         "id": "export",
         "title": "5. 내보내기(MD, PDF, ZIP + 미디어) 및 오프라인 읽기",
         "bullets": [
-          "오프라인 읽기: 대화 제목이나 읽기를 클릭하면 패널 안에서 바로 볼 수 있으며, ↗ 로 원본 URL을 엽니다."
+          "오프라인 읽기: 대화 제목이나 읽기를 클릭하면 패널 안에서 바로 볼 수 있으며, ↗ 로 원본 URL을 엽니다.",
+          "오프라인 리더 상단의 Drive에 저장 (.md) 또는 (.zip) 버튼으로 현재 대화를 Google 드라이브의 ThreadVault 폴더에 바로 업로드할 수 있습니다."
         ],
         "table": {
           "headers": [
@@ -1505,16 +1861,49 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. 백업, 복원 및 개인정보 보호",
         "bullets": [
-            "데이터는 직접 보내기로 선택하지 않는 한 기기에만 남으며, 자동으로 업로드되지 않습니다.",
-            "JSON 백업으로 전체 폴더·대화·프롬프트를 단일 파일로 저장할 수 있습니다.",
-            "JSON 복원 시 기존 데이터와 병합 또는 모두 교체를 선택할 수 있습니다.",
-            "Google 드라이브(선택): 내보내기 및 백업 탭에서 연결하세요. 내보내기와 백업은 드라이브의 ThreadVault 폴더에 저장되며, ThreadVault는 자신이 만든 파일만 볼 수 있습니다.",
-            "암호 문구를 설정하면 드라이브 백업이 암호화됩니다(AES-256-GCM). 없으면 평문이며, 잊어버린 암호 문구는 복구할 수 없습니다."
+          "데이터는 직접 보내기로 선택하지 않는 한 기기에만 남으며, 자동으로 업로드되지 않습니다.",
+          "JSON 백업으로 전체 폴더·대화·프롬프트를 단일 파일로 저장할 수 있습니다.",
+          "JSON 복원 시 기존 데이터와 병합 또는 모두 교체를 선택할 수 있습니다.",
+          "Google 드라이브(선택): 내보내기 및 백업 탭에서 연결하세요. 내보내기와 백업은 드라이브의 ThreadVault 폴더에 저장되며, ThreadVault는 자신이 만든 파일만 볼 수 있습니다.",
+          "암호 문구를 설정하면 드라이브 백업이 암호화됩니다(AES-256-GCM). 없으면 평문이며, 잊어버린 암호 문구는 복구할 수 없습니다.",
+          "아카이브 통계에서 전체 리포트 ↗를 클릭하면 저장된 대화 수, 플랫폼/폴더별 분포, 저장소 용량, 최근 백업 시각 및 플랜 한도를 확인하고 .MD 또는 PDF로 내보낼 수 있습니다."
+        ]
+      },
+      {
+        "id": "report",
+        "title": "7. 워크스페이스 분석 및 전체 리포트",
+        "intro": "아카이브 통계에서 최근 백업 시각과 플랜 한도를 바로 확인할 수 있으며, 전체 리포트 ↗를 누르면 상세 분석 화면이 열립니다:",
+        "bullets": [
+          "리포트 내보내기: 리포트 복사 (.MD), .MD 다운로드 또는 인쇄 / PDF로 전체 요약을 저장하거나 공유할 수 있습니다."
+        ],
+        "table": {
+          "headers": [
+            "리포트 섹션",
+            "분석 항목"
+          ],
+          "rows": [
+            [
+              "플랜 및 사용 한도",
+              "현재 플랜, 폴더·프롬프트 한도 진행률(무료 3개/5개 vs Pro 무제한), 하위 폴더, 활성/전체 규칙, 프롬프트 체인, Google 드라이브 연동 상태."
+            ],
+            [
+              "아카이브 및 저장소 개요",
+              "저장된 대화 수, 총 메시지 수, 대화당 평균 메시지, chrome.storage.local 실제 사용 용량, 미디어·첨부 수, 고정 및 미분류 대화 수."
+            ],
+            [
+              "백업 및 활동 상태",
+              "최근 로컬 JSON 백업, 최근 Google 드라이브 백업, 최근 복원, 최근 색인된 대화 및 가장 오래된 대화 시각."
+            ],
+            [
+              "플랫폼 및 폴더별 분포",
+              "ChatGPT, Claude, Gemini, Grok, Copilot 비율 막대와 폴더·하위 폴더별 대화 수."
+            ]
           ]
+        }
       },
       {
         "id": "shortcuts",
-        "title": "7. 단축키, 체험판 및 문제 해결",
+        "title": "8. 단축키, 테마 및 체험판",
         "table": {
           "headers": [
             "단축키",
@@ -1546,7 +1935,8 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "7일 전체 무료 체험 후 평생 무료 플랜(폴더 3개, 프롬프트 5개, 검색, .MD, JSON)으로 계속 사용할 수 있습니다. Pro(월 {{price_mo}} 또는 연 {{price_yr}}, 37% 절약)에서 무제한 폴더, 하위 폴더, 자동 규칙, 체인, PDF/ZIP이 열립니다.",
           "문제 해결: 설치 직후 AI 탭을 한 번 새로고침하세요. PDF 창이 안 열리면 팝업 차단을 허용하세요.",
-          "WCAG 2.1 AA 준수: 전체 키보드 탐색, 스크린 리더 ARIA, 고대비 다크 모드 및 동작 줄이기 지원."
+          "WCAG 2.1 AA 준수: 전체 키보드 탐색, 스크린 리더 ARIA, 고대비 다크 모드 및 동작 줄이기 지원.",
+          "테마 전환 및 Pro 인증: 상단 ◐ / ☀ / ☾ 아이콘으로 시스템·라이트·다크 테마를 전환하세요. 업그레이드 창에 라이선스 키를 입력하면 Pro가 활성화됩니다(오프라인 최대 21일 유지)."
         ]
       }
     ]
@@ -1554,7 +1944,7 @@ const ACO_HELP_CONTENT = {
   "id": {
     "skipLink": "Lompat ke panduan",
     "tocTitle": "Daftar Isi",
-    "offlineBadge": "v1.6.6 · Panduan Offline",
+    "offlineBadge": "v1.6.8 · Panduan Offline",
     "ariaToc": "Bagian panduan",
     "sections": [
       {
@@ -1576,7 +1966,8 @@ const ACO_HELP_CONTENT = {
           "Filter berdasarkan folder dan platform (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Gunakan Sematkan untuk menahan chat penting di atas dan menu urutkan untuk menyusun ulang.",
           "Terhapus tanpa sengaja? Klik Urungkan di bilah status bawah.",
-          "Subfolder & Aturan Otomatis (Pro): pilih Folder Induk di + Folder untuk membuat hierarki dan gunakan Aturan untuk mengelompokkan chat otomatis berdasarkan kata kunci."
+          "Subfolder & Aturan Otomatis (Pro): pilih Folder Induk di + Folder untuk membuat hierarki dan gunakan Aturan untuk mengelompokkan chat otomatis berdasarkan kata kunci.",
+          "Aksi massal: centang beberapa kartu chat (atau klik Pilih semua yang tampil) untuk Pindah folder, Ekspor, atau Hapus sekaligus dengan Urungkan."
         ]
       },
       {
@@ -1606,7 +1997,10 @@ const ACO_HELP_CONTENT = {
               "platform:gemini in:riset ringkasan"
             ]
           ]
-        }
+        },
+        "bullets": [
+          "Panel filter & chip aktif: klik Filter untuk membuka pilihan platform, folder, dan urutan, lalu klik × pada chip aktif untuk menghapusnya seketika."
+        ]
       },
       {
         "id": "prompts",
@@ -1623,7 +2017,8 @@ const ACO_HELP_CONTENT = {
         "id": "export",
         "title": "5. Ekspor (MD, PDF, ZIP + Media) & Baca Offline",
         "bullets": [
-          "Pembaca offline: klik judul chat atau Baca untuk membaca tanpa internet; ↗ membuka URL asli."
+          "Pembaca offline: klik judul chat atau Baca untuk membaca tanpa internet; ↗ membuka URL asli.",
+          "Di dalam Pembaca Offline, klik Simpan ke Drive (.md) atau (.zip) untuk mengunggah percakapan langsung ke folder ThreadVault di Google Drive."
         ],
         "table": {
           "headers": [
@@ -1660,16 +2055,49 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Cadangan, Pemulihan & Privasi",
         "bullets": [
-            "Dữ liệu ở lại trên thiết bị của bạn trừ khi bạn chủ động gửi đi. Không có gì được tải lên tự động.",
-            "Cadangkan JSON menyimpan seluruh folder, chat, dan prompt.",
-            "Saat memulihkan, pilih Gabungkan data atau Ganti semua.",
-            "Google Drive (tùy chọn): kết nối trong Xuất & Sao lưu. Bản xuất và sao lưu được lưu vào thư mục ThreadVault trong Drive của bạn; ThreadVault chỉ thấy các tệp do chính nó tạo.",
-            "Thêm cụm mật khẩu để mã hóa bản sao lưu trên Drive (AES-256-GCM). Không có cụm mật khẩu thì tệp là văn bản thường, và cụm mật khẩu đã quên không thể khôi phục."
+          "Dữ liệu ở lại trên thiết bị của bạn trừ khi bạn chủ động gửi đi. Không có gì được tải lên tự động.",
+          "Cadangkan JSON menyimpan seluruh folder, chat, dan prompt.",
+          "Saat memulihkan, pilih Gabungkan data atau Ganti semua.",
+          "Google Drive (tùy chọn): kết nối trong Xuất & Sao lưu. Bản xuất và sao lưu được lưu vào thư mục ThreadVault trong Drive của bạn; ThreadVault chỉ thấy các tệp do chính nó tạo.",
+          "Thêm cụm mật khẩu để mã hóa bản sao lưu trên Drive (AES-256-GCM). Không có cụm mật khẩu thì tệp là văn bản thường, và cụm mật khẩu đã quên không thể khôi phục.",
+          "Klik Laporan Lengkap ↗ di Statistik Arsip untuk melihat jumlah chat, rincian platform/folder, ukuran penyimpanan, waktu cadangan terakhir, dan batas paket, atau ekspor ke .MD / PDF."
+        ]
+      },
+      {
+        "id": "report",
+        "title": "7. Laporan & Analisis Workspace",
+        "intro": "Statistik Arsip menampilkan waktu cadangan terakhir dan batas paket secara sekilas. Klik Laporan Lengkap ↗ untuk audit lengkap:",
+        "bullets": [
+          "Ekspor & Bagikan: klik Salin Laporan (.MD), Unduh .MD, atau Cetak / PDF untuk menyimpan atau membagikan ringkasan workspace."
+        ],
+        "table": {
+          "headers": [
+            "Bagian Laporan",
+            "Data yang Dianalisis"
+          ],
+          "rows": [
+            [
+              "Paket & Batas Penggunaan",
+              "Paket aktif, meter kuota folder & prompt (3 folder / 5 prompt Gratis vs Tak Terbatas Pro), subfolder, aturan aktif/total, rantai prompt, dan kesiapan Google Drive."
+            ],
+            [
+              "Ringkasan Arsip & Penyimpanan",
+              "Chat tersimpan, total pesan, rata-rata pesan/chat, penggunaan byte chrome.storage.local, jumlah media & lampiran, chat disematkan, dan tanpa folder."
+            ],
+            [
+              "Kesehatan Cadangan & Aktivitas",
+              "Waktu cadangan JSON lokal terakhir, cadangan Google Drive terakhir, pemulihan terakhir, chat terbaru, dan chat terlama."
+            ],
+            [
+              "Rincian Platform & Folder",
+              "Grafik persentase ChatGPT, Claude, Gemini, Grok, dan Copilot, serta jumlah chat per folder dan subfolder."
+            ]
           ]
+        }
       },
       {
         "id": "shortcuts",
-        "title": "7. Pintasan, Uji Coba & Pemecahan Masalah",
+        "title": "8. Pintasan, Tema & Uji Coba",
         "table": {
           "headers": [
             "Pintasan",
@@ -1701,7 +2129,8 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Uji coba penuh 7 hari otomatis, lalu berlanjut ke Gratis Selamanya (3 folder, 5 prompt, pencarian, .MD & JSON). Pro ({{price_mo}}/bln atau {{price_yr}}/thn, hemat 37%) membuka folder tak terbatas, subfolder, aturan otomatis, rantai prompt & PDF/ZIP.",
           "Pemecahan masalah: muat ulang tab AI setelah memasang; izinkan pop-up untuk PDF.",
-          "Mendukung WCAG 2.1 AA: navigasi keyboard penuh, ARIA, kontras tinggi, dan pengurangan gerak."
+          "Mendukung WCAG 2.1 AA: navigasi keyboard penuh, ARIA, kontras tinggi, dan pengurangan gerak.",
+          "Tema & Aktivasi Pro: klik ikon ◐ / ☀ / ☾ di header untuk beralih antara Sistem, Terang, dan Gelap. Masukkan kunci lisensi di Upgrade untuk mengaktifkan Pro (aktif offline hingga 21 hari)."
         ]
       }
     ]
@@ -1709,7 +2138,7 @@ const ACO_HELP_CONTENT = {
   "it": {
     "skipLink": "Vai alla guida",
     "tocTitle": "Indice",
-    "offlineBadge": "v1.6.6 · Guida offline",
+    "offlineBadge": "v1.6.8 · Guida offline",
     "ariaToc": "Sezioni della guida",
     "sections": [
       {
@@ -1731,7 +2160,8 @@ const ACO_HELP_CONTENT = {
           "Filtra per cartella e piattaforma (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Usa Fissa per tenere in alto le chat importanti e il menu di ordinamento per data, titolo o numero di messaggi.",
           "Eliminato per errore? Clicca subito Annulla nella barra di stato in basso.",
-          "Sottocartelle e Regole automatiche (Pro): scegli una Cartella padre in + Cartella per creare gerarchie e usa Regole per ordinare automaticamente le chat per parole chiave."
+          "Sottocartelle e Regole automatiche (Pro): scegli una Cartella padre in + Cartella per creare gerarchie e usa Regole per ordinare automaticamente le chat per parole chiave.",
+          "Azioni multiple: seleziona più schede chat (o clicca Seleziona tutte) per Spostare, Esportare o Eliminare in blocco con Annulla."
         ]
       },
       {
@@ -1761,7 +2191,10 @@ const ACO_HELP_CONTENT = {
               "platform:gemini in:ricerca riepilogo"
             ]
           ]
-        }
+        },
+        "bullets": [
+          "Pannello filtri e chip attivi: clicca su Filtri per aprire piattaforma, cartella e ordinamento, e clicca × su un chip attivo per rimuoverlo subito."
+        ]
       },
       {
         "id": "prompts",
@@ -1778,7 +2211,8 @@ const ACO_HELP_CONTENT = {
         "id": "export",
         "title": "5. Esporta (MD, PDF, ZIP + Media) e lettura offline",
         "bullets": [
-          "Lettore offline: clicca un titolo o Leggi per consultare le chat senza rete; ↗ riapre l'URL live."
+          "Lettore offline: clicca un titolo o Leggi per consultare le chat senza rete; ↗ riapre l'URL live.",
+          "Nel Lettore offline, usa Salva su Drive (.md) o Salva su Drive (.zip) per caricare la chat direttamente nella cartella ThreadVault su Google Drive."
         ],
         "table": {
           "headers": [
@@ -1815,16 +2249,49 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Backup, ripristino e privacy",
         "bullets": [
-            "Data tetap ada di perangkat Anda kecuali Anda memilih untuk mengirimnya. Tidak ada yang diunggah otomatis.",
-            "Backup JSON salva cartelle, chat e prompt in un unico file.",
-            "Al ripristino scegli Unisci esistenti o Sostituisci tutto.",
-            "Google Drive (opsional): hubungkan di Ekspor & Cadangan. Ekspor dan cadangan disimpan di folder ThreadVault di Drive Anda; ThreadVault hanya melihat file yang dibuatnya sendiri.",
-            "Tambahkan frasa sandi untuk mengenkripsi cadangan di Drive (AES-256-GCM). Tanpa frasa sandi, file berupa teks biasa, dan frasa sandi yang lupa tidak bisa dipulihkan."
+          "Data tetap ada di perangkat Anda kecuali Anda memilih untuk mengirimnya. Tidak ada yang diunggah otomatis.",
+          "Backup JSON salva cartelle, chat e prompt in un unico file.",
+          "Al ripristino scegli Unisci esistenti o Sostituisci tutto.",
+          "Google Drive (opsional): hubungkan di Ekspor & Cadangan. Ekspor dan cadangan disimpan di folder ThreadVault di Drive Anda; ThreadVault hanya melihat file yang dibuatnya sendiri.",
+          "Tambahkan frasa sandi untuk mengenkripsi cadangan di Drive (AES-256-GCM). Tanpa frasa sandi, file berupa teks biasa, dan frasa sandi yang lupa tidak bisa dipulihkan.",
+          "Clicca su Report completo ↗ nelle Statistiche per controllare chat salvate, suddivisione per piattaforma/cartella, spazio usato, ultimi backup e limiti del piano, oppure esportarlo in .MD o PDF."
+        ]
+      },
+      {
+        "id": "report",
+        "title": "7. Report e Analisi Workspace",
+        "intro": "Le Statistiche mostrano a colpo d'occhio l'ultimo backup e i limiti del piano. Clicca su Report completo ↗ per l'analisi completa:",
+        "bullets": [
+          "Esporta e condividi: clicca su Copia Report (.MD), Scarica .MD o Stampa / PDF per salvare o condividere il riepilogo."
+        ],
+        "table": {
+          "headers": [
+            "Sezione del Report",
+            "Cosa analizza"
+          ],
+          "rows": [
+            [
+              "Piano e Limiti di Utilizzo",
+              "Piano attivo, barre quota cartelle e prompt (3 cartelle / 5 prompt Gratis vs Illimitato Pro), sottocartelle, regole attive/totali, catene e stato Google Drive."
+            ],
+            [
+              "Panoramica Archivio e Spazio",
+              "Chat salvate, messaggi totali, media per chat, byte reali in chrome.storage.local, media e allegati, chat fissate e senza cartella."
+            ],
+            [
+              "Stato Backup e Attività",
+              "Data e ora di ultimo backup JSON locale, ultimo backup Google Drive, ultimo ripristino, ultima chat indicizzata e chat più vecchia."
+            ],
+            [
+              "Suddivisione per Piattaforma e Cartella",
+              "Barre percentuali tra ChatGPT, Claude, Gemini, Grok e Copilot, oltre al conteggio per cartella e sottocartella."
+            ]
           ]
+        }
       },
       {
         "id": "shortcuts",
-        "title": "7. Scorciatoie, prova e risoluzione problemi",
+        "title": "8. Scorciatoie, Temi e Prova",
         "table": {
           "headers": [
             "Scorciatoia",
@@ -1856,7 +2323,8 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "7 giorni di prova completa gratis, poi continua con Gratis per sempre (3 cartelle, 5 prompt, ricerca, .MD e JSON). Pro ({{price_mo}}/mese o {{price_yr}}/anno, risparmia 37%) sblocca cartelle illimitate, sottocartelle, regole, catene e PDF/ZIP.",
           "Risoluzione: ricarica la scheda IA dopo l'installazione; consenti i pop-up per il PDF.",
-          "Conforme WCAG 2.1 AA: navigazione completa da tastiera, ARIA, alto contrasto e riduzione animazioni."
+          "Conforme WCAG 2.1 AA: navigazione completa da tastiera, ARIA, alto contrasto e riduzione animazioni.",
+          "Temi e attivazione Pro: clicca l'icona ◐ / ☀ / ☾ in alto per alternare Sistema, Chiaro e Scuro. Inserisci la chiave di licenza in Upgrade per attivare Pro (valido offline fino a 21 giorni)."
         ]
       }
     ]
@@ -1864,7 +2332,7 @@ const ACO_HELP_CONTENT = {
   "tr": {
     "skipLink": "Kılavuza geç",
     "tocTitle": "İçindekiler",
-    "offlineBadge": "v1.6.6 · Çevrimdışı Kılavuz",
+    "offlineBadge": "v1.6.8 · Çevrimdışı Kılavuz",
     "ariaToc": "Kılavuz bölümleri",
     "sections": [
       {
@@ -1886,7 +2354,8 @@ const ACO_HELP_CONTENT = {
           "Klasör ve platforma (ChatGPT, Claude, Gemini, Grok, Copilot) göre filtreleyin.",
           "Önemli sohbetleri Sabitle ile üstte tutun; tarih, başlık veya mesaj sayısına göre sıralayın.",
           "Yanlışlıkla sildiyseniz alt çubuktaki Geri Al düğmesine hemen tıklayın.",
-          "Alt Klasörler ve Otomatik Kurallar (Pro): + Klasör içinde Üst Klasör seçerek hiyerarşi oluşturun; Kurallar ile klasörsüz sohbetleri anahtar kelimelere göre otomatik sıralayın."
+          "Alt Klasörler ve Otomatik Kurallar (Pro): + Klasör içinde Üst Klasör seçerek hiyerarşi oluşturun; Kurallar ile klasörsüz sohbetleri anahtar kelimelere göre otomatik sıralayın.",
+          "Toplu işlemler: birden fazla sohbet kartını işaretleyin (veya Gösterilenlerin tümünü seç'e tıklayın) ve Geri Al desteğiyle topluca Taşıyın, Dışa Aktarın veya Silin."
         ]
       },
       {
@@ -1916,7 +2385,10 @@ const ACO_HELP_CONTENT = {
               "platform:gemini in:araştırma özet"
             ]
           ]
-        }
+        },
+        "bullets": [
+          "Filtre paneli ve etkin etiketler: platform, klasör ve sıralama seçeneklerini açmak için Filtreler'e tıklayın; etkin bir etiketi kaldırmak için üzerindeki × işaretine basın."
+        ]
       },
       {
         "id": "prompts",
@@ -1933,7 +2405,8 @@ const ACO_HELP_CONTENT = {
         "id": "export",
         "title": "5. Dışa Aktarma (MD, PDF, ZIP + Medya) ve Çevrimdışı Okuma",
         "bullets": [
-          "Çevrimdışı Okuyucu: Başlığa veya Oku'ya tıklayarak çevrimdışı okuyun; ↗ ile canlı bağlantıyı açın."
+          "Çevrimdışı Okuyucu: Başlığa veya Oku'ya tıklayarak çevrimdışı okuyun; ↗ ile canlı bağlantıyı açın.",
+          "Çevrimdışı Okuyucu içindeki Drive'a Kaydet (.md) veya (.zip) düğmeleriyle sohbeti doğrudan Google Drive'daki ThreadVault klasörüne yükleyin."
         ],
         "table": {
           "headers": [
@@ -1970,16 +2443,49 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Yedekleme, Geri Yükleme ve Gizlilik",
         "bullets": [
-            "I dati restano sul tuo dispositivo, a meno che tu non decida di inviarli. Nulla viene caricato automaticamente.",
-            "JSON Yedekle tüm klasör, sohbet ve istemleri tek dosyaya kaydeder.",
-            "Geri yüklerken Mevcutla birleştir veya Tümünü değiştir seçebilirsiniz.",
-            "Google Drive (facoltativo): collegalo in Esporta e backup. Esportazioni e backup finiscono in una cartella ThreadVault nel tuo Drive; ThreadVault vede solo i file che crea.",
-            "Aggiungi una passphrase per cifrare i backup su Drive (AES-256-GCM). Senza, il file è in chiaro e una passphrase dimenticata non può essere recuperata."
+          "I dati restano sul tuo dispositivo, a meno che tu non decida di inviarli. Nulla viene caricato automaticamente.",
+          "JSON Yedekle tüm klasör, sohbet ve istemleri tek dosyaya kaydeder.",
+          "Geri yüklerken Mevcutla birleştir veya Tümünü değiştir seçebilirsiniz.",
+          "Google Drive (facoltativo): collegalo in Esporta e backup. Esportazioni e backup finiscono in una cartella ThreadVault nel tuo Drive; ThreadVault vede solo i file che crea.",
+          "Aggiungi una passphrase per cifrare i backup su Drive (AES-256-GCM). Senza, il file è in chiaro e una passphrase dimenticata non può essere recuperata.",
+          "Kayıtlı sohbet sayısını, platform/klasör dağılımını, depolama alanını, son yedekleme zamanlarını ve plan limitlerini görmek veya .MD / PDF olarak dışa aktarmak için Tam Rapor ↗ düğmesine tıklayın."
+        ]
+      },
+      {
+        "id": "report",
+        "title": "7. Çalışma Alanı Raporu ve Analizi",
+        "intro": "Arşiv İstatistikleri son yedekleme zamanını ve plan limitini özetler. Ayrıntılı canlı analiz için Tam Rapor ↗ düğmesine tıklayın:",
+        "bullets": [
+          "Raporu Dışa Aktar ve Paylaş: Raporu Kopyala (.MD), .MD İndir veya Yazdır / PDF seçenekleriyle özeti kaydedin ya da paylaşın."
+        ],
+        "table": {
+          "headers": [
+            "Rapor Bölümü",
+            "Neleri Gösterir"
+          ],
+          "rows": [
+            [
+              "Plan ve Kullanım Limitleri",
+              "Mevcut plan, klasör ve istem kota çubukları (Ücretsiz 3 klasör / 5 istem, Pro Sınırsız), alt klasörler, etkin/toplam kurallar, istem zincirleri ve Google Drive durumu."
+            ],
+            [
+              "Arşiv ve Depolama Özeti",
+              "Kayıtlı sohbetler, toplam mesaj, sohbet başına ortalama mesaj, chrome.storage.local bayt kullanımı, medya/ek sayısı, sabitlenen ve klasörsüz sohbetler."
+            ],
+            [
+              "Yedekleme ve Etkinlik Durumu",
+              "Son yerel JSON yedeği, son Google Drive yedeği, son geri yükleme, en son eklenen sohbet ve en eski arşivlenen sohbet zamanları."
+            ],
+            [
+              "Platform ve Klasör Dağılımı",
+              "ChatGPT, Claude, Gemini, Grok ve Copilot yüzde çubukları ile klasör/alt klasör başına sohbet sayıları."
+            ]
           ]
+        }
       },
       {
         "id": "shortcuts",
-        "title": "7. Kısayollar, Deneme ve Sorun Giderme",
+        "title": "8. Kısayollar, Temalar ve Deneme",
         "table": {
           "headers": [
             "Kısayol",
@@ -2011,7 +2517,8 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "7 günlük tam ücretsiz deneme sonrası Sonsuza Dek Ücretsiz (3 klasör, 5 istem, arama, .MD ve JSON) olarak devam eder. Pro ({{price_mo}}/ay veya {{price_yr}}/yıl, %37 tasarruf) sınırsız klasör, alt klasör, kurallar, zincirler ve PDF/ZIP açar.",
           "Sorun giderme: Kurulum sonrası AI sekmesini yenileyin; PDF için açılır pencerelere izin verin.",
-          "WCAG 2.1 AA uyumlu: tam klavye desteği, ARIA, yüksek kontrast ve azaltılmış hareket."
+          "WCAG 2.1 AA uyumlu: tam klavye desteği, ARIA, yüksek kontrast ve azaltılmış hareket.",
+          "Temalar ve Pro Etkinleştirme: Sistem, Açık ve Koyu temalar arasında geçiş yapmak için üstteki ◐ / ☀ / ☾ simgesine tıklayın. Pro'yu etkinleştirmek için Yükselt penceresine lisans anahtarınızı girin (21 güne kadar çevrimdışı çalışır)."
         ]
       }
     ]
@@ -2019,7 +2526,7 @@ const ACO_HELP_CONTENT = {
   "vi": {
     "skipLink": "Chuyển đến hướng dẫn",
     "tocTitle": "Mục lục",
-    "offlineBadge": "v1.6.6 · Hướng dẫn ngoại tuyến",
+    "offlineBadge": "v1.6.8 · Hướng dẫn ngoại tuyến",
     "ariaToc": "Các phần hướng dẫn",
     "sections": [
       {
@@ -2041,7 +2548,8 @@ const ACO_HELP_CONTENT = {
           "Lọc theo thư mục (Tất cả, Chưa phân loại, tùy chỉnh) kết hợp với nền tảng (ChatGPT, Claude, Gemini, Grok, Copilot).",
           "Dùng Ghim để giữ cuộc trò chuyện quan trọng lên đầu và sắp xếp theo thời gian, tiêu đề hoặc số tin nhắn.",
           "Xóa nhầm? Nhấn ngay Hoàn tác ở thanh trạng thái bên dưới.",
-          "Thư mục con & Quy tắc tự động (Pro): chọn Thư mục cha trong + Thư mục để tạo cây phân cấp và dùng Quy tắc để tự động phân loại cuộc trò chuyện theo từ khóa."
+          "Thư mục con & Quy tắc tự động (Pro): chọn Thư mục cha trong + Thư mục để tạo cây phân cấp và dùng Quy tắc để tự động phân loại cuộc trò chuyện theo từ khóa.",
+          "Thao tác hàng loạt: chọn nhiều thẻ trò chuyện (hoặc nhấn Chọn tất cả đang hiện) để Di chuyển thư mục, Xuất hoặc Xóa hàng loạt kèm Hoàn tác."
         ]
       },
       {
@@ -2071,7 +2579,10 @@ const ACO_HELP_CONTENT = {
               "platform:gemini in:nghiên cứu tóm tắt"
             ]
           ]
-        }
+        },
+        "bullets": [
+          "Bảng bộ lọc & thẻ đang bật: nhấn Bộ lọc để mở tùy chọn nền tảng, thư mục, sắp xếp và nhấn × trên thẻ lọc để gỡ ngay."
+        ]
       },
       {
         "id": "prompts",
@@ -2088,7 +2599,8 @@ const ACO_HELP_CONTENT = {
         "id": "export",
         "title": "5. Xuất (MD, PDF, ZIP + Media) & Đọc ngoại tuyến",
         "bullets": [
-          "Đọc ngoại tuyến: nhấn tiêu đề chat hoặc Đọc để xem trong bảng điều khiển; ↗ mở lại URL gốc."
+          "Đọc ngoại tuyến: nhấn tiêu đề chat hoặc Đọc để xem trong bảng điều khiển; ↗ mở lại URL gốc.",
+          "Trong Trình đọc ngoại tuyến, nhấn Lưu vào Drive (.md) hoặc (.zip) để tải thẳng cuộc trò chuyện lên thư mục ThreadVault trên Google Drive."
         ],
         "table": {
           "headers": [
@@ -2125,16 +2637,49 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Sao lưu, Khôi phục & Quyền riêng tư",
         "bullets": [
-            "Verileriniz, siz göndermeyi seçmedikçe cihazınızda kalır. Hiçbir şey otomatik yüklenmez.",
-            "Sao lưu JSON tải toàn bộ thư mục, chat và prompt thành 1 tệp.",
-            "Khi khôi phục, chọn Gộp với dữ liệu hiện có hoặc Thay thế tất cả.",
-            "Google Drive (isteğe bağlı): Dışa aktarma ve yedekleme bölümünden bağlayın. Dışa aktarmalar ve yedekler Drive'ınızdaki ThreadVault klasörüne kaydedilir; ThreadVault yalnızca kendi oluşturduğu dosyaları görür.",
-            "Drive yedeklerini şifrelemek için bir parola cümlesi ekleyin (AES-256-GCM). Olmadan dosya düz metin olur ve unutulan parola cümlesi kurtarılamaz."
+          "Verileriniz, siz göndermeyi seçmedikçe cihazınızda kalır. Hiçbir şey otomatik yüklenmez.",
+          "Sao lưu JSON tải toàn bộ thư mục, chat và prompt thành 1 tệp.",
+          "Khi khôi phục, chọn Gộp với dữ liệu hiện có hoặc Thay thế tất cả.",
+          "Google Drive (isteğe bağlı): Dışa aktarma ve yedekleme bölümünden bağlayın. Dışa aktarmalar ve yedekler Drive'ınızdaki ThreadVault klasörüne kaydedilir; ThreadVault yalnızca kendi oluşturduğu dosyaları görür.",
+          "Drive yedeklerini şifrelemek için bir parola cümlesi ekleyin (AES-256-GCM). Olmadan dosya düz metin olur ve unutulan parola cümlesi kurtarılamaz.",
+          "Nhấn Báo cáo đầy đủ ↗ trong Thống kê lưu trữ để xem số cuộc trò chuyện, phân bổ nền tảng/thư mục, dung lượng, lần sao lưu gần nhất và giới hạn gói, hoặc xuất ra .MD / PDF."
+        ]
+      },
+      {
+        "id": "report",
+        "title": "7. Báo cáo & Phân tích Không gian làm việc",
+        "intro": "Mục Thống kê lưu trữ hiển thị nhanh lần sao lưu gần nhất và hạn mức gói. Nhấn Báo cáo đầy đủ ↗ để xem phân tích chi tiết:",
+        "bullets": [
+          "Xuất & Chia sẻ báo cáo: nhấn Sao chép báo cáo (.MD), Tải .MD hoặc In / PDF để lưu trữ hoặc chia sẻ bản tổng hợp."
+        ],
+        "table": {
+          "headers": [
+            "Mục báo cáo",
+            "Nội dung thống kê"
+          ],
+          "rows": [
+            [
+              "Gói dịch vụ & Giới hạn sử dụng",
+              "Gói hiện tại, thanh hạn mức thư mục & prompt (Miễn phí 3 thư mục / 5 prompt, Pro Không giới hạn), thư mục con, quy tắc bật/tổng, chuỗi prompt và trạng thái Google Drive."
+            ],
+            [
+              "Tổng quan Lưu trữ & Dung lượng",
+              "Số cuộc trò chuyện đã lưu, tổng tin nhắn, trung bình tin nhắn/chat, dung lượng chrome.storage.local thực tế, số hình ảnh/tệp đính kèm, số đã ghim và chưa phân loại."
+            ],
+            [
+              "Trạng thái Sao lưu & Hoạt động",
+              "Thời gian sao lưu JSON cục bộ gần nhất, sao lưu Google Drive gần nhất, khôi phục gần nhất, trò chuyện lưu mới nhất và cũ nhất."
+            ],
+            [
+              "Phân bổ Nền tảng & Thư mục",
+              "Biểu đồ tỷ lệ ChatGPT, Claude, Gemini, Grok, Copilot và số lượng cuộc trò chuyện theo từng thư mục, thư mục con."
+            ]
           ]
+        }
       },
       {
         "id": "shortcuts",
-        "title": "7. Phím tắt, Dùng thử & Khắc phục sự cố",
+        "title": "8. Phím tắt, Giao diện & Dùng thử",
         "table": {
           "headers": [
             "Phím tắt",
@@ -2166,12 +2711,15 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Dùng thử đầy đủ 7 ngày miễn phí, sau đó tiếp tục dùng Miễn phí trọn đời (3 thư mục, 5 prompt, tìm kiếm, .MD & JSON). Pro ({{price_mo}}/tháng hoặc {{price_yr}}/năm, tiết kiệm 37%) mở khóa không giới hạn thư mục, thư mục con, quy tắc, chuỗi & PDF/ZIP.",
           "Khắc phục: tải lại trang AI sau khi cài đặt; cho phép cửa sổ bật lên khi xuất PDF.",
-          "Chuẩn WCAG 2.1 AA: hỗ trợ đầy đủ bàn phím, ARIA, độ tương phản cao và giảm chuyển động."
+          "Chuẩn WCAG 2.1 AA: hỗ trợ đầy đủ bàn phím, ARIA, độ tương phản cao và giảm chuyển động.",
+          "Giao diện & Kích hoạt Pro: nhấn biểu tượng ◐ / ☀ / ☾ trên thanh tiêu đề để chuyển đổi Hệ thống, Sáng và Tối. Nhập mã bản quyền trong mục Nâng cấp để kích hoạt Pro (dùng ngoại tuyến tối đa 21 ngày)."
         ]
       }
     ]
   }
 };
+
+
 
 
 
