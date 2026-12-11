@@ -5,8 +5,8 @@ This is what you do in the Polar dashboard, and the values to paste into `licens
 ## 1. Products
 
 Create two products (Catalog → Products):
-- **ThreadVault Pro — Monthly**: recurring, $8 per month
-- **ThreadVault Pro — Yearly**: recurring, $60 per year
+- **ThreadVault Pro — Monthly**: recurring, $7.99 per month
+- **ThreadVault Pro — Yearly**: recurring, $59.99 per year
 
 On each product, add the **License Keys** benefit. Leave the activation limit unset. The extension validates keys with the public validation endpoint, which does not use activations.
 

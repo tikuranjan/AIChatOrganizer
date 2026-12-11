@@ -14,12 +14,13 @@ const ACO_BILLING_CONFIG = {
   // ---- Polar.sh (merchant of record + license keys) ----
   // The validation endpoint needs NO token, so these values are safe to ship.
   POLAR: {
-    API_BASE: "https://api.polar.sh/v1/customer-portal/license-keys", // sandbox: https://sandbox-api.polar.sh/v1/customer-portal/license-keys
-    ORGANIZATION_ID: "REPLACE_WITH_POLAR_ORGANIZATION_ID",
+    // API_BASE: "https://api.polar.sh/v1/customer-portal/license-keys", // sandbox: https://sandbox-api.polar.sh/v1/customer-portal/license-keys
+    API_BASE: "sandbox: https://sandbox-api.polar.sh/v1/customer-portal/license-keys",
+    ORGANIZATION_ID: "b7f7b6c0-b291-4806-83d9-f17af47ca299",
     // License-key benefit of each product -> plan. Keys from other products are rejected.
     BENEFIT_PLANS: {
-      "REPLACE_WITH_MONTHLY_BENEFIT_ID": "monthly",
-      "REPLACE_WITH_YEARLY_BENEFIT_ID": "yearly"
+      "5247d934-16ee-4692-bc68-20cf0c528847": "monthly",
+      "7af79b61-4208-4177-9616-cc387f3208fb": "yearly"
     },
     REVALIDATE_DAYS: 7,      // re-check the key with Polar this often (when online)
     OFFLINE_GRACE_DAYS: 14   // keep Pro this long without a successful re-check
@@ -27,8 +28,8 @@ const ACO_BILLING_CONFIG = {
 
   // Checkout links from Polar. Attach the 20% discount to each link (pinned), so no code is needed.
   PLANS: {
-    monthly: { id: "monthly", interval: "month", checkoutUrl: "https://buy.polar.sh/REPLACE_WITH_MONTHLY_CHECKOUT_LINK" },
-    yearly: { id: "yearly", interval: "year", checkoutUrl: "https://buy.polar.sh/REPLACE_WITH_YEARLY_CHECKOUT_LINK" }
+    monthly: { id: "monthly", interval: "month", checkoutUrl: "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_HxYjNfjdJTt2xpBVpyopkh8JAnkboFKAHMNQw4QIOl6/redirect" },
+    yearly: { id: "yearly", interval: "year", checkoutUrl: "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_gnWF16Vvyhc9W2AL9YPR55uH9Txiu3fSPfjSf1M6Ppo/redirect" }
   },
 
   // First-100 offer: 20% off forever (no time limit), until 100 customers have redeemed it.
