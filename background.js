@@ -1,4 +1,4 @@
-// ThreadVault v1.7.7 — Background Service Worker (Manifest V3)
+// ThreadVault v1.8.1 — Background Service Worker (Manifest V3)
 // Includes Nested Subfolders, Auto-Folder Keyword Rules, and Prompt Chains.
 
 const TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -171,7 +171,11 @@ const HANDOFF_TARGET_URLS = {
   claude: "https://claude.ai/new",
   gemini: "https://gemini.google.com/app",
   grok: "https://grok.com/",
-  copilot: "https://copilot.microsoft.com/"
+  copilot: "https://copilot.microsoft.com/",
+  perplexity: "https://www.perplexity.ai/",
+  deepseek: "https://chat.deepseek.com/",
+  mistral: "https://chat.mistral.ai/chat",
+  poe: "https://poe.com/"
 };
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {

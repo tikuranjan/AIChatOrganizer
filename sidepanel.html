@@ -8,7 +8,7 @@
 </head>
 <body>
   <header class="app-header">
-    <div class="brand" title="ChatGPT · Claude · Gemini · Grok · Copilot">
+    <div class="brand" title="ChatGPT · Claude · Gemini · Grok · Copilot · Perplexity · DeepSeek · Mistral · Poe">
       <img src="icons/icon48.png" alt="Logo" data-i18n-alt="ariaLogo" class="brand-icon" />
       <h1 class="brand-title"><span data-i18n="appTitle">ThreadVault</span> <span id="pro-pill" class="pro-pill" hidden>PRO</span></h1>
     </div>
@@ -59,6 +59,10 @@
           <option value="gemini">Gemini</option>
           <option value="grok">Grok</option>
           <option value="copilot">Copilot</option>
+          <option value="perplexity">Perplexity</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="mistral">Mistral</option>
+          <option value="poe">Poe</option>
         </select>
         <select id="sort-select" data-i18n-aria="ariaSortChats" aria-label="Sort chats">
           <option value="updated" data-i18n="sortUpdated">Recently updated</option>
@@ -255,7 +259,7 @@
     <div class="viewer-header">
       <div>
         <h3 id="help-modal-title" data-i18n="helpHeading">User Guide &amp; Tutorial</h3>
-        <div class="muted">ChatGPT · Claude · Gemini · Grok · Copilot</div>
+        <div class="muted">ChatGPT · Claude · Gemini · Grok · Copilot · Perplexity · DeepSeek · Mistral · Poe</div>
       </div>
       <button type="button" class="btn btn-secondary btn-xs" data-close-modal="modal-help" data-i18n="close">Close</button>
     </div>
@@ -278,7 +282,7 @@
         <button type="button" class="btn btn-secondary btn-xs" data-close-modal="modal-viewer" data-i18n="close">Close</button>
       </div>
       <div class="viewer-actions">
-        <button type="button" id="btn-viewer-bookmarks-filter" class="btn btn-secondary btn-xs">★ Bookmarks (0)</button>
+        <button type="button" id="btn-viewer-bookmarks-filter" class="btn btn-secondary btn-xs" data-i18n="bookmarksFilter">★ Bookmarks (0)</button>
         <button type="button" id="btn-viewer-minimap-toggle" class="btn btn-secondary btn-xs" aria-pressed="true" data-i18n="minimapToggle">Minimap</button>
         <button type="button" id="btn-viewer-drive-md" class="btn btn-secondary btn-xs" data-i18n="driveViewerMd">Save to Drive (.md)</button>
         <button type="button" id="btn-viewer-drive-zip" class="btn btn-secondary btn-xs" data-i18n="driveViewerZip">Save to Drive (.zip)</button>
@@ -389,6 +393,10 @@
           <option value="gemini">Gemini</option>
           <option value="grok">Grok</option>
           <option value="copilot">Copilot</option>
+          <option value="perplexity">Perplexity</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="mistral">Mistral</option>
+          <option value="poe">Poe</option>
         </select>
         <select id="rule-folder-input" data-i18n-aria="ruleTargetFolder" aria-label="Target Folder" required></select>
         <button type="submit" class="btn btn-primary btn-sm" data-i18n="addRule">+ Add Rule</button>
@@ -491,6 +499,10 @@
             <option value="gemini">Gemini</option>
             <option value="grok">Grok</option>
             <option value="copilot">Copilot</option>
+          <option value="perplexity">Perplexity</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="mistral">Mistral</option>
+          <option value="poe">Poe</option>
           </select>
         </label>
         <label class="field" style="flex:1;">

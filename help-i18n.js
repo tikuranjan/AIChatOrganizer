@@ -1,17 +1,17 @@
-// ThreadVault v1.7.7 — 14-Language Help & Tutorial Content (5 AI Platforms + Active-AI Auto-Sort + Bookmarks + Handoff + Report)
+// ThreadVault v1.8.1 — 14-Language Help & Tutorial Content (9 AI Platforms + Active-AI Auto-Sort + Bookmarks + Handoff + Report)
 
 const ACO_HELP_CONTENT = {
   "en": {
     "skipLink": "Skip to guide",
     "tocTitle": "Contents",
-    "offlineBadge": "v1.7.7 · Offline Guide",
+    "offlineBadge": "v1.8.1 · Offline Guide",
     "ariaToc": "Guide sections",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Quick Start & Auto-Save",
         "bullets": [
-          "Pin ThreadVault in Chrome's toolbar, then open chatgpt.com, claude.ai, gemini.google.com, grok.com, or copilot.microsoft.com (refresh any already-open tab once).",
+          "Pin ThreadVault in Chrome's toolbar, then open chatgpt.com, claude.ai, gemini.google.com, grok.com, copilot.microsoft.com, perplexity.ai, chat.deepseek.com, chat.mistral.ai, or poe.com (refresh any already-open tab once).",
           "Open the Side Panel via the toolbar icon, the floating Organizer button, or Alt+Shift+O.",
           "Conversations auto-index a few seconds after the AI finishes streaming.",
           "Save manually anytime via + Index Chat, the floating Save Chat button, or Alt+Shift+S.",
@@ -23,13 +23,13 @@ const ACO_HELP_CONTENT = {
         "title": "2. Folders, Pinning & Undo",
         "bullets": [
           "Click + Folder to create color-coded folders and assign chats from each card's folder dropdown.",
-          "Filter by folder chips (All, Unsorted, custom) and combine with the platform filter (ChatGPT, Claude, Gemini, Grok, Copilot).",
+          "Filter by folder chips (All, Unsorted, custom) and combine with the platform filter (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe).",
           "Click Pin to keep important threads at the top, and use the sort menu to order by updated date, oldest, title, or message count.",
           "Accidentally deleted a chat, folder, or prompt? Click Undo in the bottom status bar immediately.",
           "Nested Subfolders & Auto-Folder Rules (Pro): Choose a Parent Folder inside + Folder to build hierarchies (clicking a parent includes all subfolders). Click Rules to auto-sort unsorted chats by keywords or run rules retroactively.",
           "Bulk Actions: Check multiple chat cards (or click Select all shown) to bulk Move to a folder, Export, or Delete with one-click Undo.",
-          "In-Thread Message Bookmarks & Minimap (★): Hover any turn on ChatGPT, Claude, Gemini, Grok, or Copilot (or open the Offline Reader) to star specific messages (☆/★) and jump across long threads using the interactive side Minimap rail.",
-          "Active-AI Auto-Sort: When you open ChatGPT, Claude, Gemini, Grok, or Copilot, ThreadVault automatically prioritizes conversations and matching folders for that AI at the top (toggleable in Filters)."
+          "In-Thread Message Bookmarks & Minimap (★): Hover any turn on ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe, Perplexity, DeepSeek, Mistral, or Poe (or open the Offline Reader) to star specific messages (☆/★) and jump across long threads using the interactive side Minimap rail.",
+          "Active-AI Auto-Sort: When you open ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe, Perplexity, DeepSeek, Mistral, or Poe, ThreadVault automatically prioritizes conversations and matching folders for that AI at the top (toggleable in Filters)."
         ]
       },
       {
@@ -70,7 +70,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Open Prompt Library and click + Prompt to save reusable templates with {{variable}} placeholders (e.g. {{language}}, {{topic}}, {{code}}).",
           "Click Insert to paste directly into the active AI chat box, or Copy to copy to clipboard.",
-          "Type / directly inside ChatGPT, Claude, Gemini, Grok, or Copilot to open inline prompt autocomplete.",
+          "Type / directly inside ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe, Perplexity, DeepSeek, Mistral, or Poe to open inline prompt autocomplete.",
           "Use ↑/↓ to select, Enter or Tab to insert, and Esc to close. Templates with {{variables}} open a quick fill-in dialog first.",
           "Prompt Chains (Pro): Switch to Prompt Chains to build multi-step workflows with shared {{variables}}, then click Run Chain to step through and insert each prompt in order."
         ]
@@ -81,7 +81,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Offline Reader: Click any chat title or Read to view formatted chats offline; click ↗ to reopen the live URL.",
           "Inside the Offline Reader, use Save to Drive (.md) or Save to Drive (.zip) to upload that conversation straight to your ThreadVault Google Drive folder.",
-          "Cross-Model Chat Handoff (⇄): Click ⇄ on any chat card, inside the Offline Reader, or in Export & Backup to transfer full or compact context into ChatGPT, Claude, Gemini, Grok, or Copilot—ThreadVault opens the target AI, copies a backup to your clipboard, and auto-inserts the prompt."
+          "Cross-Model Chat Handoff (⇄): Click ⇄ on any chat card, inside the Offline Reader, or in Export & Backup to transfer full or compact context into ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe, Perplexity, DeepSeek, Mistral, or Poe—ThreadVault opens the target AI, copies a backup to your clipboard, and auto-inserts the prompt."
         ],
         "table": {
           "headers": [
@@ -153,7 +153,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "Platform & Folder Breakdowns",
-              "Percentage bars across ChatGPT, Claude, Gemini, Grok, and Copilot, plus per-folder chat counts (including nested subfolder paths)."
+              "Percentage bars across ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe, Perplexity, DeepSeek, Mistral, and Poe, plus per-folder chat counts (including nested subfolder paths)."
             ]
           ]
         }
@@ -201,7 +201,7 @@ const ACO_HELP_CONTENT = {
   "zh_CN": {
     "skipLink": "跳至指南正文",
     "tocTitle": "目录",
-    "offlineBadge": "v1.7.7 · 离线指南",
+    "offlineBadge": "v1.8.1 · 离线指南",
     "ariaToc": "指南章节",
     "sections": [
       {
@@ -220,13 +220,13 @@ const ACO_HELP_CONTENT = {
         "title": "2. 文件夹、置顶与撤销",
         "bullets": [
           "点击「+ 文件夹」创建彩色文件夹，并在对话卡片的下拉菜单中分配文件夹。",
-          "点击文件夹标签（全部、未分类或自定义文件夹），并可结合平台筛选器（ChatGPT、Claude、Gemini、Grok、Copilot）过滤。",
+          "点击文件夹标签（全部、未分类或自定义文件夹），并可结合平台筛选器（ChatGPT、Claude、Gemini、Grok、Copilot、Perplexity、DeepSeek、Mistral、Poe）过滤。",
           "点击「置顶」将重要对话固定在顶部；使用排序菜单按更新时间、最早、标题或消息数排序。",
           "误删对话、文件夹或提示词时，可立即点击底部状态栏的「撤销」恢复。",
           "嵌套子文件夹与自动规则（专业版）：在「+ 文件夹」中选择父文件夹即可建立层级（点击父文件夹自动包含子文件夹）；点击「自动规则」可按关键词自动归类新对话或一键整理未分类对话。",
           "批量操作：勾选多个对话卡片（或点击「全选当前」）即可批量移动至文件夹、批量导出或批量删除（支持一键撤销）。",
-          "对话内消息书签与缩略导航图（★）：在 ChatGPT、Claude、Gemini、Grok 或 Copilot 页面（或离线阅读器）中悬停任意消息可点击 ☆/★ 收藏重点回复，并通过右侧交互式导航图一键跳转。",
-          "当前 AI 智能置顶排序：当你在浏览器中打开 ChatGPT、Claude、Gemini、Grok 或 Copilot 时，ThreadVault 会自动将该 AI 相关的文件夹与对话置顶显示（可在「筛选」中开关）。"
+          "对话内消息书签与缩略导航图（★）：在 ChatGPT、Claude、Gemini、Grok、Copilot、Perplexity、DeepSeek、Mistral、Poe、Perplexity、DeepSeek、Mistral 或 Poe 页面（或离线阅读器）中悬停任意消息可点击 ☆/★ 收藏重点回复，并通过右侧交互式导航图一键跳转。",
+          "当前 AI 智能置顶排序：当你在浏览器中打开 ChatGPT、Claude、Gemini、Grok、Copilot、Perplexity、DeepSeek、Mistral、Poe、Perplexity、DeepSeek、Mistral 或 Poe 时，ThreadVault 会自动将该 AI 相关的文件夹与对话置顶显示（可在「筛选」中开关）。"
         ]
       },
       {
@@ -267,7 +267,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "在「提示词库」中点击「+ 提示词」，使用 {{变量}} 占位符（如 {{语言}}、{{代码}}）保存常用模板。",
           "点击「插入」直接填入当前 AI 输入框，或点击「复制」到剪贴板。",
-          "在 ChatGPT、Claude、Gemini、Grok 或 Copilot 输入框直接键入 / 即可唤出提示词自动补全菜单。",
+          "在 ChatGPT、Claude、Gemini、Grok、Copilot、Perplexity、DeepSeek、Mistral、Poe、Perplexity、DeepSeek、Mistral 或 Poe 输入框直接键入 / 即可唤出提示词自动补全菜单。",
           "使用 ↑/↓ 选择，按 Enter 或 Tab 插入，按 Esc 关闭；包含 {{变量}} 的模板会自动弹出填写框。",
           "提示词工作流（专业版）：切换至「提示词工作流」创建带共享 {{变量}} 的多步骤流程，点击「运行链」即可按步骤依次插入到对话中。"
         ]
@@ -278,7 +278,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "离线阅读器：点击对话标题或「阅读」即可在侧边栏离线浏览完整排版；点击 ↗ 在新标签页打开原对话。",
           "在离线阅读器中，可直接点击「保存到云端硬盘 (.md)」或「保存到云端硬盘 (.zip)」将当前对话上传至 ThreadVault 文件夹。",
-          "跨模型对话接力（⇄）：点击任意对话卡片上的 ⇄、离线阅读器或「导出与备份」中的接力按钮，即可将完整或精简上下文转交至 ChatGPT、Claude、Gemini、Grok 或 Copilot，自动打开目标页面并填入提示词。"
+          "跨模型对话接力（⇄）：点击任意对话卡片上的 ⇄、离线阅读器或「导出与备份」中的接力按钮，即可将完整或精简上下文转交至 ChatGPT、Claude、Gemini、Grok、Copilot、Perplexity、DeepSeek、Mistral、Poe、Perplexity、DeepSeek、Mistral 或 Poe，自动打开目标页面并填入提示词。"
         ],
         "table": {
           "headers": [
@@ -350,7 +350,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "平台与文件夹分布",
-              "ChatGPT、Claude、Gemini、Grok、Copilot 的占比进度条，以及各文件夹（含子文件夹路径）的对话数量统计。"
+              "ChatGPT、Claude、Gemini、Grok、Copilot、Perplexity、DeepSeek、Mistral、Poe 的占比进度条，以及各文件夹（含子文件夹路径）的对话数量统计。"
             ]
           ]
         }
@@ -398,7 +398,7 @@ const ACO_HELP_CONTENT = {
   "es": {
     "skipLink": "Ir a la guía",
     "tocTitle": "Contenido",
-    "offlineBadge": "v1.7.7 · Guía sin conexión",
+    "offlineBadge": "v1.8.1 · Guía sin conexión",
     "ariaToc": "Secciones de la guía",
     "sections": [
       {
@@ -417,13 +417,13 @@ const ACO_HELP_CONTENT = {
         "title": "2. Carpetas, fijar y deshacer",
         "bullets": [
           "Pulsa + Carpeta para crear carpetas con color y asigna chats desde el menú de cada tarjeta.",
-          "Filtra por carpeta (Todos, Sin carpeta, personalizadas) y combínalo con el filtro de plataforma (ChatGPT, Claude, Gemini, Grok, Copilot).",
+          "Filtra por carpeta (Todos, Sin carpeta, personalizadas) y combínalo con el filtro de plataforma (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe).",
           "Usa Fijar para mantener hilos clave arriba y el menú de orden para ordenar por fecha, título o cantidad de mensajes.",
           "¿Borraste algo por error? Pulsa Deshacer en la barra inferior al instante.",
           "Subcarpetas anidadas y Reglas automáticas (Pro): elige una Carpeta padre en + Carpeta para crear jerarquías (al abrir una carpeta padre se incluyen sus subcarpetas) y usa Reglas para clasificar chats automáticamente por palabras clave.",
           "Acciones masivas: marca varias tarjetas de chat (o pulsa Seleccionar todo) para Mover a una carpeta, Exportar o Eliminar en lote con Deshacer.",
-          "Marcadores de mensajes y minimapa (★): pasa el cursor sobre cualquier mensaje en ChatGPT, Claude, Gemini, Grok o Copilot (o en el Lector offline) para marcar respuestas clave con ☆/★ y saltar por el minimapa lateral.",
-          "Orden automático según la IA abierta: al abrir ChatGPT, Claude, Gemini, Grok o Copilot, ThreadVault coloca arriba las carpetas y chats de esa IA (configurable en Filtros)."
+          "Marcadores de mensajes y minimapa (★): pasa el cursor sobre cualquier mensaje en ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe (o en el Lector offline) para marcar respuestas clave con ☆/★ y saltar por el minimapa lateral.",
+          "Orden automático según la IA abierta: al abrir ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe, ThreadVault coloca arriba las carpetas y chats de esa IA (configurable en Filtros)."
         ]
       },
       {
@@ -464,7 +464,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "En Prompts, pulsa + Prompt para guardar plantillas con variables {{variable}} (ej. {{lenguaje}}, {{código}}).",
           "Pulsa Insertar para pegar directamente en el chat activo o Copiar para el portapapeles.",
-          "Escribe / en el cuadro de ChatGPT, Claude, Gemini, Grok o Copilot para abrir el autocompletado de prompts.",
+          "Escribe / en el cuadro de ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe para abrir el autocompletado de prompts.",
           "Navega con ↑/↓, confirma con Enter o Tab y cierra con Esc. Las plantillas con {{variables}} abren un formulario rápido.",
           "Cadenas de prompts (Pro): cambia a Cadenas para crear flujos multipaso con {{variables}} compartidas y pulsa Ejecutar para insertar cada paso en orden."
         ]
@@ -475,7 +475,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Lector offline: pulsa cualquier título o Leer para consultar chats sin conexión; pulsa ↗ para abrir la URL original.",
           "Dentro del Lector offline, usa Guardar en Drive (.md) o Guardar en Drive (.zip) para subir esa conversación directamente a tu carpeta ThreadVault en Google Drive.",
-          "Transferencia entre modelos IA (⇄): pulsa ⇄ en cualquier chat, en el Lector offline o en Exportar y respaldo para llevar el contexto completo o compacto a ChatGPT, Claude, Gemini, Grok o Copilot con inserción automática."
+          "Transferencia entre modelos IA (⇄): pulsa ⇄ en cualquier chat, en el Lector offline o en Exportar y respaldo para llevar el contexto completo o compacto a ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe con inserción automática."
         ],
         "table": {
           "headers": [
@@ -547,7 +547,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "Desglose por plataforma y carpeta",
-              "Barras de porcentaje entre ChatGPT, Claude, Gemini, Grok y Copilot, además del conteo de chats por carpeta y subcarpeta."
+              "Barras de porcentaje entre ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral y Poe, además del conteo de chats por carpeta y subcarpeta."
             ]
           ]
         }
@@ -595,7 +595,7 @@ const ACO_HELP_CONTENT = {
   "ar": {
     "skipLink": "تخطي إلى الدليل",
     "tocTitle": "المحتويات",
-    "offlineBadge": "v1.7.7 · دليل بلا إنترنت",
+    "offlineBadge": "v1.8.1 · دليل بلا إنترنت",
     "ariaToc": "أقسام الدليل",
     "sections": [
       {
@@ -614,13 +614,13 @@ const ACO_HELP_CONTENT = {
         "title": "2. المجلدات والتثبيت والتراجع",
         "bullets": [
           "اضغط + مجلد لإنشاء مجلدات ملونة وتصنيف المحادثات من قائمة كل بطاقة.",
-          "صفّ المحادثات حسب المجلد والمنصة (ChatGPT وClaude وGemini وGrok وCopilot).",
+          "صفّ المحادثات حسب المجلد والمنصة (ChatGPT وClaude وGemini وGrok وCopilot وPerplexity وDeepSeek وMistral وPoe).",
           "استخدم تثبيت لإبقاء المحادثات المهمة في الأعلى، وقائمة الفرز للترتيب حسب التاريخ أو العنوان أو عدد الرسائل.",
           "هل حذفت شيئاً بالخطأ؟ اضغط تراجع في شريط الحالة السفلي فوراً.",
           "المجلدات الفرعية والقواعد التلقائية (Pro): اختر مجلداً رئيسياً داخل + مجلد لبناء تسلسل هرمي، واستخدم القواعد لفرز المحادثات غير المصنفة تلقائياً بالكلمات المفتاحية.",
           "إجراءات جماعية: حدّد عدة بطاقات محادثة (أو اضغط تحديد الكل) لنقلها إلى مجلد أو تصديرها أو حذفها دفعة واحدة مع إمكانية التراجع.",
-          "الإشارات المرجعية للرسائل والخريطة المصغّرة (★): مرّر المؤشر فوق أي رسالة في ChatGPT أو Claude أو Gemini أو Grok أو Copilot (أو داخل القارئ بلا إنترنت) لتمييزها بـ ☆/★ والتنقل السريع عبر الخريطة الجانبية.",
-          "الترتيب التلقائي حسب الذكاء المفتوح: عند فتح ChatGPT أو Claude أو Gemini أو Grok أو Copilot، يضع ThreadVault المجلدات والمحادثات الخاصة به في المقدمة تلقائياً (يمكن التحكم به من الفلاتر)."
+          "الإشارات المرجعية للرسائل والخريطة المصغّرة (★): مرّر المؤشر فوق أي رسالة في ChatGPT أو Claude أو Gemini أو Grok أو Copilot أو Perplexity أو DeepSeek أو Mistral أو Poe (أو داخل القارئ بلا إنترنت) لتمييزها بـ ☆/★ والتنقل السريع عبر الخريطة الجانبية.",
+          "الترتيب التلقائي حسب الذكاء المفتوح: عند فتح ChatGPT أو Claude أو Gemini أو Grok أو Copilot أو Perplexity أو DeepSeek أو Mistral أو Poe، يضع ThreadVault المجلدات والمحادثات الخاصة به في المقدمة تلقائياً (يمكن التحكم به من الفلاتر)."
         ]
       },
       {
@@ -672,7 +672,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "القارئ بلا إنترنت: اضغط عنوان أي محادثة أو قراءة لعرضها داخل اللوحة، واضغط ↗ لفتح الرابط الأصلي.",
           "داخل القارئ بلا إنترنت، استخدم حفظ في Drive (.md) أو حفظ في Drive (.zip) لرفع المحادثة مباشرة إلى مجلد ThreadVault على Google Drive.",
-          "نقل المحادثة بين النماذج (⇄): اضغط ⇄ على أي بطاقة محادثة أو داخل القارئ بلا إنترنت لنقل السياق الكامل أو المختصر إلى ChatGPT أو Claude أو Gemini أو Grok أو Copilot مع إدراج تلقائي."
+          "نقل المحادثة بين النماذج (⇄): اضغط ⇄ على أي بطاقة محادثة أو داخل القارئ بلا إنترنت لنقل السياق الكامل أو المختصر إلى ChatGPT أو Claude أو Gemini أو Grok أو Copilot أو Perplexity أو DeepSeek أو Mistral أو Poe مع إدراج تلقائي."
         ],
         "table": {
           "headers": [
@@ -744,7 +744,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "التوزيع حسب المنصة والمجلد",
-              "نسب الاستخدام عبر ChatGPT وClaude وGemini وGrok وCopilot، وعدد المحادثات في كل مجلد ومجلد فرعي."
+              "نسب الاستخدام عبر ChatGPT وClaude وGemini وGrok وCopilot وPerplexity وDeepSeek وMistral وPoe، وعدد المحادثات في كل مجلد ومجلد فرعي."
             ]
           ]
         }
@@ -792,7 +792,7 @@ const ACO_HELP_CONTENT = {
   "pt_BR": {
     "skipLink": "Ir para o guia",
     "tocTitle": "Conteúdo",
-    "offlineBadge": "v1.7.7 · Guia Offline",
+    "offlineBadge": "v1.8.1 · Guia Offline",
     "ariaToc": "Seções do guia",
     "sections": [
       {
@@ -811,13 +811,13 @@ const ACO_HELP_CONTENT = {
         "title": "2. Pastas, fixação e desfazer",
         "bullets": [
           "Clique em + Pasta para criar pastas coloridas e atribua chats pelo menu de cada cartão.",
-          "Filtre por pasta (Todos, Sem pasta, personalizadas) e combine com a plataforma (ChatGPT, Claude, Gemini, Grok, Copilot).",
+          "Filtre por pasta (Todos, Sem pasta, personalizadas) e combine com a plataforma (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe).",
           "Use Fixar para manter conversas importantes no topo e o menu de ordenação para organizar por data, título ou mensagens.",
           "Excluiu algo por engano? Clique em Desfazer na barra inferior imediatamente.",
           "Subpastas aninhadas e Regras automáticas (Pro): selecione uma Pasta pai em + Pasta para criar hierarquias e use Regras para organizar chats sem pasta automaticamente por palavras-chave.",
           "Ações em lote: marque vários cards de chat (ou clique em Selecionar todos) para Mover para uma pasta, Exportar ou Excluir em massa com Desfazer.",
-          "Favoritos de mensagens e minimapa (★): passe o mouse sobre qualquer mensagem no ChatGPT, Claude, Gemini, Grok ou Copilot (ou no Leitor offline) para marcar respostas com ☆/★ e navegar pelo minimapa lateral.",
-          "Ordenação automática pela IA aberta: ao abrir ChatGPT, Claude, Gemini, Grok ou Copilot, o ThreadVault coloca pastas e chats dessa IA no topo automaticamente (ajustável em Filtros)."
+          "Favoritos de mensagens e minimapa (★): passe o mouse sobre qualquer mensagem no ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe (ou no Leitor offline) para marcar respostas com ☆/★ e navegar pelo minimapa lateral.",
+          "Ordenação automática pela IA aberta: ao abrir ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe, o ThreadVault coloca pastas e chats dessa IA no topo automaticamente (ajustável em Filtros)."
         ]
       },
       {
@@ -858,7 +858,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Em Prompts, clique em + Prompt para criar modelos com {{variavel}} (ex.: {{linguagem}}, {{código}}).",
           "Clique em Inserir para enviar ao campo de chat ativo ou Copiar para a área de transferência.",
-          "Digite / diretamente no ChatGPT, Claude, Gemini, Grok ou Copilot para abrir o autocompletar de prompts.",
+          "Digite / diretamente no ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe para abrir o autocompletar de prompts.",
           "Navegue com ↑/↓, confirme com Enter ou Tab e feche com Esc.",
           "Cadeias de prompts (Pro): alterne para Cadeias para criar fluxos em etapas com {{variaveis}} compartilhadas e clique em Executar para inserir cada passo em ordem."
         ]
@@ -869,7 +869,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Leitor offline: clique no título ou em Ler para ver chats formatados sem internet; clique em ↗ para abrir a URL original.",
           "No Leitor offline, clique em Salvar no Drive (.md) ou Salvar no Drive (.zip) para enviar a conversa direto para a pasta ThreadVault no Google Drive.",
-          "Transferência entre Modelos IA (⇄): clique em ⇄ em qualquer card de chat, no Leitor offline ou em Exportar e Backup para enviar o contexto completo ou compacto para ChatGPT, Claude, Gemini, Grok ou Copilot com inserção automática."
+          "Transferência entre Modelos IA (⇄): clique em ⇄ em qualquer card de chat, no Leitor offline ou em Exportar e Backup para enviar o contexto completo ou compacto para ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe com inserção automática."
         ],
         "table": {
           "headers": [
@@ -941,7 +941,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "Distribuição por Plataforma e Pasta",
-              "Barras percentuais entre ChatGPT, Claude, Gemini, Grok e Copilot, além da contagem por pasta e subpasta."
+              "Barras percentuais entre ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral e Poe, além da contagem por pasta e subpasta."
             ]
           ]
         }
@@ -989,7 +989,7 @@ const ACO_HELP_CONTENT = {
   "fr": {
     "skipLink": "Aller au guide",
     "tocTitle": "Sommaire",
-    "offlineBadge": "v1.7.7 · Guide hors ligne",
+    "offlineBadge": "v1.8.1 · Guide hors ligne",
     "ariaToc": "Sections du guide",
     "sections": [
       {
@@ -1008,13 +1008,13 @@ const ACO_HELP_CONTENT = {
         "title": "2. Dossiers, épinglage et annulation",
         "bullets": [
           "Cliquez sur + Dossier pour créer des dossiers colorés et classer chaque discussion.",
-          "Filtrez par dossier (Tous, Non classés, personnalisés) et par plateforme (ChatGPT, Claude, Gemini, Grok, Copilot).",
+          "Filtrez par dossier (Tous, Non classés, personnalisés) et par plateforme (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe).",
           "Utilisez Épingler pour garder vos fils importants en haut et le tri par date, titre ou nombre de messages.",
           "Suppression accidentelle ? Cliquez immédiatement sur Annuler dans la barre inférieure.",
           "Sous-dossiers et Règles automatiques (Pro) : choisissez un Dossier parent dans + Dossier pour créer une hiérarchie et utilisez Règles pour classer automatiquement les discussions par mots-clés.",
           "Actions groupées : cochez plusieurs discussions (ou cliquez sur Tout sélectionner) pour Déplacer, Exporter ou Supprimer en lot avec Annuler.",
-          "Marque-pages de messages et minicarte (★) : survolez un message sur ChatGPT, Claude, Gemini, Grok ou Copilot (ou dans le Lecteur hors ligne) pour le marquer avec ☆/★ et naviguer via la minicarte latérale.",
-          "Tri automatique selon l'IA ouverte : lorsque vous ouvrez ChatGPT, Claude, Gemini, Grok ou Copilot, ThreadVault place en tête les dossiers et discussions liés à cette IA (réglable dans Filtres)."
+          "Marque-pages de messages et minicarte (★) : survolez un message sur ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe (ou dans le Lecteur hors ligne) pour le marquer avec ☆/★ et naviguer via la minicarte latérale.",
+          "Tri automatique selon l'IA ouverte : lorsque vous ouvrez ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe, ThreadVault place en tête les dossiers et discussions liés à cette IA (réglable dans Filtres)."
         ]
       },
       {
@@ -1055,7 +1055,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Dans Prompts, cliquez sur + Prompt pour enregistrer des modèles avec {{variable}} (ex. {{langage}}, {{code}}).",
           "Cliquez sur Insérer pour coller dans la zone de chat active, ou Copier.",
-          "Tapez / directement dans ChatGPT, Claude, Gemini, Grok ou Copilot pour afficher vos prompts.",
+          "Tapez / directement dans ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe pour afficher vos prompts.",
           "Naviguez avec ↑/↓, validez avec Entrée ou Tab, fermez avec Échap.",
           "Chaînes de prompts (Pro) : passez à Chaînes pour créer des flux multi-étapes avec {{variables}} partagées, puis cliquez sur Lancer pour insérer chaque étape dans l'ordre."
         ]
@@ -1066,7 +1066,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Lecteur hors ligne : cliquez sur un titre ou Lire pour consulter vos discussions sans connexion ; ↗ rouvre l'URL d'origine.",
           "Dans le Lecteur hors ligne, utilisez Enregistrer sur Drive (.md) ou (.zip) pour envoyer la discussion directement dans votre dossier ThreadVault.",
-          "Transfert inter-modèles IA (⇄) : cliquez sur ⇄ sur une discussion, dans le Lecteur hors ligne ou dans Export et sauvegarde pour transférer le contexte complet ou compact vers ChatGPT, Claude, Gemini, Grok ou Copilot avec insertion automatique."
+          "Transfert inter-modèles IA (⇄) : cliquez sur ⇄ sur une discussion, dans le Lecteur hors ligne ou dans Export et sauvegarde pour transférer le contexte complet ou compact vers ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe avec insertion automatique."
         ],
         "table": {
           "headers": [
@@ -1138,7 +1138,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "Répartition par plateforme et dossier",
-              "Barres de répartition entre ChatGPT, Claude, Gemini, Grok et Copilot, et nombre de discussions par dossier et sous-dossier."
+              "Barres de répartition entre ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral et Poe, et nombre de discussions par dossier et sous-dossier."
             ]
           ]
         }
@@ -1186,7 +1186,7 @@ const ACO_HELP_CONTENT = {
   "de": {
     "skipLink": "Zur Anleitung springen",
     "tocTitle": "Inhalt",
-    "offlineBadge": "v1.7.7 · Offline-Anleitung",
+    "offlineBadge": "v1.8.1 · Offline-Anleitung",
     "ariaToc": "Abschnitte der Anleitung",
     "sections": [
       {
@@ -1205,13 +1205,13 @@ const ACO_HELP_CONTENT = {
         "title": "2. Ordner, Anheften & Rückgängig",
         "bullets": [
           "Erstelle mit + Ordner farbige Ordner und ordne Chats über das Dropdown jeder Karte zu.",
-          "Filtere nach Ordnern (Alle, Unsortiert, eigene) und Plattformen (ChatGPT, Claude, Gemini, Grok, Copilot).",
+          "Filtere nach Ordnern (Alle, Unsortiert, eigene) und Plattformen (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe).",
           "Hefte wichtige Threads oben an und sortiere nach Datum, Titel oder Nachrichtenanzahl.",
           "Versehentlich gelöscht? Klicke sofort auf Rückgängig in der unteren Statusleiste.",
           "Unterordner & Auto-Ordner-Regeln (Pro): Wähle unter + Ordner einen übergeordneten Ordner für Hierarchien und nutze Regeln, um unsortierte Chats automatisch nach Schlüsselwörtern einzusortieren.",
           "Sammelaktionen: Markiere mehrere Chats (oder klicke auf Alle angezeigten auswählen), um sie gesammelt zu verschieben, zu exportieren oder mit Rückgängig zu löschen.",
-          "Nachrichten-Lesezeichen & Minimap (★): Fahre auf ChatGPT, Claude, Gemini, Grok oder Copilot (oder im Offline-Reader) über eine Nachricht, um sie mit ☆/★ zu merken und über die Seiten-Minimap direkt dorthin zu springen.",
-          "Automatische Sortierung nach aktiver KI: Wenn du ChatGPT, Claude, Gemini, Grok oder Copilot öffnest, setzt ThreadVault passende Ordner und Chats automatisch nach oben (unter Filter umschaltbar)."
+          "Nachrichten-Lesezeichen & Minimap (★): Fahre auf ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral oder Poe (oder im Offline-Reader) über eine Nachricht, um sie mit ☆/★ zu merken und über die Seiten-Minimap direkt dorthin zu springen.",
+          "Automatische Sortierung nach aktiver KI: Wenn du ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral oder Poe öffnest, setzt ThreadVault passende Ordner und Chats automatisch nach oben (unter Filter umschaltbar)."
         ]
       },
       {
@@ -1252,7 +1252,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Speichere unter Prompts mit + Prompt wiederverwendbare Vorlagen mit {{variable}} (z. B. {{sprache}}, {{code}}).",
           "Nutze Einfügen für direktes Einsetzen im aktiven Chat oder Kopieren.",
-          "Tippe / direkt in ChatGPT, Claude, Gemini, Grok oder Copilot für die Inline-Prompt-Vorschläge.",
+          "Tippe / direkt in ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral oder Poe für die Inline-Prompt-Vorschläge.",
           "Mit ↑/↓ wählen, Enter oder Tab einfügen, Esc schließen.",
           "Prompt-Ketten (Pro): Wechsle zu Prompt-Ketten für mehrstufige Workflows mit gemeinsamen {{Variablen}} und klicke auf Starten, um jeden Schritt der Reihe nach einzufügen."
         ]
@@ -1263,7 +1263,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Offline-Reader: Klicke auf Titel oder Lesen, um Chats offline zu lesen; ↗ öffnet die Live-URL.",
           "Im Offline-Reader kannst du Chats über Auf Drive speichern (.md) oder (.zip) direkt in deinen ThreadVault-Ordner hochladen.",
-          "KI-übergreifende Chat-Übergabe (⇄): Klicke auf ⇄ auf einer Chat-Karte, im Offline-Reader oder unter Export & Backup, um den vollständigen oder kompakten Verlauf in ChatGPT, Claude, Gemini, Grok oder Copilot zu öffnen und automatisch einzufügen."
+          "KI-übergreifende Chat-Übergabe (⇄): Klicke auf ⇄ auf einer Chat-Karte, im Offline-Reader oder unter Export & Backup, um den vollständigen oder kompakten Verlauf in ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral oder Poe zu öffnen und automatisch einzufügen."
         ],
         "table": {
           "headers": [
@@ -1335,7 +1335,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "Plattform- & Ordnerverteilung",
-              "Prozentbalken für ChatGPT, Claude, Gemini, Grok und Copilot sowie Chat-Anzahl pro Ordner und Unterordner."
+              "Prozentbalken für ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral und Poe sowie Chat-Anzahl pro Ordner und Unterordner."
             ]
           ]
         }
@@ -1383,7 +1383,7 @@ const ACO_HELP_CONTENT = {
   "ja": {
     "skipLink": "ガイド本文へ移動",
     "tocTitle": "目次",
-    "offlineBadge": "v1.7.7 · オフラインガイド",
+    "offlineBadge": "v1.8.1 · オフラインガイド",
     "ariaToc": "ガイドのセクション",
     "sections": [
       {
@@ -1407,8 +1407,8 @@ const ACO_HELP_CONTENT = {
           "誤って削除しても、下部バーの「元に戻す」ですぐ復元できます。",
           "サブフォルダ＆自動ルール（Pro）：「+ フォルダ」で親フォルダを指定して階層化でき、「自動ルール」でキーワード一致による自動振り分けや未分類の一括整理が可能です。",
           "一括操作：複数のチャットにチェックを入れる（または「表示中をすべて選択」）と、フォルダ移動・一括エクスポート・一括削除（元に戻す対応）が可能です。",
-          "メッセージ別ブックマーク＆ミニマップ（★）：ChatGPT・Claude・Gemini・Grok・Copilot 上やオフラインリーダーで各発言に ☆/★ ブックマークを付け、右端のミニマップから長いスレッド内の任意のターンへ即座にジャンプできます。",
-          "開いている AI に合わせた自動優先並べ替え：ChatGPT・Claude・Gemini・Grok・Copilot を開くと、その AI に関連するフォルダとチャットが自動的に最上部へ並び替わります（「フィルタ」で切替可能）。"
+          "メッセージ別ブックマーク＆ミニマップ（★）：ChatGPT・Claude・Gemini・Grok・Copilot・Perplexity・DeepSeek・Mistral・Poe 上やオフラインリーダーで各発言に ☆/★ ブックマークを付け、右端のミニマップから長いスレッド内の任意のターンへ即座にジャンプできます。",
+          "開いている AI に合わせた自動優先並べ替え：ChatGPT・Claude・Gemini・Grok・Copilot・Perplexity・DeepSeek・Mistral・Poe を開くと、その AI に関連するフォルダとチャットが自動的に最上部へ並び替わります（「フィルタ」で切替可能）。"
         ]
       },
       {
@@ -1449,7 +1449,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "「プロンプト集」で「+ プロンプト」を押し、{{変数}}（例：{{言語}}、{{コード}}）付きテンプレートを登録できます。",
           "「挿入」で入力欄へ直接反映、「コピー」でクリップボードにコピーできます。",
-          "ChatGPT・Claude・Gemini・Grok・Copilotの入力欄で / を入力すると候補メニューが表示されます。",
+          "ChatGPT・Claude・Gemini・Grok・Copilot・Perplexity・DeepSeek・Mistral・Poeの入力欄で / を入力すると候補メニューが表示されます。",
           "↑/↓ で選択、Enter または Tab で挿入、Esc で閉じます。",
           "プロンプトチェーン（Pro）：「プロンプトチェーン」に切り替えて共有{{変数}}付きの連続ステップを作成し、「実行」で順番に挿入できます。"
         ]
@@ -1460,7 +1460,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "オフライン閲覧：タイトルまたは「閲覧」をクリックするとサイドパネル内で読めます。↗ で元のURLを開きます。",
           "オフラインリーダー内の「ドライブに保存 (.md)」または「(.zip)」から、閲覧中の会話を直接 ThreadVault フォルダへ保存できます。",
-          "クロスモデル・チャット引き継ぎ（⇄）：チャットカードの ⇄ やオフラインリーダーから、会話の全履歴またはコンパクト要約を ChatGPT・Claude・Gemini・Grok・Copilot へ転送し、自動で入力欄に挿入します。"
+          "クロスモデル・チャット引き継ぎ（⇄）：チャットカードの ⇄ やオフラインリーダーから、会話の全履歴またはコンパクト要約を ChatGPT・Claude・Gemini・Grok・Copilot・Perplexity・DeepSeek・Mistral・Poe へ転送し、自動で入力欄に挿入します。"
         ],
         "table": {
           "headers": [
@@ -1532,7 +1532,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "プラットフォーム・フォルダ別内訳",
-              "ChatGPT・Claude・Gemini・Grok・Copilot の割合バーと、各フォルダ（サブフォルダ含む）のチャット数。"
+              "ChatGPT・Claude・Gemini・Grok・Copilot・Perplexity・DeepSeek・Mistral・Poe の割合バーと、各フォルダ（サブフォルダ含む）のチャット数。"
             ]
           ]
         }
@@ -1580,7 +1580,7 @@ const ACO_HELP_CONTENT = {
   "ru": {
     "skipLink": "Перейти к руководству",
     "tocTitle": "Содержание",
-    "offlineBadge": "v1.7.7 · Офлайн-справка",
+    "offlineBadge": "v1.8.1 · Офлайн-справка",
     "ariaToc": "Разделы руководства",
     "sections": [
       {
@@ -1599,13 +1599,13 @@ const ACO_HELP_CONTENT = {
         "title": "2. Папки, закрепление и отмена",
         "bullets": [
           "Нажмите + Папка, чтобы создать цветные папки и распределить чаты.",
-          "Фильтруйте по папкам и платформам (ChatGPT, Claude, Gemini, Grok, Copilot).",
+          "Фильтруйте по папкам и платформам (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe).",
           "Закрепляйте важные чаты сверху и сортируйте по дате, названию или числу сообщений.",
           "Удалили случайно? Нажмите Отменить в нижней строке состояния.",
           "Вложенные подпапки и Авто-правила (Pro): выберите родительскую папку в + Папка для иерархии и используйте Правила для автоматической сортировки неразобранных чатов по ключевым словам.",
           "Массовые действия: отметьте несколько чатов (или нажмите Выбрать все), чтобы массово переместить их в папку, экспортировать или удалить с отменой.",
-          "Закладки на сообщения и миникарта (★): наведите курсор на любую реплику в ChatGPT, Claude, Gemini, Grok или Copilot (или в офлайн-просмотрщике), чтобы отметить её ☆/★ и быстро переходить по боковой миникарте.",
-          "Автосортировка по активной ИИ: при открытии ChatGPT, Claude, Gemini, Grok или Copilot связанные папки и чаты автоматически поднимаются наверх (настраивается в Фильтрах)."
+          "Закладки на сообщения и миникарта (★): наведите курсор на любую реплику в ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral или Poe (или в офлайн-просмотрщике), чтобы отметить её ☆/★ и быстро переходить по боковой миникарте.",
+          "Автосортировка по активной ИИ: при открытии ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral или Poe связанные папки и чаты автоматически поднимаются наверх (настраивается в Фильтрах)."
         ]
       },
       {
@@ -1646,7 +1646,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Создавайте шаблоны в Промптах с переменными {{variable}} (напр. {{язык}}, {{код}}).",
           "Нажмите Вставить для отправки в активное поле чата или Копир.",
-          "Введите / в поле ChatGPT, Claude, Gemini, Grok или Copilot для быстрого выбора промпта.",
+          "Введите / в поле ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral или Poe для быстрого выбора промпта.",
           "Используйте ↑/↓, Enter или Tab для вставки, Esc для закрытия.",
           "Цепочки промптов (Pro): перейдите в Цепочки для многошаговых сценариев с общими {{переменными}} и нажмите Запустить для пошаговой вставки."
         ]
@@ -1657,7 +1657,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Офлайн-чтение: нажмите на заголовок или Читать для просмотра в панели; ↗ открывает исходный URL.",
           "В офлайн-просмотрщике кнопки Сохранить на Диск (.md) и (.zip) загружают чат напрямую в папку ThreadVault на Google Диске.",
-          "Передача чата между моделями ИИ (⇄): нажмите ⇄ на карточке чата или в офлайн-просмотрщике, чтобы перенести полный или компактный контекст в ChatGPT, Claude, Gemini, Grok или Copilot с автовставкой."
+          "Передача чата между моделями ИИ (⇄): нажмите ⇄ на карточке чата или в офлайн-просмотрщике, чтобы перенести полный или компактный контекст в ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral или Poe с автовставкой."
         ],
         "table": {
           "headers": [
@@ -1729,7 +1729,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "По платформам и папкам",
-              "Доли ChatGPT, Claude, Gemini, Grok и Copilot, а также количество чатов по каждой папке и подпапке."
+              "Доли ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral и Poe, а также количество чатов по каждой папке и подпапке."
             ]
           ]
         }
@@ -1777,7 +1777,7 @@ const ACO_HELP_CONTENT = {
   "ko": {
     "skipLink": "가이드 본문으로 건너뛰기",
     "tocTitle": "목차",
-    "offlineBadge": "v1.7.7 · 오프라인 가이드",
+    "offlineBadge": "v1.8.1 · 오프라인 가이드",
     "ariaToc": "가이드 섹션",
     "sections": [
       {
@@ -1796,13 +1796,13 @@ const ACO_HELP_CONTENT = {
         "title": "2. 폴더, 고정 및 실행 취소",
         "bullets": [
           "+ 폴더를 눌러 색상별 폴더를 만들고 각 대화 카드에서 폴더를 지정하세요.",
-          "폴더 칩(전체, 미분류, 사용자 폴더)과 플랫폼 필터(ChatGPT, Claude, Gemini, Grok, Copilot)를 함께 사용할 수 있습니다.",
+          "폴더 칩(전체, 미분류, 사용자 폴더)과 플랫폼 필터(ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe)를 함께 사용할 수 있습니다.",
           "고정으로 중요한 대화를 상단에 유지하고, 정렬 메뉴로 최신순·오래된순·제목순·메시지 수순으로 정렬하세요.",
           "실수로 삭제했다면 하단 상태 표시줄의 실행 취소를 바로 누르세요.",
           "하위 폴더 및 자동 규칙(Pro): + 폴더에서 상위 폴더를 지정해 계층 구조를 만들고, 자동 규칙으로 미분류 대화를 키워드에 따라 자동 분류할 수 있습니다.",
           "일괄 작업: 여러 대화 카드를 체크하거나 표시된 항목 전체 선택을 눌러 폴더 이동, 일괄 내보내기, 일괄 삭제(실행 취소 지원)를 실행할 수 있습니다.",
-          "대화 내 메시지 북마크 및 미니맵(★): ChatGPT, Claude, Gemini, Grok, Copilot 화면이나 오프라인 리더에서 개별 메시지에 ☆/★ 북마크를 표시하고 오른쪽 미니맵으로 원하는 위치에 즉시 이동하세요.",
-          "활성 AI 자동 상단 정렬: ChatGPT, Claude, Gemini, Grok, Copilot 탭을 열면 해당 AI 관련 폴더와 대화가 자동으로 맨 위에 정렬됩니다(필터에서 켜고 끌 수 있음)."
+          "대화 내 메시지 북마크 및 미니맵(★): ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe 화면이나 오프라인 리더에서 개별 메시지에 ☆/★ 북마크를 표시하고 오른쪽 미니맵으로 원하는 위치에 즉시 이동하세요.",
+          "활성 AI 자동 상단 정렬: ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe 탭을 열면 해당 AI 관련 폴더와 대화가 자동으로 맨 위에 정렬됩니다(필터에서 켜고 끌 수 있음)."
         ]
       },
       {
@@ -1843,7 +1843,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "프롬프트 탭에서 + 프롬프트를 눌러 {{언어}}, {{코드}} 같은 {{변수}} 템플릿을 저장하세요.",
           "삽입을 누르면 현재 AI 입력창에 바로 들어가며, 복사로 클립보드에 복사할 수 있습니다.",
-          "ChatGPT, Claude, Gemini, Grok, Copilot 입력창에 / 를 입력하면 인라인 프롬프트 자동완성이 열립니다.",
+          "ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe 입력창에 / 를 입력하면 인라인 프롬프트 자동완성이 열립니다.",
           "↑/↓ 로 이동하고 Enter 또는 Tab으로 삽입, Esc로 닫을 수 있습니다.",
           "프롬프트 체인(Pro): 프롬프트 체인 탭에서 공유 {{변수}}가 포함된 다단계 워크플로를 만들고 실행 버튼으로 순서대로 삽입하세요."
         ]
@@ -1854,7 +1854,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "오프라인 읽기: 대화 제목이나 읽기를 클릭하면 패널 안에서 바로 볼 수 있으며, ↗ 로 원본 URL을 엽니다.",
           "오프라인 리더 상단의 Drive에 저장 (.md) 또는 (.zip) 버튼으로 현재 대화를 Google 드라이브의 ThreadVault 폴더에 바로 업로드할 수 있습니다.",
-          "크로스 모델 채팅 핸드오프(⇄): 대화 카드의 ⇄ 또는 오프라인 리더에서 전체/요약 맥락을 ChatGPT, Claude, Gemini, Grok, Copilot으로 전송해 새 창에 자동으로 입력할 수 있습니다."
+          "크로스 모델 채팅 핸드오프(⇄): 대화 카드의 ⇄ 또는 오프라인 리더에서 전체/요약 맥락을 ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe으로 전송해 새 창에 자동으로 입력할 수 있습니다."
         ],
         "table": {
           "headers": [
@@ -1926,7 +1926,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "플랫폼 및 폴더별 분포",
-              "ChatGPT, Claude, Gemini, Grok, Copilot 비율 막대와 폴더·하위 폴더별 대화 수."
+              "ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe 비율 막대와 폴더·하위 폴더별 대화 수."
             ]
           ]
         }
@@ -1974,7 +1974,7 @@ const ACO_HELP_CONTENT = {
   "id": {
     "skipLink": "Lompat ke panduan",
     "tocTitle": "Daftar Isi",
-    "offlineBadge": "v1.7.7 · Panduan Offline",
+    "offlineBadge": "v1.8.1 · Panduan Offline",
     "ariaToc": "Bagian panduan",
     "sections": [
       {
@@ -1993,13 +1993,13 @@ const ACO_HELP_CONTENT = {
         "title": "2. Folder, Sematkan & Urungkan",
         "bullets": [
           "Klik + Folder untuk membuat folder berwarna dan atur chat dari dropdown di setiap kartu.",
-          "Filter berdasarkan folder dan platform (ChatGPT, Claude, Gemini, Grok, Copilot).",
+          "Filter berdasarkan folder dan platform (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe).",
           "Gunakan Sematkan untuk menahan chat penting di atas dan menu urutkan untuk menyusun ulang.",
           "Terhapus tanpa sengaja? Klik Urungkan di bilah status bawah.",
           "Subfolder & Aturan Otomatis (Pro): pilih Folder Induk di + Folder untuk membuat hierarki dan gunakan Aturan untuk mengelompokkan chat otomatis berdasarkan kata kunci.",
           "Aksi massal: centang beberapa kartu chat (atau klik Pilih semua yang tampil) untuk Pindah folder, Ekspor, atau Hapus sekaligus dengan Urungkan.",
-          "Marka Pesan & Minimap (★): arahkan kursor ke pesan mana pun di ChatGPT, Claude, Gemini, Grok, atau Copilot (atau di Pembaca Offline) untuk menandai jawaban penting dengan ☆/★ dan melompat cepat lewat minimap samping.",
-          "Urut Otomatis AI Aktif: Saat membuka ChatGPT, Claude, Gemini, Grok, atau Copilot, ThreadVault otomatis menempatkan folder dan chat untuk AI tersebut di urutan teratas (dapat diatur di Filter)."
+          "Marka Pesan & Minimap (★): arahkan kursor ke pesan mana pun di ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, atau Poe (atau di Pembaca Offline) untuk menandai jawaban penting dengan ☆/★ dan melompat cepat lewat minimap samping.",
+          "Urut Otomatis AI Aktif: Saat membuka ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, atau Poe, ThreadVault otomatis menempatkan folder dan chat untuk AI tersebut di urutan teratas (dapat diatur di Filter)."
         ]
       },
       {
@@ -2040,7 +2040,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Di tab Prompt, klik + Prompt untuk menyimpan template dengan {{variabel}} seperti {{bahasa}} atau {{kode}}.",
           "Klik Sisipkan untuk langsung mengisi kotak chat aktif, atau Salin.",
-          "Ketik / di kotak chat ChatGPT, Claude, Gemini, Grok, atau Copilot untuk pelengkapan otomatis prompt.",
+          "Ketik / di kotak chat ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, atau Poe untuk pelengkapan otomatis prompt.",
           "Navigasi dengan ↑/↓, sisipkan dengan Enter atau Tab, tutup dengan Esc.",
           "Rantai Prompt (Pro): beralih ke Rantai Prompt untuk membuat alur kerja bertahap dengan {{variabel}} bersama, lalu klik Jalankan untuk menyisipkan tiap langkah berurutan."
         ]
@@ -2051,7 +2051,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Pembaca offline: klik judul chat atau Baca untuk membaca tanpa internet; ↗ membuka URL asli.",
           "Di dalam Pembaca Offline, klik Simpan ke Drive (.md) atau (.zip) untuk mengunggah percakapan langsung ke folder ThreadVault di Google Drive.",
-          "Estafet Chat Lintas-Model (⇄): klik ⇄ pada kartu chat atau di Pembaca Offline untuk memindahkan konteks lengkap atau ringkas ke ChatGPT, Claude, Gemini, Grok, atau Copilot dengan penyisipan otomatis."
+          "Estafet Chat Lintas-Model (⇄): klik ⇄ pada kartu chat atau di Pembaca Offline untuk memindahkan konteks lengkap atau ringkas ke ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, atau Poe dengan penyisipan otomatis."
         ],
         "table": {
           "headers": [
@@ -2123,7 +2123,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "Rincian Platform & Folder",
-              "Grafik persentase ChatGPT, Claude, Gemini, Grok, dan Copilot, serta jumlah chat per folder dan subfolder."
+              "Grafik persentase ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, dan Poe, serta jumlah chat per folder dan subfolder."
             ]
           ]
         }
@@ -2171,7 +2171,7 @@ const ACO_HELP_CONTENT = {
   "it": {
     "skipLink": "Vai alla guida",
     "tocTitle": "Indice",
-    "offlineBadge": "v1.7.7 · Guida offline",
+    "offlineBadge": "v1.8.1 · Guida offline",
     "ariaToc": "Sezioni della guida",
     "sections": [
       {
@@ -2190,13 +2190,13 @@ const ACO_HELP_CONTENT = {
         "title": "2. Cartelle, fissaggio e annulla",
         "bullets": [
           "Clicca + Cartella per creare cartelle colorate e assegnare le chat dal menu di ogni scheda.",
-          "Filtra per cartella e piattaforma (ChatGPT, Claude, Gemini, Grok, Copilot).",
+          "Filtra per cartella e piattaforma (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe).",
           "Usa Fissa per tenere in alto le chat importanti e il menu di ordinamento per data, titolo o numero di messaggi.",
           "Eliminato per errore? Clicca subito Annulla nella barra di stato in basso.",
           "Sottocartelle e Regole automatiche (Pro): scegli una Cartella padre in + Cartella per creare gerarchie e usa Regole per ordinare automaticamente le chat per parole chiave.",
           "Azioni multiple: seleziona più schede chat (o clicca Seleziona tutte) per Spostare, Esportare o Eliminare in blocco con Annulla.",
-          "Segnalibri dei messaggi e minimappa (★): passa il cursore su un messaggio in ChatGPT, Claude, Gemini, Grok o Copilot (o nel Lettore offline) per salvarlo con ☆/★ e saltare rapidamente tramite la minimappa laterale.",
-          "Ordinamento automatico per IA aperta: quando apri ChatGPT, Claude, Gemini, Grok o Copilot, ThreadVault porta automaticamente in cima cartelle e chat di quella IA (regolabile in Filtri)."
+          "Segnalibri dei messaggi e minimappa (★): passa il cursore su un messaggio in ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe (o nel Lettore offline) per salvarlo con ☆/★ e saltare rapidamente tramite la minimappa laterale.",
+          "Ordinamento automatico per IA aperta: quando apri ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe, ThreadVault porta automaticamente in cima cartelle e chat di quella IA (regolabile in Filtri)."
         ]
       },
       {
@@ -2237,7 +2237,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "In Prompt, clicca + Prompt per salvare modelli con {{variabile}} (es. {{linguaggio}}, {{codice}}).",
           "Clicca Inserisci per incollare nella chat attiva o Copia negli appunti.",
-          "Digita / direttamente in ChatGPT, Claude, Gemini, Grok o Copilot per l'autocompletamento dei prompt.",
+          "Digita / direttamente in ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe per l'autocompletamento dei prompt.",
           "Usa ↑/↓ per scegliere, Invio o Tab per inserire, Esc per chiudere.",
           "Catene di prompt (Pro): passa a Catene per creare flussi multi-step con {{variabili}} condivise e clicca Avvia per inserire ogni passaggio in sequenza."
         ]
@@ -2248,7 +2248,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Lettore offline: clicca un titolo o Leggi per consultare le chat senza rete; ↗ riapre l'URL live.",
           "Nel Lettore offline, usa Salva su Drive (.md) o Salva su Drive (.zip) per caricare la chat direttamente nella cartella ThreadVault su Google Drive.",
-          "Passaggio Chat tra Modelli IA (⇄): clicca ⇄ su una scheda chat o nel Lettore offline per trasferire il contesto completo o compatto in ChatGPT, Claude, Gemini, Grok o Copilot con inserimento automatico."
+          "Passaggio Chat tra Modelli IA (⇄): clicca ⇄ su una scheda chat o nel Lettore offline per trasferire il contesto completo o compatto in ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe con inserimento automatico."
         ],
         "table": {
           "headers": [
@@ -2320,7 +2320,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "Suddivisione per Piattaforma e Cartella",
-              "Barre percentuali tra ChatGPT, Claude, Gemini, Grok e Copilot, oltre al conteggio per cartella e sottocartella."
+              "Barre percentuali tra ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral e Poe, oltre al conteggio per cartella e sottocartella."
             ]
           ]
         }
@@ -2368,7 +2368,7 @@ const ACO_HELP_CONTENT = {
   "tr": {
     "skipLink": "Kılavuza geç",
     "tocTitle": "İçindekiler",
-    "offlineBadge": "v1.7.7 · Çevrimdışı Kılavuz",
+    "offlineBadge": "v1.8.1 · Çevrimdışı Kılavuz",
     "ariaToc": "Kılavuz bölümleri",
     "sections": [
       {
@@ -2387,13 +2387,13 @@ const ACO_HELP_CONTENT = {
         "title": "2. Klasörler, Sabitleme ve Geri Alma",
         "bullets": [
           "+ Klasör ile renkli klasörler oluşturun ve her karttan sohbetleri atayın.",
-          "Klasör ve platforma (ChatGPT, Claude, Gemini, Grok, Copilot) göre filtreleyin.",
+          "Klasör ve platforma (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe) göre filtreleyin.",
           "Önemli sohbetleri Sabitle ile üstte tutun; tarih, başlık veya mesaj sayısına göre sıralayın.",
           "Yanlışlıkla sildiyseniz alt çubuktaki Geri Al düğmesine hemen tıklayın.",
           "Alt Klasörler ve Otomatik Kurallar (Pro): + Klasör içinde Üst Klasör seçerek hiyerarşi oluşturun; Kurallar ile klasörsüz sohbetleri anahtar kelimelere göre otomatik sıralayın.",
           "Toplu işlemler: birden fazla sohbet kartını işaretleyin (veya Gösterilenlerin tümünü seç'e tıklayın) ve Geri Al desteğiyle topluca Taşıyın, Dışa Aktarın veya Silin.",
-          "Sohbet İçi Mesaj Yer İmleri ve Mini Harita (★): ChatGPT, Claude, Gemini, Grok veya Copilot üzerinde (ya da Çevrimdışı Okuyucu'da) herhangi bir mesajın üzerine gelerek ☆/★ ile işaretleyin ve yan mini haritadan tek tıkla atlayın.",
-          "Etkin YZ Otomatik Sıralama: ChatGPT, Claude, Gemini, Grok veya Copilot'u açtığınızda ThreadVault o yapay zekaya ait klasör ve sohbetleri otomatik olarak en üste taşır (Filtreler'den açılıp kapatılabilir)."
+          "Sohbet İçi Mesaj Yer İmleri ve Mini Harita (★): ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral veya Poe üzerinde (ya da Çevrimdışı Okuyucu'da) herhangi bir mesajın üzerine gelerek ☆/★ ile işaretleyin ve yan mini haritadan tek tıkla atlayın.",
+          "Etkin YZ Otomatik Sıralama: ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral veya Poe'u açtığınızda ThreadVault o yapay zekaya ait klasör ve sohbetleri otomatik olarak en üste taşır (Filtreler'den açılıp kapatılabilir)."
         ]
       },
       {
@@ -2434,7 +2434,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "İstem Kütüphanesinde + İstem ile {{dil}}, {{kod}} gibi {{değişken}} şablonları kaydedin.",
           "Ekle ile doğrudan aktif sohbet kutusuna yapıştırın veya Kopyala'yı kullanın.",
-          "ChatGPT, Claude, Gemini, Grok veya Copilot kutusuna / yazarak anında istem seçiciyi açın.",
+          "ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral veya Poe kutusuna / yazarak anında istem seçiciyi açın.",
           "↑/↓ ile gezin, Enter veya Tab ile ekleyin, Esc ile kapatın.",
           "İstem Zincirleri (Pro): Ortak {{değişkenler}} içeren çok adımlı iş akışları için İstem Zincirleri'ne geçin ve Çalıştır ile her adımı sırayla ekleyin."
         ]
@@ -2445,7 +2445,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Çevrimdışı Okuyucu: Başlığa veya Oku'ya tıklayarak çevrimdışı okuyun; ↗ ile canlı bağlantıyı açın.",
           "Çevrimdışı Okuyucu içindeki Drive'a Kaydet (.md) veya (.zip) düğmeleriyle sohbeti doğrudan Google Drive'daki ThreadVault klasörüne yükleyin.",
-          "Modeller Arası Sohbet Aktarımı (⇄): herhangi bir sohbet kartındaki veya Çevrimdışı Okuyucu'daki ⇄ düğmesine tıklayarak tam ya da kompakt bağlamı ChatGPT, Claude, Gemini, Grok veya Copilot'a otomatik yapıştırarak aktarın."
+          "Modeller Arası Sohbet Aktarımı (⇄): herhangi bir sohbet kartındaki veya Çevrimdışı Okuyucu'daki ⇄ düğmesine tıklayarak tam ya da kompakt bağlamı ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral veya Poe'a otomatik yapıştırarak aktarın."
         ],
         "table": {
           "headers": [
@@ -2517,7 +2517,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "Platform ve Klasör Dağılımı",
-              "ChatGPT, Claude, Gemini, Grok ve Copilot yüzde çubukları ile klasör/alt klasör başına sohbet sayıları."
+              "ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ve Poe yüzde çubukları ile klasör/alt klasör başına sohbet sayıları."
             ]
           ]
         }
@@ -2565,7 +2565,7 @@ const ACO_HELP_CONTENT = {
   "vi": {
     "skipLink": "Chuyển đến hướng dẫn",
     "tocTitle": "Mục lục",
-    "offlineBadge": "v1.7.7 · Hướng dẫn ngoại tuyến",
+    "offlineBadge": "v1.8.1 · Hướng dẫn ngoại tuyến",
     "ariaToc": "Các phần hướng dẫn",
     "sections": [
       {
@@ -2584,13 +2584,13 @@ const ACO_HELP_CONTENT = {
         "title": "2. Thư mục, Ghim & Hoàn tác",
         "bullets": [
           "Nhấn + Thư mục để tạo thư mục nhiều màu và phân loại chat trên từng thẻ.",
-          "Lọc theo thư mục (Tất cả, Chưa phân loại, tùy chỉnh) kết hợp với nền tảng (ChatGPT, Claude, Gemini, Grok, Copilot).",
+          "Lọc theo thư mục (Tất cả, Chưa phân loại, tùy chỉnh) kết hợp với nền tảng (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe).",
           "Dùng Ghim để giữ cuộc trò chuyện quan trọng lên đầu và sắp xếp theo thời gian, tiêu đề hoặc số tin nhắn.",
           "Xóa nhầm? Nhấn ngay Hoàn tác ở thanh trạng thái bên dưới.",
           "Thư mục con & Quy tắc tự động (Pro): chọn Thư mục cha trong + Thư mục để tạo cây phân cấp và dùng Quy tắc để tự động phân loại cuộc trò chuyện theo từ khóa.",
           "Thao tác hàng loạt: chọn nhiều thẻ trò chuyện (hoặc nhấn Chọn tất cả đang hiện) để Di chuyển thư mục, Xuất hoặc Xóa hàng loạt kèm Hoàn tác.",
-          "Đánh dấu tin nhắn & Bản đồ thu nhỏ (★): di chuột vào tin nhắn bất kỳ trên ChatGPT, Claude, Gemini, Grok hoặc Copilot (hoặc trong Trình đọc ngoại tuyến) để gắn sao ☆/★ và nhảy nhanh qua bản đồ thu nhỏ bên cạnh.",
-          "Tự động ưu tiên AI đang mở: Khi mở ChatGPT, Claude, Gemini, Grok hoặc Copilot, ThreadVault tự động đưa thư mục và cuộc trò chuyện thuộc AI đó lên đầu (có thể bật/tắt trong Bộ lọc)."
+          "Đánh dấu tin nhắn & Bản đồ thu nhỏ (★): di chuột vào tin nhắn bất kỳ trên ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral hoặc Poe (hoặc trong Trình đọc ngoại tuyến) để gắn sao ☆/★ và nhảy nhanh qua bản đồ thu nhỏ bên cạnh.",
+          "Tự động ưu tiên AI đang mở: Khi mở ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral hoặc Poe, ThreadVault tự động đưa thư mục và cuộc trò chuyện thuộc AI đó lên đầu (có thể bật/tắt trong Bộ lọc)."
         ]
       },
       {
@@ -2631,7 +2631,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Trong Thư viện Prompt, nhấn + Prompt để lưu mẫu có biến {{biến}} (vd: {{ngôn_ngữ}}, {{mã}}).",
           "Nhấn Chèn để điền trực tiếp vào ô chat đang mở, hoặc Sao chép.",
-          "Gõ / ngay trong ChatGPT, Claude, Gemini, Grok hoặc Copilot để mở gợi ý prompt nhanh.",
+          "Gõ / ngay trong ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral hoặc Poe để mở gợi ý prompt nhanh.",
           "Dùng ↑/↓ để chọn, Enter hoặc Tab để chèn, Esc để đóng.",
           "Chuỗi Prompt (Pro): chuyển sang Chuỗi Prompt để tạo quy trình nhiều bước dùng chung {{biến}}, sau đó nhấn Chạy chuỗi để chèn từng bước theo thứ tự."
         ]
@@ -2642,7 +2642,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Đọc ngoại tuyến: nhấn tiêu đề chat hoặc Đọc để xem trong bảng điều khiển; ↗ mở lại URL gốc.",
           "Trong Trình đọc ngoại tuyến, nhấn Lưu vào Drive (.md) hoặc (.zip) để tải thẳng cuộc trò chuyện lên thư mục ThreadVault trên Google Drive.",
-          "Chuyển tiếp Hội thoại Đa Mô hình (⇄): nhấn ⇄ trên thẻ trò chuyện hoặc trong Trình đọc ngoại tuyến để chuyển ngữ cảnh đầy đủ hoặc rút gọn sang ChatGPT, Claude, Gemini, Grok hoặc Copilot với tính năng tự động chèn."
+          "Chuyển tiếp Hội thoại Đa Mô hình (⇄): nhấn ⇄ trên thẻ trò chuyện hoặc trong Trình đọc ngoại tuyến để chuyển ngữ cảnh đầy đủ hoặc rút gọn sang ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral hoặc Poe với tính năng tự động chèn."
         ],
         "table": {
           "headers": [
@@ -2714,7 +2714,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "Phân bổ Nền tảng & Thư mục",
-              "Biểu đồ tỷ lệ ChatGPT, Claude, Gemini, Grok, Copilot và số lượng cuộc trò chuyện theo từng thư mục, thư mục con."
+              "Biểu đồ tỷ lệ ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe và số lượng cuộc trò chuyện theo từng thư mục, thư mục con."
             ]
           ]
         }
@@ -2792,7 +2792,7 @@ function acoFormatHelpText(str = "") {
 
   // Style template variables {{...}}, operators (platform:..., in:...), domains, and file/folder names as <code>
   html = html.replace(
-    /(\{\{[^}]+\}\}|\b(?:platform|in):[^\s,。、；)]+|\b(?:chatgpt\.com|claude\.ai|gemini\.google\.com|grok\.com|copilot\.microsoft\.com|chat\.md|chat\.html|metadata\.json|unlimitedStorage|media\/|attachments\/))/g,
+    /(\{\{[^}]+\}\}|\b(?:platform|in):[^\s,。、；)]+|\b(?:chatgpt\.com|claude\.ai|gemini\.google\.com|grok\.com|copilot\.microsoft\.com|perplexity\.ai|chat\.deepseek\.com|chat\.mistral\.ai|poe\.com|chat\.md|chat\.html|metadata\.json|unlimitedStorage|media\/|attachments\/))/g,
     "<code>$1</code>"
   );
 

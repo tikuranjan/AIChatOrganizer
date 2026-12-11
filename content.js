@@ -1,4 +1,4 @@
-// ThreadVault v1.7.7 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
+// ThreadVault v1.8.1 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
 
 (function () {
   if (window.__ACO_LOADED__) return;
@@ -56,6 +56,10 @@
     if (host.includes("gemini.google.com")) return "gemini";
     if (host.includes("grok.com") || (host.includes("x.com") && path.startsWith("/i/grok"))) return "grok";
     if (host.includes("copilot.microsoft.com") || host.includes("m365.cloud.microsoft")) return "copilot";
+    if (host.includes("perplexity.ai")) return "perplexity";
+    if (host.includes("deepseek.com")) return "deepseek";
+    if (host.includes("chat.mistral.ai")) return "mistral";
+    if (host.includes("poe.com")) return "poe";
     return "unknown";
   }
 
@@ -84,6 +88,22 @@
       if (chatsIdx !== -1 && parts[chatsIdx + 1]) return `copilot:${parts[chatsIdx + 1]}`;
       const convParam = params.get("conversationId") || params.get("chatId");
       if (convParam) return `copilot:${convParam}`;
+    } else if (platform === "perplexity") {
+      const sIdx = parts.indexOf("search");
+      if (sIdx !== -1 && parts[sIdx + 1]) return `perplexity:${parts[sIdx + 1]}`;
+      const tIdx = parts.indexOf("thread");
+      if (tIdx !== -1 && parts[tIdx + 1]) return `perplexity:${parts[tIdx + 1]}`;
+    } else if (platform === "deepseek") {
+      const sIdx = parts.indexOf("s");
+      if (sIdx !== -1 && parts[sIdx + 1]) return `deepseek:${parts[sIdx + 1]}`;
+      const cIdx = parts.indexOf("chat");
+      if (cIdx !== -1 && parts[cIdx + 1]) return `deepseek:${parts[cIdx + 1]}`;
+    } else if (platform === "mistral") {
+      const cIdx = parts.indexOf("chat");
+      if (cIdx !== -1 && parts[cIdx + 1]) return `mistral:${parts[cIdx + 1]}`;
+    } else if (platform === "poe") {
+      const cIdx = parts.indexOf("chat");
+      if (cIdx !== -1 && parts[cIdx + 1]) return `poe:${parts[cIdx + 1]}`;
     }
     return `${platform}:${path || "home"}`;
   }
@@ -419,6 +439,52 @@
         const isUser = dc.includes("user") || dt.includes("user") || cls.includes("user-message");
         turns.push({ role: isUser ? "User" : "Assistant", el });
       });
+    } else if (platform === "perplexity") {
+      const raw = document.querySelectorAll(
+        '[data-testid="user-query"], [data-testid="query-text"], [data-renderer="lm"], [class*="prose"], .query-text'
+      );
+      filterTopLevelMatches(raw).forEach((el) => {
+        const dt = (el.getAttribute("data-testid") || "").toLowerCase();
+        const cls = String(el.className || "").toLowerCase();
+        const isUser =
+          dt.includes("query") ||
+          cls.includes("query-text") ||
+          Boolean(el.closest('[data-testid="user-query"]'));
+        turns.push({ role: isUser ? "User" : "Assistant", el });
+      });
+    } else if (platform === "deepseek") {
+      const raw = document.querySelectorAll(
+        '.ds-markdown, [data-message-author-role], [class*="fbb737a4"], [class*="user-message"], [class*="assistant-message"]'
+      );
+      filterTopLevelMatches(raw).forEach((el, idx) => {
+        const roleAttr = (el.getAttribute("data-message-author-role") || "").toLowerCase();
+        const cls = String(el.className || "").toLowerCase();
+        const isUser =
+          roleAttr === "user" ||
+          cls.includes("user") ||
+          (!cls.includes("ds-markdown") && !roleAttr && idx % 2 === 0);
+        turns.push({ role: isUser ? "User" : "Assistant", el });
+      });
+    } else if (platform === "mistral") {
+      const raw = document.querySelectorAll(
+        '[data-message-author-role], [data-testid="user-message"], [data-testid="assistant-message"], .prose'
+      );
+      filterTopLevelMatches(raw).forEach((el) => {
+        const roleAttr = (el.getAttribute("data-message-author-role") || "").toLowerCase();
+        const dt = (el.getAttribute("data-testid") || "").toLowerCase();
+        const isUser = roleAttr === "user" || dt.includes("user");
+        turns.push({ role: isUser ? "User" : "Assistant", el });
+      });
+    } else if (platform === "poe") {
+      const raw = document.querySelectorAll(
+        '[class*="Message_rightSideMessageBubble"], [class*="Message_leftSideMessageBubble"], [data-testid="user-message"], [data-testid="bot-message"]'
+      );
+      filterTopLevelMatches(raw).forEach((el) => {
+        const cls = String(el.className || "");
+        const dt = (el.getAttribute("data-testid") || "").toLowerCase();
+        const isUser = cls.includes("rightSideMessageBubble") || dt.includes("user");
+        turns.push({ role: isUser ? "User" : "Assistant", el });
+      });
     }
 
     if (turns.length === 0) {
@@ -450,9 +516,9 @@
 
   function extractTitle(platform, messages) {
     let docTitle = (document.title || "")
-      .replace(/\s*[-|–]\s*(ChatGPT|Claude|Google Gemini|Gemini|Grok|Microsoft Copilot|Copilot).*$/i, "")
+      .replace(/\s*[-|–]\s*(ChatGPT|Claude|Google Gemini|Gemini|Grok|Microsoft Copilot|Copilot|Perplexity|DeepSeek|Le Chat|Mistral|Poe).*$/i, "")
       .trim();
-    if (!docTitle || /^(ChatGPT|Claude|Gemini|Grok|Microsoft Copilot|Copilot|New chat)$/i.test(docTitle)) {
+    if (!docTitle || /^(ChatGPT|Claude|Gemini|Grok|Microsoft Copilot|Copilot|Perplexity|DeepSeek|Le Chat|Mistral|Poe|New chat)$/i.test(docTitle)) {
       const firstUser = messages.find((m) => m.role === "User");
       if (firstUser) {
         docTitle = firstUser.content.replace(/[#*`>_]/g, "").split("\n")[0].slice(0, 72).trim();
@@ -596,7 +662,11 @@
       claude: ['div.ProseMirror[contenteditable="true"]', 'div[contenteditable="true"][data-placeholder]', "textarea"],
       gemini: ['div.ql-editor[contenteditable="true"]', 'rich-textarea div[contenteditable="true"]', "textarea"],
       grok: ['textarea[aria-label*="Grok" i]', 'div.ProseMirror[contenteditable="true"]', 'textarea[placeholder]', 'div[contenteditable="true"]', "textarea"],
-      copilot: ['textarea#userInput', 'textarea[data-testid="composer-input"]', 'textarea[aria-label*="Copilot" i]', 'textarea[placeholder]', 'div[contenteditable="true"]', "textarea"]
+      copilot: ['textarea#userInput', 'textarea[data-testid="composer-input"]', 'textarea[aria-label*="Copilot" i]', 'textarea[placeholder]', 'div[contenteditable="true"]', "textarea"],
+      perplexity: ['[data-lexical-editor="true"][contenteditable="true"]', '#ask-input', 'textarea[placeholder*="Ask" i]', 'div[contenteditable="true"]', "textarea"],
+      deepseek: ['#chat-input', 'textarea[placeholder*="DeepSeek" i]', 'textarea[placeholder]', 'div[contenteditable="true"]', "textarea"],
+      mistral: ['textarea[placeholder*="Mistral" i]', 'textarea[placeholder*="Le Chat" i]', 'div.ProseMirror[contenteditable="true"]', 'textarea[placeholder]', 'div[contenteditable="true"]', "textarea"],
+      poe: ['textarea[class*="GrowingTextArea"]', 'textarea[placeholder*="Talk" i]', 'textarea[placeholder]', 'div[contenteditable="true"]', "textarea"]
     };
     const list = selectors[platform] || ["textarea", 'div[contenteditable="true"]'];
     for (const sel of list) {

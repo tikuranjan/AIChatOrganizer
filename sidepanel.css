@@ -35,6 +35,10 @@
   --badge-gemini-text: #93c5fd;
   --badge-grok-text: #f1f5f9;
   --badge-copilot-text: #22d3ee;
+  --badge-perplexity-text: #2dd4bf;
+  --badge-deepseek-text: #60a5fa;
+  --badge-mistral-text: #fb923c;
+  --badge-poe-text: #c084fc;
   --badge-cat-text: #a5b4fc;
   --accent-rgb: 79, 70, 229;
   --danger-rgb: 239, 68, 68;
@@ -74,6 +78,10 @@
   --badge-gemini-text: #1d4ed8;
   --badge-grok-text: #334155;
   --badge-copilot-text: #155e75;
+  --badge-perplexity-text: #115e59;
+  --badge-deepseek-text: #1d4ed8;
+  --badge-mistral-text: #9a3412;
+  --badge-poe-text: #6b21a8;
   --badge-cat-text: #4338ca;
   --accent-rgb: 79, 70, 229;
   --danger-rgb: 220, 38, 38;
@@ -417,6 +425,10 @@ kbd {
 .badge-gemini { background: #3b82f633; color: var(--badge-gemini-text); }
 .badge-grok { background: #94a3b833; color: var(--badge-grok-text); }
 .badge-copilot { background: #06b6d433; color: var(--badge-copilot-text); }
+.badge-perplexity { background: #14b8a633; color: var(--badge-perplexity-text); }
+.badge-deepseek { background: #3b82f633; color: var(--badge-deepseek-text); }
+.badge-mistral { background: #f9731633; color: var(--badge-mistral-text); }
+.badge-poe { background: #a855f733; color: var(--badge-poe-text); }
 .badge-cat { background: #6366f133; color: var(--accent-text); }
 
 .snippet {

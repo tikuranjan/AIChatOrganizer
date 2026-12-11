@@ -1,4 +1,4 @@
-// ThreadVault v1.7.7 — Side Panel Controller (14 Languages + Trial & Subscription)
+// ThreadVault v1.8.1 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -68,7 +68,7 @@ function escapeHtml(str = "") {
     .replace(/"/g, "&quot;");
 }
 
-const KNOWN_PLATFORMS = ["chatgpt", "claude", "gemini", "grok", "copilot"];
+const KNOWN_PLATFORMS = ["chatgpt", "claude", "gemini", "grok", "copilot", "perplexity", "deepseek", "mistral", "poe"];
 function safePlatform(p) {
   return KNOWN_PLATFORMS.includes(p) ? p : "unknown";
 }
@@ -110,7 +110,7 @@ function sanitizeImportedChat(key, c) {
     id: String(key).slice(0, 300),
     platform: safePlatform(c.platform),
     url,
-    title: typeof c.title === "string" ? c.title.slice(0, 300) : "Untitled Chat",
+    title: typeof c.title === "string" && c.title.trim() ? c.title.slice(0, 300) : t("untitledChat"),
     folderId: typeof c.folderId === "string" ? c.folderId.slice(0, 200) : null,
     pinned: Boolean(c.pinned),
     bookmarks,
@@ -167,7 +167,7 @@ function sanitizeImport(parsed) {
         rules.push({
           id: r.id.slice(0, 200),
           keywords,
-          platform: ["all", "chatgpt", "claude", "gemini", "grok", "copilot"].includes(r.platform) ? r.platform : "all",
+          platform: ["all", "chatgpt", "claude", "gemini", "grok", "copilot", "perplexity", "deepseek", "mistral", "poe"].includes(r.platform) ? r.platform : "all",
           folderId: r.folderId.slice(0, 200),
           enabled: r.enabled !== false
         });
@@ -442,7 +442,11 @@ const AI_PLATFORM_DISPLAY = {
   claude: "Claude",
   gemini: "Gemini",
   grok: "Grok",
-  copilot: "Copilot"
+  copilot: "Copilot",
+  perplexity: "Perplexity",
+  deepseek: "DeepSeek",
+  mistral: "Mistral",
+  poe: "Poe"
 };
 
 function detectPlatformFromUrl(rawUrl = "") {
@@ -456,6 +460,10 @@ function detectPlatformFromUrl(rawUrl = "") {
     if (host.includes("gemini.google.com")) return "gemini";
     if (host.includes("grok.com") || (host.includes("x.com") && path.startsWith("/i/grok"))) return "grok";
     if (host.includes("copilot.microsoft.com") || host.includes("m365.cloud.microsoft")) return "copilot";
+    if (host.includes("perplexity.ai")) return "perplexity";
+    if (host.includes("deepseek.com")) return "deepseek";
+    if (host.includes("chat.mistral.ai")) return "mistral";
+    if (host.includes("poe.com")) return "poe";
   } catch (_) {}
   return null;
 }
@@ -510,7 +518,7 @@ async function captureActiveTabChat() {
 function chatToMarkdown(chat) {
   const dateStr = new Date(chat.updatedAt || Date.now()).toISOString();
   const lines = [
-    `# ${chat.title || "Untitled Chat"}`,
+    `# ${chat.title || t("untitledChat")}`,
     "",
     `- **Platform:** ${(chat.platform || "unknown").toUpperCase()}`,
     `- **URL:** ${chat.url || "N/A"}`,
@@ -1305,6 +1313,7 @@ function openChatViewer(chat, bookmarksOnly = false) {
   state.viewerBookmarksOnly = Boolean(bookmarksOnly);
   viewerChat = chat;
   document.getElementById("viewer-title").textContent = chat.title || t("untitledChat");
+  document.getElementById("modal-viewer").setAttribute("lang", document.documentElement.lang);
   document.getElementById("viewer-meta").textContent = `${(chat.platform || "").toUpperCase()} · ${(chat.messages || []).length} msgs`;
   renderChatViewerBody();
   const dialog = document.getElementById("modal-viewer");
@@ -1719,7 +1728,7 @@ document.getElementById("btn-bulk-export").addEventListener("click", () => {
   const folderIds = new Set(ids.map((id) => state.chats[id].folderId).filter(Boolean));
   const payload = JSON.stringify(
     {
-      version: "1.7.7",
+      version: "1.8.1",
       exportedAt: new Date().toISOString(),
       selectionOnly: true,
       folders: state.folders.filter((f) => folderIds.has(f.id)),
@@ -2240,13 +2249,17 @@ async function computeWorkspaceReportData() {
 
   const validFolderIds = new Set(state.folders.map((f) => f.id));
   const folderCounts = new Map(state.folders.map((f) => [f.id, 0]));
-  const platformIds = ["chatgpt", "claude", "gemini", "grok", "copilot"];
+  const platformIds = ["chatgpt", "claude", "gemini", "grok", "copilot", "perplexity", "deepseek", "mistral", "poe"];
   const platformLabels = {
     chatgpt: "ChatGPT",
     claude: "Claude",
     gemini: "Gemini",
     grok: "Grok",
-    copilot: "Copilot"
+    copilot: "Copilot",
+    perplexity: "Perplexity",
+    deepseek: "DeepSeek",
+    mistral: "Mistral",
+    poe: "Poe"
   };
   const platformStats = {};
   platformIds.forEach((p) => {
@@ -2581,7 +2594,7 @@ async function printWorkspaceReport() {
 
 function buildWorkspaceBackupObject() {
   return {
-    version: "1.7.7",
+    version: "1.8.1",
     folders: state.folders,
     chats: state.chats,
     prompts: state.prompts,
@@ -2799,7 +2812,11 @@ const HANDOFF_PLATFORM_NAMES = {
   claude: "Claude",
   gemini: "Gemini",
   grok: "Grok",
-  copilot: "Copilot"
+  copilot: "Copilot",
+  perplexity: "Perplexity",
+  deepseek: "DeepSeek",
+  mistral: "Mistral",
+  poe: "Poe"
 };
 
 function selectHandoffMessages(chat, mode = "full") {
