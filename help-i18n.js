@@ -1,17 +1,17 @@
-// AI Chat Organizer v1.5.12 — 14-Language Help & Tutorial Content (5 AI Platforms)
+// ThreadVault v1.6.6 — 14-Language Help & Tutorial Content (5 AI Platforms)
 
 const ACO_HELP_CONTENT = {
   "en": {
     "skipLink": "Skip to guide",
     "tocTitle": "Contents",
-    "offlineBadge": "v1.5.12 · Offline Guide",
+    "offlineBadge": "v1.6.6 · Offline Guide",
     "ariaToc": "Guide sections",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Quick Start & Auto-Save",
         "bullets": [
-          "Pin AI Chat Organizer in Chrome's toolbar, then open chatgpt.com, claude.ai, gemini.google.com, grok.com, or copilot.microsoft.com (refresh any already-open tab once).",
+          "Pin ThreadVault in Chrome's toolbar, then open chatgpt.com, claude.ai, gemini.google.com, grok.com, or copilot.microsoft.com (refresh any already-open tab once).",
           "Open the Side Panel via the toolbar icon, the floating Organizer button, or Alt+Shift+O.",
           "Conversations auto-index a few seconds after the AI finishes streaming.",
           "Save manually anytime via + Index Chat, the floating Save Chat button, or Alt+Shift+S.",
@@ -110,10 +110,12 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Backup, Restore & Local Privacy",
         "bullets": [
-          "100% local storage (unlimitedStorage)—your chats, folders, and prompts never leave your device.",
-          "Click Backup JSON to download a portable archive of your entire workspace.",
-          "Click Restore JSON and choose Merge with existing (safe combine) or Replace all."
-        ]
+            "Your data stays on your device unless you choose to send it. Nothing is uploaded automatically.",
+            "Click Backup JSON to download a portable archive of your entire workspace.",
+            "Click Restore JSON and choose Merge with existing (safe combine) or Replace all.",
+            "Google Drive (optional): connect it in Export & Backup. Exports and backups go to a ThreadVault folder in your Drive; ThreadVault only sees files it created.",
+            "Add a passphrase to encrypt Drive backups (AES-256-GCM). Without one the file is plain text, and a forgotten passphrase cannot be recovered."
+          ]
       },
       {
         "id": "shortcuts",
@@ -126,7 +128,7 @@ const ACO_HELP_CONTENT = {
           "rows": [
             [
               "Alt + Shift + O",
-              "Open AI Chat Organizer Side Panel"
+              "Open ThreadVault Side Panel"
             ],
             [
               "Alt + Shift + S",
@@ -157,7 +159,7 @@ const ACO_HELP_CONTENT = {
   "zh_CN": {
     "skipLink": "跳至指南正文",
     "tocTitle": "目录",
-    "offlineBadge": "v1.5.12 · 离线指南",
+    "offlineBadge": "v1.6.6 · 离线指南",
     "ariaToc": "指南章节",
     "sections": [
       {
@@ -263,10 +265,12 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. 备份、恢复与本地隐私",
         "bullets": [
-          "100% 本地存储（已启用 unlimitedStorage），对话、文件夹与提示词绝不上传至外部服务器。",
-          "点击「备份 JSON」将整个工作区导出为单个可移植文件。",
-          "点击「恢复 JSON」时可选择「与现有数据合并」或「全部替换」。"
-        ]
+            "数据默认只保存在你的设备上，除非你选择发送，否则不会上传。",
+            "点击「备份 JSON」将整个工作区导出为单个可移植文件。",
+            "点击「恢复 JSON」时可选择「与现有数据合并」或「全部替换」。",
+            "Google Drive（可选）：在“导出与备份”中连接。导出和备份会保存到你 Drive 中的 ThreadVault 文件夹；ThreadVault 只能访问它自己创建的文件。",
+            "为 Drive 备份设置密码短语即可加密（AES-256-GCM）。不设置则为明文，忘记密码短语将无法恢复。"
+          ]
       },
       {
         "id": "shortcuts",
@@ -310,14 +314,14 @@ const ACO_HELP_CONTENT = {
   "es": {
     "skipLink": "Ir a la guía",
     "tocTitle": "Contenido",
-    "offlineBadge": "v1.5.12 · Guía sin conexión",
+    "offlineBadge": "v1.6.6 · Guía sin conexión",
     "ariaToc": "Secciones de la guía",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Inicio rápido y autoguardado",
         "bullets": [
-          "Fija AI Chat Organizer en Chrome y abre chatgpt.com, claude.ai, gemini.google.com, grok.com o copilot.microsoft.com (recarga una vez las pestañas ya abiertas).",
+          "Fija ThreadVault en Chrome y abre chatgpt.com, claude.ai, gemini.google.com, grok.com o copilot.microsoft.com (recarga una vez las pestañas ya abiertas).",
           "Abre el panel lateral desde el icono de Chrome, el botón flotante Organizador o con Alt+Shift+O.",
           "Las conversaciones se indexan automáticamente unos segundos después de que la IA termina de responder.",
           "Guarda manualmente en cualquier momento con + Indexar Chat, Guardar chat o Alt+Shift+S.",
@@ -416,10 +420,12 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Respaldo, restauración y privacidad",
         "bullets": [
-          "Almacenamiento 100% local (unlimitedStorage): tus datos nunca salen de tu navegador.",
-          "Usa Respaldar JSON para descargar una copia completa de carpetas, chats y prompts.",
-          "Al restaurar JSON puedes elegir Combinar con existentes o Reemplazar todo."
-        ]
+            "Tus datos se quedan en tu dispositivo salvo que decidas enviarlos. Nada se sube automáticamente.",
+            "Usa Respaldar JSON para descargar una copia completa de carpetas, chats y prompts.",
+            "Al restaurar JSON puedes elegir Combinar con existentes o Reemplazar todo.",
+            "Google Drive (opcional): conéctalo en Exportar y copia de seguridad. Las exportaciones y copias se guardan en una carpeta ThreadVault de tu Drive; ThreadVault solo ve los archivos que crea.",
+            "Añade una frase de contraseña para cifrar las copias en Drive (AES-256-GCM). Sin ella, el archivo es texto plano y una frase olvidada no se puede recuperar."
+          ]
       },
       {
         "id": "shortcuts",
@@ -463,7 +469,7 @@ const ACO_HELP_CONTENT = {
   "ar": {
     "skipLink": "تخطي إلى الدليل",
     "tocTitle": "المحتويات",
-    "offlineBadge": "v1.5.12 · دليل بلا إنترنت",
+    "offlineBadge": "v1.6.6 · دليل بلا إنترنت",
     "ariaToc": "أقسام الدليل",
     "sections": [
       {
@@ -569,10 +575,12 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. النسخ الاحتياطي والاستعادة والخصوصية",
         "bullets": [
-          "تخزين محلي 100% (unlimitedStorage) — لا تُرسل محادثاتك إلى أي خادم خارجي.",
-          "استخدم نسخ احتياطي JSON لحفظ كل مجلداتك ومحادثاتك وقوالبك.",
-          "عند الاستعادة اختر الدمج مع الموجود أو استبدال الكل."
-        ]
+            "تبقى بياناتك على جهازك ما لم تقرر إرسالها، ولا يُرفع شيء تلقائياً.",
+            "استخدم نسخ احتياطي JSON لحفظ كل مجلداتك ومحادثاتك وقوالبك.",
+            "عند الاستعادة اختر الدمج مع الموجود أو استبدال الكل.",
+            "Google Drive (اختياري): اربطه من «التصدير والنسخ الاحتياطي». تُحفظ الملفات والنسخ في مجلد ThreadVault داخل Drive، ولا يرى ThreadVault إلا الملفات التي ينشئها.",
+            "أضف عبارة مرور لتشفير النسخ في Drive (AES-256-GCM). بدونها يكون الملف نصاً عادياً، ولا يمكن استرداد عبارة مرور منسية."
+          ]
       },
       {
         "id": "shortcuts",
@@ -616,14 +624,14 @@ const ACO_HELP_CONTENT = {
   "pt_BR": {
     "skipLink": "Ir para o guia",
     "tocTitle": "Conteúdo",
-    "offlineBadge": "v1.5.12 · Guia Offline",
+    "offlineBadge": "v1.6.6 · Guia Offline",
     "ariaToc": "Seções do guia",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Início rápido e salvamento automático",
         "bullets": [
-          "Fixe o AI Chat Organizer na barra do Chrome e abra chatgpt.com, claude.ai, gemini.google.com, grok.com ou copilot.microsoft.com (atualize abas já abertas).",
+          "Fixe o ThreadVault na barra do Chrome e abra chatgpt.com, claude.ai, gemini.google.com, grok.com ou copilot.microsoft.com (atualize abas já abertas).",
           "Abra o painel lateral pelo ícone da barra, pelo botão flutuante Organizador ou com Alt+Shift+O.",
           "As conversas são indexadas automaticamente alguns segundos após o fim da resposta da IA.",
           "Salve manualmente quando quiser com + Indexar Chat, Salvar Chat ou Alt+Shift+S.",
@@ -722,10 +730,12 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Backup, restauração e privacidade",
         "bullets": [
-          "Armazenamento 100% local (unlimitedStorage): seus dados ficam apenas no seu navegador.",
-          "Use Backup JSON para salvar todas as pastas, chats e prompts.",
-          "Em Restaurar JSON, escolha Mesclar com existentes ou Substituir tudo."
-        ]
+            "Seus dados ficam no seu dispositivo, a menos que você decida enviá-los. Nada é enviado automaticamente.",
+            "Use Backup JSON para salvar todas as pastas, chats e prompts.",
+            "Em Restaurar JSON, escolha Mesclar com existentes ou Substituir tudo.",
+            "Google Drive (opcional): conecte em Exportar e Backup. Exportações e backups vão para uma pasta ThreadVault no seu Drive; o ThreadVault só vê os arquivos que cria.",
+            "Adicione uma senha para criptografar os backups no Drive (AES-256-GCM). Sem ela, o arquivo fica em texto simples, e uma senha esquecida não pode ser recuperada."
+          ]
       },
       {
         "id": "shortcuts",
@@ -769,14 +779,14 @@ const ACO_HELP_CONTENT = {
   "fr": {
     "skipLink": "Aller au guide",
     "tocTitle": "Sommaire",
-    "offlineBadge": "v1.5.12 · Guide hors ligne",
+    "offlineBadge": "v1.6.6 · Guide hors ligne",
     "ariaToc": "Sections du guide",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Démarrage rapide et sauvegarde auto",
         "bullets": [
-          "Épinglez AI Chat Organizer dans Chrome puis ouvrez chatgpt.com, claude.ai, gemini.google.com, grok.com ou copilot.microsoft.com (actualisez les onglets déjà ouverts).",
+          "Épinglez ThreadVault dans Chrome puis ouvrez chatgpt.com, claude.ai, gemini.google.com, grok.com ou copilot.microsoft.com (actualisez les onglets déjà ouverts).",
           "Ouvrez le panneau latéral via l'icône, le bouton flottant Organisateur ou Alt+Shift+O.",
           "Les discussions s'indexent automatiquement quelques secondes après la fin de la réponse de l'IA.",
           "Enregistrez manuellement à tout moment avec + Indexer, Enregistrer ou Alt+Shift+S.",
@@ -875,10 +885,12 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Sauvegarde, restauration et confidentialité",
         "bullets": [
-          "Stockage 100 % local (unlimitedStorage) : vos discussions restent sur votre appareil.",
-          "Sauvegarder JSON exporte dossiers, chats et prompts dans un seul fichier.",
-          "Restaurer JSON permet de Fusionner ou Tout remplacer."
-        ]
+            "Vos données restent sur votre appareil, sauf si vous décidez de les envoyer. Rien n'est envoyé automatiquement.",
+            "Sauvegarder JSON exporte dossiers, chats et prompts dans un seul fichier.",
+            "Restaurer JSON permet de Fusionner ou Tout remplacer.",
+            "Google Drive (facultatif) : connectez-le dans Export et sauvegarde. Les exports et sauvegardes vont dans un dossier ThreadVault de votre Drive ; ThreadVault ne voit que les fichiers qu'il crée.",
+            "Ajoutez une phrase secrète pour chiffrer les sauvegardes Drive (AES-256-GCM). Sans elle, le fichier est en clair, et une phrase secrète oubliée ne peut pas être récupérée."
+          ]
       },
       {
         "id": "shortcuts",
@@ -922,14 +934,14 @@ const ACO_HELP_CONTENT = {
   "de": {
     "skipLink": "Zur Anleitung springen",
     "tocTitle": "Inhalt",
-    "offlineBadge": "v1.5.12 · Offline-Anleitung",
+    "offlineBadge": "v1.6.6 · Offline-Anleitung",
     "ariaToc": "Abschnitte der Anleitung",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Schnellstart & automatisches Speichern",
         "bullets": [
-          "Hefte AI Chat Organizer in Chrome an und öffne chatgpt.com, claude.ai, gemini.google.com, grok.com oder copilot.microsoft.com (bereits offene Tabs einmal neu laden).",
+          "Hefte ThreadVault in Chrome an und öffne chatgpt.com, claude.ai, gemini.google.com, grok.com oder copilot.microsoft.com (bereits offene Tabs einmal neu laden).",
           "Öffne das Seitenpanel über das Symbol, den schwebenden Organizer-Button oder Alt+Shift+O.",
           "Chats werden automatisch wenige Sekunden nach Ende der KI-Antwort lokal indexiert.",
           "Manuell jederzeit über + Indexieren, Chat speichern oder Alt+Shift+S speichern.",
@@ -1028,10 +1040,12 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Backup, Wiederherstellung & Datenschutz",
         "bullets": [
-          "100 % lokal gespeichert (unlimitedStorage) — keine Übertragung an externe Server.",
-          "JSON sichern exportiert alle Ordner, Chats und Prompts.",
-          "Beim Laden kannst du Zusammenführen oder Alles ersetzen wählen."
-        ]
+            "Deine Daten bleiben auf deinem Gerät, sofern du sie nicht bewusst sendest. Es wird nichts automatisch hochgeladen.",
+            "JSON sichern exportiert alle Ordner, Chats und Prompts.",
+            "Beim Laden kannst du Zusammenführen oder Alles ersetzen wählen.",
+            "Google Drive (optional): verbinde es unter Export & Backup. Exporte und Backups landen in einem Ordner ThreadVault in deinem Drive; ThreadVault sieht nur Dateien, die es selbst erstellt.",
+            "Füge eine Passphrase hinzu, um Drive-Backups zu verschlüsseln (AES-256-GCM). Ohne sie ist die Datei Klartext, und eine vergessene Passphrase lässt sich nicht wiederherstellen."
+          ]
       },
       {
         "id": "shortcuts",
@@ -1075,7 +1089,7 @@ const ACO_HELP_CONTENT = {
   "ja": {
     "skipLink": "ガイド本文へ移動",
     "tocTitle": "目次",
-    "offlineBadge": "v1.5.12 · オフラインガイド",
+    "offlineBadge": "v1.6.6 · オフラインガイド",
     "ariaToc": "ガイドのセクション",
     "sections": [
       {
@@ -1181,10 +1195,12 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. バックアップ・復元・プライバシー",
         "bullets": [
-          "100%ローカル保存（unlimitedStorage対応）。会話データは外部サーバーへ送信されません。",
-          "「JSONバックアップ」でフォルダ・会話・プロンプトを1ファイルに保存できます。",
-          "復元時は「既存データと結合」または「すべて置換」を選択できます。"
-        ]
+            "データはお使いの端末に保存され、送信を選んだ場合を除き外部に出ません。自動でアップロードされることはありません。",
+            "「JSONバックアップ」でフォルダ・会話・プロンプトを1ファイルに保存できます。",
+            "復元時は「既存データと結合」または「すべて置換」を選択できます。",
+            "Googleドライブ（任意）：「エクスポートとバックアップ」から接続します。エクスポートとバックアップはドライブ内の ThreadVault フォルダに保存され、ThreadVault が見られるのは自分で作成したファイルだけです。",
+            "Driveのバックアップはパスフレーズで暗号化できます（AES-256-GCM）。設定しない場合は平文になり、忘れたパスフレーズは復元できません。"
+          ]
       },
       {
         "id": "shortcuts",
@@ -1228,7 +1244,7 @@ const ACO_HELP_CONTENT = {
   "ru": {
     "skipLink": "Перейти к руководству",
     "tocTitle": "Содержание",
-    "offlineBadge": "v1.5.12 · Офлайн-справка",
+    "offlineBadge": "v1.6.6 · Офлайн-справка",
     "ariaToc": "Разделы руководства",
     "sections": [
       {
@@ -1334,10 +1350,12 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Бэкап, восстановление и приватность",
         "bullets": [
-          "100% локальное хранение (unlimitedStorage) — данные не отправляются на внешние серверы.",
-          "Бэкап JSON сохраняет все папки, чаты и промпты в один файл.",
-          "При восстановлении выберите Объединить или Заменить всё."
-        ]
+            "Данные остаются на вашем устройстве, пока вы сами не решите их отправить. Ничего не загружается автоматически.",
+            "Бэкап JSON сохраняет все папки, чаты и промпты в один файл.",
+            "При восстановлении выберите Объединить или Заменить всё.",
+            "Google Drive (необязательно): подключите его в разделе «Экспорт и резервная копия». Экспорты и копии сохраняются в папке ThreadVault на вашем Диске; ThreadVault видит только файлы, которые сам создал.",
+            "Добавьте парольную фразу, чтобы шифровать копии на Диске (AES-256-GCM). Без неё файл хранится в открытом виде, а забытую фразу восстановить нельзя."
+          ]
       },
       {
         "id": "shortcuts",
@@ -1381,7 +1399,7 @@ const ACO_HELP_CONTENT = {
   "ko": {
     "skipLink": "가이드 본문으로 건너뛰기",
     "tocTitle": "목차",
-    "offlineBadge": "v1.5.12 · 오프라인 가이드",
+    "offlineBadge": "v1.6.6 · 오프라인 가이드",
     "ariaToc": "가이드 섹션",
     "sections": [
       {
@@ -1487,10 +1505,12 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. 백업, 복원 및 개인정보 보호",
         "bullets": [
-          "100% 로컬 저장(unlimitedStorage) — 대화와 프롬프트는 외부 서버로 전송되지 않습니다.",
-          "JSON 백업으로 전체 폴더·대화·프롬프트를 단일 파일로 저장할 수 있습니다.",
-          "JSON 복원 시 기존 데이터와 병합 또는 모두 교체를 선택할 수 있습니다."
-        ]
+            "데이터는 직접 보내기로 선택하지 않는 한 기기에만 남으며, 자동으로 업로드되지 않습니다.",
+            "JSON 백업으로 전체 폴더·대화·프롬프트를 단일 파일로 저장할 수 있습니다.",
+            "JSON 복원 시 기존 데이터와 병합 또는 모두 교체를 선택할 수 있습니다.",
+            "Google 드라이브(선택): 내보내기 및 백업 탭에서 연결하세요. 내보내기와 백업은 드라이브의 ThreadVault 폴더에 저장되며, ThreadVault는 자신이 만든 파일만 볼 수 있습니다.",
+            "암호 문구를 설정하면 드라이브 백업이 암호화됩니다(AES-256-GCM). 없으면 평문이며, 잊어버린 암호 문구는 복구할 수 없습니다."
+          ]
       },
       {
         "id": "shortcuts",
@@ -1534,14 +1554,14 @@ const ACO_HELP_CONTENT = {
   "id": {
     "skipLink": "Lompat ke panduan",
     "tocTitle": "Daftar Isi",
-    "offlineBadge": "v1.5.12 · Panduan Offline",
+    "offlineBadge": "v1.6.6 · Panduan Offline",
     "ariaToc": "Bagian panduan",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Mulai Cepat & Simpan Otomatis",
         "bullets": [
-          "Sematkan AI Chat Organizer di Chrome lalu buka chatgpt.com, claude.ai, gemini.google.com, grok.com, atau copilot.microsoft.com (muat ulang tab yang sudah terbuka).",
+          "Sematkan ThreadVault di Chrome lalu buka chatgpt.com, claude.ai, gemini.google.com, grok.com, atau copilot.microsoft.com (muat ulang tab yang sudah terbuka).",
           "Buka panel samping lewat ikon ekstensi, tombol mengambang Pengatur, atau Alt+Shift+O.",
           "Percakapan terindeks otomatis beberapa detik setelah AI selesai menjawab.",
           "Simpan manual kapan saja lewat + Simpan Chat atau Alt+Shift+S.",
@@ -1640,10 +1660,12 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Cadangan, Pemulihan & Privasi",
         "bullets": [
-          "100% penyimpanan lokal (unlimitedStorage) — data tidak dikirim ke server eksternal.",
-          "Cadangkan JSON menyimpan seluruh folder, chat, dan prompt.",
-          "Saat memulihkan, pilih Gabungkan data atau Ganti semua."
-        ]
+            "Dữ liệu ở lại trên thiết bị của bạn trừ khi bạn chủ động gửi đi. Không có gì được tải lên tự động.",
+            "Cadangkan JSON menyimpan seluruh folder, chat, dan prompt.",
+            "Saat memulihkan, pilih Gabungkan data atau Ganti semua.",
+            "Google Drive (tùy chọn): kết nối trong Xuất & Sao lưu. Bản xuất và sao lưu được lưu vào thư mục ThreadVault trong Drive của bạn; ThreadVault chỉ thấy các tệp do chính nó tạo.",
+            "Thêm cụm mật khẩu để mã hóa bản sao lưu trên Drive (AES-256-GCM). Không có cụm mật khẩu thì tệp là văn bản thường, và cụm mật khẩu đã quên không thể khôi phục."
+          ]
       },
       {
         "id": "shortcuts",
@@ -1687,14 +1709,14 @@ const ACO_HELP_CONTENT = {
   "it": {
     "skipLink": "Vai alla guida",
     "tocTitle": "Indice",
-    "offlineBadge": "v1.5.12 · Guida offline",
+    "offlineBadge": "v1.6.6 · Guida offline",
     "ariaToc": "Sezioni della guida",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Avvio rapido e salvataggio automatico",
         "bullets": [
-          "Fissa AI Chat Organizer in Chrome e apri chatgpt.com, claude.ai, gemini.google.com, grok.com o copilot.microsoft.com (ricarica una volta le schede già aperte).",
+          "Fissa ThreadVault in Chrome e apri chatgpt.com, claude.ai, gemini.google.com, grok.com o copilot.microsoft.com (ricarica una volta le schede già aperte).",
           "Apri il pannello laterale dall'icona, dal pulsante flottante Organizzatore o con Alt+Shift+O.",
           "Le chat vengono indicizzate automaticamente pochi secondi dopo la fine della risposta dell'IA.",
           "Salva manualmente quando vuoi con + Salva Chat o Alt+Shift+S.",
@@ -1793,10 +1815,12 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Backup, ripristino e privacy",
         "bullets": [
-          "Archiviazione 100% locale (unlimitedStorage): i dati restano sul tuo dispositivo.",
-          "Backup JSON salva cartelle, chat e prompt in un unico file.",
-          "Al ripristino scegli Unisci esistenti o Sostituisci tutto."
-        ]
+            "Data tetap ada di perangkat Anda kecuali Anda memilih untuk mengirimnya. Tidak ada yang diunggah otomatis.",
+            "Backup JSON salva cartelle, chat e prompt in un unico file.",
+            "Al ripristino scegli Unisci esistenti o Sostituisci tutto.",
+            "Google Drive (opsional): hubungkan di Ekspor & Cadangan. Ekspor dan cadangan disimpan di folder ThreadVault di Drive Anda; ThreadVault hanya melihat file yang dibuatnya sendiri.",
+            "Tambahkan frasa sandi untuk mengenkripsi cadangan di Drive (AES-256-GCM). Tanpa frasa sandi, file berupa teks biasa, dan frasa sandi yang lupa tidak bisa dipulihkan."
+          ]
       },
       {
         "id": "shortcuts",
@@ -1840,14 +1864,14 @@ const ACO_HELP_CONTENT = {
   "tr": {
     "skipLink": "Kılavuza geç",
     "tocTitle": "İçindekiler",
-    "offlineBadge": "v1.5.12 · Çevrimdışı Kılavuz",
+    "offlineBadge": "v1.6.6 · Çevrimdışı Kılavuz",
     "ariaToc": "Kılavuz bölümleri",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Hızlı Başlangıç ve Otomatik Kayıt",
         "bullets": [
-          "AI Chat Organizer'ı Chrome araç çubuğuna sabitleyin ve chatgpt.com, claude.ai, gemini.google.com, grok.com veya copilot.microsoft.com açın (açık sekmeyi bir kez yenileyin).",
+          "ThreadVault'ı Chrome araç çubuğuna sabitleyin ve chatgpt.com, claude.ai, gemini.google.com, grok.com veya copilot.microsoft.com açın (açık sekmeyi bir kez yenileyin).",
           "Yan paneli simgeden, yüzen Düzenleyici düğmesinden veya Alt+Shift+O ile açın.",
           "Yapay zeka yanıtı bittikten birkaç saniye sonra sohbet otomatik kaydedilir.",
           "+ Sohbeti Kaydet veya Alt+Shift+S ile istediğiniz zaman manuel kaydedebilirsiniz.",
@@ -1946,10 +1970,12 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Yedekleme, Geri Yükleme ve Gizlilik",
         "bullets": [
-          "%100 yerel depolama (unlimitedStorage) — verileriniz cihazınızdan çıkmaz.",
-          "JSON Yedekle tüm klasör, sohbet ve istemleri tek dosyaya kaydeder.",
-          "Geri yüklerken Mevcutla birleştir veya Tümünü değiştir seçebilirsiniz."
-        ]
+            "I dati restano sul tuo dispositivo, a meno che tu non decida di inviarli. Nulla viene caricato automaticamente.",
+            "JSON Yedekle tüm klasör, sohbet ve istemleri tek dosyaya kaydeder.",
+            "Geri yüklerken Mevcutla birleştir veya Tümünü değiştir seçebilirsiniz.",
+            "Google Drive (facoltativo): collegalo in Esporta e backup. Esportazioni e backup finiscono in una cartella ThreadVault nel tuo Drive; ThreadVault vede solo i file che crea.",
+            "Aggiungi una passphrase per cifrare i backup su Drive (AES-256-GCM). Senza, il file è in chiaro e una passphrase dimenticata non può essere recuperata."
+          ]
       },
       {
         "id": "shortcuts",
@@ -1993,14 +2019,14 @@ const ACO_HELP_CONTENT = {
   "vi": {
     "skipLink": "Chuyển đến hướng dẫn",
     "tocTitle": "Mục lục",
-    "offlineBadge": "v1.5.12 · Hướng dẫn ngoại tuyến",
+    "offlineBadge": "v1.6.6 · Hướng dẫn ngoại tuyến",
     "ariaToc": "Các phần hướng dẫn",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Bắt đầu nhanh & Tự động lưu",
         "bullets": [
-          "Ghim AI Chat Organizer trên Chrome, sau đó mở chatgpt.com, claude.ai, gemini.google.com, grok.com hoặc copilot.microsoft.com (tải lại tab đang mở một lần).",
+          "Ghim ThreadVault trên Chrome, sau đó mở chatgpt.com, claude.ai, gemini.google.com, grok.com hoặc copilot.microsoft.com (tải lại tab đang mở một lần).",
           "Mở bảng điều khiển bằng biểu tượng trên thanh công cụ, nút nổi Quản lý hoặc phím Alt+Shift+O.",
           "Cuộc trò chuyện tự động lưu sau vài giây khi AI trả lời xong.",
           "Lưu thủ công bất cứ lúc nào bằng + Lưu Chat hoặc Alt+Shift+S.",
@@ -2099,10 +2125,12 @@ const ACO_HELP_CONTENT = {
         "id": "backup",
         "title": "6. Sao lưu, Khôi phục & Quyền riêng tư",
         "bullets": [
-          "Lưu trữ 100% cục bộ (unlimitedStorage) — dữ liệu không rời khỏi thiết bị của bạn.",
-          "Sao lưu JSON tải toàn bộ thư mục, chat và prompt thành 1 tệp.",
-          "Khi khôi phục, chọn Gộp với dữ liệu hiện có hoặc Thay thế tất cả."
-        ]
+            "Verileriniz, siz göndermeyi seçmedikçe cihazınızda kalır. Hiçbir şey otomatik yüklenmez.",
+            "Sao lưu JSON tải toàn bộ thư mục, chat và prompt thành 1 tệp.",
+            "Khi khôi phục, chọn Gộp với dữ liệu hiện có hoặc Thay thế tất cả.",
+            "Google Drive (isteğe bağlı): Dışa aktarma ve yedekleme bölümünden bağlayın. Dışa aktarmalar ve yedekler Drive'ınızdaki ThreadVault klasörüne kaydedilir; ThreadVault yalnızca kendi oluşturduğu dosyaları görür.",
+            "Drive yedeklerini şifrelemek için bir parola cümlesi ekleyin (AES-256-GCM). Olmadan dosya düz metin olur ve unutulan parola cümlesi kurtarılamaz."
+          ]
       },
       {
         "id": "shortcuts",

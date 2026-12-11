@@ -1,4 +1,4 @@
-// AI Chat Organizer v1.3 — Pure JS ZIP Archive Builder (Zero external deps, MV3 CSP-safe)
+// ThreadVault v1.3 — Pure JS ZIP Archive Builder (Zero external deps, MV3 CSP-safe)
 
 (function () {
   const CRC_TABLE = new Uint32Array(256);

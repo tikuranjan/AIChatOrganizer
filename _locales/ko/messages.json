@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "AI 채팅 정리기 — 폴더, 전체 검색, 프롬프트 및 내보내기"
+    "message": "ThreadVault — 폴더, 전체 검색, 프롬프트 및 내보내기"
   },
   "extDesc": {
     "message": "폴더, 전체 텍스트 검색, 프롬프트 라이브러리, Markdown/PDF 내보내기로 ChatGPT, Claude, Gemini, Grok, Copilot 대화를 정리하세요."

@@ -1,4 +1,4 @@
-// AI Chat Organizer v1.5.12 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
+// ThreadVault v1.6.6 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
 
 (function () {
   if (window.__ACO_LOADED__) return;
@@ -355,6 +355,7 @@
     const clone = el.cloneNode(true);
     clone.querySelectorAll("button, svg, style, script").forEach((n) => n.remove());
     const md = domToMarkdown(clone)
+      .replace(/^#{1,6}\s*(You said|Gemini said)\s*/i, "")
       .replace(/[ \t]+\n/g, "\n")
       .replace(/\n{3,}/g, "\n\n")
       .trim();

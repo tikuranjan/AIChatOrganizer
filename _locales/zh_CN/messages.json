@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "AI 聊天整理器 — 文件夹、全文搜索、提示词库与导出"
+    "message": "ThreadVault — 文件夹、全文搜索、提示词库与导出"
   },
   "extDesc": {
     "message": "使用文件夹、全文搜索、提示词库和 Markdown/PDF 导出功能整理 ChatGPT、Claude、Gemini、Grok 和 Copilot 对话。"

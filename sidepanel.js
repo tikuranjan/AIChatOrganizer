@@ -1,4 +1,4 @@
-// AI Chat Organizer v1.5.12 — Side Panel Controller (14 Languages + Trial & Subscription)
+// ThreadVault v1.6.6 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -171,7 +171,7 @@ function getChatPlainText(chat) {
   const msgs = chat.messages || [];
   const cached = plainTextCache.get(chat.id);
   if (cached && cached.updatedAt === chat.updatedAt && cached.n === msgs.length) return cached.text;
-  const text = msgs.map((m) => `${m.role}: ${m.content}`).join("\n\n");
+  const text = msgs.map((m) => `${m.role}: ${(m.content || "").replace(/^#{1,6}\s*(You said|Gemini said)\s*/i, "")}`).join("\n\n");
   plainTextCache.set(chat.id, { updatedAt: chat.updatedAt, n: msgs.length, text });
   return text;
 }
@@ -316,6 +316,7 @@ async function loadState() {
   state.rules = data.rules || [];
   state.chains = data.chains || [];
   state.settings = data.settings || {};
+  syncThemeControls(state.settings.theme || "system");
   document.getElementById("sort-select").value = getSortMode();
 
   const startsOnInstall = ACO_BILLING_CONFIG.TRIAL_START_MODE === "install";
@@ -357,10 +358,17 @@ async function loadState() {
   renderAll();
 }
 
+let offerDismissed = false; // in memory only: the banner returns when the side panel is reopened
+
+document.getElementById("btn-offer-dismiss").addEventListener("click", () => {
+  offerDismissed = true;
+  document.getElementById("offer-banner").hidden = true;
+});
+
 function renderOfferBanner() {
   const box = document.getElementById("offer-banner");
   if (!box) return;
-  if (!offerIsActive()) {
+  if (offerDismissed || !offerIsActive()) {
     box.hidden = true;
     return;
   }
@@ -685,9 +693,8 @@ async function fetchAssetsForZip(assets = [], chatUrl = "") {
   return out;
 }
 
-async function exportChatAsZip(chat) {
-  if (!hasProAccess()) return openUpgradeModal(t("proFeatureExport"));
-  showStatus(t("exportingZip"), 6000);
+// Builds the archive without downloading it (used by ZIP download and by Google Drive export).
+async function buildChatZip(chat) {
   const zip = new MiniZipWriter();
   const usedPaths = new Set();
   const urlToLocalPath = new Map();
@@ -809,6 +816,13 @@ async function exportChatAsZip(chat) {
 
   const blob = zip.toBlob();
   const filename = `${sanitizeFilename(chat.title)}_${chat.platform}_bundle.zip`;
+  return { blob, filename, bundledCount };
+}
+
+async function exportChatAsZip(chat) {
+  if (!hasProAccess()) return openUpgradeModal(t("proFeatureExport"));
+  showStatus(t("exportingZip"), 6000);
+  const { blob, filename, bundledCount } = await buildChatZip(chat);
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -980,6 +994,7 @@ function getHighlightedSnippet(chat, words) {
 
 function openChatViewer(chat) {
   state.activeViewerChat = chat;
+  viewerChat = chat;
   document.getElementById("viewer-title").textContent = chat.title || t("untitledChat");
   document.getElementById("viewer-meta").textContent = `${(chat.platform || "").toUpperCase()} · ${(chat.messages || []).length} msgs`;
   document.getElementById("viewer-body").innerHTML = (chat.messages || [])
@@ -1023,6 +1038,287 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// ---------- Google Drive (ThreadVault folder; drive.file scope) ----------
+let viewerChat = null;
+
+function driveErrorText(err) {
+  const code = err && err.code;
+  if (code === "not_configured") return t("driveNotConfigured");
+  if (code === "auth") return t("driveAuthFailed");
+  if (code === "wrong_passphrase") return t("drivePassphraseWrong");
+  if (code === "passphrase_short") return t("drivePassphraseShort");
+  if (code === "bad_file") return t("invalidBackup");
+  return t("driveError", { status: err && err.status ? err.status : "?" });
+}
+
+function driveStamp() {
+  return new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+}
+
+function selectedChats() {
+  return [...bulkSelection].map((id) => state.chats[id]).filter(Boolean);
+}
+
+async function driveConnect() {
+  try {
+    await getDriveToken(true);
+    showStatus(t("driveConnected"));
+  } catch (err) {
+    showStatus(driveErrorText(err));
+  }
+}
+
+// Uploads chats as Markdown or ZIP. ZIP needs Pro, like the local ZIP export.
+async function driveUploadChats(chats, format) {
+  if (format === "zip" && !hasProAccess()) return openUpgradeModal(t("proFeatureExport"));
+  if (chats.length === 0) return showStatus(t("driveNothingSelected"));
+  showStatus(t("driveExporting"), 8000);
+  let saved = 0;
+  try {
+    for (const chat of chats) {
+      if (format === "md") {
+        await uploadDriveFile(`${sanitizeFilename(chat.title)}_${chat.platform}_${driveStamp()}.md`, "text/markdown", chatToMarkdown(chat));
+      } else {
+        const { blob, filename } = await buildChatZip(chat);
+        await uploadDriveFile(filename.replace(/\.zip$/, `_${driveStamp()}.zip`), "application/zip", blob);
+      }
+      saved++;
+    }
+    showStatus(t("driveSaved", { count: saved }));
+  } catch (err) {
+    showStatus(driveErrorText(err));
+  }
+}
+
+async function driveBackupWorkspace() {
+  const passphrase = document.getElementById("drive-passphrase").value;
+  if (passphrase && passphrase.length < DRIVE_CONFIG.MIN_PASSPHRASE) return showStatus(t("drivePassphraseShort"));
+  try {
+    const text = JSON.stringify(buildWorkspaceBackupObject(), null, 2);
+    const encrypted = passphrase ? await encryptBackupText(text, passphrase) : null;
+    const name = `${DRIVE_CONFIG.BACKUP_PREFIX}${driveStamp()}${passphrase ? ".enc" : ""}.json`;
+    const file = await uploadDriveFile(name, "application/json", encrypted || text);
+    document.getElementById("drive-passphrase").value = "";
+    showStatus(t("driveBackupSaved", { name: file.name || name }));
+    driveRefreshBackups();
+  } catch (err) {
+    showStatus(driveErrorText(err));
+  }
+}
+
+async function driveRefreshBackups() {
+  const select = document.getElementById("drive-backup-select");
+  try {
+    const files = await listDriveBackups();
+    select.innerHTML = files.length
+      ? files.map((f) => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.name)}</option>`).join("")
+      : `<option value="">${escapeHtml(t("driveNoBackups"))}</option>`;
+    document.getElementById("btn-drive-restore").disabled = files.length === 0;
+  } catch (err) {
+    showStatus(driveErrorText(err));
+  }
+}
+
+// Same validation and merge/replace rules as restoring from a file.
+async function driveRestoreSelected() {
+  const id = document.getElementById("drive-backup-select").value;
+  if (!id) return;
+  const passphrase = document.getElementById("drive-passphrase").value;
+  try {
+    let text = await downloadDriveFile(id);
+    if (isEncryptedBackupText(text)) text = await decryptBackupText(text, passphrase);
+    let clean = null;
+    try {
+      clean = sanitizeImport(JSON.parse(text));
+    } catch (_) {
+      clean = null;
+    }
+    const total = clean ? clean.folders.length + Object.keys(clean.chats).length + clean.prompts.length : 0;
+    if (!clean || total === 0) return showStatus(t("invalidBackup"));
+    const mode = document.querySelector('input[name="restore-mode"]:checked')?.value || "merge";
+    await applyImportedBackup(clean, mode);
+  } catch (err) {
+    showStatus(driveErrorText(err));
+  }
+}
+
+document.getElementById("btn-drive-connect").addEventListener("click", driveConnect);
+document.getElementById("btn-drive-export-md").addEventListener("click", () => driveUploadChats(selectedChats(), "md"));
+document.getElementById("btn-drive-export-zip").addEventListener("click", () => driveUploadChats(selectedChats(), "zip"));
+document.getElementById("btn-drive-backup").addEventListener("click", driveBackupWorkspace);
+document.getElementById("btn-drive-refresh").addEventListener("click", driveRefreshBackups);
+document.getElementById("btn-drive-restore").addEventListener("click", driveRestoreSelected);
+document.getElementById("btn-viewer-drive-md").addEventListener("click", () => driveUploadChats(viewerChat ? [viewerChat] : [], "md"));
+document.getElementById("btn-viewer-drive-zip").addEventListener("click", () => driveUploadChats(viewerChat ? [viewerChat] : [], "zip"));
+
+// ---------- Filters panel and active-filter chips ----------
+function activeFilterCount() {
+  return (state.selectedPlatform !== "all" ? 1 : 0) + (getSortMode() !== "updated" ? 1 : 0);
+}
+
+function renderFilterUI() {
+  const btn = document.getElementById("btn-filters");
+  if (!btn) return;
+  const n = activeFilterCount();
+  const open = !document.getElementById("filters-panel").hidden;
+  btn.textContent = n ? `${t("filtersBtn")} (${n})` : t("filtersBtn");
+  btn.setAttribute("aria-expanded", String(open));
+  const chips = document.getElementById("filter-chips");
+  chips.innerHTML = "";
+  const addChip = (label, onRemove) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "filter-chip";
+    chip.textContent = `${label} ×`;
+    chip.setAttribute("aria-label", t("ariaRemoveFilter", { name: label }));
+    chip.addEventListener("click", onRemove);
+    chips.appendChild(chip);
+  };
+  if (state.selectedPlatform !== "all") {
+    const opt = document.querySelector(`#platform-filter option[value="${state.selectedPlatform}"]`);
+    addChip(opt ? opt.textContent : state.selectedPlatform, () => {
+      state.selectedPlatform = "all";
+      document.getElementById("platform-filter").value = "all";
+      renderChats();
+    });
+  }
+  if (getSortMode() !== "updated") {
+    const opt = document.querySelector(`#sort-select option[value="${getSortMode()}"]`);
+    addChip(opt ? opt.textContent : getSortMode(), () => setSortMode("updated"));
+  }
+  document.getElementById("btn-filters-clear").disabled = n === 0;
+}
+
+async function setSortMode(mode) {
+  state.settings = { ...state.settings, sortBy: mode };
+  document.getElementById("sort-select").value = mode;
+  await chrome.storage.local.set({ settings: state.settings });
+  renderChats();
+}
+
+function setFiltersOpen(open) {
+  document.getElementById("filters-panel").hidden = !open;
+  document.getElementById("btn-filters").setAttribute("aria-expanded", String(open));
+  if (open) document.getElementById("platform-filter").focus();
+}
+
+document.getElementById("btn-filters").addEventListener("click", (e) => {
+  e.stopPropagation();
+  setFiltersOpen(document.getElementById("filters-panel").hidden);
+  renderFilterUI();
+});
+document.getElementById("btn-filters-clear").addEventListener("click", async () => {
+  state.selectedPlatform = "all";
+  document.getElementById("platform-filter").value = "all";
+  await setSortMode("updated");
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !document.getElementById("filters-panel").hidden) {
+    setFiltersOpen(false);
+    renderFilterUI();
+    document.getElementById("btn-filters").focus();
+  }
+});
+document.addEventListener("click", (e) => {
+  const panel = document.getElementById("filters-panel");
+  if (panel.hidden || panel.contains(e.target) || e.target.closest("#btn-filters")) return;
+  setFiltersOpen(false);
+  renderFilterUI();
+});
+
+// Arrow keys move between chat titles (Home/End jump to the first/last chat).
+document.getElementById("chat-list").addEventListener("keydown", (e) => {
+  if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+  const titles = [...document.querySelectorAll("#chat-list .card .card-title")];
+  const i = titles.indexOf(document.activeElement);
+  if (i === -1) return;
+  e.preventDefault();
+  const next =
+    e.key === "ArrowDown" ? Math.min(i + 1, titles.length - 1) :
+    e.key === "ArrowUp" ? Math.max(i - 1, 0) :
+    e.key === "Home" ? 0 : titles.length - 1;
+  titles[next].focus();
+  titles[next].closest(".card").scrollIntoView({ block: "nearest" });
+});
+
+// ---------- Bulk actions ----------
+document.getElementById("btn-bulk-all").addEventListener("click", () => {
+  const allSelected = bulkVisibleIds.length > 0 && bulkVisibleIds.every((id) => bulkSelection.has(id));
+  bulkVisibleIds.forEach((id) => (allSelected ? bulkSelection.delete(id) : bulkSelection.add(id)));
+  renderChats();
+});
+document.getElementById("btn-bulk-clear").addEventListener("click", () => {
+  bulkSelection.clear();
+  renderChats();
+});
+document.getElementById("btn-bulk-move").addEventListener("click", async () => {
+  const ids = [...bulkSelection].filter((id) => state.chats[id]);
+  if (ids.length === 0) return;
+  const folderId = document.getElementById("bulk-folder").value || null;
+  const previous = ids.map((id) => ({ id, folderId: state.chats[id].folderId || null }));
+  ids.forEach((id) => { state.chats[id].folderId = folderId; });
+  bulkSelection.clear();
+  await saveState(["chats"]);
+  renderAll();
+  showUndo(t("bulkMoved", { count: ids.length }), async () => {
+    previous.forEach((p) => { if (state.chats[p.id]) state.chats[p.id].folderId = p.folderId; });
+    await saveState(["chats"]);
+    renderAll();
+  });
+});
+document.getElementById("btn-bulk-delete").addEventListener("click", async () => {
+  const ids = [...bulkSelection].filter((id) => state.chats[id]);
+  if (ids.length === 0) return;
+  const snapshots = ids.map((id) => JSON.parse(JSON.stringify(state.chats[id])));
+  ids.forEach((id) => delete state.chats[id]);
+  bulkSelection.clear();
+  await saveState(["chats"]);
+  renderAll();
+  showUndo(t("bulkDeleted", { count: snapshots.length }), async () => {
+    snapshots.forEach((s) => { if (!state.chats[s.id]) state.chats[s.id] = s; });
+    await saveState(["chats"]);
+    renderAll();
+  });
+});
+document.getElementById("btn-bulk-export").addEventListener("click", () => {
+  const ids = [...bulkSelection].filter((id) => state.chats[id]);
+  if (ids.length === 0) return;
+  const chats = {};
+  ids.forEach((id) => { chats[id] = state.chats[id]; });
+  const folderIds = new Set(ids.map((id) => state.chats[id].folderId).filter(Boolean));
+  const payload = JSON.stringify(
+    {
+      version: "1.6.6",
+      exportedAt: new Date().toISOString(),
+      selectionOnly: true,
+      folders: state.folders.filter((f) => folderIds.has(f.id)),
+      chats,
+      prompts: [],
+      rules: [],
+      chains: []
+    },
+    null,
+    2
+  );
+  downloadBlobFile(payload, `threadvault_selection_${ids.length}.json`, "application/json");
+  showStatus(t("exportedChats", { count: ids.length }));
+});
+
+// ---------- Free-plan usage (shown only on the Free plan) ----------
+function renderUsage() {
+  const free = !hasProAccess();
+  const folderNote = document.getElementById("folder-usage");
+  const promptNote = document.getElementById("prompt-usage");
+  if (folderNote) {
+    folderNote.hidden = !free;
+    if (free) folderNote.textContent = t("usageFolders", { count: state.folders.length, max: ACO_BILLING_CONFIG.FREE_LIMITS.maxFolders });
+  }
+  if (promptNote) {
+    promptNote.hidden = !free;
+    if (free) promptNote.textContent = t("usagePrompts", { count: state.prompts.length, max: ACO_BILLING_CONFIG.FREE_LIMITS.maxPrompts });
+  }
+}
+
 document.getElementById("btn-undo").addEventListener("click", async () => {
   const action = undoAction;
   hideUndo();
@@ -1036,6 +1332,7 @@ function renderAll() {
   renderChains();
   renderRules();
   renderStats();
+  renderUsage();
 }
 
 function renderFolders() {
@@ -1106,6 +1403,34 @@ function renderFolders() {
   });
 }
 
+// "2 hours ago", "yesterday", or the short date for anything older than a week.
+function relativeLocale() {
+  const base = state.lang === "zh_CN" ? "zh-CN" : state.lang === "pt_BR" ? "pt-BR" : state.lang;
+  return base + "-u-nu-latn";
+}
+function formatChatDateTime(ms) {
+  try {
+    return new Date(ms).toLocaleString(relativeLocale(), { dateStyle: "medium", timeStyle: "short" });
+  } catch (_) {
+    return new Date(ms).toISOString();
+  }
+}
+function formatRelativeDate(ms) {
+  const diff = ms - Date.now();
+  const abs = Math.abs(diff);
+  if (abs >= 7 * 24 * 3600e3) return formatChatDate(ms);
+  let rtf;
+  try {
+    rtf = new Intl.RelativeTimeFormat(relativeLocale(), { numeric: "auto" });
+  } catch (_) {
+    return formatChatDate(ms);
+  }
+  if (abs < 60e3) return rtf.format(0, "second");
+  if (abs < 3600e3) return rtf.format(Math.round(diff / 60e3), "minute");
+  if (abs < 24 * 3600e3) return rtf.format(Math.round(diff / 3600e3), "hour");
+  return rtf.format(Math.round(diff / (24 * 3600e3)), "day");
+}
+
 // Localized short date for card stamps, e.g. "Dec 10, 2026" (en) or "10 déc. 2026" (fr).
 function formatChatDate(ms) {
   const loc = state.lang === "zh_CN" ? "zh-CN" : state.lang === "pt_BR" ? "pt-BR" : state.lang;
@@ -1116,13 +1441,21 @@ function formatChatDate(ms) {
   }
 }
 
+// Multi-select state (in memory only). Chats are selected with the checkbox on each card.
+const bulkSelection = new Set();
+let bulkVisibleIds = [];
+
 function renderChats() {
+  renderFilterUI();
   const container = document.getElementById("chat-list");
   const parsed = parseSearchQuery(state.chatQuery);
   const items = getFilteredChats();
+  bulkVisibleIds = items.map((c) => c.id);
+  for (const id of [...bulkSelection]) if (!state.chats[id]) bulkSelection.delete(id);
 
   if (items.length === 0) {
     container.innerHTML = `<div class="empty-state">${escapeHtml(t("emptyChats"))}</div>`;
+    updateBulkBar();
     return;
   }
 
@@ -1130,15 +1463,17 @@ function renderChats() {
   items.forEach((chat) => {
     const card = document.createElement("div");
     card.className = "card";
+    card.classList.toggle("selected", bulkSelection.has(chat.id));
     const folderOptions = buildFolderSelectOptions(chat.folderId || "", t("noFolder"));
 
     card.innerHTML = `
       <div class="card-header">
+        <label class="card-check"><input type="checkbox" data-select="${escapeHtml(chat.id)}" aria-label="${escapeHtml(t("ariaSelectChat", { title: chat.title }))}" ${bulkSelection.has(chat.id) ? "checked" : ""}></label>
         <button type="button" class="card-title" data-action="view">${chat.pinned ? '<span aria-hidden="true">★ </span>' : ""}${escapeHtml(chat.title)}</button>
         <span class="badge badge-${safePlatform(chat.platform)}">${safePlatform(chat.platform)}</span>
       </div>
       <div class="snippet">${getHighlightedSnippet(chat, parsed.words)}</div>
-      <div class="card-stamp">${escapeHtml(t("msgCount", { count: (chat.messages || []).length }))}${chat.updatedAt ? " · " + escapeHtml(formatChatDate(chat.updatedAt)) : ""}</div>
+      <div class="card-stamp">${escapeHtml(t("msgCount", { count: (chat.messages || []).length }))}${chat.updatedAt ? " · " + `<time datetime="${new Date(chat.updatedAt).toISOString()}" title="${escapeHtml(formatChatDateTime(chat.updatedAt))}">${escapeHtml(formatRelativeDate(chat.updatedAt))}</time>` : ""}</div>
       <div class="card-meta">
         <select data-action="folder" aria-label="${escapeHtml(t("ariaFolderFor", { title: chat.title }))}">${folderOptions}</select>
         <button type="button" class="btn btn-secondary btn-xs" data-action="view">${escapeHtml(t("read"))}</button>
@@ -1152,6 +1487,13 @@ function renderChats() {
     `;
 
     card.querySelectorAll('[data-action="view"]').forEach((el) => el.addEventListener("click", () => openChatViewer(chat)));
+    const selBox = card.querySelector("[data-select]");
+    selBox.addEventListener("change", () => {
+      if (selBox.checked) bulkSelection.add(chat.id);
+      else bulkSelection.delete(chat.id);
+      card.classList.toggle("selected", selBox.checked);
+      updateBulkBar();
+    });
     card.querySelector('[data-action="open"]').addEventListener("click", () => { if (chat.url) chrome.tabs.create({ url: chat.url }); });
     card.querySelector('[data-action="folder"]').addEventListener("change", async (e) => {
       state.chats[chat.id].folderId = e.target.value || null;
@@ -1179,6 +1521,26 @@ function renderChats() {
     });
     container.appendChild(card);
   });
+  updateBulkBar();
+}
+
+function updateBulkBar() {
+  const bar = document.getElementById("bulk-bar");
+  if (!bar) return;
+  const n = bulkSelection.size;
+  bar.hidden = bulkVisibleIds.length === 0;
+  document.getElementById("bulk-count").textContent = t("bulkSelected", { count: n });
+  const sel = document.getElementById("bulk-folder");
+  const current = sel.value;
+  sel.innerHTML = buildFolderSelectOptions("", t("noFolder"));
+  sel.value = [...sel.options].some((o) => o.value === current) ? current : "";
+  ["btn-bulk-move", "btn-bulk-export", "btn-bulk-delete", "btn-bulk-clear"].forEach((id) => {
+    document.getElementById(id).disabled = n === 0;
+  });
+  document.getElementById("btn-bulk-all").setAttribute(
+    "aria-pressed",
+    String(bulkVisibleIds.length > 0 && bulkVisibleIds.every((id) => bulkSelection.has(id)))
+  );
 }
 
 function extractVariables(template) {
@@ -1186,7 +1548,44 @@ function extractVariables(template) {
   return [...new Set(matches.map((m) => m[1].trim()))];
 }
 
+// Variables already used in saved prompts, offered as one-click chips in the prompt editor.
+function renderVariableChips() {
+  const box = document.getElementById("variable-chips");
+  if (!box) return;
+  const names = [...new Set(state.prompts.flatMap((p) => extractVariables(p.content || "")))].sort();
+  box.innerHTML = "";
+  names.forEach((name) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "filter-chip";
+    chip.textContent = `{{${name}}}`;
+    chip.setAttribute("aria-label", t("ariaInsertVariable", { name }));
+    chip.addEventListener("click", () => insertVariableAtCursor(name));
+    box.appendChild(chip);
+  });
+}
+
+function insertVariableAtCursor(name) {
+  const area = document.getElementById("prompt-content-input");
+  const token = `{{${name}}}`;
+  const start = area.selectionStart ?? area.value.length;
+  const end = area.selectionEnd ?? start;
+  area.value = area.value.slice(0, start) + token + area.value.slice(end);
+  area.focus();
+  const caret = start + token.length;
+  area.setSelectionRange(caret, caret);
+}
+
+document.getElementById("btn-insert-variable").addEventListener("click", () => {
+  const input = document.getElementById("variable-name-input");
+  const name = input.value.trim();
+  if (!/^[A-Za-z][A-Za-z0-9_-]{0,39}$/.test(name)) return showStatus(t("variableNameInvalid"));
+  insertVariableAtCursor(name);
+  input.value = "";
+});
+
 function renderPrompts() {
+  renderVariableChips();
   const container = document.getElementById("prompt-list");
   const q = state.promptQuery.trim().toLowerCase();
   const localizedPrompts = state.prompts.map((raw) => acoLocalizePrompt(raw, state.lang));
@@ -1290,21 +1689,21 @@ function renderStats() {
   `;
 }
 
+function buildWorkspaceBackupObject() {
+  return {
+    version: "1.6.6",
+    folders: state.folders,
+    chats: state.chats,
+    prompts: state.prompts,
+    rules: state.rules,
+    chains: state.chains,
+    exportedAt: new Date().toISOString()
+  };
+}
+
 function exportWorkspaceBackup() {
-  const payload = JSON.stringify(
-    {
-      version: "1.5.12",
-      folders: state.folders,
-      chats: state.chats,
-      prompts: state.prompts,
-      rules: state.rules,
-      chains: state.chains,
-      exportedAt: new Date().toISOString()
-    },
-    null,
-    2
-  );
-  downloadBlobFile(payload, `ai-chat-organizer-backup-${Date.now()}.json`, "application/json");
+  const payload = JSON.stringify(buildWorkspaceBackupObject(), null, 2);
+  downloadBlobFile(payload, `threadvault-backup-${Date.now()}.json`, "application/json");
   showStatus(t("backupDownloaded"));
 }
 
@@ -1321,11 +1720,51 @@ document.getElementById("btn-help-open-tab").addEventListener("click", () => {
   chrome.tabs.create({ url: chrome.runtime.getURL("help.html") });
 });
 
+const THEME_ORDER = ["system", "light", "dark"];
+const THEME_ICONS = { system: "◐", light: "☀", dark: "☾" };
+const THEME_LABEL_KEYS = { system: "themeSystem", light: "themeLight", dark: "themeDark" };
+
+function syncThemeControls(pref = "system") {
+  const mode = THEME_ORDER.includes(pref) ? pref : "system";
+  acoApplyTheme(mode);
+  const sel = document.getElementById("theme-select");
+  if (sel) sel.value = mode;
+  const toggleBtn = document.getElementById("btn-theme-toggle");
+  if (toggleBtn) {
+    toggleBtn.textContent = THEME_ICONS[mode];
+    const label = `${t("ariaTheme")}: ${t(THEME_LABEL_KEYS[mode])}`;
+    toggleBtn.setAttribute("aria-label", label);
+    toggleBtn.setAttribute("title", label);
+  }
+}
+
+document.getElementById("theme-select").addEventListener("change", async (e) => {
+  state.settings = { ...state.settings, theme: e.target.value };
+  await chrome.storage.local.set({ settings: state.settings });
+  syncThemeControls(state.settings.theme);
+});
+
+document.getElementById("btn-theme-toggle").addEventListener("click", async () => {
+  const cur = state.settings.theme || "system";
+  const next = THEME_ORDER[(THEME_ORDER.indexOf(cur) + 1) % THEME_ORDER.length];
+  state.settings = { ...state.settings, theme: next };
+  await chrome.storage.local.set({ settings: state.settings });
+  syncThemeControls(next);
+});
+
+// When the Theme setting is System, follow the operating system as it changes.
+try {
+  window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+    if ((state.settings.theme || "system") === "system") syncThemeControls("system");
+  });
+} catch (_) {}
+
 document.getElementById("lang-select").addEventListener("change", async (e) => {
   state.lang = e.target.value;
   state.settings = { ...state.settings, language: state.lang };
   await chrome.storage.local.set({ settings: state.settings });
   applyTranslations();
+  syncThemeControls(state.settings.theme || "system");
   renderBillingState();
   renderAll();
 });
@@ -1593,21 +2032,8 @@ function applyFreeLimit(existingItems, incomingItems, max, replaceAll) {
   return { kept: [...kept, ...updates], skipped: newOnes.length - kept.length };
 }
 
-document.getElementById("input-restore-json").addEventListener("change", async (e) => {
-  const file = e.target.files[0];
-  e.target.value = "";
-  if (!file) return;
-  const mode = document.querySelector('input[name="restore-mode"]:checked')?.value || "merge";
-
-  let clean = null;
-  try {
-    clean = sanitizeImport(JSON.parse(await file.text()));
-  } catch (_) {
-    clean = null;
-  }
-  const total = clean ? clean.folders.length + Object.keys(clean.chats).length + clean.prompts.length : 0;
-  if (!clean || total === 0) return showStatus(t("invalidBackup"));
-
+// Applies a validated backup (from a file or from Google Drive). Returns false if the user cancelled.
+async function applyImportedBackup(clean, mode) {
   const limited = !hasProAccess();
   const maxFolders = ACO_BILLING_CONFIG.FREE_LIMITS.maxFolders;
   const maxPrompts = ACO_BILLING_CONFIG.FREE_LIMITS.maxPrompts;
@@ -1667,6 +2093,25 @@ document.getElementById("input-restore-json").addEventListener("change", async (
     msg += " " + t("restoreLimitSkipped", { count: limitSkipped, folders: maxFolders, prompts: maxPrompts });
   }
   showStatus(msg, 6000);
+  return true;
+}
+
+document.getElementById("input-restore-json").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  const mode = document.querySelector('input[name="restore-mode"]:checked')?.value || "merge";
+
+  let clean = null;
+  try {
+    clean = sanitizeImport(JSON.parse(await file.text()));
+  } catch (_) {
+    clean = null;
+  }
+  const total = clean ? clean.folders.length + Object.keys(clean.chats).length + clean.prompts.length : 0;
+  if (!clean || total === 0) return showStatus(t("invalidBackup"));
+
+  await applyImportedBackup(clean, mode);
 });
 
 setInterval(() => renderBillingState(), 60000);
