@@ -1,4 +1,4 @@
-// ThreadVault v1.8.1 — Background Service Worker (Manifest V3)
+// ThreadVault v1.8.2 — Background Service Worker (Manifest V3)
 // Includes Nested Subfolders, Auto-Folder Keyword Rules, and Prompt Chains.
 
 const TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days

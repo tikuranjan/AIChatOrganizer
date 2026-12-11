@@ -1,4 +1,4 @@
-// ThreadVault v1.8.1 — Google Drive access (drive.file scope: the app only sees files it created).
+// ThreadVault v1.8.2 — Google Drive access (drive.file scope: the app only sees files it created).
 // Loaded by sidepanel.html before sidepanel.js.
 
 const DRIVE_CONFIG = {

@@ -1,4 +1,4 @@
-// ThreadVault v1.8.1 — Side Panel Controller (14 Languages + Trial & Subscription)
+// ThreadVault v1.8.2 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -1433,6 +1433,7 @@ async function driveBackupWorkspace() {
     await chrome.storage.local.set({ settings: state.settings });
     renderStats();
     showStatus(t("driveBackupSaved", { name: file.name || name }));
+    markBackupDone();
     driveRefreshBackups();
   } catch (err) {
     showStatus(driveErrorText(err));
@@ -1728,7 +1729,7 @@ document.getElementById("btn-bulk-export").addEventListener("click", () => {
   const folderIds = new Set(ids.map((id) => state.chats[id].folderId).filter(Boolean));
   const payload = JSON.stringify(
     {
-      version: "1.8.1",
+      version: "1.8.2",
       exportedAt: new Date().toISOString(),
       selectionOnly: true,
       folders: state.folders.filter((f) => folderIds.has(f.id)),
@@ -1765,7 +1766,75 @@ document.getElementById("btn-undo").addEventListener("click", async () => {
   if (action) await action();
 });
 
+// ---------- Backup reminder ----------
+const BACKUP_REMIND_AFTER_MS = 30 * 24 * 3600e3;
+const BACKUP_SNOOZE_MS = 7 * 24 * 3600e3;
+
+function renderBackupStatus() {
+  const last = state.settings.lastBackupAt || 0;
+  const status = document.getElementById("backup-status");
+  if (status) status.textContent = last ? t("backupStatusAgo", { when: formatRelativeDate(last) }) : t("backupStatusNever");
+  const banner = document.getElementById("backup-reminder");
+  if (!banner) return;
+  const now = Date.now();
+  const hasChats = Object.keys(state.chats).length > 0;
+  const due = hasChats && (!last || now - last > BACKUP_REMIND_AFTER_MS) && now >= (state.settings.backupSnoozeUntil || 0);
+  banner.hidden = !due;
+  if (due) {
+    document.getElementById("backup-reminder-text").textContent = last
+      ? t("backupBannerText", { when: formatRelativeDate(last) })
+      : t("backupBannerNever");
+  }
+}
+
+async function markBackupDone() {
+  state.settings = { ...state.settings, lastBackupAt: Date.now(), backupSnoozeUntil: 0 };
+  await chrome.storage.local.set({ settings: state.settings });
+  renderBackupStatus();
+}
+
+document.getElementById("btn-backup-now").addEventListener("click", () => {
+  activateTab(document.getElementById("tab-btn-export"));
+  document.getElementById("btn-backup-json").focus();
+});
+document.getElementById("btn-backup-later").addEventListener("click", async () => {
+  state.settings = { ...state.settings, backupSnoozeUntil: Date.now() + BACKUP_SNOOZE_MS };
+  await chrome.storage.local.set({ settings: state.settings });
+  renderBackupStatus();
+});
+
+// ---------- Import ChatGPT / Claude exports ----------
+function importErrorKey(err) {
+  const code = err && err.code;
+  if (code === "no_conversations") return "importNoChats";
+  if (code === "too_large") return "importTooLarge";
+  return "importFailed";
+}
+
+document.getElementById("btn-import-file").addEventListener("click", () => document.getElementById("input-import-file").click());
+document.getElementById("input-import-file").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  try {
+    const parsed = await importReadExportFile(file);
+    let imported = 0;
+    let skipped = 0;
+    for (const chat of parsed.chats) {
+      if (state.chats[chat.id]) { skipped++; continue; }
+      state.chats[chat.id] = chat;
+      imported++;
+    }
+    await saveState(["chats"]);
+    renderAll();
+    showStatus(t("importDone", { imported, skipped }), 5000);
+  } catch (err) {
+    showStatus(t(importErrorKey(err)), 5000);
+  }
+});
+
 function renderAll() {
+  renderBackupStatus();
   renderFolders();
   renderChats();
   renderPrompts();
@@ -2594,7 +2663,7 @@ async function printWorkspaceReport() {
 
 function buildWorkspaceBackupObject() {
   return {
-    version: "1.8.1",
+    version: "1.8.2",
     folders: state.folders,
     chats: state.chats,
     prompts: state.prompts,
@@ -2613,6 +2682,7 @@ async function exportWorkspaceBackup(recordTimestamp = true) {
     renderStats();
   }
   showStatus(t("backupDownloaded"));
+  markBackupDone();
 }
 
 function openInPanelHelp() {

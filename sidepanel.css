@@ -36,9 +36,9 @@
   --badge-grok-text: #f1f5f9;
   --badge-copilot-text: #22d3ee;
   --badge-perplexity-text: #2dd4bf;
-  --badge-deepseek-text: #60a5fa;
+  --badge-deepseek-text: #93c5fd;
   --badge-mistral-text: #fb923c;
-  --badge-poe-text: #c084fc;
+  --badge-poe-text: #d8b4fe;
   --badge-cat-text: #a5b4fc;
   --accent-rgb: 79, 70, 229;
   --danger-rgb: 239, 68, 68;
@@ -1675,3 +1675,6 @@ button.card-title {
   color: var(--accent-text);
   font-weight: 600;
 }
+/* v1.7.0: backup reminder banner */
+.backup-reminder { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; margin: 6px 0; border: 1px solid var(--warn-text); border-radius: 8px; background: rgba(var(--warn-rgb), 0.12); }
+.backup-reminder[hidden] { display: none; }

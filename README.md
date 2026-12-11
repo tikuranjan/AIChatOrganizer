@@ -1,6 +1,11 @@
-# ThreadVault v1.5.13 — Chrome Extension (Manifest V3)
+# ThreadVault v1.8.2 — Chrome Extension (Manifest V3)
 
 Organize **ChatGPT**, **Claude**, and **Gemini** conversations with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **7-day free trial, then a free plan (3 folders, 5 prompts) or Pro ($8/month or $60/year)**.
+
+## What's New in v1.8.2
+- **Import ChatGPT and Claude chats.** In Export & Backup, choose the `conversations.json` file or the `.zip` from your data export. ChatGPT chats follow the branch you last saw, and system and tool messages are skipped. Claude chats keep their names and text. Imports are read on this device, and chats already in ThreadVault are not duplicated.
+- **Backup reminder.** A banner appears when you have chats and haven't backed up in 30 days (or ever). Back up now, or choose Remind me later for a week. Export & Backup shows when you last backed up.
+- Review fixes: the theme button announces the current mode, and two dark-mode badge colours now meet contrast requirements.
 
 ## What's New in v1.8.1
 - **Privacy wording corrected.** The help guide and the Export & Backup tab no longer say everything is local without exception. They now say data stays on your device unless you choose to send it, and describe Google Drive and optional passphrase encryption.

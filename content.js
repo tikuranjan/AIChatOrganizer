@@ -1,4 +1,4 @@
-// ThreadVault v1.8.1 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
+// ThreadVault v1.8.2 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
 
 (function () {
   if (window.__ACO_LOADED__) return;

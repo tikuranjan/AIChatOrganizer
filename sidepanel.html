@@ -14,7 +14,7 @@
     </div>
     <div class="header-actions">
       <select id="lang-select" class="lang-select" data-i18n-aria="ariaLanguage" aria-label="Language"></select>
-      <button type="button" id="btn-theme-toggle" class="btn btn-secondary btn-icon" data-i18n-aria="ariaTheme" aria-label="Theme" title="Theme">◐</button>
+      <button type="button" id="btn-theme-toggle" class="btn btn-secondary btn-icon" aria-label="Theme" title="Theme">◐</button>
       <button type="button" id="btn-open-help" class="btn btn-secondary btn-icon" data-i18n-aria="ariaHelp" aria-label="Open Help &amp; Tutorial" title="Open Help &amp; Tutorial">?</button>
       <button id="btn-sync-active" class="btn btn-primary btn-sm" data-i18n="indexChat">+ Index Chat</button>
     </div>
@@ -26,6 +26,13 @@
   </div>
 
   <main id="main-workspace">
+    <div id="backup-reminder" class="backup-reminder" role="region" data-i18n-aria="backupBannerTitle" aria-label="Back up your chats" aria-live="polite" hidden>
+      <div><strong data-i18n="backupBannerTitle">Back up your chats</strong> <span id="backup-reminder-text" class="muted"></span></div>
+      <div class="btn-row">
+        <button type="button" id="btn-backup-now" class="btn btn-primary btn-xs" data-i18n="backupNow">Back up now</button>
+        <button type="button" id="btn-backup-later" class="btn btn-secondary btn-xs" data-i18n="backupLater">Remind me later</button>
+      </div>
+    </div>
     <nav class="tabs" role="tablist" data-i18n-aria="ariaWorkspace" aria-label="Workspace sections">
       <button type="button" id="tab-btn-chats" class="tab active" role="tab" aria-selected="true" aria-controls="tab-chats" tabindex="0" data-tab="chats" data-i18n="tabChats">Chats &amp; Folders</button>
       <button type="button" id="tab-btn-prompts" class="tab" role="tab" aria-selected="false" aria-controls="tab-prompts" tabindex="-1" data-tab="prompts" data-i18n="tabPrompts">Prompt Library</button>
@@ -140,6 +147,7 @@
       <div class="panel-box">
         <h3 data-i18n="backupTitle">Workspace Backup &amp; Restore</h3>
         <p class="muted" data-i18n="backupDesc">Stored on this device. Google Drive is only used when you connect it and choose an export or backup.</p>
+        <p id="backup-status" class="muted"></p>
         <div class="radio-row">
           <label><input type="radio" name="restore-mode" value="merge" checked /> <span data-i18n="mergeExisting">Merge with existing</span></label>
           <label><input type="radio" name="restore-mode" value="replace" /> <span data-i18n="replaceAll">Replace all</span></label>
@@ -178,6 +186,14 @@
         <div id="stats-quick-meta" class="stats-quick-meta"></div>
       </div>
 
+      <div class="panel-box" id="import-box">
+        <h3 data-i18n="importTitle">Import chats</h3>
+        <p class="muted" data-i18n="importHint">Import a ChatGPT or Claude data export (conversations.json or the .zip). Everything is read on this device.</p>
+        <div class="btn-row">
+          <button type="button" id="btn-import-file" class="btn btn-secondary btn-sm" data-i18n="importBtn">Choose export file</button>
+          <input type="file" id="input-import-file" accept=".zip,.json,application/zip,application/json" hidden />
+        </div>
+      </div>
       <div class="panel-box" id="drive-box">
         <h3 data-i18n="driveTitle">Google Drive</h3>
         <div class="btn-row">
@@ -559,6 +575,7 @@
   <script src="help-i18n.js"></script>
   <script src="licensing.js"></script>
   <script src="zipwriter.js"></script>
+  <script src="import.js"></script>
   <script src="drive.js"></script>
   <script src="sidepanel.js"></script>
 </body>
