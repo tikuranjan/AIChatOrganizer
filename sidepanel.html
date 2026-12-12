@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ThreadVault</title>
+  <title>AI Chat Box</title>
   <link rel="stylesheet" href="sidepanel.css" />
 </head>
 <body>
   <header class="app-header">
     <div class="brand" title="ChatGPT · Claude · Gemini · Grok · Copilot · Perplexity · DeepSeek · Mistral · Poe">
       <img src="icons/icon48.png" alt="Logo" data-i18n-alt="ariaLogo" class="brand-icon" />
-      <h1 class="brand-title"><span data-i18n="appTitle">ThreadVault</span> <span id="pro-pill" class="pro-pill" hidden>PRO</span></h1>
+      <h1 class="brand-title"><span data-i18n="appTitle">AI Chat Box</span> <span id="pro-pill" class="pro-pill" hidden>PRO</span></h1>
     </div>
     <div class="header-actions">
       <select id="lang-select" class="lang-select" data-i18n-aria="ariaLanguage" aria-label="Language"></select>
@@ -254,7 +254,7 @@
           <button type="button" id="btn-drive-backup" class="btn btn-primary btn-sm" data-i18n="driveBackupBtn">Back up workspace to Drive</button>
         </div>
         <div class="btn-row">
-          <select id="drive-backup-select" aria-label="Google Drive backups"><option value="" data-i18n="driveNoBackups">No backups found in the ThreadVault folder.</option></select>
+          <select id="drive-backup-select" aria-label="Google Drive backups"><option value="" data-i18n="driveNoBackups">No backups found in the AI Chat Box folder.</option></select>
           <button type="button" id="btn-drive-refresh" class="btn btn-secondary btn-sm" data-i18n="driveRefresh">Refresh backups</button>
           <button type="button" id="btn-drive-restore" class="btn btn-secondary btn-sm" data-i18n="driveRestoreBtn" disabled>Restore selected backup</button>
         </div>
@@ -263,7 +263,7 @@
   </main>
 
   <dialog id="modal-upgrade" class="modal" aria-labelledby="modal-upgrade-title">
-    <h3 id="modal-upgrade-title" data-i18n="paywallTitle">Upgrade to ThreadVault Pro</h3>
+    <h3 id="modal-upgrade-title" data-i18n="paywallTitle">Upgrade to AI Chat Box Pro</h3>
     <div id="upgrade-reason" class="upgrade-reason" hidden></div>
     <p class="muted" data-i18n="paywallSubtitle">Free Forever includes 3 folders, 5 prompts, full-text search, and Markdown export. Upgrade to Pro for unlimited folders, subfolders, auto-rules, prompt chains, and PDF/ZIP export.</p>
     <div id="offer-banner" class="offer-banner" role="note" hidden>

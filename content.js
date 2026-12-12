@@ -1,4 +1,4 @@
-// ThreadVault v1.8.8 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
+// AI Chat Box v1.9.0 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
 
 (function () {
   if (window.__ACO_LOADED__) return;

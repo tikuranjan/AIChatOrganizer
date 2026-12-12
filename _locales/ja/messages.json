@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "ThreadVault — フォルダ・全文検索・プロンプト・出力"
+    "message": "AI Chat Box — 9つのAI対応フォルダ・プロンプト・出力"
   },
   "extDesc": {
     "message": "ChatGPT・Claude・Gemini・Grok・Copilotの会話をフォルダ管理、全文検索、プロンプト集、Markdown/PDF出力で整理します。"

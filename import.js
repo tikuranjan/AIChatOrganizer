@@ -1,4 +1,4 @@
-// ThreadVault — import ChatGPT and Claude exports.
+// AI Chat Box — import ChatGPT and Claude exports.
 // Accepts conversations.json or the .zip the service emails. Parsing is local; nothing is uploaded.
 
 const IMPORT_LIMITS = { MAX_ZIP_BYTES: 300 * 1024 * 1024, MAX_UNCOMPRESSED: 800 * 1024 * 1024 };

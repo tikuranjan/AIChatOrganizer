@@ -1,4 +1,4 @@
-# Google Drive setup for ThreadVault
+# Google Drive setup for AI Chat Box
 
 Google Drive export and backup work only after the steps below. Until then, the buttons show "Google Drive is not set up in this build yet." and nothing is sent anywhere.
 
@@ -8,11 +8,11 @@ Chrome ties Google sign-in to the extension ID. Get the ID from the Chrome Web S
 
 ## 2. Google Cloud project
 
-1. Create a project at console.cloud.google.com (for example "ThreadVault").
+1. Create a project at console.cloud.google.com (for example "AI Chat Box").
 2. APIs & Services → Library → enable **Google Drive API**.
 3. APIs & Services → OAuth consent screen:
    - User type **External**
-   - App name **ThreadVault**, support email, developer contact
+   - App name **AI Chat Box**, support email, developer contact
    - Scopes: add `https://www.googleapis.com/auth/drive.file`
      (this scope only lets the app see files it creates, so it is not a restricted scope)
    - While the app is in *Testing*, add your Google account as a test user.
@@ -38,7 +38,7 @@ Replace the `REPLACE_WITH_GOOGLE_OAUTH_CLIENT_ID` placeholder. The extension ref
 ## 4. Test before release
 
 1. Load the build, connect Google Drive, and check that Google's consent screen lists only the Drive file access.
-2. Export a chat to `.md` and to `.zip` (Pro), and confirm they appear in the **ThreadVault** folder in Drive.
+2. Export a chat to `.md` and to `.zip` (Pro), and confirm they appear in the **AI Chat Box** folder in Drive.
 3. Back up with a passphrase, then restore on a second Chrome profile (or after clearing the extension's data). Check that a wrong passphrase is refused.
 4. Back up without a passphrase and confirm the file is readable JSON. The UI warns about this.
 5. Revoke access at myaccount.google.com → Third-party access, then confirm the extension asks to sign in again.

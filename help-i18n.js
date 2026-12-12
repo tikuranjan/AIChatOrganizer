@@ -1,17 +1,17 @@
-// ThreadVault v1.8.8 — 14-Language Help & Tutorial Content (9 AI Platforms + Active-AI Auto-Sort + Bookmarks + Handoff + Report)
+// AI Chat Box v1.9.0 — 14-Language Help & Tutorial Content (9 AI Platforms + Active-AI Auto-Sort + Bookmarks + Handoff + Report)
 
 const ACO_HELP_CONTENT = {
   "en": {
     "skipLink": "Skip to guide",
     "tocTitle": "Contents",
-    "offlineBadge": "v1.8.8 · Offline Guide",
+    "offlineBadge": "v1.9.0 · Offline Guide",
     "ariaToc": "Guide sections",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Quick Start & Auto-Save",
         "bullets": [
-          "Pin ThreadVault in Chrome's toolbar, then open chatgpt.com, claude.ai, gemini.google.com, grok.com, copilot.microsoft.com, perplexity.ai, chat.deepseek.com, chat.mistral.ai, or poe.com (refresh any already-open tab once).",
+          "Pin AI Chat Box in Chrome's toolbar, then open chatgpt.com, claude.ai, gemini.google.com, grok.com, copilot.microsoft.com, perplexity.ai, chat.deepseek.com, chat.mistral.ai, or poe.com (refresh any already-open tab once).",
           "Open the Side Panel via the toolbar icon, the floating Organizer button, or Alt+Shift+O.",
           "Conversations auto-index a few seconds after the AI finishes streaming.",
           "Save manually anytime via + Index Chat, the floating Save Chat button, or Alt+Shift+S.",
@@ -28,8 +28,8 @@ const ACO_HELP_CONTENT = {
           "Accidentally deleted a chat, folder, or prompt? Click Undo in the bottom status bar immediately.",
           "Nested Subfolders & Auto-Folder Rules (Pro): Choose a Parent Folder inside + Folder to build hierarchies (clicking a parent includes all subfolders). Click Rules to auto-sort unsorted chats by keywords or run rules retroactively.",
           "Bulk Actions: Check multiple chat cards (or click Select all shown) to bulk Move to a folder, Export, or Delete with one-click Undo.",
-          "In-Thread Message Bookmarks & Minimap (★): Hover any turn on ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe, Perplexity, DeepSeek, Mistral, or Poe (or open the Offline Reader) to star specific messages (☆/★) and jump across long threads using the interactive side Minimap rail.",
-          "Active-AI Auto-Sort: When you open ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe, Perplexity, DeepSeek, Mistral, or Poe, ThreadVault automatically prioritizes conversations and matching folders for that AI at the top (toggleable in Filters)."
+          "In-Thread Message Bookmarks & Minimap (★): Hover any turn on ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, or Poe (or open the Offline Reader) to star specific messages (☆/★) and jump across long threads using the interactive side Minimap rail.",
+          "Active-AI Auto-Sort: When you open ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, or Poe, AI Chat Box automatically prioritizes conversations and matching folders for that AI at the top (toggleable in Filters)."
         ]
       },
       {
@@ -70,7 +70,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "Open Prompt Library and click + Prompt to save reusable templates with {{variable}} placeholders (e.g. {{language}}, {{topic}}, {{code}}).",
           "Click Insert to paste directly into the active AI chat box, or Copy to copy to clipboard.",
-          "Type / directly inside ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe, Perplexity, DeepSeek, Mistral, or Poe to open inline prompt autocomplete.",
+          "Type / directly inside ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, or Poe to open inline prompt autocomplete.",
           "Use ↑/↓ to select, Enter or Tab to insert, and Esc to close. Templates with {{variables}} open a quick fill-in dialog first.",
           "Prompt Chains (Pro): Switch to Prompt Chains to build multi-step workflows with shared {{variables}}, then click Run Chain to step through and insert each prompt in order."
         ]
@@ -80,8 +80,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. Export (MD, PDF, ZIP + Media) & Offline Reader",
         "bullets": [
           "Offline Reader: Click any chat title or Read to view formatted chats offline; click ↗ to reopen the live URL.",
-          "Inside the Offline Reader, use Save to Drive (.md) or Save to Drive (.zip) to upload that conversation straight to your ThreadVault Google Drive folder.",
-          "Cross-Model Chat Handoff (⇄): Click ⇄ on any chat card, inside the Offline Reader, or in Export & Backup to transfer full or compact context into ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe, Perplexity, DeepSeek, Mistral, or Poe—ThreadVault opens the target AI, copies a backup to your clipboard, and auto-inserts the prompt."
+          "Inside the Offline Reader, use Save to Drive (.md) or Save to Drive (.zip) to upload that conversation straight to your AI Chat Box Google Drive folder.",
+          "Cross-Model Chat Handoff (⇄): Click ⇄ on any chat card, inside the Offline Reader, or in Export & Backup to transfer full or compact context into ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, or Poe—AI Chat Box opens the target AI, copies a backup to your clipboard, and auto-inserts the prompt."
         ],
         "table": {
           "headers": [
@@ -121,7 +121,7 @@ const ACO_HELP_CONTENT = {
           "Your data stays on your device unless you choose to send it. Nothing is uploaded automatically.",
           "Click Backup JSON to download a portable archive of your entire workspace.",
           "Click Restore JSON and choose Merge with existing (safe combine) or Replace all.",
-          "Google Drive (optional): connect it in Export & Backup. Exports and backups go to a ThreadVault folder in your Drive; ThreadVault only sees files it created.",
+          "Google Drive (optional): connect it in Export & Backup. Exports and backups go to a AI Chat Box folder in your Drive; AI Chat Box only sees files it created.",
           "Add a passphrase to encrypt Drive backups (AES-256-GCM). Without one the file is plain text, and a forgotten passphrase cannot be recovered.",
           "Click Full Report ↗ in Archive Stats to inspect saved chat counts, platform/folder breakdowns, storage size, last backup times, and plan usage limits—or export/print the report as Markdown or PDF."
         ]
@@ -169,7 +169,7 @@ const ACO_HELP_CONTENT = {
           "rows": [
             [
               "Alt + Shift + O",
-              "Open ThreadVault Side Panel"
+              "Open AI Chat Box Side Panel"
             ],
             [
               "Alt + Shift + S",
@@ -201,7 +201,7 @@ const ACO_HELP_CONTENT = {
   "zh_CN": {
     "skipLink": "跳至指南正文",
     "tocTitle": "目录",
-    "offlineBadge": "v1.8.8 · 离线指南",
+    "offlineBadge": "v1.9.0 · 离线指南",
     "ariaToc": "指南章节",
     "sections": [
       {
@@ -225,8 +225,8 @@ const ACO_HELP_CONTENT = {
           "误删对话、文件夹或提示词时，可立即点击底部状态栏的「撤销」恢复。",
           "嵌套子文件夹与自动规则（专业版）：在「+ 文件夹」中选择父文件夹即可建立层级（点击父文件夹自动包含子文件夹）；点击「自动规则」可按关键词自动归类新对话或一键整理未分类对话。",
           "批量操作：勾选多个对话卡片（或点击「全选当前」）即可批量移动至文件夹、批量导出或批量删除（支持一键撤销）。",
-          "对话内消息书签与缩略导航图（★）：在 ChatGPT、Claude、Gemini、Grok、Copilot、Perplexity、DeepSeek、Mistral、Poe、Perplexity、DeepSeek、Mistral 或 Poe 页面（或离线阅读器）中悬停任意消息可点击 ☆/★ 收藏重点回复，并通过右侧交互式导航图一键跳转。",
-          "当前 AI 智能置顶排序：当你在浏览器中打开 ChatGPT、Claude、Gemini、Grok、Copilot、Perplexity、DeepSeek、Mistral、Poe、Perplexity、DeepSeek、Mistral 或 Poe 时，ThreadVault 会自动将该 AI 相关的文件夹与对话置顶显示（可在「筛选」中开关）。"
+          "对话内消息书签与缩略导航图（★）：在 ChatGPT、Claude、Gemini、Grok、Copilot、Perplexity、DeepSeek、Mistral 或 Poe 页面（或离线阅读器）中悬停任意消息可点击 ☆/★ 收藏重点回复，并通过右侧交互式导航图一键跳转。",
+          "当前 AI 智能置顶排序：当你在浏览器中打开 ChatGPT、Claude、Gemini、Grok、Copilot、Perplexity、DeepSeek、Mistral 或 Poe 时，AI Chat Box 会自动将该 AI 相关的文件夹与对话置顶显示（可在「筛选」中开关）。"
         ]
       },
       {
@@ -267,7 +267,7 @@ const ACO_HELP_CONTENT = {
         "bullets": [
           "在「提示词库」中点击「+ 提示词」，使用 {{变量}} 占位符（如 {{语言}}、{{代码}}）保存常用模板。",
           "点击「插入」直接填入当前 AI 输入框，或点击「复制」到剪贴板。",
-          "在 ChatGPT、Claude、Gemini、Grok、Copilot、Perplexity、DeepSeek、Mistral、Poe、Perplexity、DeepSeek、Mistral 或 Poe 输入框直接键入 / 即可唤出提示词自动补全菜单。",
+          "在 ChatGPT、Claude、Gemini、Grok、Copilot、Perplexity、DeepSeek、Mistral 或 Poe 输入框直接键入 / 即可唤出提示词自动补全菜单。",
           "使用 ↑/↓ 选择，按 Enter 或 Tab 插入，按 Esc 关闭；包含 {{变量}} 的模板会自动弹出填写框。",
           "提示词工作流（专业版）：切换至「提示词工作流」创建带共享 {{变量}} 的多步骤流程，点击「运行链」即可按步骤依次插入到对话中。"
         ]
@@ -277,8 +277,8 @@ const ACO_HELP_CONTENT = {
         "title": "5. 导出（MD/PDF/ZIP 含媒体）与离线阅读",
         "bullets": [
           "离线阅读器：点击对话标题或「阅读」即可在侧边栏离线浏览完整排版；点击 ↗ 在新标签页打开原对话。",
-          "在离线阅读器中，可直接点击「保存到云端硬盘 (.md)」或「保存到云端硬盘 (.zip)」将当前对话上传至 ThreadVault 文件夹。",
-          "跨模型对话接力（⇄）：点击任意对话卡片上的 ⇄、离线阅读器或「导出与备份」中的接力按钮，即可将完整或精简上下文转交至 ChatGPT、Claude、Gemini、Grok、Copilot、Perplexity、DeepSeek、Mistral、Poe、Perplexity、DeepSeek、Mistral 或 Poe，自动打开目标页面并填入提示词。"
+          "在离线阅读器中，可直接点击「保存到云端硬盘 (.md)」或「保存到云端硬盘 (.zip)」将当前对话上传至 AI Chat Box 文件夹。",
+          "跨模型对话接力（⇄）：点击任意对话卡片上的 ⇄、离线阅读器或「导出与备份」中的接力按钮，即可将完整或精简上下文转交至 ChatGPT、Claude、Gemini、Grok、Copilot、Perplexity、DeepSeek、Mistral 或 Poe，自动打开目标页面并填入提示词。"
         ],
         "table": {
           "headers": [
@@ -318,7 +318,7 @@ const ACO_HELP_CONTENT = {
           "数据默认只保存在你的设备上，除非你选择发送，否则不会上传。",
           "点击「备份 JSON」将整个工作区导出为单个可移植文件。",
           "点击「恢复 JSON」时可选择「与现有数据合并」或「全部替换」。",
-          "Google Drive（可选）：在“导出与备份”中连接。导出和备份会保存到你 Drive 中的 ThreadVault 文件夹；ThreadVault 只能访问它自己创建的文件。",
+          "Google Drive（可选）：在“导出与备份”中连接。导出和备份会保存到你 Drive 中的 AI Chat Box 文件夹；AI Chat Box 只能访问它自己创建的文件。",
           "为 Drive 备份设置密码短语即可加密（AES-256-GCM）。不设置则为明文，忘记密码短语将无法恢复。",
           "点击「归档统计」中的「完整报告 ↗」可查看已保存对话数、平台与文件夹分布、存储占用、最近备份时间及套餐限额，并支持导出 Markdown 或打印 PDF。"
         ]
@@ -398,14 +398,14 @@ const ACO_HELP_CONTENT = {
   "es": {
     "skipLink": "Ir a la guía",
     "tocTitle": "Contenido",
-    "offlineBadge": "v1.8.8 · Guía sin conexión",
+    "offlineBadge": "v1.9.0 · Guía sin conexión",
     "ariaToc": "Secciones de la guía",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Inicio rápido y autoguardado",
         "bullets": [
-          "Fija ThreadVault en Chrome y abre chatgpt.com, claude.ai, gemini.google.com, grok.com o copilot.microsoft.com (recarga una vez las pestañas ya abiertas).",
+          "Fija AI Chat Box en Chrome y abre chatgpt.com, claude.ai, gemini.google.com, grok.com o copilot.microsoft.com (recarga una vez las pestañas ya abiertas).",
           "Abre el panel lateral desde el icono de Chrome, el botón flotante Organizador o con Alt+Shift+O.",
           "Las conversaciones se indexan automáticamente unos segundos después de que la IA termina de responder.",
           "Guarda manualmente en cualquier momento con + Indexar Chat, Guardar chat o Alt+Shift+S.",
@@ -423,7 +423,7 @@ const ACO_HELP_CONTENT = {
           "Subcarpetas anidadas y Reglas automáticas (Pro): elige una Carpeta padre en + Carpeta para crear jerarquías (al abrir una carpeta padre se incluyen sus subcarpetas) y usa Reglas para clasificar chats automáticamente por palabras clave.",
           "Acciones masivas: marca varias tarjetas de chat (o pulsa Seleccionar todo) para Mover a una carpeta, Exportar o Eliminar en lote con Deshacer.",
           "Marcadores de mensajes y minimapa (★): pasa el cursor sobre cualquier mensaje en ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe (o en el Lector offline) para marcar respuestas clave con ☆/★ y saltar por el minimapa lateral.",
-          "Orden automático según la IA abierta: al abrir ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe, ThreadVault coloca arriba las carpetas y chats de esa IA (configurable en Filtros)."
+          "Orden automático según la IA abierta: al abrir ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe, AI Chat Box coloca arriba las carpetas y chats de esa IA (configurable en Filtros)."
         ]
       },
       {
@@ -474,7 +474,7 @@ const ACO_HELP_CONTENT = {
         "title": "5. Exportar (MD, PDF, ZIP + Media) y lectura offline",
         "bullets": [
           "Lector offline: pulsa cualquier título o Leer para consultar chats sin conexión; pulsa ↗ para abrir la URL original.",
-          "Dentro del Lector offline, usa Guardar en Drive (.md) o Guardar en Drive (.zip) para subir esa conversación directamente a tu carpeta ThreadVault en Google Drive.",
+          "Dentro del Lector offline, usa Guardar en Drive (.md) o Guardar en Drive (.zip) para subir esa conversación directamente a tu carpeta AI Chat Box en Google Drive.",
           "Transferencia entre modelos IA (⇄): pulsa ⇄ en cualquier chat, en el Lector offline o en Exportar y respaldo para llevar el contexto completo o compacto a ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe con inserción automática."
         ],
         "table": {
@@ -515,7 +515,7 @@ const ACO_HELP_CONTENT = {
           "Tus datos se quedan en tu dispositivo salvo que decidas enviarlos. Nada se sube automáticamente.",
           "Usa Respaldar JSON para descargar una copia completa de carpetas, chats y prompts.",
           "Al restaurar JSON puedes elegir Combinar con existentes o Reemplazar todo.",
-          "Google Drive (opcional): conéctalo en Exportar y copia de seguridad. Las exportaciones y copias se guardan en una carpeta ThreadVault de tu Drive; ThreadVault solo ve los archivos que crea.",
+          "Google Drive (opcional): conéctalo en Exportar y copia de seguridad. Las exportaciones y copias se guardan en una carpeta AI Chat Box de tu Drive; AI Chat Box solo ve los archivos que crea.",
           "Añade una frase de contraseña para cifrar las copias en Drive (AES-256-GCM). Sin ella, el archivo es texto plano y una frase olvidada no se puede recuperar.",
           "Pulsa Informe completo ↗ en Estadísticas para revisar el total de chats, desglose por plataforma/carpeta, espacio usado, últimos respaldos y límites del plan, o exportarlo en .MD o PDF."
         ]
@@ -595,7 +595,7 @@ const ACO_HELP_CONTENT = {
   "ar": {
     "skipLink": "تخطي إلى الدليل",
     "tocTitle": "المحتويات",
-    "offlineBadge": "v1.8.8 · دليل بلا إنترنت",
+    "offlineBadge": "v1.9.0 · دليل بلا إنترنت",
     "ariaToc": "أقسام الدليل",
     "sections": [
       {
@@ -620,7 +620,7 @@ const ACO_HELP_CONTENT = {
           "المجلدات الفرعية والقواعد التلقائية (Pro): اختر مجلداً رئيسياً داخل + مجلد لبناء تسلسل هرمي، واستخدم القواعد لفرز المحادثات غير المصنفة تلقائياً بالكلمات المفتاحية.",
           "إجراءات جماعية: حدّد عدة بطاقات محادثة (أو اضغط تحديد الكل) لنقلها إلى مجلد أو تصديرها أو حذفها دفعة واحدة مع إمكانية التراجع.",
           "الإشارات المرجعية للرسائل والخريطة المصغّرة (★): مرّر المؤشر فوق أي رسالة في ChatGPT أو Claude أو Gemini أو Grok أو Copilot أو Perplexity أو DeepSeek أو Mistral أو Poe (أو داخل القارئ بلا إنترنت) لتمييزها بـ ☆/★ والتنقل السريع عبر الخريطة الجانبية.",
-          "الترتيب التلقائي حسب الذكاء المفتوح: عند فتح ChatGPT أو Claude أو Gemini أو Grok أو Copilot أو Perplexity أو DeepSeek أو Mistral أو Poe، يضع ThreadVault المجلدات والمحادثات الخاصة به في المقدمة تلقائياً (يمكن التحكم به من الفلاتر)."
+          "الترتيب التلقائي حسب الذكاء المفتوح: عند فتح ChatGPT أو Claude أو Gemini أو Grok أو Copilot أو Perplexity أو DeepSeek أو Mistral أو Poe، يضع AI Chat Box المجلدات والمحادثات الخاصة به في المقدمة تلقائياً (يمكن التحكم به من الفلاتر)."
         ]
       },
       {
@@ -671,7 +671,7 @@ const ACO_HELP_CONTENT = {
         "title": "5. التصدير (MD وPDF وZIP + الوسائط) والقراءة بلا إنترنت",
         "bullets": [
           "القارئ بلا إنترنت: اضغط عنوان أي محادثة أو قراءة لعرضها داخل اللوحة، واضغط ↗ لفتح الرابط الأصلي.",
-          "داخل القارئ بلا إنترنت، استخدم حفظ في Drive (.md) أو حفظ في Drive (.zip) لرفع المحادثة مباشرة إلى مجلد ThreadVault على Google Drive.",
+          "داخل القارئ بلا إنترنت، استخدم حفظ في Drive (.md) أو حفظ في Drive (.zip) لرفع المحادثة مباشرة إلى مجلد AI Chat Box على Google Drive.",
           "نقل المحادثة بين النماذج (⇄): اضغط ⇄ على أي بطاقة محادثة أو داخل القارئ بلا إنترنت لنقل السياق الكامل أو المختصر إلى ChatGPT أو Claude أو Gemini أو Grok أو Copilot أو Perplexity أو DeepSeek أو Mistral أو Poe مع إدراج تلقائي."
         ],
         "table": {
@@ -712,7 +712,7 @@ const ACO_HELP_CONTENT = {
           "تبقى بياناتك على جهازك ما لم تقرر إرسالها، ولا يُرفع شيء تلقائياً.",
           "استخدم نسخ احتياطي JSON لحفظ كل مجلداتك ومحادثاتك وقوالبك.",
           "عند الاستعادة اختر الدمج مع الموجود أو استبدال الكل.",
-          "Google Drive (اختياري): اربطه من «التصدير والنسخ الاحتياطي». تُحفظ الملفات والنسخ في مجلد ThreadVault داخل Drive، ولا يرى ThreadVault إلا الملفات التي ينشئها.",
+          "Google Drive (اختياري): اربطه من «التصدير والنسخ الاحتياطي». تُحفظ الملفات والنسخ في مجلد AI Chat Box داخل Drive، ولا يرى AI Chat Box إلا الملفات التي ينشئها.",
           "أضف عبارة مرور لتشفير النسخ في Drive (AES-256-GCM). بدونها يكون الملف نصاً عادياً، ولا يمكن استرداد عبارة مرور منسية.",
           "اضغط التقرير الكامل ↗ في إحصاءات الأرشيف لعرض عدد المحادثات والتوزيع حسب المنصة والمجلد ومساحة التخزين وآخر نسخ احتياطي وحدود الخطة، أو تصديره كـ Markdown أو PDF."
         ]
@@ -792,14 +792,14 @@ const ACO_HELP_CONTENT = {
   "pt_BR": {
     "skipLink": "Ir para o guia",
     "tocTitle": "Conteúdo",
-    "offlineBadge": "v1.8.8 · Guia Offline",
+    "offlineBadge": "v1.9.0 · Guia Offline",
     "ariaToc": "Seções do guia",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Início rápido e salvamento automático",
         "bullets": [
-          "Fixe o ThreadVault na barra do Chrome e abra chatgpt.com, claude.ai, gemini.google.com, grok.com ou copilot.microsoft.com (atualize abas já abertas).",
+          "Fixe o AI Chat Box na barra do Chrome e abra chatgpt.com, claude.ai, gemini.google.com, grok.com ou copilot.microsoft.com (atualize abas já abertas).",
           "Abra o painel lateral pelo ícone da barra, pelo botão flutuante Organizador ou com Alt+Shift+O.",
           "As conversas são indexadas automaticamente alguns segundos após o fim da resposta da IA.",
           "Salve manualmente quando quiser com + Indexar Chat, Salvar Chat ou Alt+Shift+S.",
@@ -817,7 +817,7 @@ const ACO_HELP_CONTENT = {
           "Subpastas aninhadas e Regras automáticas (Pro): selecione uma Pasta pai em + Pasta para criar hierarquias e use Regras para organizar chats sem pasta automaticamente por palavras-chave.",
           "Ações em lote: marque vários cards de chat (ou clique em Selecionar todos) para Mover para uma pasta, Exportar ou Excluir em massa com Desfazer.",
           "Favoritos de mensagens e minimapa (★): passe o mouse sobre qualquer mensagem no ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe (ou no Leitor offline) para marcar respostas com ☆/★ e navegar pelo minimapa lateral.",
-          "Ordenação automática pela IA aberta: ao abrir ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe, o ThreadVault coloca pastas e chats dessa IA no topo automaticamente (ajustável em Filtros)."
+          "Ordenação automática pela IA aberta: ao abrir ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe, o AI Chat Box coloca pastas e chats dessa IA no topo automaticamente (ajustável em Filtros)."
         ]
       },
       {
@@ -868,7 +868,7 @@ const ACO_HELP_CONTENT = {
         "title": "5. Exportar (MD, PDF, ZIP + Mídia) e leitura offline",
         "bullets": [
           "Leitor offline: clique no título ou em Ler para ver chats formatados sem internet; clique em ↗ para abrir a URL original.",
-          "No Leitor offline, clique em Salvar no Drive (.md) ou Salvar no Drive (.zip) para enviar a conversa direto para a pasta ThreadVault no Google Drive.",
+          "No Leitor offline, clique em Salvar no Drive (.md) ou Salvar no Drive (.zip) para enviar a conversa direto para a pasta AI Chat Box no Google Drive.",
           "Transferência entre Modelos IA (⇄): clique em ⇄ em qualquer card de chat, no Leitor offline ou em Exportar e Backup para enviar o contexto completo ou compacto para ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe com inserção automática."
         ],
         "table": {
@@ -909,7 +909,7 @@ const ACO_HELP_CONTENT = {
           "Seus dados ficam no seu dispositivo, a menos que você decida enviá-los. Nada é enviado automaticamente.",
           "Use Backup JSON para salvar todas as pastas, chats e prompts.",
           "Em Restaurar JSON, escolha Mesclar com existentes ou Substituir tudo.",
-          "Google Drive (opcional): conecte em Exportar e Backup. Exportações e backups vão para uma pasta ThreadVault no seu Drive; o ThreadVault só vê os arquivos que cria.",
+          "Google Drive (opcional): conecte em Exportar e Backup. Exportações e backups vão para uma pasta AI Chat Box no seu Drive; o AI Chat Box só vê os arquivos que cria.",
           "Adicione uma senha para criptografar os backups no Drive (AES-256-GCM). Sem ela, o arquivo fica em texto simples, e uma senha esquecida não pode ser recuperada.",
           "Clique em Relatório completo ↗ nas Estatísticas para ver total de chats, divisão por plataforma/pasta, armazenamento, últimos backups e limites do plano, ou exportar em .MD ou PDF."
         ]
@@ -989,14 +989,14 @@ const ACO_HELP_CONTENT = {
   "fr": {
     "skipLink": "Aller au guide",
     "tocTitle": "Sommaire",
-    "offlineBadge": "v1.8.8 · Guide hors ligne",
+    "offlineBadge": "v1.9.0 · Guide hors ligne",
     "ariaToc": "Sections du guide",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Démarrage rapide et sauvegarde auto",
         "bullets": [
-          "Épinglez ThreadVault dans Chrome puis ouvrez chatgpt.com, claude.ai, gemini.google.com, grok.com ou copilot.microsoft.com (actualisez les onglets déjà ouverts).",
+          "Épinglez AI Chat Box dans Chrome puis ouvrez chatgpt.com, claude.ai, gemini.google.com, grok.com ou copilot.microsoft.com (actualisez les onglets déjà ouverts).",
           "Ouvrez le panneau latéral via l'icône, le bouton flottant Organisateur ou Alt+Shift+O.",
           "Les discussions s'indexent automatiquement quelques secondes après la fin de la réponse de l'IA.",
           "Enregistrez manuellement à tout moment avec + Indexer, Enregistrer ou Alt+Shift+S.",
@@ -1014,7 +1014,7 @@ const ACO_HELP_CONTENT = {
           "Sous-dossiers et Règles automatiques (Pro) : choisissez un Dossier parent dans + Dossier pour créer une hiérarchie et utilisez Règles pour classer automatiquement les discussions par mots-clés.",
           "Actions groupées : cochez plusieurs discussions (ou cliquez sur Tout sélectionner) pour Déplacer, Exporter ou Supprimer en lot avec Annuler.",
           "Marque-pages de messages et minicarte (★) : survolez un message sur ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe (ou dans le Lecteur hors ligne) pour le marquer avec ☆/★ et naviguer via la minicarte latérale.",
-          "Tri automatique selon l'IA ouverte : lorsque vous ouvrez ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe, ThreadVault place en tête les dossiers et discussions liés à cette IA (réglable dans Filtres)."
+          "Tri automatique selon l'IA ouverte : lorsque vous ouvrez ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe, AI Chat Box place en tête les dossiers et discussions liés à cette IA (réglable dans Filtres)."
         ]
       },
       {
@@ -1065,7 +1065,7 @@ const ACO_HELP_CONTENT = {
         "title": "5. Export (MD, PDF, ZIP + Médias) et lecture hors ligne",
         "bullets": [
           "Lecteur hors ligne : cliquez sur un titre ou Lire pour consulter vos discussions sans connexion ; ↗ rouvre l'URL d'origine.",
-          "Dans le Lecteur hors ligne, utilisez Enregistrer sur Drive (.md) ou (.zip) pour envoyer la discussion directement dans votre dossier ThreadVault.",
+          "Dans le Lecteur hors ligne, utilisez Enregistrer sur Drive (.md) ou (.zip) pour envoyer la discussion directement dans votre dossier AI Chat Box.",
           "Transfert inter-modèles IA (⇄) : cliquez sur ⇄ sur une discussion, dans le Lecteur hors ligne ou dans Export et sauvegarde pour transférer le contexte complet ou compact vers ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral ou Poe avec insertion automatique."
         ],
         "table": {
@@ -1106,7 +1106,7 @@ const ACO_HELP_CONTENT = {
           "Vos données restent sur votre appareil, sauf si vous décidez de les envoyer. Rien n'est envoyé automatiquement.",
           "Sauvegarder JSON exporte dossiers, chats et prompts dans un seul fichier.",
           "Restaurer JSON permet de Fusionner ou Tout remplacer.",
-          "Google Drive (facultatif) : connectez-le dans Export et sauvegarde. Les exports et sauvegardes vont dans un dossier ThreadVault de votre Drive ; ThreadVault ne voit que les fichiers qu'il crée.",
+          "Google Drive (facultatif) : connectez-le dans Export et sauvegarde. Les exports et sauvegardes vont dans un dossier AI Chat Box de votre Drive ; AI Chat Box ne voit que les fichiers qu'il crée.",
           "Ajoutez une phrase secrète pour chiffrer les sauvegardes Drive (AES-256-GCM). Sans elle, le fichier est en clair, et une phrase secrète oubliée ne peut pas être récupérée.",
           "Cliquez sur Rapport complet ↗ dans Statistiques pour consulter le nombre de discussions, la répartition par plateforme/dossier, le stockage, les sauvegardes et les limites, ou exporter en .MD ou PDF."
         ]
@@ -1186,14 +1186,14 @@ const ACO_HELP_CONTENT = {
   "de": {
     "skipLink": "Zur Anleitung springen",
     "tocTitle": "Inhalt",
-    "offlineBadge": "v1.8.8 · Offline-Anleitung",
+    "offlineBadge": "v1.9.0 · Offline-Anleitung",
     "ariaToc": "Abschnitte der Anleitung",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Schnellstart & automatisches Speichern",
         "bullets": [
-          "Hefte ThreadVault in Chrome an und öffne chatgpt.com, claude.ai, gemini.google.com, grok.com oder copilot.microsoft.com (bereits offene Tabs einmal neu laden).",
+          "Hefte AI Chat Box in Chrome an und öffne chatgpt.com, claude.ai, gemini.google.com, grok.com oder copilot.microsoft.com (bereits offene Tabs einmal neu laden).",
           "Öffne das Seitenpanel über das Symbol, den schwebenden Organizer-Button oder Alt+Shift+O.",
           "Chats werden automatisch wenige Sekunden nach Ende der KI-Antwort lokal indexiert.",
           "Manuell jederzeit über + Indexieren, Chat speichern oder Alt+Shift+S speichern.",
@@ -1211,7 +1211,7 @@ const ACO_HELP_CONTENT = {
           "Unterordner & Auto-Ordner-Regeln (Pro): Wähle unter + Ordner einen übergeordneten Ordner für Hierarchien und nutze Regeln, um unsortierte Chats automatisch nach Schlüsselwörtern einzusortieren.",
           "Sammelaktionen: Markiere mehrere Chats (oder klicke auf Alle angezeigten auswählen), um sie gesammelt zu verschieben, zu exportieren oder mit Rückgängig zu löschen.",
           "Nachrichten-Lesezeichen & Minimap (★): Fahre auf ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral oder Poe (oder im Offline-Reader) über eine Nachricht, um sie mit ☆/★ zu merken und über die Seiten-Minimap direkt dorthin zu springen.",
-          "Automatische Sortierung nach aktiver KI: Wenn du ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral oder Poe öffnest, setzt ThreadVault passende Ordner und Chats automatisch nach oben (unter Filter umschaltbar)."
+          "Automatische Sortierung nach aktiver KI: Wenn du ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral oder Poe öffnest, setzt AI Chat Box passende Ordner und Chats automatisch nach oben (unter Filter umschaltbar)."
         ]
       },
       {
@@ -1262,7 +1262,7 @@ const ACO_HELP_CONTENT = {
         "title": "5. Export (MD, PDF, ZIP + Medien) & Offline-Reader",
         "bullets": [
           "Offline-Reader: Klicke auf Titel oder Lesen, um Chats offline zu lesen; ↗ öffnet die Live-URL.",
-          "Im Offline-Reader kannst du Chats über Auf Drive speichern (.md) oder (.zip) direkt in deinen ThreadVault-Ordner hochladen.",
+          "Im Offline-Reader kannst du Chats über Auf Drive speichern (.md) oder (.zip) direkt in deinen AI Chat Box-Ordner hochladen.",
           "KI-übergreifende Chat-Übergabe (⇄): Klicke auf ⇄ auf einer Chat-Karte, im Offline-Reader oder unter Export & Backup, um den vollständigen oder kompakten Verlauf in ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral oder Poe zu öffnen und automatisch einzufügen."
         ],
         "table": {
@@ -1303,7 +1303,7 @@ const ACO_HELP_CONTENT = {
           "Deine Daten bleiben auf deinem Gerät, sofern du sie nicht bewusst sendest. Es wird nichts automatisch hochgeladen.",
           "JSON sichern exportiert alle Ordner, Chats und Prompts.",
           "Beim Laden kannst du Zusammenführen oder Alles ersetzen wählen.",
-          "Google Drive (optional): verbinde es unter Export & Backup. Exporte und Backups landen in einem Ordner ThreadVault in deinem Drive; ThreadVault sieht nur Dateien, die es selbst erstellt.",
+          "Google Drive (optional): verbinde es unter Export & Backup. Exporte und Backups landen in einem Ordner AI Chat Box in deinem Drive; AI Chat Box sieht nur Dateien, die es selbst erstellt.",
           "Füge eine Passphrase hinzu, um Drive-Backups zu verschlüsseln (AES-256-GCM). Ohne sie ist die Datei Klartext, und eine vergessene Passphrase lässt sich nicht wiederherstellen.",
           "Klicke unter Archivstatistik auf Gesamtbericht ↗, um Chat-Anzahl, Plattform-/Ordnerverteilung, Speicherbedarf, letzte Backups und Tariflimits einzusehen oder als .MD/PDF zu exportieren."
         ]
@@ -1383,7 +1383,7 @@ const ACO_HELP_CONTENT = {
   "ja": {
     "skipLink": "ガイド本文へ移動",
     "tocTitle": "目次",
-    "offlineBadge": "v1.8.8 · オフラインガイド",
+    "offlineBadge": "v1.9.0 · オフラインガイド",
     "ariaToc": "ガイドのセクション",
     "sections": [
       {
@@ -1459,7 +1459,7 @@ const ACO_HELP_CONTENT = {
         "title": "5. 出力（MD・PDF・ZIP メディア含む）とオフライン閲覧",
         "bullets": [
           "オフライン閲覧：タイトルまたは「閲覧」をクリックするとサイドパネル内で読めます。↗ で元のURLを開きます。",
-          "オフラインリーダー内の「ドライブに保存 (.md)」または「(.zip)」から、閲覧中の会話を直接 ThreadVault フォルダへ保存できます。",
+          "オフラインリーダー内の「ドライブに保存 (.md)」または「(.zip)」から、閲覧中の会話を直接 AI Chat Box フォルダへ保存できます。",
           "クロスモデル・チャット引き継ぎ（⇄）：チャットカードの ⇄ やオフラインリーダーから、会話の全履歴またはコンパクト要約を ChatGPT・Claude・Gemini・Grok・Copilot・Perplexity・DeepSeek・Mistral・Poe へ転送し、自動で入力欄に挿入します。"
         ],
         "table": {
@@ -1500,7 +1500,7 @@ const ACO_HELP_CONTENT = {
           "データはお使いの端末に保存され、送信を選んだ場合を除き外部に出ません。自動でアップロードされることはありません。",
           "「JSONバックアップ」でフォルダ・会話・プロンプトを1ファイルに保存できます。",
           "復元時は「既存データと結合」または「すべて置換」を選択できます。",
-          "Googleドライブ（任意）：「エクスポートとバックアップ」から接続します。エクスポートとバックアップはドライブ内の ThreadVault フォルダに保存され、ThreadVault が見られるのは自分で作成したファイルだけです。",
+          "Googleドライブ（任意）：「エクスポートとバックアップ」から接続します。エクスポートとバックアップはドライブ内の AI Chat Box フォルダに保存され、AI Chat Box が見られるのは自分で作成したファイルだけです。",
           "Driveのバックアップはパスフレーズで暗号化できます（AES-256-GCM）。設定しない場合は平文になり、忘れたパスフレーズは復元できません。",
           "アーカイブ統計の「詳細レポート ↗」から、保存チャット数・プラットフォーム/フォルダ別内訳・使用容量・最終バックアップ日時・プラン上限を確認し、.MD出力やPDF印刷が可能です。"
         ]
@@ -1580,7 +1580,7 @@ const ACO_HELP_CONTENT = {
   "ru": {
     "skipLink": "Перейти к руководству",
     "tocTitle": "Содержание",
-    "offlineBadge": "v1.8.8 · Офлайн-справка",
+    "offlineBadge": "v1.9.0 · Офлайн-справка",
     "ariaToc": "Разделы руководства",
     "sections": [
       {
@@ -1656,7 +1656,7 @@ const ACO_HELP_CONTENT = {
         "title": "5. Экспорт (MD, PDF, ZIP + Медиа) и офлайн-чтение",
         "bullets": [
           "Офлайн-чтение: нажмите на заголовок или Читать для просмотра в панели; ↗ открывает исходный URL.",
-          "В офлайн-просмотрщике кнопки Сохранить на Диск (.md) и (.zip) загружают чат напрямую в папку ThreadVault на Google Диске.",
+          "В офлайн-просмотрщике кнопки Сохранить на Диск (.md) и (.zip) загружают чат напрямую в папку AI Chat Box на Google Диске.",
           "Передача чата между моделями ИИ (⇄): нажмите ⇄ на карточке чата или в офлайн-просмотрщике, чтобы перенести полный или компактный контекст в ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral или Poe с автовставкой."
         ],
         "table": {
@@ -1697,7 +1697,7 @@ const ACO_HELP_CONTENT = {
           "Данные остаются на вашем устройстве, пока вы сами не решите их отправить. Ничего не загружается автоматически.",
           "Бэкап JSON сохраняет все папки, чаты и промпты в один файл.",
           "При восстановлении выберите Объединить или Заменить всё.",
-          "Google Drive (необязательно): подключите его в разделе «Экспорт и резервная копия». Экспорты и копии сохраняются в папке ThreadVault на вашем Диске; ThreadVault видит только файлы, которые сам создал.",
+          "Google Drive (необязательно): подключите его в разделе «Экспорт и резервная копия». Экспорты и копии сохраняются в папке AI Chat Box на вашем Диске; AI Chat Box видит только файлы, которые сам создал.",
           "Добавьте парольную фразу, чтобы шифровать копии на Диске (AES-256-GCM). Без неё файл хранится в открытом виде, а забытую фразу восстановить нельзя.",
           "Нажмите Полный отчёт ↗ в разделе статистики, чтобы увидеть число чатов, разбивку по платформам и папкам, объём памяти, время последних бэкапов и лимиты тарифа, а также сохранить отчёт в .MD или PDF."
         ]
@@ -1777,7 +1777,7 @@ const ACO_HELP_CONTENT = {
   "ko": {
     "skipLink": "가이드 본문으로 건너뛰기",
     "tocTitle": "목차",
-    "offlineBadge": "v1.8.8 · 오프라인 가이드",
+    "offlineBadge": "v1.9.0 · 오프라인 가이드",
     "ariaToc": "가이드 섹션",
     "sections": [
       {
@@ -1853,7 +1853,7 @@ const ACO_HELP_CONTENT = {
         "title": "5. 내보내기(MD, PDF, ZIP + 미디어) 및 오프라인 읽기",
         "bullets": [
           "오프라인 읽기: 대화 제목이나 읽기를 클릭하면 패널 안에서 바로 볼 수 있으며, ↗ 로 원본 URL을 엽니다.",
-          "오프라인 리더 상단의 Drive에 저장 (.md) 또는 (.zip) 버튼으로 현재 대화를 Google 드라이브의 ThreadVault 폴더에 바로 업로드할 수 있습니다.",
+          "오프라인 리더 상단의 Drive에 저장 (.md) 또는 (.zip) 버튼으로 현재 대화를 Google 드라이브의 AI Chat Box 폴더에 바로 업로드할 수 있습니다.",
           "크로스 모델 채팅 핸드오프(⇄): 대화 카드의 ⇄ 또는 오프라인 리더에서 전체/요약 맥락을 ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe으로 전송해 새 창에 자동으로 입력할 수 있습니다."
         ],
         "table": {
@@ -1894,7 +1894,7 @@ const ACO_HELP_CONTENT = {
           "데이터는 직접 보내기로 선택하지 않는 한 기기에만 남으며, 자동으로 업로드되지 않습니다.",
           "JSON 백업으로 전체 폴더·대화·프롬프트를 단일 파일로 저장할 수 있습니다.",
           "JSON 복원 시 기존 데이터와 병합 또는 모두 교체를 선택할 수 있습니다.",
-          "Google 드라이브(선택): 내보내기 및 백업 탭에서 연결하세요. 내보내기와 백업은 드라이브의 ThreadVault 폴더에 저장되며, ThreadVault는 자신이 만든 파일만 볼 수 있습니다.",
+          "Google 드라이브(선택): 내보내기 및 백업 탭에서 연결하세요. 내보내기와 백업은 드라이브의 AI Chat Box 폴더에 저장되며, AI Chat Box는 자신이 만든 파일만 볼 수 있습니다.",
           "암호 문구를 설정하면 드라이브 백업이 암호화됩니다(AES-256-GCM). 없으면 평문이며, 잊어버린 암호 문구는 복구할 수 없습니다.",
           "아카이브 통계에서 전체 리포트 ↗를 클릭하면 저장된 대화 수, 플랫폼/폴더별 분포, 저장소 용량, 최근 백업 시각 및 플랜 한도를 확인하고 .MD 또는 PDF로 내보낼 수 있습니다."
         ]
@@ -1974,14 +1974,14 @@ const ACO_HELP_CONTENT = {
   "id": {
     "skipLink": "Lompat ke panduan",
     "tocTitle": "Daftar Isi",
-    "offlineBadge": "v1.8.8 · Panduan Offline",
+    "offlineBadge": "v1.9.0 · Panduan Offline",
     "ariaToc": "Bagian panduan",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Mulai Cepat & Simpan Otomatis",
         "bullets": [
-          "Sematkan ThreadVault di Chrome lalu buka chatgpt.com, claude.ai, gemini.google.com, grok.com, atau copilot.microsoft.com (muat ulang tab yang sudah terbuka).",
+          "Sematkan AI Chat Box di Chrome lalu buka chatgpt.com, claude.ai, gemini.google.com, grok.com, atau copilot.microsoft.com (muat ulang tab yang sudah terbuka).",
           "Buka panel samping lewat ikon ekstensi, tombol mengambang Pengatur, atau Alt+Shift+O.",
           "Percakapan terindeks otomatis beberapa detik setelah AI selesai menjawab.",
           "Simpan manual kapan saja lewat + Simpan Chat atau Alt+Shift+S.",
@@ -1999,7 +1999,7 @@ const ACO_HELP_CONTENT = {
           "Subfolder & Aturan Otomatis (Pro): pilih Folder Induk di + Folder untuk membuat hierarki dan gunakan Aturan untuk mengelompokkan chat otomatis berdasarkan kata kunci.",
           "Aksi massal: centang beberapa kartu chat (atau klik Pilih semua yang tampil) untuk Pindah folder, Ekspor, atau Hapus sekaligus dengan Urungkan.",
           "Marka Pesan & Minimap (★): arahkan kursor ke pesan mana pun di ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, atau Poe (atau di Pembaca Offline) untuk menandai jawaban penting dengan ☆/★ dan melompat cepat lewat minimap samping.",
-          "Urut Otomatis AI Aktif: Saat membuka ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, atau Poe, ThreadVault otomatis menempatkan folder dan chat untuk AI tersebut di urutan teratas (dapat diatur di Filter)."
+          "Urut Otomatis AI Aktif: Saat membuka ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, atau Poe, AI Chat Box otomatis menempatkan folder dan chat untuk AI tersebut di urutan teratas (dapat diatur di Filter)."
         ]
       },
       {
@@ -2050,7 +2050,7 @@ const ACO_HELP_CONTENT = {
         "title": "5. Ekspor (MD, PDF, ZIP + Media) & Baca Offline",
         "bullets": [
           "Pembaca offline: klik judul chat atau Baca untuk membaca tanpa internet; ↗ membuka URL asli.",
-          "Di dalam Pembaca Offline, klik Simpan ke Drive (.md) atau (.zip) untuk mengunggah percakapan langsung ke folder ThreadVault di Google Drive.",
+          "Di dalam Pembaca Offline, klik Simpan ke Drive (.md) atau (.zip) untuk mengunggah percakapan langsung ke folder AI Chat Box di Google Drive.",
           "Estafet Chat Lintas-Model (⇄): klik ⇄ pada kartu chat atau di Pembaca Offline untuk memindahkan konteks lengkap atau ringkas ke ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, atau Poe dengan penyisipan otomatis."
         ],
         "table": {
@@ -2091,7 +2091,7 @@ const ACO_HELP_CONTENT = {
           "Dữ liệu ở lại trên thiết bị của bạn trừ khi bạn chủ động gửi đi. Không có gì được tải lên tự động.",
           "Cadangkan JSON menyimpan seluruh folder, chat, dan prompt.",
           "Saat memulihkan, pilih Gabungkan data atau Ganti semua.",
-          "Google Drive (tùy chọn): kết nối trong Xuất & Sao lưu. Bản xuất và sao lưu được lưu vào thư mục ThreadVault trong Drive của bạn; ThreadVault chỉ thấy các tệp do chính nó tạo.",
+          "Google Drive (tùy chọn): kết nối trong Xuất & Sao lưu. Bản xuất và sao lưu được lưu vào thư mục AI Chat Box trong Drive của bạn; AI Chat Box chỉ thấy các tệp do chính nó tạo.",
           "Thêm cụm mật khẩu để mã hóa bản sao lưu trên Drive (AES-256-GCM). Không có cụm mật khẩu thì tệp là văn bản thường, và cụm mật khẩu đã quên không thể khôi phục.",
           "Klik Laporan Lengkap ↗ di Statistik Arsip untuk melihat jumlah chat, rincian platform/folder, ukuran penyimpanan, waktu cadangan terakhir, dan batas paket, atau ekspor ke .MD / PDF."
         ]
@@ -2171,14 +2171,14 @@ const ACO_HELP_CONTENT = {
   "it": {
     "skipLink": "Vai alla guida",
     "tocTitle": "Indice",
-    "offlineBadge": "v1.8.8 · Guida offline",
+    "offlineBadge": "v1.9.0 · Guida offline",
     "ariaToc": "Sezioni della guida",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Avvio rapido e salvataggio automatico",
         "bullets": [
-          "Fissa ThreadVault in Chrome e apri chatgpt.com, claude.ai, gemini.google.com, grok.com o copilot.microsoft.com (ricarica una volta le schede già aperte).",
+          "Fissa AI Chat Box in Chrome e apri chatgpt.com, claude.ai, gemini.google.com, grok.com o copilot.microsoft.com (ricarica una volta le schede già aperte).",
           "Apri il pannello laterale dall'icona, dal pulsante flottante Organizzatore o con Alt+Shift+O.",
           "Le chat vengono indicizzate automaticamente pochi secondi dopo la fine della risposta dell'IA.",
           "Salva manualmente quando vuoi con + Salva Chat o Alt+Shift+S.",
@@ -2196,7 +2196,7 @@ const ACO_HELP_CONTENT = {
           "Sottocartelle e Regole automatiche (Pro): scegli una Cartella padre in + Cartella per creare gerarchie e usa Regole per ordinare automaticamente le chat per parole chiave.",
           "Azioni multiple: seleziona più schede chat (o clicca Seleziona tutte) per Spostare, Esportare o Eliminare in blocco con Annulla.",
           "Segnalibri dei messaggi e minimappa (★): passa il cursore su un messaggio in ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe (o nel Lettore offline) per salvarlo con ☆/★ e saltare rapidamente tramite la minimappa laterale.",
-          "Ordinamento automatico per IA aperta: quando apri ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe, ThreadVault porta automaticamente in cima cartelle e chat di quella IA (regolabile in Filtri)."
+          "Ordinamento automatico per IA aperta: quando apri ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe, AI Chat Box porta automaticamente in cima cartelle e chat di quella IA (regolabile in Filtri)."
         ]
       },
       {
@@ -2247,7 +2247,7 @@ const ACO_HELP_CONTENT = {
         "title": "5. Esporta (MD, PDF, ZIP + Media) e lettura offline",
         "bullets": [
           "Lettore offline: clicca un titolo o Leggi per consultare le chat senza rete; ↗ riapre l'URL live.",
-          "Nel Lettore offline, usa Salva su Drive (.md) o Salva su Drive (.zip) per caricare la chat direttamente nella cartella ThreadVault su Google Drive.",
+          "Nel Lettore offline, usa Salva su Drive (.md) o Salva su Drive (.zip) per caricare la chat direttamente nella cartella AI Chat Box su Google Drive.",
           "Passaggio Chat tra Modelli IA (⇄): clicca ⇄ su una scheda chat o nel Lettore offline per trasferire il contesto completo o compatto in ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral o Poe con inserimento automatico."
         ],
         "table": {
@@ -2288,7 +2288,7 @@ const ACO_HELP_CONTENT = {
           "Data tetap ada di perangkat Anda kecuali Anda memilih untuk mengirimnya. Tidak ada yang diunggah otomatis.",
           "Backup JSON salva cartelle, chat e prompt in un unico file.",
           "Al ripristino scegli Unisci esistenti o Sostituisci tutto.",
-          "Google Drive (opsional): hubungkan di Ekspor & Cadangan. Ekspor dan cadangan disimpan di folder ThreadVault di Drive Anda; ThreadVault hanya melihat file yang dibuatnya sendiri.",
+          "Google Drive (opsional): hubungkan di Ekspor & Cadangan. Ekspor dan cadangan disimpan di folder AI Chat Box di Drive Anda; AI Chat Box hanya melihat file yang dibuatnya sendiri.",
           "Tambahkan frasa sandi untuk mengenkripsi cadangan di Drive (AES-256-GCM). Tanpa frasa sandi, file berupa teks biasa, dan frasa sandi yang lupa tidak bisa dipulihkan.",
           "Clicca su Report completo ↗ nelle Statistiche per controllare chat salvate, suddivisione per piattaforma/cartella, spazio usato, ultimi backup e limiti del piano, oppure esportarlo in .MD o PDF."
         ]
@@ -2368,14 +2368,14 @@ const ACO_HELP_CONTENT = {
   "tr": {
     "skipLink": "Kılavuza geç",
     "tocTitle": "İçindekiler",
-    "offlineBadge": "v1.8.8 · Çevrimdışı Kılavuz",
+    "offlineBadge": "v1.9.0 · Çevrimdışı Kılavuz",
     "ariaToc": "Kılavuz bölümleri",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Hızlı Başlangıç ve Otomatik Kayıt",
         "bullets": [
-          "ThreadVault'ı Chrome araç çubuğuna sabitleyin ve chatgpt.com, claude.ai, gemini.google.com, grok.com veya copilot.microsoft.com açın (açık sekmeyi bir kez yenileyin).",
+          "AI Chat Box'ı Chrome araç çubuğuna sabitleyin ve chatgpt.com, claude.ai, gemini.google.com, grok.com veya copilot.microsoft.com açın (açık sekmeyi bir kez yenileyin).",
           "Yan paneli simgeden, yüzen Düzenleyici düğmesinden veya Alt+Shift+O ile açın.",
           "Yapay zeka yanıtı bittikten birkaç saniye sonra sohbet otomatik kaydedilir.",
           "+ Sohbeti Kaydet veya Alt+Shift+S ile istediğiniz zaman manuel kaydedebilirsiniz.",
@@ -2393,7 +2393,7 @@ const ACO_HELP_CONTENT = {
           "Alt Klasörler ve Otomatik Kurallar (Pro): + Klasör içinde Üst Klasör seçerek hiyerarşi oluşturun; Kurallar ile klasörsüz sohbetleri anahtar kelimelere göre otomatik sıralayın.",
           "Toplu işlemler: birden fazla sohbet kartını işaretleyin (veya Gösterilenlerin tümünü seç'e tıklayın) ve Geri Al desteğiyle topluca Taşıyın, Dışa Aktarın veya Silin.",
           "Sohbet İçi Mesaj Yer İmleri ve Mini Harita (★): ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral veya Poe üzerinde (ya da Çevrimdışı Okuyucu'da) herhangi bir mesajın üzerine gelerek ☆/★ ile işaretleyin ve yan mini haritadan tek tıkla atlayın.",
-          "Etkin YZ Otomatik Sıralama: ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral veya Poe'u açtığınızda ThreadVault o yapay zekaya ait klasör ve sohbetleri otomatik olarak en üste taşır (Filtreler'den açılıp kapatılabilir)."
+          "Etkin YZ Otomatik Sıralama: ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral veya Poe'u açtığınızda AI Chat Box o yapay zekaya ait klasör ve sohbetleri otomatik olarak en üste taşır (Filtreler'den açılıp kapatılabilir)."
         ]
       },
       {
@@ -2444,7 +2444,7 @@ const ACO_HELP_CONTENT = {
         "title": "5. Dışa Aktarma (MD, PDF, ZIP + Medya) ve Çevrimdışı Okuma",
         "bullets": [
           "Çevrimdışı Okuyucu: Başlığa veya Oku'ya tıklayarak çevrimdışı okuyun; ↗ ile canlı bağlantıyı açın.",
-          "Çevrimdışı Okuyucu içindeki Drive'a Kaydet (.md) veya (.zip) düğmeleriyle sohbeti doğrudan Google Drive'daki ThreadVault klasörüne yükleyin.",
+          "Çevrimdışı Okuyucu içindeki Drive'a Kaydet (.md) veya (.zip) düğmeleriyle sohbeti doğrudan Google Drive'daki AI Chat Box klasörüne yükleyin.",
           "Modeller Arası Sohbet Aktarımı (⇄): herhangi bir sohbet kartındaki veya Çevrimdışı Okuyucu'daki ⇄ düğmesine tıklayarak tam ya da kompakt bağlamı ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral veya Poe'a otomatik yapıştırarak aktarın."
         ],
         "table": {
@@ -2485,7 +2485,7 @@ const ACO_HELP_CONTENT = {
           "I dati restano sul tuo dispositivo, a meno che tu non decida di inviarli. Nulla viene caricato automaticamente.",
           "JSON Yedekle tüm klasör, sohbet ve istemleri tek dosyaya kaydeder.",
           "Geri yüklerken Mevcutla birleştir veya Tümünü değiştir seçebilirsiniz.",
-          "Google Drive (facoltativo): collegalo in Esporta e backup. Esportazioni e backup finiscono in una cartella ThreadVault nel tuo Drive; ThreadVault vede solo i file che crea.",
+          "Google Drive (facoltativo): collegalo in Esporta e backup. Esportazioni e backup finiscono in una cartella AI Chat Box nel tuo Drive; AI Chat Box vede solo i file che crea.",
           "Aggiungi una passphrase per cifrare i backup su Drive (AES-256-GCM). Senza, il file è in chiaro e una passphrase dimenticata non può essere recuperata.",
           "Kayıtlı sohbet sayısını, platform/klasör dağılımını, depolama alanını, son yedekleme zamanlarını ve plan limitlerini görmek veya .MD / PDF olarak dışa aktarmak için Tam Rapor ↗ düğmesine tıklayın."
         ]
@@ -2565,14 +2565,14 @@ const ACO_HELP_CONTENT = {
   "vi": {
     "skipLink": "Chuyển đến hướng dẫn",
     "tocTitle": "Mục lục",
-    "offlineBadge": "v1.8.8 · Hướng dẫn ngoại tuyến",
+    "offlineBadge": "v1.9.0 · Hướng dẫn ngoại tuyến",
     "ariaToc": "Các phần hướng dẫn",
     "sections": [
       {
         "id": "getting-started",
         "title": "1. Bắt đầu nhanh & Tự động lưu",
         "bullets": [
-          "Ghim ThreadVault trên Chrome, sau đó mở chatgpt.com, claude.ai, gemini.google.com, grok.com hoặc copilot.microsoft.com (tải lại tab đang mở một lần).",
+          "Ghim AI Chat Box trên Chrome, sau đó mở chatgpt.com, claude.ai, gemini.google.com, grok.com hoặc copilot.microsoft.com (tải lại tab đang mở một lần).",
           "Mở bảng điều khiển bằng biểu tượng trên thanh công cụ, nút nổi Quản lý hoặc phím Alt+Shift+O.",
           "Cuộc trò chuyện tự động lưu sau vài giây khi AI trả lời xong.",
           "Lưu thủ công bất cứ lúc nào bằng + Lưu Chat hoặc Alt+Shift+S.",
@@ -2590,7 +2590,7 @@ const ACO_HELP_CONTENT = {
           "Thư mục con & Quy tắc tự động (Pro): chọn Thư mục cha trong + Thư mục để tạo cây phân cấp và dùng Quy tắc để tự động phân loại cuộc trò chuyện theo từ khóa.",
           "Thao tác hàng loạt: chọn nhiều thẻ trò chuyện (hoặc nhấn Chọn tất cả đang hiện) để Di chuyển thư mục, Xuất hoặc Xóa hàng loạt kèm Hoàn tác.",
           "Đánh dấu tin nhắn & Bản đồ thu nhỏ (★): di chuột vào tin nhắn bất kỳ trên ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral hoặc Poe (hoặc trong Trình đọc ngoại tuyến) để gắn sao ☆/★ và nhảy nhanh qua bản đồ thu nhỏ bên cạnh.",
-          "Tự động ưu tiên AI đang mở: Khi mở ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral hoặc Poe, ThreadVault tự động đưa thư mục và cuộc trò chuyện thuộc AI đó lên đầu (có thể bật/tắt trong Bộ lọc)."
+          "Tự động ưu tiên AI đang mở: Khi mở ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral hoặc Poe, AI Chat Box tự động đưa thư mục và cuộc trò chuyện thuộc AI đó lên đầu (có thể bật/tắt trong Bộ lọc)."
         ]
       },
       {
@@ -2641,7 +2641,7 @@ const ACO_HELP_CONTENT = {
         "title": "5. Xuất (MD, PDF, ZIP + Media) & Đọc ngoại tuyến",
         "bullets": [
           "Đọc ngoại tuyến: nhấn tiêu đề chat hoặc Đọc để xem trong bảng điều khiển; ↗ mở lại URL gốc.",
-          "Trong Trình đọc ngoại tuyến, nhấn Lưu vào Drive (.md) hoặc (.zip) để tải thẳng cuộc trò chuyện lên thư mục ThreadVault trên Google Drive.",
+          "Trong Trình đọc ngoại tuyến, nhấn Lưu vào Drive (.md) hoặc (.zip) để tải thẳng cuộc trò chuyện lên thư mục AI Chat Box trên Google Drive.",
           "Chuyển tiếp Hội thoại Đa Mô hình (⇄): nhấn ⇄ trên thẻ trò chuyện hoặc trong Trình đọc ngoại tuyến để chuyển ngữ cảnh đầy đủ hoặc rút gọn sang ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral hoặc Poe với tính năng tự động chèn."
         ],
         "table": {
@@ -2682,7 +2682,7 @@ const ACO_HELP_CONTENT = {
           "Verileriniz, siz göndermeyi seçmedikçe cihazınızda kalır. Hiçbir şey otomatik yüklenmez.",
           "Sao lưu JSON tải toàn bộ thư mục, chat và prompt thành 1 tệp.",
           "Khi khôi phục, chọn Gộp với dữ liệu hiện có hoặc Thay thế tất cả.",
-          "Google Drive (isteğe bağlı): Dışa aktarma ve yedekleme bölümünden bağlayın. Dışa aktarmalar ve yedekler Drive'ınızdaki ThreadVault klasörüne kaydedilir; ThreadVault yalnızca kendi oluşturduğu dosyaları görür.",
+          "Google Drive (isteğe bağlı): Dışa aktarma ve yedekleme bölümünden bağlayın. Dışa aktarmalar ve yedekler Drive'ınızdaki AI Chat Box klasörüne kaydedilir; AI Chat Box yalnızca kendi oluşturduğu dosyaları görür.",
           "Drive yedeklerini şifrelemek için bir parola cümlesi ekleyin (AES-256-GCM). Olmadan dosya düz metin olur ve unutulan parola cümlesi kurtarılamaz.",
           "Nhấn Báo cáo đầy đủ ↗ trong Thống kê lưu trữ để xem số cuộc trò chuyện, phân bổ nền tảng/thư mục, dung lượng, lần sao lưu gần nhất và giới hạn gói, hoặc xuất ra .MD / PDF."
         ]

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "version": "1.8.8",
+  "version": "1.9.0",
   "default_locale": "en",
   "description": "__MSG_extDesc__",
   "permissions": [
@@ -35,7 +35,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "ThreadVault (Alt+Shift+O)",
+    "default_title": "AI Chat Box (Alt+Shift+O)",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
@@ -48,7 +48,7 @@
         "default": "Alt+Shift+O",
         "mac": "Alt+Shift+O"
       },
-      "description": "Open ThreadVault Side Panel"
+      "description": "Open AI Chat Box Side Panel"
     },
     "index-active-chat": {
       "suggested_key": {
@@ -95,7 +95,7 @@
     "128": "icons/icon128.png"
   },
   "oauth2": {
-    "client_id": "REPLACE_WITH_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+    "client_id": "605942881224-qsdrst0d33t7dm2m42uhaqq8maso3m1l.apps.googleusercontent.com",
     "scopes": [
       "https://www.googleapis.com/auth/drive.file"
     ]

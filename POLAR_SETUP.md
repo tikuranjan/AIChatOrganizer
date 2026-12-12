@@ -1,12 +1,12 @@
-# Polar.sh setup for ThreadVault Pro
+# Polar.sh setup for AI Chat Box Pro
 
 This is what you do in the Polar dashboard, and the values to paste into `licensing.js`. Nothing secret goes into the extension: the license validation endpoint is public and needs only your organization ID.
 
 ## 1. Products
 
 Create two products (Catalog → Products):
-- **ThreadVault Pro — Monthly**: recurring, $7.99 per month
-- **ThreadVault Pro — Yearly**: recurring, $59.99 per year
+- **AI Chat Box Pro — Monthly**: recurring, $7.99 per month
+- **AI Chat Box Pro — Yearly**: recurring, $59.99 per year
 
 On each product, add the **License Keys** benefit. Leave the activation limit unset. The extension validates keys with the public validation endpoint, which does not use activations.
 

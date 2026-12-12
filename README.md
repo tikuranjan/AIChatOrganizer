@@ -1,8 +1,8 @@
-# ThreadVault v1.8.8 — Chrome Extension (Manifest V3)
+# AI Chat Box v1.9.0 — Chrome Extension (Manifest V3)
 
 Organize **ChatGPT**, **Claude**, and **Gemini** conversations with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **7-day free trial, then a free plan (3 folders, 5 prompts) or Pro ($8/month or $60/year)**.
 
-## What's New in v1.8.8
+## What's New in v1.9.0
 - **Faster long chat lists.** The list shows the first 100 matching chats. Show more adds the next 100, and keyboard focus moves to the first new chat. Search, filters, and counts still cover every chat.
 - Select all shown now selects every matching chat, including those not yet displayed.
 
@@ -12,7 +12,7 @@ Organize **ChatGPT**, **Claude**, and **Gemini** conversations with folders, mul
 
 ## What's New in v1.8.6
 - **Weekly Google Drive backup reminder.** Once Drive is connected, a banner appears when your last Drive backup is more than a week old. Back up to Drive opens Export & Backup with the passphrase field focused. Later hides it for a week. Nothing secret is stored: you enter the passphrase each time.
-- **Drive keeps the newest 10 backups.** After each Drive backup, older ThreadVault backups beyond the newest 10 are deleted. This uses the drive.file scope, which only reaches files ThreadVault created.
+- **Drive keeps the newest 10 backups.** After each Drive backup, older AI Chat Box backups beyond the newest 10 are deleted. This uses the drive.file scope, which only reaches files AI Chat Box created.
 - **Backup timestamps unified.** The backup reminders, the checklist, and the report now read the same timestamps the backups record.
 
 ## What's New in v1.8.5
@@ -25,8 +25,8 @@ Organize **ChatGPT**, **Claude**, and **Gemini** conversations with folders, mul
 ## What's New in v1.8.3
 - **Rule preview.** While you type a keyword rule, a line shows how many saved chats match, how many of them are unsorted, and a few example titles. Platform filters are included. Only unsorted chats move when rules run, and the preview counts exactly those.
 
-## What's New in v1.8.2
-- **Import ChatGPT and Claude chats.** In Export & Backup, choose the `conversations.json` file or the `.zip` from your data export. ChatGPT chats follow the branch you last saw, and system and tool messages are skipped. Claude chats keep their names and text. Imports are read on this device, and chats already in ThreadVault are not duplicated.
+## What's New in v1.9.0
+- **Import ChatGPT and Claude chats.** In Export & Backup, choose the `conversations.json` file or the `.zip` from your data export. ChatGPT chats follow the branch you last saw, and system and tool messages are skipped. Claude chats keep their names and text. Imports are read on this device, and chats already in AI Chat Box are not duplicated.
 - **Backup reminder.** A banner appears when you have chats and haven't backed up in 30 days (or ever). Back up now, or choose Remind me later for a week. Export & Backup shows when you last backed up.
 - Review fixes: the theme button announces the current mode, and two dark-mode badge colours now meet contrast requirements.
 
@@ -49,10 +49,10 @@ Organize **ChatGPT**, **Claude**, and **Gemini** conversations with folders, mul
 - **Filters panel.** Platform and sort are now in a Filters panel, which keeps the toolbar uncluttered. Active filters appear as chips (for example "Claude ×") that you can click to remove, and Clear all resets them. Escape or a click outside closes the panel.
 
 ## What's New in v1.6.0
-- **Renamed to ThreadVault.** The Chrome Web Store name, the UI, the help guide, and every language's app name now read ThreadVault. Each language keeps its own descriptor after the name.
-- **Google Drive export.** Save selected chats as `.md` (or `.zip` on Pro) to a **ThreadVault** folder in your Drive. The chat viewer has Save to Drive buttons too.
+- **Renamed to AI Chat Box.** The Chrome Web Store name, the UI, the help guide, and every language's app name now read AI Chat Box. Each language keeps its own descriptor after the name.
+- **Google Drive export.** Save selected chats as `.md` (or `.zip` on Pro) to a **AI Chat Box** folder in your Drive. The chat viewer has Save to Drive buttons too.
 - **Google Drive backup and restore.** Back up your workspace to Drive, optionally encrypted with a passphrase (AES-256-GCM), and restore it on another computer. Restores follow the same rules as file restores, including Free-plan limits.
-- Uses the `drive.file` scope, so ThreadVault only sees files it created. Setup steps are in `DRIVE_SETUP.md`.
+- Uses the `drive.file` scope, so AI Chat Box only sees files it created. Setup steps are in `DRIVE_SETUP.md`.
 
 ## What's New in v1.5.13
 - **Multi-select.** Tick chats with the checkbox on each card, then move, export, or delete them together. One Undo restores a whole bulk delete or move. Bulk export saves a restorable JSON file of just the selected chats.
@@ -142,9 +142,9 @@ Organize **ChatGPT**, **Claude**, and **Gemini** conversations with folders, mul
     - `attachments/` (downloadable files & `.zip` packages returned in AI responses, fetched in page context so authenticated & `blob:` links work)
 
 ## Installation (Load Unpacked)
-1. Unzip `threadvault-extension-v1.6.0.zip`.
+1. Unzip `AIChatBox-v1.9.0.zip`.
 2. Open Chrome → `chrome://extensions` → enable **Developer mode**.
-3. Click **Load unpacked** and select the extracted `ThreadVault` folder.
+3. Click **Load unpacked** and select the extracted `AI Chat Box` folder.
 4. Refresh any open ChatGPT, Claude, or Gemini tab.
 
 ## WCAG 2.1 AA Accessibility (v1.3.1)

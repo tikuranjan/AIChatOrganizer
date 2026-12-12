@@ -1,9 +1,9 @@
-// ThreadVault v1.8.8 — Google Drive access (drive.file scope: the app only sees files it created).
+// AI Chat Box v1.9.0 — Google Drive access (drive.file scope: the app only sees files it created).
 // Loaded by sidepanel.html before sidepanel.js.
 
 const DRIVE_CONFIG = {
-  FOLDER_NAME: "ThreadVault",
-  BACKUP_PREFIX: "ThreadVault-backup-",
+  FOLDER_NAME: "AI Chat Box",
+  BACKUP_PREFIX: "AI-Chat-Box-backup-",
   API: "https://www.googleapis.com/drive/v3",
   UPLOAD_API: "https://www.googleapis.com/upload/drive/v3",
   MULTIPART_MAX_BYTES: 4.5 * 1024 * 1024, // Use resumable upload above 4.5 MB (Drive multipart cap is 5 MB)
@@ -62,7 +62,7 @@ async function driveRequest(url, init = {}, retry = true) {
   return resp;
 }
 
-// Finds the ThreadVault folder or creates it. The id is cached for the session.
+// Finds the AI Chat Box folder or creates it. The id is cached for the session.
 let driveFolderId = null;
 async function ensureDriveFolder(forceRefresh = false) {
   if (forceRefresh) driveFolderId = null;
@@ -121,7 +121,7 @@ async function uploadResumableToFolder(folderId, name, mimeType, payloadBlob) {
   return putResp.json();
 }
 
-// Upload into the ThreadVault folder (multipart <= 4.5 MB, resumable above 4.5 MB; auto-recovers if cached folder was deleted).
+// Upload into the AI Chat Box folder (multipart <= 4.5 MB, resumable above 4.5 MB; auto-recovers if cached folder was deleted).
 async function uploadDriveFile(name, mimeType, content) {
   const payloadBlob = content instanceof Blob ? content : new Blob([content], { type: mimeType });
   const perform = async (forceFolderRefresh) => {
@@ -159,7 +159,7 @@ async function listDriveBackups() {
   }
 }
 
-// Keeps the newest KEEP_BACKUPS backups in the ThreadVault folder and deletes the rest.
+// Keeps the newest KEEP_BACKUPS backups in the AI Chat Box folder and deletes the rest.
 // drive.file lets the app delete the files it created.
 async function pruneDriveBackups(keep = DRIVE_CONFIG.KEEP_BACKUPS) {
   const files = await listDriveBackups(); // newest first

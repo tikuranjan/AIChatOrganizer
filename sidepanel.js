@@ -1,4 +1,4 @@
-// ThreadVault v1.8.8 — Side Panel Controller (14 Languages + Trial & Subscription)
+// AI Chat Box v1.9.0 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -1367,7 +1367,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// ---------- Google Drive (ThreadVault folder; drive.file scope) ----------
+// ---------- Google Drive (AI Chat Box folder; drive.file scope) ----------
 let viewerChat = null;
 
 function driveErrorText(err) {
@@ -1733,7 +1733,7 @@ document.getElementById("btn-bulk-export").addEventListener("click", () => {
   const folderIds = new Set(ids.map((id) => state.chats[id].folderId).filter(Boolean));
   const payload = JSON.stringify(
     {
-      version: "1.8.8",
+      version: "1.9.0",
       exportedAt: new Date().toISOString(),
       selectionOnly: true,
       folders: state.folders.filter((f) => folderIds.has(f.id)),
@@ -1745,7 +1745,7 @@ document.getElementById("btn-bulk-export").addEventListener("click", () => {
     null,
     2
   );
-  downloadBlobFile(payload, `threadvault_selection_${ids.length}.json`, "application/json");
+  downloadBlobFile(payload, `aichatbox_selection_${ids.length}.json`, "application/json");
   showStatus(t("exportedChats", { count: ids.length }));
 });
 
@@ -2789,7 +2789,7 @@ async function printWorkspaceReport() {
 
 function buildWorkspaceBackupObject() {
   return {
-    version: "1.8.8",
+    version: "1.9.0",
     folders: state.folders,
     chats: state.chats,
     prompts: state.prompts,
@@ -2801,7 +2801,7 @@ function buildWorkspaceBackupObject() {
 
 async function exportWorkspaceBackup(recordTimestamp = true) {
   const payload = JSON.stringify(buildWorkspaceBackupObject(), null, 2);
-  downloadBlobFile(payload, `threadvault-backup-${Date.now()}.json`, "application/json");
+  downloadBlobFile(payload, `aichatbox-backup-${Date.now()}.json`, "application/json");
   if (recordTimestamp) {
     state.settings = { ...state.settings, lastLocalBackupAt: Date.now() };
     await chrome.storage.local.set({ settings: state.settings });
@@ -3274,7 +3274,7 @@ document.getElementById("btn-report-copy").addEventListener("click", async () =>
 document.getElementById("btn-report-md").addEventListener("click", async () => {
   const md = await buildWorkspaceReportMarkdown();
   const stamp = new Date().toISOString().slice(0, 10);
-  downloadBlobFile(md, `threadvault-report-${stamp}.md`, "text/markdown;charset=utf-8");
+  downloadBlobFile(md, `aichatbox-report-${stamp}.md`, "text/markdown;charset=utf-8");
 });
 document.getElementById("btn-report-print").addEventListener("click", printWorkspaceReport);
 
