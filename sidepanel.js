@@ -791,8 +791,8 @@ async function fetchSingleAssetFromExtension(asset) {
   }
 }
 
-async function fetchAssetsForZip(assets = [], chatUrl = "") {
-  if (!assets || assets.length === 0) return [];
+async function streamAssetsIntoZip(assets = [], chatUrl = "", onAsset) {
+  if (!assets || assets.length === 0) return;
   let fromPage = null;
   // 1. Prefer the tab on the chat's own site (handles blob: and same-origin authenticated URLs)
   try {
@@ -807,35 +807,35 @@ async function fetchAssetsForZip(assets = [], chatUrl = "") {
     }
   } catch (_) {}
 
-  // 2. For any assets not resolved by the page (e.g., cross-origin CDN images like lh3.googleusercontent.com
-  //    or when the source tab was closed), fetch via extension host_permissions without triggering CORS errors.
+  // 2. Process one asset at a time and release its base64 buffer immediately after compressing into the ZIP
   const baseList = Array.isArray(fromPage) ? fromPage : assets.map((a) => ({ ...a, ok: false, base64: null, mime: "" }));
-  const out = [];
-  for (const item of baseList) {
-    if (item && item.ok && item.base64) {
-      out.push(item);
-    } else {
-      out.push(await fetchSingleAssetFromExtension(item));
+  for (let i = 0; i < baseList.length; i++) {
+    let item = baseList[i];
+    baseList[i] = null; // allow GC of page-fetched base64 string once processed
+    if (!item || !item.ok || !item.base64) {
+      item = await fetchSingleAssetFromExtension(item);
     }
+    await onAsset(item);
+    if (item) item.base64 = null;
   }
-  return out;
 }
 
-// Builds the archive without downloading it (used by ZIP download and by Google Drive export).
+// Builds the archive incrementally without holding all uncompressed assets in memory at once.
 async function buildChatZip(chat) {
   const zip = new MiniZipWriter();
   const usedPaths = new Set();
   const urlToLocalPath = new Map();
   const manifestAssets = [];
-
-  const fetchedAssets = await fetchAssetsForZip(chat.assets || [], chat.url);
   let bundledCount = 0;
 
-  for (const item of fetchedAssets) {
-    if (item.ok && item.base64) {
+  await streamAssetsIntoZip(chat.assets || [], chat.url, async (item) => {
+    if (item && item.ok && item.base64) {
       const folder = item.kind === "attachment" ? "attachments" : "media";
       const localPath = makeUniquePath(usedPaths, folder, item.filename);
-      zip.addBytes(localPath, base64ToUint8Array(item.base64));
+      let bytes = base64ToUint8Array(item.base64);
+      item.base64 = null;
+      await zip.addBytesAsync(localPath, bytes);
+      bytes = null;
       urlToLocalPath.set(item.url, localPath);
       bundledCount += 1;
       manifestAssets.push({
@@ -845,7 +845,7 @@ async function buildChatZip(chat) {
         sourceUrl: item.url,
         messageIndex: item.messageIndex
       });
-    } else {
+    } else if (item) {
       manifestAssets.push({
         kind: item.kind,
         mediaType: item.mediaType,
@@ -855,7 +855,7 @@ async function buildChatZip(chat) {
         note: "Could not fetch binary (CORS or expired session); open live chat tab to bundle."
       });
     }
-  }
+  });
 
   // Rewrite remote URLs in Markdown & HTML to relative local paths inside the ZIP
   let md = chatToMarkdown(chat);
@@ -870,6 +870,9 @@ async function buildChatZip(chat) {
       else md += `- ${a.sourceUrl} (${a.mediaType} — remote link)\n`;
     });
   }
+
+  await zip.addTextAsync("chat.md", md);
+  md = null;
 
   const htmlMessages = (chat.messages || [])
     .map((m, idx) => {
@@ -897,7 +900,7 @@ async function buildChatZip(chat) {
     })
     .join("");
 
-  const standaloneHtml = `<!DOCTYPE html>
+  let standaloneHtml = `<!DOCTYPE html>
 <html dir="${(ACO_TRANSLATIONS[state.lang] || ACO_TRANSLATIONS.en).dir || "ltr"}">
 <head>
   <meta charset="UTF-8" />
@@ -923,9 +926,10 @@ async function buildChatZip(chat) {
 </body>
 </html>`;
 
-  zip.addText("chat.md", md);
-  zip.addText("chat.html", standaloneHtml);
-  zip.addText(
+  await zip.addTextAsync("chat.html", standaloneHtml);
+  standaloneHtml = null;
+
+  await zip.addTextAsync(
     "metadata.json",
     JSON.stringify(
       {
@@ -942,7 +946,7 @@ async function buildChatZip(chat) {
     )
   );
 
-  const blob = zip.toBlob();
+  const blob = await zip.toBlobAsync();
   const filename = `${sanitizeFilename(chat.title)}_${chat.platform}_bundle.zip`;
   return { blob, filename, bundledCount };
 }

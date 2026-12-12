@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.5 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
+// AI Chat Box v1.9.6 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
 
 (function () {
   if (window.__ACO_LOADED__) return;
@@ -395,13 +395,45 @@
         turns.push({ role, el });
       });
     } else if (platform === "claude") {
-      const raw = document.querySelectorAll(
-        '[data-testid="user-message"], [data-testid="chat-message-content"], .font-user-message, .font-claude-message'
-      );
-      filterTopLevelMatches(raw).forEach((el) => {
+      const CLAUDE_SELECTOR = [
+        '[data-testid="user-message"]',
+        '[data-testid="chat-message-content"]',
+        '[data-testid*="assistant-message"]',
+        '.font-user-message',
+        '.font-claude-message',
+        '.font-claude-response',
+        '[class*="font-claude-response"]',
+        '.standard-markdown',
+        '.progressive-markdown',
+        '[data-is-streaming]'
+      ].join(", ");
+
+      let raw = filterTopLevelMatches(document.querySelectorAll(CLAUDE_SELECTOR));
+
+      // Fallback: if Claude updated its assistant class/testid, walk up from user-message turns to the shared thread container
+      if (raw.length === 0 || !raw.some((el) => !el.matches('[data-testid="user-message"], .font-user-message') && !el.closest('[data-testid="user-message"]'))) {
+        const userEls = filterTopLevelMatches(document.querySelectorAll('[data-testid="user-message"], .font-user-message'));
+        if (userEls.length > 0) {
+          let threadContainer = userEls[0].parentElement;
+          while (threadContainer && threadContainer !== document.body && userEls.some((u) => !threadContainer.contains(u))) {
+            threadContainer = threadContainer.parentElement;
+          }
+          if (threadContainer && threadContainer !== document.body) {
+            const turnBlocks = Array.from(threadContainer.children).filter(
+              (child) => child.nodeType === 1 && (child.innerText || "").trim().length > 0
+            );
+            if (turnBlocks.length >= userEls.length) {
+              raw = turnBlocks;
+            }
+          }
+        }
+      }
+
+      raw.forEach((el) => {
         const isUser =
           el.matches('[data-testid="user-message"], .font-user-message') ||
-          Boolean(el.closest('[data-testid="user-message"]'));
+          Boolean(el.querySelector('[data-testid="user-message"], .font-user-message')) ||
+          Boolean(el.closest('[data-testid="user-message"], .font-user-message'));
         turns.push({ role: isUser ? "User" : "Assistant", el });
       });
     } else if (platform === "gemini") {
@@ -1414,9 +1446,32 @@
     if (teardownIfInvalid()) return;
     startObserver();
     if (window.location.href !== lastUrl) {
+      const prevPlatform = detectPlatform();
+      const prevId = (() => {
+        try {
+          const u = new URL(lastUrl);
+          const parts = u.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+          if (prevPlatform === "claude" && parts[0] === "new") return "claude:new";
+        } catch (_) {}
+        return null;
+      })();
       lastUrl = window.location.href;
       lastSavedHash = "";
       lastMinimapSig = "";
+      const nextId = getChatId(prevPlatform);
+      if (prevId && nextId && prevId !== nextId && !teardownIfInvalid()) {
+        chrome.storage.local.get("chats", (res) => {
+          const chats = (res && res.chats) || {};
+          if (chats[prevId] && !chats[nextId]) {
+            chats[nextId] = { ...chats[prevId], id: nextId, url: window.location.href };
+            delete chats[prevId];
+            chrome.storage.local.set({ chats });
+          } else if (chats[prevId] && chats[nextId]) {
+            delete chats[prevId];
+            chrome.storage.local.set({ chats });
+          }
+        });
+      }
       loadBookmarksForCurrentChat().then(() => refreshLiveMinimap());
       scheduleAutoSync();
     }
