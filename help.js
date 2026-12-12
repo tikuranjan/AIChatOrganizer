@@ -1,4 +1,4 @@
-// ThreadVault v1.8.2 — 14-Language Offline Help Page Controller
+// ThreadVault v1.8.8 — 14-Language Offline Help Page Controller
 
 (function () {
   let currentLang = typeof detectDefaultLocale === "function" ? detectDefaultLocale() : "en";

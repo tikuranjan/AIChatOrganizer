@@ -1,6 +1,29 @@
-# ThreadVault v1.8.2 — Chrome Extension (Manifest V3)
+# ThreadVault v1.8.8 — Chrome Extension (Manifest V3)
 
 Organize **ChatGPT**, **Claude**, and **Gemini** conversations with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **7-day free trial, then a free plan (3 folders, 5 prompts) or Pro ($8/month or $60/year)**.
+
+## What's New in v1.8.8
+- **Faster long chat lists.** The list shows the first 100 matching chats. Show more adds the next 100, and keyboard focus moves to the first new chat. Search, filters, and counts still cover every chat.
+- Select all shown now selects every matching chat, including those not yet displayed.
+
+## What's New in v1.8.7
+- **Keyboard and dialog focus.** Every dialog now starts on its first field: rules, chains, the chain runner, handoff, the Drive picker, folders, and prompts. The variables dialog focuses its first variable. Each dialog is announced with its title.
+- Escape closes dialogs and focus returns to the button that opened them, as the browser provides for modal dialogs. The page-dock dialog already behaved this way.
+
+## What's New in v1.8.6
+- **Weekly Google Drive backup reminder.** Once Drive is connected, a banner appears when your last Drive backup is more than a week old. Back up to Drive opens Export & Backup with the passphrase field focused. Later hides it for a week. Nothing secret is stored: you enter the passphrase each time.
+- **Drive keeps the newest 10 backups.** After each Drive backup, older ThreadVault backups beyond the newest 10 are deleted. This uses the drive.file scope, which only reaches files ThreadVault created.
+- **Backup timestamps unified.** The backup reminders, the checklist, and the report now read the same timestamps the backups record.
+
+## What's New in v1.8.5
+- **Get started checklist.** Three steps at the top of the Chats tab: save a chat, create a folder, and back up once. Each step ticks itself off when you've done it. The list hides when all three are done, or when you press Dismiss.
+
+## What's New in v1.8.4
+- **Storage card.** Export & Backup now shows how much space your chats use, how much of that is saved media, and the five largest chats.
+- **Remove stored media.** Deletes saved attachments and media links from all chats, after a confirmation. Message text is kept. ZIP exports of those chats no longer include their media.
+
+## What's New in v1.8.3
+- **Rule preview.** While you type a keyword rule, a line shows how many saved chats match, how many of them are unsorted, and a few example titles. Platform filters are included. Only unsorted chats move when rules run, and the preview counts exactly those.
 
 ## What's New in v1.8.2
 - **Import ChatGPT and Claude chats.** In Export & Backup, choose the `conversations.json` file or the `.zip` from your data export. ChatGPT chats follow the branch you last saw, and system and tool messages are skipped. Claude chats keep their names and text. Imports are read on this device, and chats already in ThreadVault are not duplicated.

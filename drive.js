@@ -1,4 +1,4 @@
-// ThreadVault v1.8.2 — Google Drive access (drive.file scope: the app only sees files it created).
+// ThreadVault v1.8.8 — Google Drive access (drive.file scope: the app only sees files it created).
 // Loaded by sidepanel.html before sidepanel.js.
 
 const DRIVE_CONFIG = {
@@ -10,7 +10,8 @@ const DRIVE_CONFIG = {
   PBKDF2_ITERATIONS: 250000,
   MIN_ITERATIONS: 100000,
   MAX_ITERATIONS: 2000000,
-  MIN_PASSPHRASE: 8
+  MIN_PASSPHRASE: 8,
+  KEEP_BACKUPS: 10
 };
 const BACKUP_FORMAT = "threadvault-encrypted-backup";
 
@@ -156,6 +157,18 @@ async function listDriveBackups() {
     }
     throw err;
   }
+}
+
+// Keeps the newest KEEP_BACKUPS backups in the ThreadVault folder and deletes the rest.
+// drive.file lets the app delete the files it created.
+async function pruneDriveBackups(keep = DRIVE_CONFIG.KEEP_BACKUPS) {
+  const files = await listDriveBackups(); // newest first
+  let removed = 0;
+  for (const f of files.slice(keep)) {
+    await driveRequest(`${DRIVE_CONFIG.API}/files/${encodeURIComponent(f.id)}`, { method: "DELETE" });
+    removed++;
+  }
+  return removed;
 }
 
 async function downloadDriveFile(id) {

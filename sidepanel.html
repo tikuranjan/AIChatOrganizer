@@ -33,6 +33,13 @@
         <button type="button" id="btn-backup-later" class="btn btn-secondary btn-xs" data-i18n="backupLater">Remind me later</button>
       </div>
     </div>
+    <div id="drive-reminder" class="backup-reminder" role="region" aria-label="Google Drive backup" aria-live="polite" hidden>
+      <div><strong data-i18n="driveReminderTitle">Google Drive</strong> <span class="muted" data-i18n="driveReminderText">Your weekly Google Drive backup is due. You'll enter your passphrase to encrypt it.</span></div>
+      <div class="btn-row">
+        <button type="button" id="btn-drive-reminder-now" class="btn btn-primary btn-xs" data-i18n="driveReminderNow">Back up to Drive</button>
+        <button type="button" id="btn-drive-reminder-later" class="btn btn-secondary btn-xs" data-i18n="driveReminderLater">Later</button>
+      </div>
+    </div>
     <nav class="tabs" role="tablist" data-i18n-aria="ariaWorkspace" aria-label="Workspace sections">
       <button type="button" id="tab-btn-chats" class="tab active" role="tab" aria-selected="true" aria-controls="tab-chats" tabindex="0" data-tab="chats" data-i18n="tabChats">Chats &amp; Folders</button>
       <button type="button" id="tab-btn-prompts" class="tab" role="tab" aria-selected="false" aria-controls="tab-prompts" tabindex="-1" data-tab="prompts" data-i18n="tabPrompts">Prompt Library</button>
@@ -90,6 +97,17 @@
 
       <p id="folder-usage" class="usage-note muted" hidden></p>
       <div id="folder-chips" class="folder-chips"></div>
+      <section id="checklist" class="checklist" aria-labelledby="checklist-title" hidden>
+        <div class="checklist-head">
+          <strong id="checklist-title" data-i18n="checklistTitle">Get started</strong>
+          <button type="button" id="btn-checklist-dismiss" class="btn btn-secondary btn-xs" data-i18n="checklistDismiss">Dismiss</button>
+        </div>
+        <ul class="checklist-items">
+          <li id="check-save"><span class="check-mark" aria-hidden="true">○</span> <span data-i18n="checklistSaveChat">Open ChatGPT, Claude, or Gemini and start a chat. It saves automatically.</span> <span class="sr-only" data-state></span></li>
+          <li id="check-folder"><span class="check-mark" aria-hidden="true">○</span> <span data-i18n="checklistFolder">Create a folder to organise chats.</span> <span class="sr-only" data-state></span></li>
+          <li id="check-backup"><span class="check-mark" aria-hidden="true">○</span> <span data-i18n="checklistBackup">Back up your chats once (Export &amp; Backup).</span> <span class="sr-only" data-state></span></li>
+        </ul>
+      </section>
       <div id="bulk-bar" class="bulk-bar" role="region" data-i18n-aria="bulkBarLabel" aria-label="Bulk actions" hidden>
         <span id="bulk-count" aria-live="polite"></span>
         <button type="button" id="btn-bulk-all" class="btn btn-secondary btn-xs" data-i18n="bulkSelectAll">Select all shown</button>
@@ -186,6 +204,16 @@
         <div id="stats-quick-meta" class="stats-quick-meta"></div>
       </div>
 
+      <div class="panel-box" id="storage-box">
+        <h3 data-i18n="storageTitle">Storage</h3>
+        <p id="storage-summary" class="muted"></p>
+        <p class="muted" data-i18n="storageLargest">Largest chats</p>
+        <ol id="storage-largest" class="storage-largest"></ol>
+        <div class="btn-row">
+          <button type="button" id="btn-clear-media" class="btn btn-secondary btn-sm" data-i18n="storageClearMedia">Remove stored media</button>
+        </div>
+        <p class="muted" data-i18n="storageClearHint">Removes saved attachments and media links from your chats. Message text is kept.</p>
+      </div>
       <div class="panel-box" id="import-box">
         <h3 data-i18n="importTitle">Import chats</h3>
         <p class="muted" data-i18n="importHint">Import a ChatGPT or Claude data export (conversations.json or the .zip). Everything is read on this device.</p>
@@ -322,7 +350,7 @@
       <h3 id="modal-folder-title" data-i18n="createFolder">Create Folder</h3>
       <label class="field">
         <span data-i18n="folderName">Folder Name</span>
-        <input type="text" id="folder-name-input" required data-i18n-placeholder="folderNamePlaceholder" placeholder="e.g., System Design" />
+        <input type="text" id="folder-name-input" required data-i18n-placeholder="folderNamePlaceholder" placeholder="e.g., System Design" / autofocus>
       </label>
       <label class="field">
         <span data-i18n="parentFolder">Parent Folder (optional)</span>
@@ -345,7 +373,7 @@
       <input type="hidden" id="prompt-id-input" />
       <label class="field">
         <span data-i18n="title">Title</span>
-        <input type="text" id="prompt-title-input" required />
+        <input type="text" id="prompt-title-input" required / autofocus>
       </label>
       <label class="field">
         <span data-i18n="category">Category</span>
@@ -399,8 +427,9 @@
     <form id="form-rule" class="rule-form">
       <label class="field">
         <span data-i18n="ruleKeywordsLabel">Keywords (comma-separated)</span>
-        <input type="text" id="rule-keywords-input" required data-i18n-placeholder="ruleKeywordsPlaceholder" placeholder="e.g., docker, postgres, kubernetes" />
+        <input type="text" id="rule-keywords-input" required data-i18n-placeholder="ruleKeywordsPlaceholder" placeholder="e.g., docker, postgres, kubernetes" / autofocus>
       </label>
+      <p id="rule-preview" class="muted rule-preview" aria-live="polite" hidden></p>
       <div class="btn-row">
         <select id="rule-platform-input" data-i18n-aria="ariaFilterPlatform" aria-label="Platform">
           <option value="all" data-i18n="allPlatforms">All Platforms</option>
@@ -437,7 +466,7 @@
       <div class="btn-row">
         <label class="field" style="flex:1;">
           <span data-i18n="title">Title</span>
-          <input type="text" id="chain-title-input" required />
+          <input type="text" id="chain-title-input" required / autofocus>
         </label>
         <label class="field" style="width:120px;">
           <span data-i18n="category">Category</span>
@@ -468,7 +497,7 @@
       <div id="runner-bar-fill" class="runner-bar-fill"></div>
     </div>
     <div class="viewer-body">
-      <textarea id="runner-step-text" class="runner-textarea" rows="8"></textarea>
+      <textarea id="runner-step-text" class="runner-textarea" rows="8" autofocus></textarea>
     </div>
     <div class="modal-actions runner-actions">
       <button type="button" id="btn-runner-prev" class="btn btn-secondary btn-sm" data-i18n="prevStep">Prev</button>
@@ -509,7 +538,7 @@
       <div class="btn-row">
         <label class="field" style="flex:1;">
           <span data-i18n="handoffTargetLabel">Target AI Platform</span>
-          <select id="handoff-target-select">
+          <select id="handoff-target-select" autofocus>
             <option value="chatgpt">ChatGPT</option>
             <option value="claude">Claude</option>
             <option value="gemini">Gemini</option>
@@ -556,7 +585,7 @@
         </div>
         <button type="button" class="btn btn-secondary btn-xs" data-close-modal="modal-drive-picker" data-i18n="close">Close</button>
       </div>
-      <input type="search" id="drive-picker-search" data-i18n-placeholder="drivePickerSearch" placeholder="Filter saved chats by title or platform…" />
+      <input type="search" id="drive-picker-search" data-i18n-placeholder="drivePickerSearch" placeholder="Filter saved chats by title or platform…" / autofocus>
       <div class="btn-row" style="margin-bottom:0;align-items:center;">
         <span id="drive-picker-count" class="muted" aria-live="polite">0 selected</span>
         <button type="button" id="btn-drive-picker-all" class="btn btn-secondary btn-xs" data-i18n="bulkSelectAll">Select all shown</button>

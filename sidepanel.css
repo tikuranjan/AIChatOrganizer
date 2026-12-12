@@ -1678,3 +1678,22 @@ button.card-title {
 /* v1.7.0: backup reminder banner */
 .backup-reminder { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; margin: 6px 0; border: 1px solid var(--warn-text); border-radius: 8px; background: rgba(var(--warn-rgb), 0.12); }
 .backup-reminder[hidden] { display: none; }
+
+/* v1.8.3: rule preview under the keywords field */
+.rule-preview { font-size: 12px; margin: 4px 0 8px; }
+.rule-preview[hidden] { display: none; }
+
+/* v1.8.4: storage card */
+.storage-largest { margin: 4px 0 8px 18px; font-size: 13px; }
+
+/* v1.8.5: first-run checklist */
+.checklist { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; background: var(--surface); }
+.checklist[hidden] { display: none; }
+.checklist-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.checklist-items { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.checklist-items li { padding: 3px 0; }
+.checklist-items li.done { color: var(--muted); text-decoration: line-through; }
+.check-mark { display: inline-block; width: 1.2em; }
+
+/* v1.8.8: show-more button under long chat lists */
+.chat-more { width: 100%; margin-top: 6px; }

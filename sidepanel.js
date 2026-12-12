@@ -1,4 +1,4 @@
-// ThreadVault v1.8.2 — Side Panel Controller (14 Languages + Trial & Subscription)
+// ThreadVault v1.8.8 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -1391,6 +1391,9 @@ function selectedChats() {
 async function driveConnect() {
   try {
     await getDriveToken(true);
+    state.settings = { ...state.settings, driveConnected: true };
+    await chrome.storage.local.set({ settings: state.settings });
+    renderDriveReminder();
     showStatus(t("driveConnected"));
     await driveRefreshBackups();
   } catch (err) {
@@ -1429,11 +1432,12 @@ async function driveBackupWorkspace() {
     const name = `${DRIVE_CONFIG.BACKUP_PREFIX}${driveStamp()}${passphrase ? ".enc" : ""}.json`;
     const file = await uploadDriveFile(name, "application/json", encrypted || text);
     document.getElementById("drive-passphrase").value = "";
-    state.settings = { ...state.settings, lastDriveBackupAt: Date.now() };
+    state.settings = { ...state.settings, lastDriveBackupAt: Date.now(), driveConnected: true };
     await chrome.storage.local.set({ settings: state.settings });
+    try { await pruneDriveBackups(); } catch (_) { /* retention is best-effort; the backup itself succeeded */ }
     renderStats();
+    renderDriveReminder();
     showStatus(t("driveBackupSaved", { name: file.name || name }));
-    markBackupDone();
     driveRefreshBackups();
   } catch (err) {
     showStatus(driveErrorText(err));
@@ -1729,7 +1733,7 @@ document.getElementById("btn-bulk-export").addEventListener("click", () => {
   const folderIds = new Set(ids.map((id) => state.chats[id].folderId).filter(Boolean));
   const payload = JSON.stringify(
     {
-      version: "1.8.2",
+      version: "1.8.8",
       exportedAt: new Date().toISOString(),
       selectionOnly: true,
       folders: state.folders.filter((f) => folderIds.has(f.id)),
@@ -1771,7 +1775,7 @@ const BACKUP_REMIND_AFTER_MS = 30 * 24 * 3600e3;
 const BACKUP_SNOOZE_MS = 7 * 24 * 3600e3;
 
 function renderBackupStatus() {
-  const last = state.settings.lastBackupAt || 0;
+  const last = state.settings.lastLocalBackupAt || 0;
   const status = document.getElementById("backup-status");
   if (status) status.textContent = last ? t("backupStatusAgo", { when: formatRelativeDate(last) }) : t("backupStatusNever");
   const banner = document.getElementById("backup-reminder");
@@ -1787,11 +1791,6 @@ function renderBackupStatus() {
   }
 }
 
-async function markBackupDone() {
-  state.settings = { ...state.settings, lastBackupAt: Date.now(), backupSnoozeUntil: 0 };
-  await chrome.storage.local.set({ settings: state.settings });
-  renderBackupStatus();
-}
 
 document.getElementById("btn-backup-now").addEventListener("click", () => {
   activateTab(document.getElementById("tab-btn-export"));
@@ -1833,7 +1832,102 @@ document.getElementById("input-import-file").addEventListener("change", async (e
   }
 });
 
+// ---------- Storage meter (text is never removed here; only saved media) ----------
+function chatStorageBytes(chat) {
+  return new Blob([JSON.stringify(chat)]).size;
+}
+
+function chatMediaBytes(chat) {
+  return (chat.assets || []).reduce((n, a) => n + new Blob([JSON.stringify(a)]).size, 0);
+}
+
+async function renderStorageMeter() {
+  const summary = document.getElementById("storage-summary");
+  if (!summary) return;
+  const rows = Object.values(state.chats).map((chat) => ({
+    chat,
+    bytes: chatStorageBytes(chat),
+    media: chatMediaBytes(chat)
+  }));
+  const totalBytes = rows.reduce((n, r) => n + r.bytes, 0);
+  const mediaBytes = rows.reduce((n, r) => n + r.media, 0);
+  const used = await getLocalStorageBytes();
+  summary.textContent = t("storageSummary", {
+    chats: rows.length,
+    used: formatBytes(used || totalBytes),
+    media: formatBytes(mediaBytes)
+  });
+  const list = document.getElementById("storage-largest");
+  const top = rows.sort((a, b) => b.bytes - a.bytes).slice(0, 5);
+  list.innerHTML = top.length
+    ? top.map((r) => `<li>${escapeHtml(r.chat.title || t("untitledChat"))} · ${escapeHtml(formatBytes(r.bytes))}</li>`).join("")
+    : `<li class="muted">${escapeHtml(t("storageNone"))}</li>`;
+  document.getElementById("btn-clear-media").disabled = mediaBytes === 0;
+}
+
+document.getElementById("btn-clear-media").addEventListener("click", async () => {
+  const before = Object.values(state.chats).reduce((n, c) => n + chatMediaBytes(c), 0);
+  if (before === 0) return;
+  if (!confirm(t("storageClearConfirm"))) return;
+  Object.values(state.chats).forEach((c) => { c.assets = []; });
+  await saveState(["chats"]);
+  renderAll();
+  showStatus(t("storageCleared", { size: formatBytes(before) }), 5000);
+});
+
+// ---------- First-run checklist (steps are detected from your data) ----------
+function renderChecklist() {
+  const box = document.getElementById("checklist");
+  if (!box) return;
+  const done = {
+    save: Object.keys(state.chats).length > 0,
+    folder: state.folders.length > 0,
+    backup: Boolean(state.settings.lastLocalBackupAt)
+  };
+  for (const [key, id] of [["save", "check-save"], ["folder", "check-folder"], ["backup", "check-backup"]]) {
+    const li = document.getElementById(id);
+    li.classList.toggle("done", done[key]);
+    li.querySelector(".check-mark").textContent = done[key] ? "✓" : "○";
+    li.querySelector("[data-state]").textContent = done[key] ? t("checklistDoneWord") : t("checklistTodoWord");
+  }
+  box.hidden = Boolean(state.settings.checklistDismissed) || (done.save && done.folder && done.backup);
+}
+
+document.getElementById("btn-checklist-dismiss").addEventListener("click", async () => {
+  state.settings = { ...state.settings, checklistDismissed: true };
+  await chrome.storage.local.set({ settings: state.settings });
+  renderChecklist();
+});
+
+// ---------- Weekly Google Drive backup reminder (you enter the passphrase each time; nothing secret is stored) ----------
+const DRIVE_REMIND_AFTER_MS = 7 * 24 * 3600e3;
+
+function renderDriveReminder() {
+  const banner = document.getElementById("drive-reminder");
+  if (!banner) return;
+  const now = Date.now();
+  const last = state.settings.lastDriveBackupAt || 0;
+  const due = Boolean(state.settings.driveConnected) &&
+    Object.keys(state.chats).length > 0 &&
+    (!last || now - last > DRIVE_REMIND_AFTER_MS) &&
+    now >= (state.settings.driveReminderSnoozeUntil || 0);
+  banner.hidden = !due;
+}
+
+document.getElementById("btn-drive-reminder-now").addEventListener("click", () => {
+  activateTab(document.getElementById("tab-btn-export"));
+  document.getElementById("drive-passphrase").focus();
+});
+document.getElementById("btn-drive-reminder-later").addEventListener("click", async () => {
+  state.settings = { ...state.settings, driveReminderSnoozeUntil: Date.now() + DRIVE_REMIND_AFTER_MS };
+  await chrome.storage.local.set({ settings: state.settings });
+  renderDriveReminder();
+});
+
 function renderAll() {
+  renderDriveReminder();
+  renderChecklist();
+  renderStorageMeter();
   renderBackupStatus();
   renderFolders();
   renderChats();
@@ -1965,11 +2059,24 @@ function formatChatDate(ms) {
 const bulkSelection = new Set();
 let bulkVisibleIds = [];
 
+// Only the first CHAT_PAGE_SIZE matching chats are built as cards; "Show more" adds the next page.
+// Filtering and search still run over every chat, so counts and "select all" stay accurate.
+const CHAT_PAGE_SIZE = 100;
+let chatRenderLimit = CHAT_PAGE_SIZE;
+let chatListKey = "";
+let focusChatAfterMore = -1;
+
 function renderChats() {
   renderFilterUI();
   const container = document.getElementById("chat-list");
   const parsed = parseSearchQuery(state.chatQuery);
   const items = getFilteredChats();
+  const key = JSON.stringify([state.chatQuery, state.selectedPlatform, getSortMode(), state.selectedFolder]);
+  if (key !== chatListKey) {
+    chatListKey = key;
+    chatRenderLimit = CHAT_PAGE_SIZE;
+  }
+  const visible = items.slice(0, chatRenderLimit);
   bulkVisibleIds = items.map((c) => c.id);
   for (const id of [...bulkSelection]) if (!state.chats[id]) bulkSelection.delete(id);
 
@@ -1980,7 +2087,7 @@ function renderChats() {
   }
 
   container.innerHTML = "";
-  items.forEach((chat) => {
+  visible.forEach((chat) => {
     const card = document.createElement("div");
     card.className = "card";
     card.classList.toggle("selected", bulkSelection.has(chat.id));
@@ -2046,6 +2153,24 @@ function renderChats() {
     });
     container.appendChild(card);
   });
+  if (items.length > visible.length) {
+    const more = document.createElement("button");
+    more.type = "button";
+    more.id = "btn-chat-more";
+    more.className = "btn btn-secondary btn-sm chat-more";
+    more.textContent = t("chatShowMore", { shown: visible.length, total: items.length });
+    more.addEventListener("click", () => {
+      focusChatAfterMore = chatRenderLimit;
+      chatRenderLimit += CHAT_PAGE_SIZE;
+      renderChats();
+    });
+    container.appendChild(more);
+  }
+  if (focusChatAfterMore >= 0) {
+    const first = container.querySelectorAll(".card .card-title")[focusChatAfterMore];
+    focusChatAfterMore = -1;
+    if (first) first.focus();
+  }
   updateBulkBar();
 }
 
@@ -2231,6 +2356,7 @@ function handlePromptUse(prompt, mode) {
     .map((v) => `<label class="field"><span>${escapeHtml(v)}</span><textarea rows="2" data-var="${escapeHtml(v)}"></textarea></label>`)
     .join("");
   document.getElementById("modal-variables").showModal();
+  { const firstVar = document.querySelector("#variables-fields input, #variables-fields textarea"); if (firstVar) firstVar.focus(); }
 }
 
 function buildFilledPrompt() {
@@ -2663,7 +2789,7 @@ async function printWorkspaceReport() {
 
 function buildWorkspaceBackupObject() {
   return {
-    version: "1.8.2",
+    version: "1.8.8",
     folders: state.folders,
     chats: state.chats,
     prompts: state.prompts,
@@ -2680,9 +2806,9 @@ async function exportWorkspaceBackup(recordTimestamp = true) {
     state.settings = { ...state.settings, lastLocalBackupAt: Date.now() };
     await chrome.storage.local.set({ settings: state.settings });
     renderStats();
+    renderBackupStatus();
   }
   showStatus(t("backupDownloaded"));
-  markBackupDone();
 }
 
 function openInPanelHelp() {
@@ -3332,6 +3458,50 @@ document.getElementById("btn-open-rules").addEventListener("click", () => {
   document.getElementById("modal-rules").showModal();
 });
 
+// ---------- Rule preview: how many saved chats a rule would match, before it is saved ----------
+function ruleKeywordsFrom(raw) {
+  return String(raw || "").split(",").map((k) => k.trim().toLowerCase()).filter(Boolean);
+}
+
+function ruleMatchesChat(keywords, platform, chat) {
+  if (platform && platform !== "all" && platform !== chat.platform) return false;
+  const haystack = `${chat.title || ""}\n${getChatPlainText(chat)}`.toLowerCase();
+  return keywords.some((kw) => haystack.includes(kw));
+}
+
+function previewRule(keywords, platform) {
+  const matches = Object.values(state.chats).filter((chat) => ruleMatchesChat(keywords, platform, chat));
+  return {
+    total: matches.length,
+    unsorted: matches.filter((c) => !c.folderId).length,
+    examples: matches.slice(0, 3).map((c) => c.title || "Untitled Chat")
+  };
+}
+
+function renderRulePreview() {
+  const box = document.getElementById("rule-preview");
+  if (!box) return;
+  const keywords = ruleKeywordsFrom(document.getElementById("rule-keywords-input").value);
+  if (keywords.length === 0) {
+    box.hidden = true;
+    return;
+  }
+  const platform = document.getElementById("rule-platform-input").value || "all";
+  const r = previewRule(keywords, platform);
+  box.hidden = false;
+  if (r.total === 0) {
+    box.textContent = t("ruleNoMatches");
+    return;
+  }
+  box.textContent = [
+    t("ruleMatchPreview", { total: r.total, unsorted: r.unsorted }),
+    t("ruleMatchExamples", { titles: r.examples.join(" · ") })
+  ].join(" ");
+}
+
+document.getElementById("rule-keywords-input").addEventListener("input", renderRulePreview);
+document.getElementById("rule-platform-input").addEventListener("change", renderRulePreview);
+
 document.getElementById("form-rule").addEventListener("submit", async (e) => {
   e.preventDefault();
   const kwRaw = document.getElementById("rule-keywords-input").value;
@@ -3349,6 +3519,7 @@ document.getElementById("form-rule").addEventListener("submit", async (e) => {
   });
   document.getElementById("rule-keywords-input").value = "";
   await saveState(["rules"]);
+  renderRulePreview();
   renderRules();
 });
 
@@ -3539,6 +3710,7 @@ function startChainExecution(chain) {
       .map((v) => `<label class="field"><span>${escapeHtml(v)}</span><textarea rows="2" data-var="${escapeHtml(v)}"></textarea></label>`)
       .join("");
     document.getElementById("modal-variables").showModal();
+  { const firstVar = document.querySelector("#variables-fields input, #variables-fields textarea"); if (firstVar) firstVar.focus(); }
     return;
   }
   openChainRunner(chain.title, [...(chain.steps || [])]);
