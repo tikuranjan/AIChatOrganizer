@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.5 — Side Panel Controller (14 Languages + Trial & Subscription)
+// AI Chat Box v1.9.16 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -20,7 +20,9 @@ const state = {
   activeViewerChat: null,
   activeHandoffChat: null,
   viewerBookmarksOnly: false,
-  activeAiPlatform: null
+  activeAiPlatform: null,
+  collapsedFolderIds: new Set(),
+  folderTreeCollapsed: false
 };
 
 function t(key, vars) {
@@ -358,6 +360,7 @@ async function loadState() {
   state.rules = data.rules || [];
   state.chains = data.chains || [];
   state.settings = data.settings || {};
+  state.folderTreeCollapsed = Boolean(state.settings.folderTreeCollapsed);
   syncThemeControls(state.settings.theme || "system");
   document.getElementById("sort-select").value = getSortMode();
 
@@ -1059,26 +1062,31 @@ function getOrderedFolderTree() {
 
   const ordered = [];
   const visited = new Set();
-  function walk(parentId, depth, prefixParts) {
+  function walk(parentId, depth, prefixParts, ancestorTrail = []) {
     const list = sortSiblings(childrenMap.get(parentId) || []);
-    for (const f of list) {
-      if (visited.has(f.id)) continue;
+    list.forEach((f, idx) => {
+      if (visited.has(f.id)) return;
       visited.add(f.id);
       const localName = acoLocalizeFolderName(f, state.lang);
       const pathParts = [...prefixParts, localName];
       const rel = relevanceMap.get(f.id) || { isRelated: false, aiChatCount: 0 };
+      const rawKids = (childrenMap.get(f.id) || []).filter((c) => !visited.has(c.id));
+      const isLast = idx === list.length - 1;
       ordered.push({
         folder: f,
         depth,
         localName,
         fullPath: pathParts.join(" / "),
         aiRelated: rel.isRelated,
-        aiChatCount: rel.aiChatCount
+        aiChatCount: rel.aiChatCount,
+        hasChildren: rawKids.length > 0,
+        isLastSibling: isLast,
+        ancestorTrail
       });
-      walk(f.id, depth + 1, pathParts);
-    }
+      walk(f.id, depth + 1, pathParts, [...ancestorTrail, !isLast]);
+    });
   }
-  walk(null, 0, []);
+  walk(null, 0, [], []);
   state.folders.forEach((f) => {
     if (!visited.has(f.id)) {
       const localName = acoLocalizeFolderName(f, state.lang);
@@ -1089,7 +1097,10 @@ function getOrderedFolderTree() {
         localName,
         fullPath: localName,
         aiRelated: rel.isRelated,
-        aiChatCount: rel.aiChatCount
+        aiChatCount: rel.aiChatCount,
+        hasChildren: false,
+        isLastSibling: true,
+        ancestorTrail: []
       });
     }
   });
@@ -1111,19 +1122,243 @@ function getFolderAndDescendantIds(rootId) {
   return set;
 }
 
-function buildFolderSelectOptions(selectedId = "", includeEmptyLabel = null) {
-  const tree = getOrderedFolderTree();
-  const opts = [];
-  if (includeEmptyLabel !== null) {
-    opts.push(`<option value="">${escapeHtml(includeEmptyLabel)}</option>`);
+let activeFolderPopover = null;
+
+function closeActiveFolderPopover(restoreFocus = false) {
+  if (!activeFolderPopover) return;
+  const { popover, trigger } = activeFolderPopover;
+  popover.remove();
+  trigger.setAttribute("aria-expanded", "false");
+  activeFolderPopover = null;
+  if (restoreFocus && trigger && typeof trigger.focus === "function") trigger.focus();
+}
+
+document.addEventListener("click", (e) => {
+  if (!activeFolderPopover) return;
+  if (
+    !activeFolderPopover.popover.contains(e.target) &&
+    !activeFolderPopover.trigger.contains(e.target)
+  ) {
+    closeActiveFolderPopover(false);
   }
-  tree.forEach(({ folder, depth, localName }) => {
-    const indent = depth > 0 ? "— ".repeat(depth) : "";
-    opts.push(
-      `<option value="${escapeHtml(folder.id)}" ${selectedId === folder.id ? "selected" : ""}>${indent}${escapeHtml(localName)}</option>`
-    );
-  });
-  return opts.join("");
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && activeFolderPopover) {
+    e.preventDefault();
+    e.stopPropagation();
+    closeActiveFolderPopover(true);
+  }
+}, true);
+
+function renderFolderDropdownTrigger(wrapper) {
+  const trigger = wrapper.querySelector(".ftd-trigger");
+  if (!trigger) return;
+  const val = wrapper.dataset.value || "";
+  const emptyLabel = wrapper.dataset.emptyLabel || "";
+  const tree = getOrderedFolderTree();
+  const match = tree.find((n) => n.folder.id === val);
+
+  if (match) {
+    const color = isHexColor(match.folder.color) ? match.folder.color : "#4f46e5";
+    trigger.innerHTML = `<span class="chip-dot" aria-hidden="true" style="background:${color}"></span><span class="ftd-label">${escapeHtml(match.localName)}</span><span class="ftd-caret" aria-hidden="true">▾</span>`;
+    trigger.title = match.fullPath || match.localName;
+  } else {
+    const fallbackText = emptyLabel || (tree[0] ? tree[0].localName : t("noFolder"));
+    const fallbackDot = !emptyLabel && tree[0]
+      ? `<span class="chip-dot" aria-hidden="true" style="background:${isHexColor(tree[0].folder.color) ? tree[0].folder.color : "#4f46e5"}"></span>`
+      : "";
+    trigger.innerHTML = `${fallbackDot}<span class="ftd-label">${escapeHtml(fallbackText)}</span><span class="ftd-caret" aria-hidden="true">▾</span>`;
+    trigger.title = fallbackText;
+  }
+}
+
+function openFolderDropdownPopover(wrapper, onChange) {
+  if (wrapper.dataset.disabled === "true") return;
+  const trigger = wrapper.querySelector(".ftd-trigger");
+  if (activeFolderPopover && activeFolderPopover.trigger === trigger) {
+    closeActiveFolderPopover(false);
+    return;
+  }
+  closeActiveFolderPopover(false);
+
+  const hostDialog = wrapper.closest("dialog[open]");
+  const mountParent = hostDialog || document.body;
+
+  const popover = document.createElement("div");
+  popover.className = "ftd-popover";
+  popover.setAttribute("role", "listbox");
+
+  // Local collapsed state per dropdown open session (starts expanded, or mirrors user collapsed parents)
+  const localCollapsed = new Set();
+
+  const buildList = () => {
+    popover.innerHTML = "";
+    const currentVal = wrapper.dataset.value || "";
+    const emptyLabel = wrapper.dataset.emptyLabel;
+
+    if (emptyLabel !== undefined && emptyLabel !== null && emptyLabel !== "") {
+      const emptyRow = document.createElement("div");
+      emptyRow.className = "ftd-item ftd-empty-item" + (currentVal === "" ? " active" : "");
+      emptyRow.setAttribute("role", "option");
+      emptyRow.setAttribute("aria-selected", String(currentVal === ""));
+      emptyRow.innerHTML = `<span class="ftd-check" aria-hidden="true">${currentVal === "" ? "✓" : ""}</span><span class="ftd-item-name">${escapeHtml(emptyLabel)}</span>`;
+      emptyRow.addEventListener("click", (e) => {
+        e.stopPropagation();
+        wrapper.dataset.value = "";
+        renderFolderDropdownTrigger(wrapper);
+        closeActiveFolderPopover(true);
+        if (typeof onChange === "function") onChange("");
+      });
+      popover.appendChild(emptyRow);
+    }
+
+    const tree = getOrderedFolderTree();
+    const byId = new Map(state.folders.map((f) => [f.id, f]));
+    const isHidden = (folder) => {
+      let pid = folder.parentId;
+      const seen = new Set();
+      while (pid && byId.has(pid) && !seen.has(pid)) {
+        if (localCollapsed.has(pid)) return true;
+        seen.add(pid);
+        pid = byId.get(pid).parentId;
+      }
+      return false;
+    };
+
+    tree.forEach(({ folder, depth, localName, fullPath, hasChildren, isLastSibling, ancestorTrail }) => {
+      if (isHidden(folder)) return;
+      const isSelected = currentVal === folder.id;
+      const isCollapsed = localCollapsed.has(folder.id);
+      const color = isHexColor(folder.color) ? folder.color : "#4f46e5";
+
+      const row = document.createElement("div");
+      row.className = "ftd-item" + (isSelected ? " active" : "");
+      row.setAttribute("role", "option");
+      row.setAttribute("aria-selected", String(isSelected));
+      if (fullPath) row.title = fullPath;
+
+      const check = document.createElement("span");
+      check.className = "ftd-check";
+      check.setAttribute("aria-hidden", "true");
+      check.textContent = isSelected ? "✓" : "";
+      row.appendChild(check);
+
+      if (depth > 0) {
+        const guides = document.createElement("span");
+        guides.className = "folder-tree-guides";
+        guides.setAttribute("aria-hidden", "true");
+        for (let d = 0; d < depth - 1; d++) {
+          const seg = document.createElement("span");
+          seg.className = "tree-guide-seg" + (ancestorTrail[d] ? " has-line" : "");
+          guides.appendChild(seg);
+        }
+        const elbow = document.createElement("span");
+        elbow.className = "tree-guide-elbow" + (isLastSibling ? " is-last" : "");
+        guides.appendChild(elbow);
+        row.appendChild(guides);
+      }
+
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "folder-tree-toggle" + (hasChildren ? "" : " is-leaf");
+      toggle.tabIndex = -1;
+      toggle.setAttribute("aria-hidden", String(!hasChildren));
+      toggle.textContent = hasChildren ? (isCollapsed ? "▸" : "▾") : "•";
+      if (hasChildren) {
+        toggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (localCollapsed.has(folder.id)) localCollapsed.delete(folder.id);
+          else localCollapsed.add(folder.id);
+          buildList();
+          positionPopover();
+        });
+      }
+      row.appendChild(toggle);
+
+      const dot = document.createElement("span");
+      dot.className = "chip-dot";
+      dot.setAttribute("aria-hidden", "true");
+      dot.style.background = color;
+      row.appendChild(dot);
+
+      const nameEl = document.createElement("span");
+      nameEl.className = "ftd-item-name";
+      nameEl.textContent = localName;
+      row.appendChild(nameEl);
+
+      row.addEventListener("click", (e) => {
+        e.stopPropagation();
+        wrapper.dataset.value = folder.id;
+        renderFolderDropdownTrigger(wrapper);
+        closeActiveFolderPopover(true);
+        if (typeof onChange === "function") onChange(folder.id);
+      });
+
+      popover.appendChild(row);
+    });
+  };
+
+  const positionPopover = () => {
+    const rect = trigger.getBoundingClientRect();
+    const minW = Math.max(rect.width, 210);
+    const maxW = Math.min(320, window.innerWidth - 16);
+    popover.style.minWidth = `${Math.min(minW, maxW)}px`;
+    popover.style.maxWidth = `${maxW}px`;
+
+    const popH = Math.min(popover.scrollHeight || 240, 260);
+    const spaceBelow = window.innerHeight - rect.bottom - 8;
+    const spaceAbove = rect.top - 8;
+    if (spaceBelow < popH && spaceAbove > spaceBelow) {
+      popover.style.top = `${Math.max(8, rect.top - popH - 4)}px`;
+    } else {
+      popover.style.top = `${Math.min(window.innerHeight - popH - 8, rect.bottom + 4)}px`;
+    }
+    const leftPos = Math.max(8, Math.min(rect.left, window.innerWidth - Math.min(minW, maxW) - 8));
+    popover.style.left = `${leftPos}px`;
+  };
+
+  buildList();
+  mountParent.appendChild(popover);
+  trigger.setAttribute("aria-expanded", "true");
+  activeFolderPopover = { popover, trigger, wrapper };
+  positionPopover();
+}
+
+function setupFolderTreeDropdown(wrapper, { selectedId = "", emptyLabel = null, ariaLabel = "", disabled = false, disabledText = "", onChange = null } = {}) {
+  if (!wrapper) return;
+  wrapper.classList.add("ftd-wrap");
+  wrapper.dataset.value = selectedId || "";
+  wrapper.dataset.emptyLabel = emptyLabel !== null ? emptyLabel : "";
+  wrapper.dataset.disabled = disabled ? "true" : "false";
+
+  let trigger = wrapper.querySelector(".ftd-trigger");
+  if (!trigger) {
+    trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "ftd-trigger";
+    trigger.setAttribute("aria-haspopup", "listbox");
+    trigger.setAttribute("aria-expanded", "false");
+    wrapper.innerHTML = "";
+    wrapper.appendChild(trigger);
+  }
+  if (ariaLabel) trigger.setAttribute("aria-label", ariaLabel);
+  trigger.disabled = Boolean(disabled);
+  wrapper._ftdOnChange = onChange;
+
+  if (!trigger._ftdBound) {
+    trigger._ftdBound = true;
+    trigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openFolderDropdownPopover(wrapper, wrapper._ftdOnChange);
+    });
+  }
+
+  if (disabled && disabledText) {
+    trigger.innerHTML = `<span class="ftd-label">${escapeHtml(disabledText)}</span><span class="ftd-caret" aria-hidden="true">▾</span>`;
+  } else {
+    renderFolderDropdownTrigger(wrapper);
+  }
 }
 
 function getFilteredChats() {
@@ -1711,7 +1946,7 @@ document.getElementById("btn-bulk-clear").addEventListener("click", () => {
 document.getElementById("btn-bulk-move").addEventListener("click", async () => {
   const ids = [...bulkSelection].filter((id) => state.chats[id]);
   if (ids.length === 0) return;
-  const folderId = document.getElementById("bulk-folder").value || null;
+  const folderId = document.getElementById("bulk-folder").dataset.value || null;
   const previous = ids.map((id) => ({ id, folderId: state.chats[id].folderId || null }));
   ids.forEach((id) => { state.chats[id].folderId = folderId; });
   bulkSelection.clear();
@@ -1950,83 +2185,267 @@ function renderAll() {
   renderUsage();
 }
 
+function getFolderChatCounts() {
+  const allChats = Object.values(state.chats || {});
+  const validIds = new Set(state.folders.map((f) => f.id));
+  const direct = new Map();
+  let unsorted = 0;
+  allChats.forEach((c) => {
+    if (c && c.folderId && validIds.has(c.folderId)) {
+      direct.set(c.folderId, (direct.get(c.folderId) || 0) + 1);
+    } else {
+      unsorted += 1;
+    }
+  });
+  return { total: allChats.length, unsorted, direct };
+}
+
 function renderFolders() {
   const container = document.getElementById("folder-chips");
   container.innerHTML = "";
-  const makeChip = (id, label, rawColor, deletable = false, depth = 0, fullPath = "") => {
-    const color = isHexColor(rawColor) ? rawColor : null;
-    const isActive = state.selectedFolder === id;
-    const group = document.createElement("div");
-    group.className = "chip-group" + (isActive ? " active" : "") + (depth > 0 ? " chip-nested" : "");
+  const counts = getFolderChatCounts();
+  const tree = getOrderedFolderTree();
 
-    const chipBtn = document.createElement("button");
-    chipBtn.type = "button";
-    chipBtn.className = "chip";
-    chipBtn.setAttribute("aria-pressed", String(isActive));
-    if (fullPath && depth > 0) chipBtn.title = fullPath;
-    const prefix = depth > 0 ? `<span class="chip-indent" aria-hidden="true">${"↳".repeat(Math.min(depth, 3))}</span>` : "";
-    chipBtn.innerHTML = `${prefix}${color ? `<span class="chip-dot" aria-hidden="true" style="background:${color}"></span>` : ""}<span>${escapeHtml(label)}</span>`;
-    chipBtn.addEventListener("click", () => {
+  // 1. Top Quick-Filter Bar: All, Unsorted, + Whole-Tree Collapse/Expand Pill
+  const quickRow = document.createElement("div");
+  quickRow.className = "folder-quick-row";
+
+  const makeQuickPill = (id, label, count, dotColor = null) => {
+    const isActive = state.selectedFolder === id;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip folder-quick-pill" + (isActive ? " active" : "");
+    btn.setAttribute("aria-pressed", String(isActive));
+    btn.innerHTML = `${dotColor ? `<span class="chip-dot" aria-hidden="true" style="background:${dotColor}"></span>` : ""}<span>${escapeHtml(label)}</span><span class="folder-count-badge">${count}</span>`;
+    btn.addEventListener("click", () => {
       state.selectedFolder = id;
       renderFolders();
       renderChats();
     });
-    group.appendChild(chipBtn);
-
-    if (deletable) {
-      const del = document.createElement("button");
-      del.type = "button";
-      del.className = "chip-del";
-      del.setAttribute("aria-label", t("ariaDeleteFolder", { name: label }));
-      del.textContent = "×";
-      del.addEventListener("click", async (e) => {
-        e.stopPropagation();
-        const idx = state.folders.findIndex((f) => f.id === id);
-        const folder = { ...state.folders[idx] };
-        const affectedChats = Object.values(state.chats).filter((c) => c.folderId === id).map((c) => c.id);
-        const childFolderIds = state.folders.filter((f) => f.parentId === id).map((f) => f.id);
-        const nextParent = folder.parentId || null;
-
-        state.folders = state.folders
-          .filter((f) => f.id !== id)
-          .map((f) => (f.parentId === id ? { ...f, parentId: nextParent } : f));
-        affectedChats.forEach((cid) => { state.chats[cid].folderId = nextParent; });
-        if (state.selectedFolder === id) state.selectedFolder = "all";
-        await saveState(["folders", "chats"]);
-        renderAll();
-
-        showUndo(t("undoFolderDeleted"), async () => {
-          if (!state.folders.some((f) => f.id === folder.id)) {
-            state.folders.splice(Math.min(idx < 0 ? state.folders.length : idx, state.folders.length), 0, folder);
-          }
-          state.folders = state.folders.map((f) => (childFolderIds.includes(f.id) ? { ...f, parentId: folder.id } : f));
-          affectedChats.forEach((cid) => {
-            if (state.chats[cid] && state.chats[cid].folderId === nextParent) state.chats[cid].folderId = folder.id;
-          });
-          await saveState(["folders", "chats"]);
-          renderAll();
-        });
-      });
-      group.appendChild(del);
-    }
-    return group;
+    return btn;
   };
-  container.appendChild(makeChip("all", t("folderAll"), null));
-  container.appendChild(makeChip("unsorted", t("folderUnsorted"), "#64748b"));
+
+  quickRow.appendChild(makeQuickPill("all", t("folderAll"), counts.total, null));
+  quickRow.appendChild(makeQuickPill("unsorted", t("folderUnsorted"), counts.unsorted, "#64748b"));
+
+  if (tree.length > 0) {
+    const treeTogglePill = document.createElement("button");
+    treeTogglePill.type = "button";
+    treeTogglePill.className = "chip folder-tree-collapse-pill" + (state.folderTreeCollapsed ? " is-collapsed" : "");
+    treeTogglePill.setAttribute("aria-expanded", String(!state.folderTreeCollapsed));
+    treeTogglePill.setAttribute("aria-controls", "folder-tree-box");
+    const activeFolderObj = state.folders.find((f) => f.id === state.selectedFolder);
+    const activeSuffix = state.folderTreeCollapsed && activeFolderObj
+      ? `: ${acoLocalizeFolderName(activeFolderObj, state.lang)}`
+      : "";
+    treeTogglePill.innerHTML = `<span class="folder-caret" aria-hidden="true">${state.folderTreeCollapsed ? "▸" : "▾"}</span><span>${escapeHtml(t("foldersPanelLabel") + activeSuffix)}</span><span class="folder-count-badge">${tree.length}</span>`;
+    treeTogglePill.addEventListener("click", async () => {
+      state.folderTreeCollapsed = !state.folderTreeCollapsed;
+      renderFolders();
+      state.settings = { ...state.settings, folderTreeCollapsed: state.folderTreeCollapsed };
+      await saveState(["settings"]);
+    });
+    quickRow.appendChild(treeTogglePill);
+  }
+
+  container.appendChild(quickRow);
+
+  // 2. Collapsible Hierarchical Indented Folder Tree
+  if (tree.length === 0 || state.folderTreeCollapsed) return;
+
+  const byId = new Map(state.folders.map((f) => [f.id, f]));
+  const isHiddenByCollapsedAncestor = (folder) => {
+    let pid = folder.parentId;
+    const seen = new Set();
+    while (pid && byId.has(pid) && !seen.has(pid)) {
+      if (state.collapsedFolderIds.has(pid)) return true;
+      seen.add(pid);
+      pid = byId.get(pid).parentId;
+    }
+    return false;
+  };
+
+  const treeBox = document.createElement("div");
+  treeBox.id = "folder-tree-box";
+  treeBox.className = "folder-tree";
+  treeBox.setAttribute("role", "tree");
+
+  // Optional compact bar to Collapse All / Expand All nested branches in one click
+  const parentIds = tree.filter((item) => item.hasChildren).map((item) => item.folder.id);
+  if (parentIds.length > 0) {
+    const allCollapsed = parentIds.every((id) => state.collapsedFolderIds.has(id));
+    const headBar = document.createElement("div");
+    headBar.className = "folder-tree-head";
+    const headTitle = document.createElement("span");
+    headTitle.className = "folder-tree-head-label";
+    headTitle.textContent = t("foldersPanelLabel");
+    const toggleAllBtn = document.createElement("button");
+    toggleAllBtn.type = "button";
+    toggleAllBtn.className = "folder-tree-all-btn";
+    toggleAllBtn.textContent = allCollapsed ? "▸ +" : "▾ −";
+    toggleAllBtn.title = allCollapsed ? "Expand all subfolders" : "Collapse all subfolders";
+    toggleAllBtn.setAttribute("aria-label", toggleAllBtn.title);
+    toggleAllBtn.addEventListener("click", () => {
+      if (allCollapsed) {
+        state.collapsedFolderIds.clear();
+      } else {
+        parentIds.forEach((id) => state.collapsedFolderIds.add(id));
+      }
+      renderFolders();
+    });
+    headBar.appendChild(headTitle);
+    headBar.appendChild(toggleAllBtn);
+    treeBox.appendChild(headBar);
+  }
+
   const activeAi = getEffectiveActiveAi();
   const aiDisplayName = activeAi ? (AI_PLATFORM_DISPLAY[activeAi] || activeAi) : "";
-  getOrderedFolderTree().forEach(({ folder, depth, localName, fullPath, aiRelated, aiChatCount }) => {
-    const group = makeChip(folder.id, localName, folder.color, true, depth, fullPath);
-    if (aiRelated && activeAi) {
-      group.classList.add("chip-ai-boosted");
-      const btn = group.querySelector(".chip");
-      if (btn) {
-        const boostHint = t("ariaFolderAiBoost", { platform: aiDisplayName, count: aiChatCount });
-        btn.title = btn.title ? `${btn.title} · ${boostHint}` : boostHint;
+
+  tree.forEach(({ folder, depth, localName, fullPath, aiRelated, aiChatCount, hasChildren, isLastSibling, ancestorTrail }) => {
+    if (isHiddenByCollapsedAncestor(folder)) return;
+
+    const color = isHexColor(folder.color) ? folder.color : "#4f46e5";
+    const isActive = state.selectedFolder === folder.id;
+    const isCollapsed = state.collapsedFolderIds.has(folder.id);
+    const directCount = counts.direct.get(folder.id) || 0;
+
+    const row = document.createElement("div");
+    row.className =
+      "folder-tree-row" +
+      (isActive ? " active" : "") +
+      (depth > 0 ? " is-nested" : "") +
+      (aiRelated && activeAi ? " is-ai-boosted" : "");
+    row.setAttribute("role", "treeitem");
+    row.setAttribute("aria-level", String(depth + 1));
+    row.setAttribute("aria-selected", String(isActive));
+    if (hasChildren) row.setAttribute("aria-expanded", String(!isCollapsed));
+
+    // Tree guide rails for nested depths
+    if (depth > 0) {
+      const guides = document.createElement("span");
+      guides.className = "folder-tree-guides";
+      guides.setAttribute("aria-hidden", "true");
+      for (let d = 0; d < depth - 1; d++) {
+        const seg = document.createElement("span");
+        seg.className = "tree-guide-seg" + (ancestorTrail[d] ? " has-line" : "");
+        guides.appendChild(seg);
       }
+      const elbow = document.createElement("span");
+      elbow.className = "tree-guide-elbow" + (isLastSibling ? " is-last" : "");
+      guides.appendChild(elbow);
+      row.appendChild(guides);
     }
-    container.appendChild(group);
+
+    // Expand / Collapse disclosure toggle
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "folder-tree-toggle" + (hasChildren ? "" : " is-leaf");
+    toggle.tabIndex = hasChildren ? 0 : -1;
+    toggle.setAttribute("aria-hidden", String(!hasChildren));
+    toggle.textContent = hasChildren ? (isCollapsed ? "▸" : "▾") : "•";
+    if (hasChildren) {
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (state.collapsedFolderIds.has(folder.id)) state.collapsedFolderIds.delete(folder.id);
+        else state.collapsedFolderIds.add(folder.id);
+        renderFolders();
+      });
+    }
+    row.appendChild(toggle);
+
+    // Main folder select button (clicking an already-selected parent folder also toggles its subtree)
+    const mainBtn = document.createElement("button");
+    mainBtn.type = "button";
+    mainBtn.className = "folder-tree-btn";
+    mainBtn.setAttribute("aria-pressed", String(isActive));
+    let tip = fullPath;
+    if (aiRelated && activeAi) {
+      const boostHint = t("ariaFolderAiBoost", { platform: aiDisplayName, count: aiChatCount });
+      tip = tip ? `${tip} · ${boostHint}` : boostHint;
+    }
+    mainBtn.title = tip;
+    mainBtn.innerHTML = `<span class="chip-dot" aria-hidden="true" style="background:${color}"></span><span class="folder-tree-name">${escapeHtml(localName)}</span><span class="folder-count-badge">${directCount}</span>`;
+    mainBtn.addEventListener("click", () => {
+      if (state.selectedFolder === folder.id && hasChildren) {
+        if (state.collapsedFolderIds.has(folder.id)) state.collapsedFolderIds.delete(folder.id);
+        else state.collapsedFolderIds.add(folder.id);
+        renderFolders();
+        return;
+      }
+      state.selectedFolder = folder.id;
+      renderFolders();
+      renderChats();
+    });
+    row.appendChild(mainBtn);
+
+    // Quick "+ Subfolder" button on each folder row
+    const addSubBtn = document.createElement("button");
+    addSubBtn.type = "button";
+    addSubBtn.className = "folder-tree-act folder-tree-add";
+    addSubBtn.title = `+ ${localName}`;
+    addSubBtn.setAttribute("aria-label", `+ ${localName}`);
+    addSubBtn.textContent = "+";
+    addSubBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!hasProAccess()) {
+        openUpgradeModal(t("proFeatureSubfolders"));
+        return;
+      }
+      state.collapsedFolderIds.delete(folder.id);
+      document.getElementById("folder-name-input").value = "";
+      const parentSel = document.getElementById("folder-parent-input");
+      setupFolderTreeDropdown(parentSel, {
+        selectedId: folder.id,
+        emptyLabel: t("topLevelFolder"),
+        ariaLabel: t("parentFolder"),
+        disabled: false
+      });
+      document.getElementById("modal-folder").showModal();
+      setTimeout(() => document.getElementById("folder-name-input").focus(), 30);
+    });
+    row.appendChild(addSubBtn);
+
+    // Delete folder button
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "folder-tree-act folder-tree-del";
+    del.setAttribute("aria-label", t("ariaDeleteFolder", { name: localName }));
+    del.title = t("ariaDeleteFolder", { name: localName });
+    del.textContent = "×";
+    del.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const idx = state.folders.findIndex((f) => f.id === folder.id);
+      const snapshot = { ...state.folders[idx] };
+      const affectedChats = Object.values(state.chats).filter((c) => c.folderId === folder.id).map((c) => c.id);
+      const childFolderIds = state.folders.filter((f) => f.parentId === folder.id).map((f) => f.id);
+      const nextParent = snapshot.parentId || null;
+
+      state.folders = state.folders
+        .filter((f) => f.id !== folder.id)
+        .map((f) => (f.parentId === folder.id ? { ...f, parentId: nextParent } : f));
+      affectedChats.forEach((cid) => { state.chats[cid].folderId = nextParent; });
+      if (state.selectedFolder === folder.id) state.selectedFolder = "all";
+      await saveState(["folders", "chats"]);
+      renderAll();
+
+      showUndo(t("undoFolderDeleted"), async () => {
+        if (!state.folders.some((f) => f.id === snapshot.id)) {
+          state.folders.splice(Math.min(idx < 0 ? state.folders.length : idx, state.folders.length), 0, snapshot);
+        }
+        state.folders = state.folders.map((f) => (childFolderIds.includes(f.id) ? { ...f, parentId: snapshot.id } : f));
+        affectedChats.forEach((cid) => {
+          if (state.chats[cid] && state.chats[cid].folderId === nextParent) state.chats[cid].folderId = snapshot.id;
+        });
+        await saveState(["folders", "chats"]);
+        renderAll();
+      });
+    });
+    row.appendChild(del);
+
+    treeBox.appendChild(row);
   });
+
+  container.appendChild(treeBox);
 }
 
 // "2 hours ago", "yesterday", or the short date for anything older than a week.
@@ -2103,8 +2522,6 @@ function renderChats() {
     const card = document.createElement("div");
     card.className = "card";
     card.classList.toggle("selected", bulkSelection.has(chat.id));
-    const folderOptions = buildFolderSelectOptions(chat.folderId || "", t("noFolder"));
-
     card.innerHTML = `
       <div class="card-header">
         <label class="card-check"><input type="checkbox" data-select="${escapeHtml(chat.id)}" aria-label="${escapeHtml(t("ariaSelectChat", { title: chat.title }))}" ${bulkSelection.has(chat.id) ? "checked" : ""}></label>
@@ -2115,7 +2532,7 @@ function renderChats() {
       <div class="snippet">${getHighlightedSnippet(chat, parsed.words)}</div>
       <div class="card-stamp">${escapeHtml(t("msgCount", { count: (chat.messages || []).length }))}${chat.updatedAt ? " · " + `<time datetime="${new Date(chat.updatedAt).toISOString()}" title="${escapeHtml(formatChatDateTime(chat.updatedAt))}">${escapeHtml(formatRelativeDate(chat.updatedAt))}</time>` : ""}</div>
       <div class="card-meta">
-        <select data-action="folder" aria-label="${escapeHtml(t("ariaFolderFor", { title: chat.title }))}">${folderOptions}</select>
+        <div data-action="folder"></div>
         <button type="button" class="btn btn-secondary btn-xs" data-action="view">${escapeHtml(t("read"))}</button>
         <button type="button" class="btn btn-secondary btn-xs" data-action="handoff" aria-label="${escapeHtml(t("ariaHandoffChat", { title: chat.title }))}" title="${escapeHtml(t("handoffTitle"))}">⇄</button>
         <button type="button" class="btn btn-secondary btn-xs" data-action="open" aria-label="${escapeHtml(t("ariaOpenLive", { title: chat.title }))}">↗</button>
@@ -2139,10 +2556,16 @@ function renderChats() {
     });
     card.querySelector('[data-action="handoff"]').addEventListener("click", () => openHandoffModal(chat));
     card.querySelector('[data-action="open"]').addEventListener("click", () => { if (chat.url) chrome.tabs.create({ url: chat.url }); });
-    card.querySelector('[data-action="folder"]').addEventListener("change", async (e) => {
-      state.chats[chat.id].folderId = e.target.value || null;
-      await saveState(["chats"]);
-      renderChats();
+    setupFolderTreeDropdown(card.querySelector('[data-action="folder"]'), {
+      selectedId: chat.folderId || "",
+      emptyLabel: t("noFolder"),
+      ariaLabel: t("ariaFolderFor", { title: chat.title }),
+      onChange: async (nextFolderId) => {
+        state.chats[chat.id].folderId = nextFolderId || null;
+        await saveState(["chats"]);
+        renderFolders();
+        renderChats();
+      }
     });
     card.querySelector('[data-action="pin"]').addEventListener("click", async () => {
       state.chats[chat.id].pinned = !state.chats[chat.id].pinned;
@@ -2226,9 +2649,13 @@ function updateBulkBar() {
   bar.hidden = bulkVisibleIds.length === 0;
   document.getElementById("bulk-count").textContent = t("bulkSelected", { count: n });
   const sel = document.getElementById("bulk-folder");
-  const current = sel.value;
-  sel.innerHTML = buildFolderSelectOptions("", t("noFolder"));
-  sel.value = [...sel.options].some((o) => o.value === current) ? current : "";
+  const current = sel.dataset.value || "";
+  const validCurrent = state.folders.some((f) => f.id === current) ? current : "";
+  setupFolderTreeDropdown(sel, {
+    selectedId: validCurrent,
+    emptyLabel: t("noFolder"),
+    ariaLabel: t("bulkMoveAria")
+  });
   ["btn-bulk-move", "btn-bulk-export", "btn-bulk-drive-md", "btn-bulk-drive-zip", "btn-bulk-delete", "btn-bulk-clear"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.disabled = n === 0;
@@ -3150,14 +3577,20 @@ document.getElementById("btn-new-folder").addEventListener("click", () => {
   document.getElementById("folder-name-input").value = "";
   const parentSel = document.getElementById("folder-parent-input");
   if (hasProAccess()) {
-    parentSel.disabled = false;
-    parentSel.innerHTML = buildFolderSelectOptions(
-      state.selectedFolder !== "all" && state.selectedFolder !== "unsorted" ? state.selectedFolder : "",
-      t("topLevelFolder")
-    );
+    setupFolderTreeDropdown(parentSel, {
+      selectedId: state.selectedFolder !== "all" && state.selectedFolder !== "unsorted" ? state.selectedFolder : "",
+      emptyLabel: t("topLevelFolder"),
+      ariaLabel: t("parentFolder"),
+      disabled: false
+    });
   } else {
-    parentSel.disabled = true;
-    parentSel.innerHTML = `<option value="">${escapeHtml(t("topLevelFolder"))} (${escapeHtml(t("proFeatureSubfolders"))})</option>`;
+    setupFolderTreeDropdown(parentSel, {
+      selectedId: "",
+      emptyLabel: t("topLevelFolder"),
+      ariaLabel: t("parentFolder"),
+      disabled: true,
+      disabledText: `${t("topLevelFolder")} (${t("proFeatureSubfolders")})`
+    });
   }
   document.getElementById("modal-folder").showModal();
 });
@@ -3166,7 +3599,7 @@ document.getElementById("form-folder").addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = document.getElementById("folder-name-input").value.trim();
   const color = document.getElementById("folder-color-input").value;
-  const parentId = document.getElementById("folder-parent-input").value || null;
+  const parentId = document.getElementById("folder-parent-input").dataset.value || null;
   if (!name) return;
   state.folders.push({ id: "folder_" + Date.now(), name, color, parentId });
   await saveState(["folders"]);
@@ -3408,8 +3841,14 @@ chrome.storage.onChanged.addListener((changes, area) => {
 function renderRules() {
   const folderSel = document.getElementById("rule-folder-input");
   if (folderSel) {
-    const prev = folderSel.value;
-    folderSel.innerHTML = buildFolderSelectOptions(prev, null);
+    const prev = folderSel.dataset.value || "";
+    const tree = getOrderedFolderTree();
+    const validPrev = tree.some((n) => n.folder.id === prev) ? prev : (tree[0] ? tree[0].folder.id : "");
+    setupFolderTreeDropdown(folderSel, {
+      selectedId: validPrev,
+      emptyLabel: null,
+      ariaLabel: t("ruleTargetFolder")
+    });
   }
   const container = document.getElementById("rules-list");
   if (!container) return;
@@ -3523,7 +3962,7 @@ document.getElementById("form-rule").addEventListener("submit", async (e) => {
   const kwRaw = document.getElementById("rule-keywords-input").value;
   const keywords = kwRaw.split(",").map((k) => k.trim()).filter(Boolean);
   const platform = document.getElementById("rule-platform-input").value || "all";
-  const folderId = document.getElementById("rule-folder-input").value;
+  const folderId = document.getElementById("rule-folder-input").dataset.value || "";
   if (!keywords.length || !folderId) return;
 
   state.rules.unshift({

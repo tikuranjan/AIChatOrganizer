@@ -1,7 +1,8 @@
-// AI Chat Box v1.9.11 — 14-Language Runtime i18n Module (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe)
+// AI Chat Box v1.9.16 — 14-Language Runtime i18n Module (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe)
 
 const ACO_TRANSLATIONS = {
   "en": {
+    "foldersPanelLabel": "Folders",
     "langName": "English",
     "dir": "ltr",
     "extName": "AI Chat Box — Folders, Prompts & Export for 9 AIs",
@@ -405,6 +406,7 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Prioritized for {{platform}} ({{count}} chats)"
   },
   "zh_CN": {
+    "foldersPanelLabel": "文件夹",
     "langName": "简体中文",
     "dir": "ltr",
     "extName": "AI Chat Box — 9 大 AI 文件夹、提示词库与导出",
@@ -808,6 +810,7 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "已为 {{platform}} 优先排序（{{count}} 个对话）"
   },
   "es": {
+    "foldersPanelLabel": "Carpetas",
     "langName": "Español",
     "dir": "ltr",
     "extName": "AI Chat Box — Carpetas, Prompts y Exportación para 9 IAs",
@@ -1211,6 +1214,7 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Priorizada para {{platform}} ({{count}} chats)"
   },
   "ar": {
+    "foldersPanelLabel": "المجلدات",
     "langName": "العربية",
     "dir": "rtl",
     "extName": "AI Chat Box — مجلدات وقوالب وتصدير لـ 9 منصات ذكاء",
@@ -1614,6 +1618,7 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "مُرتّب أولاً لـ {{platform}} ({{count}} محادثات)"
   },
   "pt_BR": {
+    "foldersPanelLabel": "Pastas",
     "langName": "Português",
     "dir": "ltr",
     "extName": "AI Chat Box — Pastas, Prompts e Exportação para 9 IAs",
@@ -2017,6 +2022,7 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Priorizada para {{platform}} ({{count}} chats)"
   },
   "fr": {
+    "foldersPanelLabel": "Dossiers",
     "langName": "Français",
     "dir": "ltr",
     "extName": "AI Chat Box — Dossiers, Prompts et Export pour 9 IA",
@@ -2420,6 +2426,7 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Priorisé pour {{platform}} ({{count}} discussions)"
   },
   "de": {
+    "foldersPanelLabel": "Ordner",
     "langName": "Deutsch",
     "dir": "ltr",
     "extName": "AI Chat Box — Ordner, Prompts & Export für 9 KIs",
@@ -2823,6 +2830,7 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Priorisiert für {{platform}} ({{count}} Chats)"
   },
   "ja": {
+    "foldersPanelLabel": "フォルダ",
     "langName": "日本語",
     "dir": "ltr",
     "extName": "AI Chat Box — 9つのAI対応フォルダ・プロンプト・出力",
@@ -3226,6 +3234,7 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "{{platform}} 向けに優先表示（{{count}} 件）"
   },
   "ru": {
+    "foldersPanelLabel": "Папки",
     "langName": "Русский",
     "dir": "ltr",
     "extName": "AI Chat Box — Папки, Промпты и Экспорт для 9 ИИ",
@@ -3629,6 +3638,7 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Приоритет для {{platform}} ({{count}} чатов)"
   },
   "ko": {
+    "foldersPanelLabel": "폴더",
     "langName": "한국어",
     "dir": "ltr",
     "extName": "AI Chat Box — 9개 AI 폴더, 프롬프트 및 내보내기",
@@ -4032,6 +4042,7 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "{{platform}} 우선 정렬됨 ({{count}}개 대화)"
   },
   "id": {
+    "foldersPanelLabel": "Folder",
     "langName": "Bahasa Indonesia",
     "dir": "ltr",
     "extName": "AI Chat Box — Folder, Prompt & Ekspor untuk 9 AI",
@@ -4435,6 +4446,7 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Diprioritaskan untuk {{platform}} ({{count}} chat)"
   },
   "it": {
+    "foldersPanelLabel": "Cartelle",
     "langName": "Italiano",
     "dir": "ltr",
     "extName": "AI Chat Box — Cartelle, Prompt ed Esportazione per 9 IA",
@@ -4838,6 +4850,7 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Priorità per {{platform}} ({{count}} chat)"
   },
   "tr": {
+    "foldersPanelLabel": "Klasörler",
     "langName": "Türkçe",
     "dir": "ltr",
     "extName": "AI Chat Box — 9 Yapay Zeka için Klasör, İstem ve Dışa Aktarma",
@@ -5241,6 +5254,7 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "{{platform}} için öne çıkarıldı ({{count}} sohbet)"
   },
   "vi": {
+    "foldersPanelLabel": "Thư mục",
     "langName": "Tiếng Việt",
     "dir": "ltr",
     "extName": "AI Chat Box — Thư Mục, Prompt & Xuất File cho 9 AI",

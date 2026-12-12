@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.11 — Licensing: 7-day trial + Free Forever + Polar.sh Pro
+// AI Chat Box v1.9.16 — Licensing: 7-day trial + Free Forever + Polar.sh Pro
 
 const ACO_DAY_MS = 24 * 60 * 60 * 1000;
 

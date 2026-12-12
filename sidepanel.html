@@ -111,7 +111,7 @@
       <div id="bulk-bar" class="bulk-bar" role="region" data-i18n-aria="bulkBarLabel" aria-label="Bulk actions" hidden>
         <span id="bulk-count" aria-live="polite"></span>
         <button type="button" id="btn-bulk-all" class="btn btn-secondary btn-xs" data-i18n="bulkSelectAll">Select all shown</button>
-        <select id="bulk-folder" data-i18n-aria="bulkMoveAria" aria-label="Move selected chats to folder"></select>
+        <div id="bulk-folder"></div>
         <button type="button" id="btn-bulk-move" class="btn btn-secondary btn-xs" data-i18n="bulkMove">Move</button>
         <button type="button" id="btn-bulk-export" class="btn btn-secondary btn-xs" data-i18n="bulkExport">Export</button>
         <button type="button" id="btn-bulk-drive-md" class="btn btn-secondary btn-xs" data-i18n="bulkDriveMd">Drive .MD</button>
@@ -354,7 +354,7 @@
       </label>
       <label class="field">
         <span data-i18n="parentFolder">Parent Folder (optional)</span>
-        <select id="folder-parent-input"></select>
+        <div id="folder-parent-input"></div>
       </label>
       <label class="field">
         <span data-i18n="color">Color</span>
@@ -443,7 +443,7 @@
           <option value="mistral">Mistral</option>
           <option value="poe">Poe</option>
         </select>
-        <select id="rule-folder-input" data-i18n-aria="ruleTargetFolder" aria-label="Target Folder" required></select>
+        <div id="rule-folder-input"></div>
         <button type="submit" class="btn btn-primary btn-sm" data-i18n="addRule">+ Add Rule</button>
       </div>
     </form>
