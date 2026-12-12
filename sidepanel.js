@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.0 — Side Panel Controller (14 Languages + Trial & Subscription)
+// AI Chat Box v1.9.2 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -326,8 +326,8 @@ function renderBillingState() {
 
 function openCheckout(planId) {
   const plan = ACO_BILLING_CONFIG.PLANS[planId];
-  // Refuse placeholder URLs instead of sending users to a dead page.
-  if (!plan || !plan.checkoutUrl || /example\.com|REPLACE_WITH/.test(plan.checkoutUrl)) {
+  // Refuse placeholder and sandbox links instead of sending users to a dead or test page.
+  if (!plan || !checkoutLinkIsAllowed(plan.checkoutUrl)) {
     return showStatus(t("statusNotConfigured"));
   }
   chrome.tabs.create({ url: plan.checkoutUrl });
@@ -1733,7 +1733,7 @@ document.getElementById("btn-bulk-export").addEventListener("click", () => {
   const folderIds = new Set(ids.map((id) => state.chats[id].folderId).filter(Boolean));
   const payload = JSON.stringify(
     {
-      version: "1.9.0",
+      version: "1.9.2",
       exportedAt: new Date().toISOString(),
       selectionOnly: true,
       folders: state.folders.filter((f) => folderIds.has(f.id)),
@@ -2789,7 +2789,7 @@ async function printWorkspaceReport() {
 
 function buildWorkspaceBackupObject() {
   return {
-    version: "1.9.0",
+    version: "1.9.2",
     folders: state.folders,
     chats: state.chats,
     prompts: state.prompts,

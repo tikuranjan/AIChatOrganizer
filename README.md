@@ -1,6 +1,13 @@
-# AI Chat Box v1.9.0 — Chrome Extension (Manifest V3)
+# AI Chat Box v1.9.2 — Chrome Extension (Manifest V3)
 
-Organize **ChatGPT**, **Claude**, and **Gemini** conversations with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **7-day free trial, then a free plan (3 folders, 5 prompts) or Pro ($8/month or $60/year)**.
+Organize conversations from **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Copilot**, **Poe**, **Mistral**, **DeepSeek**, and **Perplexity** with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **7-day free trial, then a free plan (3 folders, 5 prompts) or Pro ($7.99/month or $59.99/year)**.
+
+## What's New in v1.9.2
+- Production Polar organization and checkout links are set. Activation still needs the license benefit IDs.
+
+## What's New in v1.9.1
+- **Activation and checkout fixed.** License activation uses Polar's production validation endpoint. Checkout only opens production Polar links. Sandbox links and placeholders are refused.
+- README prices and platform list updated to match the app.
 
 ## What's New in v1.9.0
 - **Faster long chat lists.** The list shows the first 100 matching chats. Show more adds the next 100, and keyboard focus moves to the first new chat. Search, filters, and counts still cover every chat.

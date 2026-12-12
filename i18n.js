@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.0 — 14-Language Runtime i18n Module (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe)
+// AI Chat Box v1.9.2 — 14-Language Runtime i18n Module (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe)
 
 const ACO_TRANSLATIONS = {
   "en": {

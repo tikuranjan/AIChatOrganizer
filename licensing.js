@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.0 — Licensing: 7-day trial + Free Forever + Polar.sh Pro
+// AI Chat Box v1.9.2 — Licensing: 7-day trial + Free Forever + Polar.sh Pro
 
 const ACO_DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -14,13 +14,14 @@ const ACO_BILLING_CONFIG = {
   // ---- Polar.sh (merchant of record + license keys) ----
   // The validation endpoint needs NO token, so these values are safe to ship.
   POLAR: {
-    // API_BASE: "https://api.polar.sh/v1/customer-portal/license-keys", // sandbox: https://sandbox-api.polar.sh/v1/customer-portal/license-keys
-    API_BASE: "sandbox: https://sandbox-api.polar.sh/v1/customer-portal/license-keys",
-    ORGANIZATION_ID: "b7f7b6c0-b291-4806-83d9-f17af47ca299",
+    // Production. For testing, point this at https://sandbox-api.polar.sh/v1/customer-portal/license-keys
+    // (only in a private test build, never in the store build).
+    API_BASE: "https://api.polar.sh/v1/customer-portal/license-keys",
+    ORGANIZATION_ID: "05eefec2-2ef6-40d0-8282-84ffc135f818",
     // License-key benefit of each product -> plan. Keys from other products are rejected.
     BENEFIT_PLANS: {
-      "5247d934-16ee-4692-bc68-20cf0c528847": "monthly",
-      "7af79b61-4208-4177-9616-cc387f3208fb": "yearly"
+      "0cfd8675-3188-4fdc-b450-f512d9e695ec": "monthly",
+      "82fd8ae5-4989-40ba-884b-081f5371f848": "yearly"
     },
     REVALIDATE_DAYS: 7,      // re-check the key with Polar this often (when online)
     OFFLINE_GRACE_DAYS: 14   // keep Pro this long without a successful re-check
@@ -28,8 +29,8 @@ const ACO_BILLING_CONFIG = {
 
   // Checkout links from Polar. Attach the 20% discount to each link (pinned), so no code is needed.
   PLANS: {
-    monthly: { id: "monthly", interval: "month", checkoutUrl: "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_HxYjNfjdJTt2xpBVpyopkh8JAnkboFKAHMNQw4QIOl6/redirect" },
-    yearly: { id: "yearly", interval: "year", checkoutUrl: "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_gnWF16Vvyhc9W2AL9YPR55uH9Txiu3fSPfjSf1M6Ppo/redirect" }
+    monthly: { id: "monthly", interval: "month", checkoutUrl: "https://buy.polar.sh/polar_cl_UoWMonM1pzONNBE5gH9moSl7XJVbMs5z2CeaJ4fVfGv" },
+    yearly: { id: "yearly", interval: "year", checkoutUrl: "https://buy.polar.sh/polar_cl_EvaqUz8EmuisCyyXpy5pfOZDkub58MQ8516Be1M7OkA" }
   },
 
   // First-100 offer: 20% off forever (no time limit), until 100 customers have redeemed it.
@@ -45,6 +46,14 @@ const ACO_BILLING_CONFIG = {
 };
 
 const ACO_SUBSCRIPTION_DAYS = { monthly: 31, yearly: 366 };
+
+// Only production Polar checkout links are allowed: api.polar.sh/v1/checkout-links/polar_cl_…/redirect
+// or buy.polar.sh/… Sandbox links, placeholders and anything else are refused.
+function checkoutLinkIsAllowed(url) {
+  if (typeof url !== "string" || /REPLACE_WITH/.test(url)) return false;
+  return /^https:\/\/api\.polar\.sh\/v1\/checkout-links\/polar_cl_[A-Za-z0-9]+\/redirect$/.test(url) ||
+    /^https:\/\/buy\.polar\.sh\/[A-Za-z0-9_\-\/]+$/.test(url);
+}
 
 function polarIsConfigured() {
   const p = ACO_BILLING_CONFIG.POLAR;
