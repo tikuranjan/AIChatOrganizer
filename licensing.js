@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.5 — Licensing: 7-day trial + Free Forever + Polar.sh Pro
+// AI Chat Box v1.9.8 — Licensing: 7-day trial + Free Forever + Polar.sh Pro
 
 const ACO_DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -20,8 +20,8 @@ const ACO_BILLING_CONFIG = {
     ORGANIZATION_ID: "05eefec2-2ef6-40d0-8282-84ffc135f818",
     // License-key benefit of each product -> plan. Keys from other products are rejected.
     BENEFIT_PLANS: {
-      "REPLACE_WITH_MONTHLY_BENEFIT_ID": "monthly",
-      "REPLACE_WITH_YEARLY_BENEFIT_ID": "yearly"
+      "0cfd8675-3188-4fdc-b450-f512d9e695ec": "monthly",
+      "82fd8ae5-4989-40ba-884b-081f5371f848": "yearly"
     },
     REVALIDATE_DAYS: 7,      // re-check the key with Polar this often (when online)
     OFFLINE_GRACE_DAYS: 14   // keep Pro this long without a successful re-check

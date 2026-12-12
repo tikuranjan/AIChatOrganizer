@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.6 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
+// AI Chat Box v1.9.8 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
 
 (function () {
   if (window.__ACO_LOADED__) return;
@@ -63,10 +63,16 @@
     return "unknown";
   }
 
-  function getChatId(platform) {
-    const path = window.location.pathname.replace(/\/+$/, "");
+  function getChatIdForUrl(platform, rawUrl = window.location.href) {
+    let parsed;
+    try {
+      parsed = new URL(rawUrl, window.location.origin);
+    } catch (_) {
+      return `${platform}:home`;
+    }
+    const path = parsed.pathname.replace(/\/+$/, "");
     const parts = path.split("/").filter(Boolean);
-    const params = new URLSearchParams(window.location.search || "");
+    const params = parsed.searchParams;
     if (platform === "chatgpt") {
       const idx = parts.indexOf("c");
       if (idx !== -1 && parts[idx + 1]) return `chatgpt:${parts[idx + 1]}`;
@@ -106,6 +112,10 @@
       if (cIdx !== -1 && parts[cIdx + 1]) return `poe:${parts[cIdx + 1]}`;
     }
     return `${platform}:${path || "home"}`;
+  }
+
+  function getChatId(platform) {
+    return getChatIdForUrl(platform, window.location.href);
   }
 
   // ---------- Media, SVG & File/ZIP Attachment Extractor ----------
@@ -387,6 +397,27 @@
     return arr.filter((el) => !arr.some((other) => other !== el && other.contains(el)));
   }
 
+  function fallbackTurnsFromUserElements(userEls, isUserFn) {
+    if (!Array.isArray(userEls) || userEls.length === 0) return [];
+    let threadContainer = userEls[0].parentElement;
+    while (
+      threadContainer &&
+      threadContainer !== document.body &&
+      userEls.some((u) => !threadContainer.contains(u))
+    ) {
+      threadContainer = threadContainer.parentElement;
+    }
+    if (!threadContainer || threadContainer === document.body) return [];
+    const blocks = Array.from(threadContainer.children).filter(
+      (child) =>
+        child.nodeType === 1 &&
+        !String(child.id || "").startsWith("aco-") &&
+        (child.innerText || "").trim().length > 0
+    );
+    if (blocks.length < userEls.length) return [];
+    return blocks.map((el) => ({ role: isUserFn(el) ? "User" : "Assistant", el }));
+  }
+
   function getTurnNodesAndRoles(platform) {
     const turns = [];
     if (platform === "chatgpt") {
@@ -408,115 +439,211 @@
         '[data-is-streaming]'
       ].join(", ");
 
-      let raw = filterTopLevelMatches(document.querySelectorAll(CLAUDE_SELECTOR));
+      const isClaudeUser = (el) =>
+        el.matches('[data-testid="user-message"], .font-user-message') ||
+        Boolean(el.querySelector('[data-testid="user-message"], .font-user-message')) ||
+        Boolean(el.closest('[data-testid="user-message"], .font-user-message'));
 
-      // Fallback: if Claude updated its assistant class/testid, walk up from user-message turns to the shared thread container
-      if (raw.length === 0 || !raw.some((el) => !el.matches('[data-testid="user-message"], .font-user-message') && !el.closest('[data-testid="user-message"]'))) {
+      const raw = filterTopLevelMatches(document.querySelectorAll(CLAUDE_SELECTOR));
+      if (raw.length > 0 && raw.some((el) => !isClaudeUser(el))) {
+        raw.forEach((el) => turns.push({ role: isClaudeUser(el) ? "User" : "Assistant", el }));
+      } else {
         const userEls = filterTopLevelMatches(document.querySelectorAll('[data-testid="user-message"], .font-user-message'));
-        if (userEls.length > 0) {
-          let threadContainer = userEls[0].parentElement;
-          while (threadContainer && threadContainer !== document.body && userEls.some((u) => !threadContainer.contains(u))) {
-            threadContainer = threadContainer.parentElement;
-          }
-          if (threadContainer && threadContainer !== document.body) {
-            const turnBlocks = Array.from(threadContainer.children).filter(
-              (child) => child.nodeType === 1 && (child.innerText || "").trim().length > 0
-            );
-            if (turnBlocks.length >= userEls.length) {
-              raw = turnBlocks;
-            }
-          }
-        }
+        turns.push(...fallbackTurnsFromUserElements(userEls, isClaudeUser));
       }
-
-      raw.forEach((el) => {
-        const isUser =
-          el.matches('[data-testid="user-message"], .font-user-message') ||
-          Boolean(el.querySelector('[data-testid="user-message"], .font-user-message')) ||
-          Boolean(el.closest('[data-testid="user-message"], .font-user-message'));
-        turns.push({ role: isUser ? "User" : "Assistant", el });
-      });
     } else if (platform === "gemini") {
-      const raw = document.querySelectorAll(
-        "user-query, model-response, .user-query-container, .response-container"
-      );
-      filterTopLevelMatches(raw).forEach((el) => {
+      const GEMINI_SELECTOR = [
+        "user-query",
+        "model-response",
+        ".user-query-container",
+        ".response-container",
+        '[data-test-id="user-query"]',
+        '[data-test-id="model-response"]',
+        "message-content"
+      ].join(", ");
+      const isGeminiUser = (el) => {
         const tag = el.tagName.toLowerCase();
-        const isUser = tag === "user-query" || el.classList.contains("user-query-container");
-        turns.push({ role: isUser ? "User" : "Assistant", el });
-      });
+        const dt = (el.getAttribute("data-test-id") || "").toLowerCase();
+        return (
+          tag === "user-query" ||
+          el.classList.contains("user-query-container") ||
+          dt.includes("user") ||
+          Boolean(el.querySelector("user-query, .user-query-container")) ||
+          Boolean(el.closest("user-query, .user-query-container"))
+        );
+      };
+      const raw = filterTopLevelMatches(document.querySelectorAll(GEMINI_SELECTOR));
+      if (raw.length > 0 && raw.some((el) => !isGeminiUser(el))) {
+        raw.forEach((el) => turns.push({ role: isGeminiUser(el) ? "User" : "Assistant", el }));
+      } else {
+        const userEls = filterTopLevelMatches(document.querySelectorAll("user-query, .user-query-container"));
+        turns.push(...fallbackTurnsFromUserElements(userEls, isGeminiUser));
+      }
     } else if (platform === "grok") {
-      const raw = document.querySelectorAll(
-        '[data-testid="user-message"], [data-testid="assistant-message"], [data-testid="grok-message"], .message-bubble, [class*="response-content-markdown"]'
-      );
-      filterTopLevelMatches(raw).forEach((el, idx) => {
+      const GROK_SELECTOR = [
+        '[data-testid="user-message"]',
+        '[data-testid="assistant-message"]',
+        '[data-testid="grok-message"]',
+        ".message-bubble",
+        '[class*="response-content-markdown"]',
+        '[class*="message-content"]'
+      ].join(", ");
+      const raw = filterTopLevelMatches(document.querySelectorAll(GROK_SELECTOR));
+      const isGrokUser = (el, idx = 0) => {
         const dt = (el.getAttribute("data-testid") || "").toLowerCase();
         const cls = String(el.className || "").toLowerCase();
         const parentCls = String((el.parentElement && el.parentElement.className) || "").toLowerCase();
-        const isUser =
+        return (
           dt.includes("user") ||
           cls.includes("items-end") ||
           parentCls.includes("items-end") ||
-          (el.matches(".message-bubble") && !cls.includes("markdown") && idx % 2 === 0);
-        turns.push({ role: isUser ? "User" : "Assistant", el });
-      });
+          Boolean(el.querySelector('[data-testid="user-message"]')) ||
+          (el.matches(".message-bubble") && !cls.includes("markdown") && idx % 2 === 0)
+        );
+      };
+      if (raw.length > 0 && raw.some((el, idx) => !isGrokUser(el, idx))) {
+        raw.forEach((el, idx) => turns.push({ role: isGrokUser(el, idx) ? "User" : "Assistant", el }));
+      } else {
+        const userEls = filterTopLevelMatches(document.querySelectorAll('[data-testid="user-message"]'));
+        turns.push(...fallbackTurnsFromUserElements(userEls, (el) => isGrokUser(el, 0)));
+      }
     } else if (platform === "copilot") {
-      const raw = document.querySelectorAll(
-        '[data-content="user-message"], [data-content="ai-message"], [data-testid="user-message"], [data-testid="ai-message"], [data-testid="copilot-message"], .user-message, .ai-message'
-      );
-      filterTopLevelMatches(raw).forEach((el) => {
+      const COPILOT_SELECTOR = [
+        '[data-content="user-message"]',
+        '[data-content="ai-message"]',
+        '[data-testid="user-message"]',
+        '[data-testid="ai-message"]',
+        '[data-testid="copilot-message"]',
+        '[data-testid="chat-turn"]',
+        ".user-message",
+        ".ai-message"
+      ].join(", ");
+      const isCopilotUser = (el) => {
         const dc = (el.getAttribute("data-content") || "").toLowerCase();
         const dt = (el.getAttribute("data-testid") || "").toLowerCase();
         const cls = String(el.className || "").toLowerCase();
-        const isUser = dc.includes("user") || dt.includes("user") || cls.includes("user-message");
-        turns.push({ role: isUser ? "User" : "Assistant", el });
-      });
+        return (
+          dc.includes("user") ||
+          dt.includes("user") ||
+          cls.includes("user-message") ||
+          Boolean(el.querySelector('[data-content="user-message"], [data-testid="user-message"], .user-message'))
+        );
+      };
+      const raw = filterTopLevelMatches(document.querySelectorAll(COPILOT_SELECTOR));
+      if (raw.length > 0 && raw.some((el) => !isCopilotUser(el))) {
+        raw.forEach((el) => turns.push({ role: isCopilotUser(el) ? "User" : "Assistant", el }));
+      } else {
+        const userEls = filterTopLevelMatches(
+          document.querySelectorAll('[data-content="user-message"], [data-testid="user-message"], .user-message')
+        );
+        turns.push(...fallbackTurnsFromUserElements(userEls, isCopilotUser));
+      }
     } else if (platform === "perplexity") {
-      const raw = document.querySelectorAll(
-        '[data-testid="user-query"], [data-testid="query-text"], [data-renderer="lm"], [class*="prose"], .query-text'
-      );
-      filterTopLevelMatches(raw).forEach((el) => {
+      // Exclude thread-title h1 headings when [data-testid="user-query"] already captures the user prompt
+      const hasUserQueryTestId = document.querySelector('[data-testid="user-query"]') !== null;
+      const PERP_SELECTOR = [
+        '[data-testid="user-query"]',
+        hasUserQueryTestId ? "" : '[data-testid="query-text"]',
+        hasUserQueryTestId ? "" : ".query-text",
+        '[data-renderer="lm"]',
+        '[id^="markdown-content-"]',
+        '[class*="prose"]'
+      ]
+        .filter(Boolean)
+        .join(", ");
+      const isPerpUser = (el) => {
         const dt = (el.getAttribute("data-testid") || "").toLowerCase();
         const cls = String(el.className || "").toLowerCase();
-        const isUser =
+        return (
           dt.includes("query") ||
           cls.includes("query-text") ||
-          Boolean(el.closest('[data-testid="user-query"]'));
-        turns.push({ role: isUser ? "User" : "Assistant", el });
-      });
+          Boolean(el.querySelector('[data-testid="user-query"], .query-text')) ||
+          Boolean(el.closest('[data-testid="user-query"]'))
+        );
+      };
+      const raw = filterTopLevelMatches(document.querySelectorAll(PERP_SELECTOR));
+      if (raw.length > 0 && raw.some((el) => !isPerpUser(el))) {
+        raw.forEach((el) => turns.push({ role: isPerpUser(el) ? "User" : "Assistant", el }));
+      } else {
+        const userEls = filterTopLevelMatches(document.querySelectorAll('[data-testid="user-query"], .query-text'));
+        turns.push(...fallbackTurnsFromUserElements(userEls, isPerpUser));
+      }
     } else if (platform === "deepseek") {
-      const raw = document.querySelectorAll(
-        '.ds-markdown, [data-message-author-role], [class*="fbb737a4"], [class*="user-message"], [class*="assistant-message"]'
-      );
-      filterTopLevelMatches(raw).forEach((el, idx) => {
+      const DEEPSEEK_SELECTOR = [
+        ".ds-markdown",
+        "[data-message-author-role]",
+        '[class*="fbb737a4"]',
+        '[class*="user-message"]',
+        '[class*="assistant-message"]'
+      ].join(", ");
+      const isDeepseekUser = (el, idx = 0) => {
         const roleAttr = (el.getAttribute("data-message-author-role") || "").toLowerCase();
         const cls = String(el.className || "").toLowerCase();
-        const isUser =
+        return (
           roleAttr === "user" ||
           cls.includes("user") ||
-          (!cls.includes("ds-markdown") && !roleAttr && idx % 2 === 0);
-        turns.push({ role: isUser ? "User" : "Assistant", el });
-      });
+          Boolean(el.querySelector('[data-message-author-role="user"], [class*="fbb737a4"]')) ||
+          (!cls.includes("ds-markdown") && !roleAttr && idx % 2 === 0)
+        );
+      };
+      const raw = filterTopLevelMatches(document.querySelectorAll(DEEPSEEK_SELECTOR));
+      if (raw.length > 0 && raw.some((el, idx) => !isDeepseekUser(el, idx))) {
+        raw.forEach((el, idx) => turns.push({ role: isDeepseekUser(el, idx) ? "User" : "Assistant", el }));
+      } else {
+        const userEls = filterTopLevelMatches(document.querySelectorAll('[data-message-author-role="user"], [class*="fbb737a4"]'));
+        turns.push(...fallbackTurnsFromUserElements(userEls, (el) => isDeepseekUser(el, 0)));
+      }
     } else if (platform === "mistral") {
-      const raw = document.querySelectorAll(
-        '[data-message-author-role], [data-testid="user-message"], [data-testid="assistant-message"], .prose'
-      );
-      filterTopLevelMatches(raw).forEach((el) => {
+      const MISTRAL_SELECTOR = [
+        "[data-message-author-role]",
+        '[data-testid="user-message"]',
+        '[data-testid="assistant-message"]',
+        '[data-testid="text-message-part"]',
+        ".prose"
+      ].join(", ");
+      const isMistralUser = (el) => {
         const roleAttr = (el.getAttribute("data-message-author-role") || "").toLowerCase();
         const dt = (el.getAttribute("data-testid") || "").toLowerCase();
-        const isUser = roleAttr === "user" || dt.includes("user");
-        turns.push({ role: isUser ? "User" : "Assistant", el });
-      });
+        return (
+          roleAttr === "user" ||
+          dt.includes("user") ||
+          Boolean(el.querySelector('[data-message-author-role="user"], [data-testid="user-message"]')) ||
+          Boolean(el.closest('[data-message-author-role="user"], [data-testid="user-message"]'))
+        );
+      };
+      const raw = filterTopLevelMatches(document.querySelectorAll(MISTRAL_SELECTOR));
+      if (raw.length > 0 && raw.some((el) => !isMistralUser(el))) {
+        raw.forEach((el) => turns.push({ role: isMistralUser(el) ? "User" : "Assistant", el }));
+      } else {
+        const userEls = filterTopLevelMatches(document.querySelectorAll('[data-message-author-role="user"], [data-testid="user-message"]'));
+        turns.push(...fallbackTurnsFromUserElements(userEls, isMistralUser));
+      }
     } else if (platform === "poe") {
-      const raw = document.querySelectorAll(
-        '[class*="Message_rightSideMessageBubble"], [class*="Message_leftSideMessageBubble"], [data-testid="user-message"], [data-testid="bot-message"]'
-      );
-      filterTopLevelMatches(raw).forEach((el) => {
+      const POE_SELECTOR = [
+        '[class*="Message_rightSideMessageBubble"]',
+        '[class*="Message_leftSideMessageBubble"]',
+        '[class*="ChatMessage_messageRow"]',
+        '[data-testid="user-message"]',
+        '[data-testid="bot-message"]'
+      ].join(", ");
+      const isPoeUser = (el) => {
         const cls = String(el.className || "");
         const dt = (el.getAttribute("data-testid") || "").toLowerCase();
-        const isUser = cls.includes("rightSideMessageBubble") || dt.includes("user");
-        turns.push({ role: isUser ? "User" : "Assistant", el });
-      });
+        return (
+          cls.includes("rightSideMessageBubble") ||
+          dt.includes("user") ||
+          Boolean(el.querySelector('[class*="Message_rightSideMessageBubble"], [data-testid="user-message"]'))
+        );
+      };
+      const raw = filterTopLevelMatches(document.querySelectorAll(POE_SELECTOR));
+      if (raw.length > 0 && raw.some((el) => !isPoeUser(el))) {
+        raw.forEach((el) => turns.push({ role: isPoeUser(el) ? "User" : "Assistant", el }));
+      } else {
+        const userEls = filterTopLevelMatches(
+          document.querySelectorAll('[class*="Message_rightSideMessageBubble"], [data-testid="user-message"]')
+        );
+        turns.push(...fallbackTurnsFromUserElements(userEls, isPoeUser));
+      }
     }
 
     if (turns.length === 0) {
@@ -1447,19 +1574,14 @@
     startObserver();
     if (window.location.href !== lastUrl) {
       const prevPlatform = detectPlatform();
-      const prevId = (() => {
-        try {
-          const u = new URL(lastUrl);
-          const parts = u.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
-          if (prevPlatform === "claude" && parts[0] === "new") return "claude:new";
-        } catch (_) {}
-        return null;
-      })();
+      const prevId = getChatIdForUrl(prevPlatform, lastUrl);
+      const isTransientNewId = (id) =>
+        /^([a-z]+):(home|new|app|chat|search|i\/grok)$/i.test(String(id || ""));
       lastUrl = window.location.href;
       lastSavedHash = "";
       lastMinimapSig = "";
       const nextId = getChatId(prevPlatform);
-      if (prevId && nextId && prevId !== nextId && !teardownIfInvalid()) {
+      if (isTransientNewId(prevId) && nextId && !isTransientNewId(nextId) && prevId !== nextId && !teardownIfInvalid()) {
         chrome.storage.local.get("chats", (res) => {
           const chats = (res && res.chats) || {};
           if (chats[prevId] && !chats[nextId]) {

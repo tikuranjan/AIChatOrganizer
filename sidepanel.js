@@ -2361,6 +2361,7 @@ async function dispatchPromptText(text, mode) {
 function handlePromptUse(prompt, mode) {
   const vars = extractVariables(prompt.content);
   if (vars.length === 0) return dispatchPromptText(prompt.content, mode);
+  state.activeVariableChain = null;
   state.activeVariablePrompt = prompt;
   document.getElementById("modal-vars-title").textContent = prompt.title;
   document.getElementById("variables-fields").innerHTML = vars
@@ -2509,15 +2510,18 @@ async function computeWorkspaceReportData() {
     planName = t("trialBanner", { time: formatRemainingTime(status.remainingMs, state.lang) });
   }
 
-  const orderedFolders = typeof getOrderedFolders === "function"
-    ? getOrderedFolders()
-    : state.folders.map((f) => ({ folder: f, depth: 0, path: f.name }));
-  const folderBreakdown = orderedFolders.map(({ folder, path }) => ({
-    id: folder.id,
-    name: path || folder.name,
-    color: folder.color,
-    count: folderCounts.get(folder.id) || 0
-  }));
+  const orderedFolders = typeof getOrderedFolderTree === "function"
+    ? getOrderedFolderTree()
+    : state.folders.map((f) => ({ node: f, depth: 0, path: f.name }));
+  const folderBreakdown = orderedFolders.map((entry) => {
+    const folder = entry.node || entry.folder;
+    return {
+      id: folder.id,
+      name: entry.path || folder.name,
+      color: folder.color,
+      count: folderCounts.get(folder.id) || 0
+    };
+  });
 
   return {
     generatedAt: Date.now(),

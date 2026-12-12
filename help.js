@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.5 — 14-Language Offline Help Page Controller
+// AI Chat Box v1.9.8 — 14-Language Offline Help Page Controller
 
 (function () {
   let currentLang = typeof detectDefaultLocale === "function" ? detectDefaultLocale() : "en";
