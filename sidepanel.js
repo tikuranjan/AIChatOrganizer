@@ -3474,7 +3474,7 @@ function previewRule(keywords, platform) {
   return {
     total: matches.length,
     unsorted: matches.filter((c) => !c.folderId).length,
-    examples: matches.slice(0, 3).map((c) => c.title || "Untitled Chat")
+    examples: matches.slice(0, 3).map((c) => c.title || t("untitledChat"))
   };
 }
 

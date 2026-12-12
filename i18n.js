@@ -5661,7 +5661,7 @@ function detectDefaultLocale() {
 }
 
 // Single source of truth for prices. Translations use {{price_mo}} and {{price_yr}}.
-const ACO_PRICES = { currency: "$", monthly: 8, yearly: 60 };
+const ACO_PRICES = { currency: "$", monthly: 7.99, yearly: 59.99 };
 if (typeof window !== "undefined") window.ACO_PRICES = ACO_PRICES;
 // Languages that write the currency symbol after the amount, with a non-breaking space ("8 $").
 // Other languages put it before the amount ("$8"). Digits stay Latin everywhere.
@@ -5693,9 +5693,11 @@ function acoFormatPrice(lang, amount, decimals = 0) {
   return ACO_PRICE_SYMBOL_AFTER.includes(lang) ? `${num}\u00A0${ACO_PRICES.currency}` : `${ACO_PRICES.currency}${num}`;
 }
 function acoPriceVars(lang = "en") {
+  const moDecimals = Number.isInteger(ACO_PRICES.monthly) ? 0 : 2;
+  const yrDecimals = Number.isInteger(ACO_PRICES.yearly) ? 0 : 2;
   return {
-    price_mo: acoFormatPrice(lang, ACO_PRICES.monthly),
-    price_yr: acoFormatPrice(lang, ACO_PRICES.yearly)
+    price_mo: acoFormatPrice(lang, ACO_PRICES.monthly, moDecimals),
+    price_yr: acoFormatPrice(lang, ACO_PRICES.yearly, yrDecimals)
   };
 }
 function acoT(lang, key, vars = {}) {
