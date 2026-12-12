@@ -1,10 +1,11 @@
-// AI Chat Box v1.9.8 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
+// AI Chat Box v1.9.11 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
 
 (function () {
   if (window.__ACO_LOADED__) return;
   window.__ACO_LOADED__ = true;
 
   let cachedPrompts = [];
+  let cachedChains = [];
   let dockCollapsed = false;
   let currentLang = detectDefaultLocale();
   let currentBilling = {};
@@ -842,16 +843,27 @@
       : el.innerText || el.textContent || "";
   }
 
-  function insertPromptIntoPage(text) {
+  function insertPromptIntoPage(text, replaceSlashTrigger = false) {
     const input = findInputElement(detectPlatform());
     if (!input) return { ok: false, error: "Input box not found." };
 
     input.focus();
-    // Append after any existing draft instead of overwriting it.
-    const hasDraft = getInputText(input).trim().length > 0;
+    const rawExisting = getInputText(input);
+    const trimmedLeading = rawExisting.trimStart();
+    const shouldReplaceSlash =
+      replaceSlashTrigger &&
+      trimmedLeading.startsWith("/") &&
+      !trimmedLeading.includes("\n") &&
+      trimmedLeading.length <= 40;
+
     if (input.tagName === "TEXTAREA" || input.tagName === "INPUT") {
       const existing = input.value || "";
-      const next = hasDraft ? existing + (existing.endsWith("\n") ? "" : "\n") + text : text;
+      const hasDraft = !shouldReplaceSlash && existing.trim().length > 0;
+      const next = shouldReplaceSlash
+        ? text
+        : hasDraft
+        ? existing + (existing.endsWith("\n") ? "" : "\n") + text
+        : text;
       const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value")?.set;
       if (setter) setter.call(input, next);
       else input.value = next;
@@ -861,15 +873,18 @@
       const sel = window.getSelection();
       const range = document.createRange();
       range.selectNodeContents(input);
-      range.collapse(false);
+      if (!shouldReplaceSlash) range.collapse(false);
       sel.removeAllRanges();
       sel.addRange(range);
+      const hasDraft = !shouldReplaceSlash && rawExisting.trim().length > 0;
       const payload = (hasDraft ? "\n" : "") + text;
       let ok = false;
       try {
         ok = document.execCommand("insertText", false, payload);
       } catch (_) {}
-      if (!ok) input.textContent = (input.textContent || "") + payload;
+      if (!ok) {
+        input.textContent = shouldReplaceSlash ? text : (input.textContent || "") + payload;
+      }
       input.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText", data: payload }));
     }
     showToast(t("toastInserted"));
@@ -977,7 +992,7 @@
         filled = filled.split(`{{${inp.dataset.varName}}}`).join(inp.value);
       });
       closeModal(false);
-      insertPromptIntoPage(filled);
+      insertPromptIntoPage(filled, true);
     });
 
     actions.appendChild(cancelBtn);
@@ -1013,7 +1028,7 @@
     closeSlashMenu();
     const vars = extractVariables(promptObj.content);
     if (vars.length > 0) openInPageVarModal(promptObj);
-    else insertPromptIntoPage(promptObj.content);
+    else insertPromptIntoPage(promptObj.content, true);
   }
 
   function renderSlashMenu(inputEl, query) {
@@ -1022,8 +1037,25 @@
     const availablePrompts = hasProAccess()
       ? cachedPrompts
       : cachedPrompts.slice(0, ACO_BILLING_CONFIG.FREE_LIMITS.maxPrompts);
-    slashMatches = availablePrompts
-      .map((p) => (typeof acoLocalizePrompt === "function" ? acoLocalizePrompt(p, currentLang) : p))
+    const localizedPrompts = availablePrompts.map((p) =>
+      typeof acoLocalizePrompt === "function" ? acoLocalizePrompt(p, currentLang) : p
+    );
+    const localizedChains = hasProAccess()
+      ? (cachedChains || []).map((ch) => {
+          const loc = typeof acoLocalizeChain === "function" ? acoLocalizeChain(ch, currentLang) : ch;
+          const steps = Array.isArray(loc.steps) ? loc.steps : [];
+          return {
+            id: loc.id,
+            title: loc.title,
+            category: loc.category || "",
+            content: steps[0] || "",
+            isChain: true,
+            stepCount: steps.length
+          };
+        })
+      : [];
+
+    slashMatches = [...localizedPrompts, ...localizedChains]
       .filter(
         (p) =>
           p.title.toLowerCase().includes(q) ||
@@ -1055,7 +1087,12 @@
       const titleSpan = document.createElement("span");
       titleSpan.textContent = p.title;
       titleRow.appendChild(titleSpan);
-      if (p.category) {
+      if (p.isChain && p.stepCount) {
+        const chainSpan = document.createElement("span");
+        chainSpan.className = "aco-slash-cat";
+        chainSpan.textContent = t("chainStepsCount", { count: p.stepCount });
+        titleRow.appendChild(chainSpan);
+      } else if (p.category) {
         const catSpan = document.createElement("span");
         catSpan.className = "aco-slash-cat";
         catSpan.textContent = p.category;
@@ -1525,8 +1562,9 @@
     setTimeout(tryInject, 650);
   }
 
-  chrome.storage.local.get(["prompts", "settings", "billing", "pendingHandoff"], async (data) => {
+  chrome.storage.local.get(["prompts", "chains", "settings", "billing", "pendingHandoff"], async (data) => {
     cachedPrompts = data.prompts || [];
+    cachedChains = data.chains || [];
     currentBilling = data.billing || {};
     dockCollapsed = Boolean(data.settings && data.settings.dockCollapsed);
     minimapCollapsed = Boolean(data.settings && data.settings.minimapCollapsed);
@@ -1543,6 +1581,7 @@
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
     if (changes.prompts) cachedPrompts = changes.prompts.newValue || [];
+    if (changes.chains) cachedChains = changes.chains.newValue || [];
     if (changes.billing) currentBilling = changes.billing.newValue || {};
     if (changes.chats) {
       loadBookmarksForCurrentChat().then(() => {

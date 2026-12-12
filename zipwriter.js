@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.8 — Streaming DEFLATE ZIP Archive Builder (Zero external deps, MV3 CSP-safe)
+// AI Chat Box v1.9.11 — Streaming DEFLATE ZIP Archive Builder (Zero external deps, MV3 CSP-safe)
 
 (function () {
   const CRC_TABLE = new Uint32Array(256);

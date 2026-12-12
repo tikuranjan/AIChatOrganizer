@@ -153,7 +153,7 @@ const ACO_HELP_CONTENT = {
             ],
             [
               "Platform & Folder Breakdowns",
-              "Percentage bars across ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe, Perplexity, DeepSeek, Mistral, and Poe, plus per-folder chat counts (including nested subfolder paths)."
+              "Percentage bars across ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, and Poe, plus per-folder chat counts (including nested subfolder paths)."
             ]
           ]
         }

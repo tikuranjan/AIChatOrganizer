@@ -263,6 +263,7 @@ function applyTranslations() {
   if (typeof acoRenderHelpAccordion === "function") {
     acoRenderHelpAccordion(document.getElementById("help-accordion"), state.lang);
   }
+  if (state.activeViewerChat) renderChatViewerBody();
 }
 
 function hasProAccess() {
