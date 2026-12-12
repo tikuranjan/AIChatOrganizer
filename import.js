@@ -132,6 +132,28 @@ function importParseTexts(texts) {
   return { format, chats, empty };
 }
 
+// Inflates while counting output, so a lying size header cannot exhaust memory.
+async function importInflateCapped(data, maxBytes) {
+  const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  const reader = stream.getReader();
+  const chunks = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      throw new ImportError("too_large");
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) { out.set(c, offset); offset += c.byteLength; }
+  return out;
+}
+
 // Minimal ZIP reader for the export archive. Only JSON entries are read; sizes are capped.
 async function importReadZipJson(buffer) {
   const bytes = new Uint8Array(buffer);
@@ -168,8 +190,7 @@ async function importReadZipJson(buffer) {
     let out;
     if (method === 0) out = data;
     else if (method === 8) {
-      const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-      out = new Uint8Array(await new Response(stream).arrayBuffer());
+      out = await importInflateCapped(data, IMPORT_LIMITS.MAX_UNCOMPRESSED);
     } else throw new ImportError("bad_zip");
     entries.push(decoder.decode(out));
   }

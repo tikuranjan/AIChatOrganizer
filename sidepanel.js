@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.2 — Side Panel Controller (14 Languages + Trial & Subscription)
+// AI Chat Box v1.9.5 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -950,7 +950,13 @@ async function buildChatZip(chat) {
 async function exportChatAsZip(chat) {
   if (!hasProAccess()) return openUpgradeModal(t("proFeatureExport"));
   showStatus(t("exportingZip"), 6000);
-  const { blob, filename, bundledCount } = await buildChatZip(chat);
+  let built;
+  try {
+    built = await buildChatZip(chat);
+  } catch (err) {
+    return showStatus(t(String(err.message).startsWith("zip_") ? "zipTooLarge" : "driveError", { status: "ZIP" }));
+  }
+  const { blob, filename, bundledCount } = built;
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -1371,6 +1377,7 @@ document.addEventListener("keydown", (e) => {
 let viewerChat = null;
 
 function driveErrorText(err) {
+  if (err && /^zip_/.test(String(err.message))) return t("zipTooLarge");
   const code = err && err.code;
   if (code === "not_configured") return t("driveNotConfigured");
   if (code === "auth") return t("driveAuthFailed");
@@ -1733,7 +1740,7 @@ document.getElementById("btn-bulk-export").addEventListener("click", () => {
   const folderIds = new Set(ids.map((id) => state.chats[id].folderId).filter(Boolean));
   const payload = JSON.stringify(
     {
-      version: "1.9.2",
+      version: "1.9.5",
       exportedAt: new Date().toISOString(),
       selectionOnly: true,
       folders: state.folders.filter((f) => folderIds.has(f.id)),
@@ -2789,7 +2796,7 @@ async function printWorkspaceReport() {
 
 function buildWorkspaceBackupObject() {
   return {
-    version: "1.9.2",
+    version: "1.9.5",
     folders: state.folders,
     chats: state.chats,
     prompts: state.prompts,

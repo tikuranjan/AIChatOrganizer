@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "version": "1.9.2",
+  "version": "1.9.5",
   "default_locale": "en",
   "description": "__MSG_extDesc__",
   "permissions": [
@@ -99,5 +99,8 @@
     "scopes": [
       "https://www.googleapis.com/auth/drive.file"
     ]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
   }
 }

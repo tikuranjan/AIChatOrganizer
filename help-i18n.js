@@ -1,10 +1,10 @@
-// AI Chat Box v1.9.2 — 14-Language Help & Tutorial Content (9 AI Platforms + Active-AI Auto-Sort + Bookmarks + Handoff + Report)
+// AI Chat Box v1.9.5 — 14-Language Help & Tutorial Content (9 AI Platforms + Active-AI Auto-Sort + Bookmarks + Handoff + Report)
 
 const ACO_HELP_CONTENT = {
   "en": {
     "skipLink": "Skip to guide",
     "tocTitle": "Contents",
-    "offlineBadge": "v1.9.2 · Offline Guide",
+    "offlineBadge": "v1.9.5 · Offline Guide",
     "ariaToc": "Guide sections",
     "sections": [
       {
@@ -201,7 +201,7 @@ const ACO_HELP_CONTENT = {
   "zh_CN": {
     "skipLink": "跳至指南正文",
     "tocTitle": "目录",
-    "offlineBadge": "v1.9.2 · 离线指南",
+    "offlineBadge": "v1.9.5 · 离线指南",
     "ariaToc": "指南章节",
     "sections": [
       {
@@ -398,7 +398,7 @@ const ACO_HELP_CONTENT = {
   "es": {
     "skipLink": "Ir a la guía",
     "tocTitle": "Contenido",
-    "offlineBadge": "v1.9.2 · Guía sin conexión",
+    "offlineBadge": "v1.9.5 · Guía sin conexión",
     "ariaToc": "Secciones de la guía",
     "sections": [
       {
@@ -595,7 +595,7 @@ const ACO_HELP_CONTENT = {
   "ar": {
     "skipLink": "تخطي إلى الدليل",
     "tocTitle": "المحتويات",
-    "offlineBadge": "v1.9.2 · دليل بلا إنترنت",
+    "offlineBadge": "v1.9.5 · دليل بلا إنترنت",
     "ariaToc": "أقسام الدليل",
     "sections": [
       {
@@ -792,7 +792,7 @@ const ACO_HELP_CONTENT = {
   "pt_BR": {
     "skipLink": "Ir para o guia",
     "tocTitle": "Conteúdo",
-    "offlineBadge": "v1.9.2 · Guia Offline",
+    "offlineBadge": "v1.9.5 · Guia Offline",
     "ariaToc": "Seções do guia",
     "sections": [
       {
@@ -989,7 +989,7 @@ const ACO_HELP_CONTENT = {
   "fr": {
     "skipLink": "Aller au guide",
     "tocTitle": "Sommaire",
-    "offlineBadge": "v1.9.2 · Guide hors ligne",
+    "offlineBadge": "v1.9.5 · Guide hors ligne",
     "ariaToc": "Sections du guide",
     "sections": [
       {
@@ -1186,7 +1186,7 @@ const ACO_HELP_CONTENT = {
   "de": {
     "skipLink": "Zur Anleitung springen",
     "tocTitle": "Inhalt",
-    "offlineBadge": "v1.9.2 · Offline-Anleitung",
+    "offlineBadge": "v1.9.5 · Offline-Anleitung",
     "ariaToc": "Abschnitte der Anleitung",
     "sections": [
       {
@@ -1383,7 +1383,7 @@ const ACO_HELP_CONTENT = {
   "ja": {
     "skipLink": "ガイド本文へ移動",
     "tocTitle": "目次",
-    "offlineBadge": "v1.9.2 · オフラインガイド",
+    "offlineBadge": "v1.9.5 · オフラインガイド",
     "ariaToc": "ガイドのセクション",
     "sections": [
       {
@@ -1580,7 +1580,7 @@ const ACO_HELP_CONTENT = {
   "ru": {
     "skipLink": "Перейти к руководству",
     "tocTitle": "Содержание",
-    "offlineBadge": "v1.9.2 · Офлайн-справка",
+    "offlineBadge": "v1.9.5 · Офлайн-справка",
     "ariaToc": "Разделы руководства",
     "sections": [
       {
@@ -1777,7 +1777,7 @@ const ACO_HELP_CONTENT = {
   "ko": {
     "skipLink": "가이드 본문으로 건너뛰기",
     "tocTitle": "목차",
-    "offlineBadge": "v1.9.2 · 오프라인 가이드",
+    "offlineBadge": "v1.9.5 · 오프라인 가이드",
     "ariaToc": "가이드 섹션",
     "sections": [
       {
@@ -1974,7 +1974,7 @@ const ACO_HELP_CONTENT = {
   "id": {
     "skipLink": "Lompat ke panduan",
     "tocTitle": "Daftar Isi",
-    "offlineBadge": "v1.9.2 · Panduan Offline",
+    "offlineBadge": "v1.9.5 · Panduan Offline",
     "ariaToc": "Bagian panduan",
     "sections": [
       {
@@ -2171,7 +2171,7 @@ const ACO_HELP_CONTENT = {
   "it": {
     "skipLink": "Vai alla guida",
     "tocTitle": "Indice",
-    "offlineBadge": "v1.9.2 · Guida offline",
+    "offlineBadge": "v1.9.5 · Guida offline",
     "ariaToc": "Sezioni della guida",
     "sections": [
       {
@@ -2368,7 +2368,7 @@ const ACO_HELP_CONTENT = {
   "tr": {
     "skipLink": "Kılavuza geç",
     "tocTitle": "İçindekiler",
-    "offlineBadge": "v1.9.2 · Çevrimdışı Kılavuz",
+    "offlineBadge": "v1.9.5 · Çevrimdışı Kılavuz",
     "ariaToc": "Kılavuz bölümleri",
     "sections": [
       {
@@ -2565,7 +2565,7 @@ const ACO_HELP_CONTENT = {
   "vi": {
     "skipLink": "Chuyển đến hướng dẫn",
     "tocTitle": "Mục lục",
-    "offlineBadge": "v1.9.2 · Hướng dẫn ngoại tuyến",
+    "offlineBadge": "v1.9.5 · Hướng dẫn ngoại tuyến",
     "ariaToc": "Các phần hướng dẫn",
     "sections": [
       {

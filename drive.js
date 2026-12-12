@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.2 — Google Drive access (drive.file scope: the app only sees files it created).
+// AI Chat Box v1.9.5 — Google Drive access (drive.file scope: the app only sees files it created).
 // Loaded by sidepanel.html before sidepanel.js.
 
 const DRIVE_CONFIG = {
@@ -7,11 +7,14 @@ const DRIVE_CONFIG = {
   API: "https://www.googleapis.com/drive/v3",
   UPLOAD_API: "https://www.googleapis.com/upload/drive/v3",
   MULTIPART_MAX_BYTES: 4.5 * 1024 * 1024, // Use resumable upload above 4.5 MB (Drive multipart cap is 5 MB)
-  PBKDF2_ITERATIONS: 250000,
+  PBKDF2_ITERATIONS: 600000,
   MIN_ITERATIONS: 100000,
   MAX_ITERATIONS: 2000000,
   MIN_PASSPHRASE: 8,
-  KEEP_BACKUPS: 10
+  KEEP_BACKUPS: 10,
+  UPLOAD_CHUNK_BYTES: 8 * 1024 * 1024, // multiple of 256 KB, as Google requires for resumable chunks
+  UPLOAD_RETRIES: 5,
+  RETRY_BASE_MS: 1000
 };
 const BACKUP_FORMAT = "threadvault-encrypted-backup";
 
@@ -100,25 +103,111 @@ async function uploadMultipartToFolder(folderId, name, mimeType, payloadBlob) {
   return resp.json();
 }
 
+const driveSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Next byte to send, from a 308 response's Range header ("bytes=0-N"). No header means nothing persisted.
+function driveNextOffset(resp) {
+  const range = resp.headers.get("Range");
+  const m = range && /bytes=0-(\d+)/.exec(range);
+  return m ? Number(m[1]) + 1 : 0;
+}
+
+// Asks Google how much of the session it holds. Returns {json} if the upload already completed, otherwise {offset}.
+async function driveQueryUploadedOffset(sessionUrl, total) {
+  let resp;
+  try {
+    resp = await fetch(sessionUrl, {
+      method: "PUT",
+      headers: { "Content-Length": "0", "Content-Range": `bytes */${total}` }
+    });
+  } catch (_) {
+    throw new DriveError("retryable", 0);
+  }
+  if (resp.status === 200 || resp.status === 201) return { json: await resp.json() };
+  if (resp.status === 308) return { offset: driveNextOffset(resp) };
+  if (resp.status === 404 || resp.status === 410) throw new DriveError("session_gone", resp.status);
+  if (resp.status === 429 || resp.status >= 500) throw new DriveError("retryable", resp.status);
+  throw new DriveError("http", resp.status);
+}
+
+// Runs a status query, retrying transient failures with the same limit and backoff as chunk uploads.
+async function driveQueryWithRetry(sessionUrl, total, failuresRef) {
+  for (;;) {
+    try {
+      return await driveQueryUploadedOffset(sessionUrl, total);
+    } catch (err) {
+      if (!(err instanceof DriveError) || err.code !== "retryable") throw err;
+      failuresRef.n++;
+      if (failuresRef.n > DRIVE_CONFIG.UPLOAD_RETRIES) throw new DriveError("http", err.status || 0);
+      await driveSleep(DRIVE_CONFIG.RETRY_BASE_MS * 2 ** (failuresRef.n - 1));
+    }
+  }
+}
+
+// Sends the payload in chunks. Transient failures (network, 429, 5xx) are retried with backoff,
+// resuming from whatever Google reports as received. A 308 with a short Range resumes mid-chunk.
+async function driveUploadChunks(sessionUrl, blob, mimeType) {
+  const total = blob.size;
+  const chunk = DRIVE_CONFIG.UPLOAD_CHUNK_BYTES;
+  let offset = 0;
+  let failures = 0;
+  for (;;) {
+    const end = Math.min(offset + chunk, total);
+    try {
+      let resp;
+      try {
+        resp = await fetch(sessionUrl, {
+          method: "PUT",
+          headers: { "Content-Type": mimeType, "Content-Range": `bytes ${offset}-${end - 1}/${total}` },
+          body: blob.slice(offset, end)
+        });
+      } catch (_) {
+        throw new DriveError("retryable", 0);
+      }
+      if (resp.status === 308) { offset = driveNextOffset(resp); failures = 0; if (offset >= total) break; continue; }
+      if (resp.status === 200 || resp.status === 201) return resp.json();
+      if (resp.status === 404 || resp.status === 410) throw new DriveError("session_gone", resp.status);
+      if (resp.status === 429 || resp.status >= 500) throw new DriveError("retryable", resp.status);
+      throw new DriveError("http", resp.status);
+    } catch (err) {
+      if (!(err instanceof DriveError) || err.code !== "retryable") throw err;
+      failures++;
+      if (failures > DRIVE_CONFIG.UPLOAD_RETRIES) throw new DriveError("http", err.status || 0);
+      await driveSleep(DRIVE_CONFIG.RETRY_BASE_MS * 2 ** (failures - 1));
+      const state = await driveQueryWithRetry(sessionUrl, total, { n: failures });
+      if (state.json) return state.json;
+      offset = state.offset;
+      if (offset >= total) break;
+    }
+  }
+  // Every byte is persisted; Google finalises the file on the last accepted chunk or on a status query.
+  const done = await driveQueryWithRetry(sessionUrl, total, { n: 0 });
+  if (done.json) return done.json;
+  throw new DriveError("http", 0);
+}
+
 async function uploadResumableToFolder(folderId, name, mimeType, payloadBlob) {
-  const initResp = await driveRequest(`${DRIVE_CONFIG.UPLOAD_API}/files?uploadType=resumable&fields=id,name`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json; charset=UTF-8",
-      "X-Upload-Content-Type": mimeType,
-      "X-Upload-Content-Length": String(payloadBlob.size)
-    },
-    body: JSON.stringify({ name, parents: [folderId], mimeType })
-  });
-  const uploadUrl = initResp.headers.get("Location");
-  if (!uploadUrl) throw new DriveError("http", 500);
-  const putResp = await fetch(uploadUrl, {
-    method: "PUT",
-    headers: { "Content-Type": mimeType },
-    body: payloadBlob
-  });
-  if (!putResp.ok) throw new DriveError("http", putResp.status);
-  return putResp.json();
+  // A session that expired (404/410) is replaced once; the whole upload starts again.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const initResp = await driveRequest(`${DRIVE_CONFIG.UPLOAD_API}/files?uploadType=resumable&fields=id,name`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-Upload-Content-Type": mimeType,
+        "X-Upload-Content-Length": String(payloadBlob.size)
+      },
+      body: JSON.stringify({ name, parents: [folderId], mimeType })
+    });
+    const sessionUrl = initResp.headers.get("Location");
+    if (!sessionUrl) throw new DriveError("http", 500);
+    try {
+      return await driveUploadChunks(sessionUrl, payloadBlob, mimeType);
+    } catch (err) {
+      if (err instanceof DriveError && err.code === "session_gone" && attempt === 0) continue;
+      throw err;
+    }
+  }
+  throw new DriveError("http", 410);
 }
 
 // Upload into the AI Chat Box folder (multipart <= 4.5 MB, resumable above 4.5 MB; auto-recovers if cached folder was deleted).
