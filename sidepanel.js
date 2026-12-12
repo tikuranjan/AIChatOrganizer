@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.16 — Side Panel Controller (14 Languages + Trial & Subscription)
+// AI Chat Box v1.9.19 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -519,6 +519,15 @@ async function captureActiveTabChat() {
   });
 }
 
+// Escapes "<" that could open an HTML tag in prose, leaving code (fenced and inline) untouched and
+// never double-escaping a "<" that is already escaped.
+function escapeTagsOutsideCode(md) {
+  return String(md || "")
+    .split(/(```[\s\S]*?```|`[^`\n]+`)/)
+    .map((part, i) => (i % 2 === 1 ? part : part.replace(/(?<!\\)<(?=[A-Za-z\/!?])/g, "\\<")))
+    .join("");
+}
+
 function chatToMarkdown(chat) {
   const dateStr = new Date(chat.updatedAt || Date.now()).toISOString();
   const lines = [
@@ -533,7 +542,7 @@ function chatToMarkdown(chat) {
   ];
   const bmSet = new Set(Array.isArray(chat.bookmarks) ? chat.bookmarks : []);
   (chat.messages || []).forEach((m, idx) => {
-    lines.push(`## ${bmSet.has(idx) ? "★ " : ""}${m.role}`, "", m.content, "");
+    lines.push(`## ${bmSet.has(idx) ? "★ " : ""}${m.role}`, "", escapeTagsOutsideCode(m.content), "");
   });
   return lines.join("\n");
 }

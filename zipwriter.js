@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.16 — Streaming DEFLATE ZIP Archive Builder (Zero external deps, MV3 CSP-safe)
+// AI Chat Box v1.9.19 — Streaming DEFLATE ZIP Archive Builder (Zero external deps, MV3 CSP-safe)
 
 (function () {
   const CRC_TABLE = new Uint32Array(256);
@@ -77,6 +77,7 @@
       this.finalized = [];   // already-compressed/encoded entries (used by streaming addTextAsync/addBytesAsync)
       this.localParts = [];  // sequential local header + payload Blobs/Uint8Arrays (backed by Blob storage)
       this.offset = 0;
+      this.centralBytes = 0;  // running size of the central directory (avoids re-summing every entry)
     }
 
     _pushRecord(cleanPath, rawBytes, payloadBytes, method) {
@@ -87,8 +88,7 @@
       const recordBytes = 30 + nameBytes.length + compressedSize;
       const centralBytes = 46 + nameBytes.length;
       // Classic 32-bit ZIP limit check
-      const existingCentral = this.finalized.reduce((acc, e) => acc + 46 + e.nameBytes.length, 0);
-      if (this.offset + recordBytes + existingCentral + centralBytes > 0xffffffff - 22) {
+      if (this.offset + recordBytes + this.centralBytes + centralBytes > 0xffffffff - 22) {
         throw new Error("zip_too_large");
       }
 
@@ -123,6 +123,7 @@
         offset: this.offset
       });
       this.offset += recordBytes;
+      this.centralBytes += centralBytes;
     }
 
     // Streaming async methods: compress immediately and release raw input buffer right away
@@ -223,6 +224,8 @@
       // Release references so memory can be reclaimed immediately
       this.localParts = [];
       this.finalized = [];
+      this.offset = 0;
+      this.centralBytes = 0;
       return blob;
     }
   }

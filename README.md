@@ -1,6 +1,20 @@
-# AI Chat Box v1.9.5 — Chrome Extension (Manifest V3)
+# AI Chat Box v1.9.19 — Chrome Extension (Manifest V3)
 
 Organize conversations from **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Copilot**, **Poe**, **Mistral**, **DeepSeek**, and **Perplexity** with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **7-day free trial, then a free plan (3 folders, 5 prompts) or Pro ($7.99/month or $59.99/year)**.
+
+## What's New in v1.9.19
+- Chat text that is hidden or not yet laid out is no longer dropped during capture, so a reply is kept even when the page has not rendered it.
+- Markdown exports escape tags in chat prose (code blocks are untouched), so chat text cannot become live HTML in a .md file.
+- ChatGPT temporary chats are not saved. Pressing save shows a message instead.
+
+## What's New in v1.9.18
+- Claude chat capture works when Claude's markup has no test IDs or known class names. A cautious fallback reads the thread from its class names, and never saves a page that has no chat signals.
+- A new chat is saved once and follows its conversation. Previously, Claude, Gemini and Mistral new-chat pages could leave a duplicate behind when the conversation URL appeared.
+
+## What's New in v1.9.17
+- ZIP export builds in linear time (65,535 files in about 3 seconds, not 30+).
+- ZIP writer resets fully after each build, so files added later get correct offsets that strict ZIP readers accept.
+- Help guide version label corrected to v1.9.17.
 
 ## What's New in v1.9.5
 - Google Drive uploads above 4.5 MB go up in 8 MB chunks. A failed chunk is retried with backoff, and the app asks Google how much it received and resumes from there, so a dropped connection no longer fails the whole export.

@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.16 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
+// AI Chat Box v1.9.19 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
 
 (function () {
   if (window.__ACO_LOADED__) return;
@@ -112,7 +112,10 @@
       const cIdx = parts.indexOf("chat");
       if (cIdx !== -1 && parts[cIdx + 1]) return `poe:${parts[cIdx + 1]}`;
     }
-    return `${platform}:${path || "home"}`;
+    // No leading slash, so new-chat pages become "claude:new", "gemini:app", etc. and match the
+    // transient-ID pattern that migrates the record once the real chat URL appears.
+    const bare = path.replace(/^\/+/, "");
+    return `${platform}:${bare || "home"}`;
   }
 
   function getChatId(platform) {
@@ -290,7 +293,10 @@
 
   function domToMarkdown(node, listDepth = 0) {
     if (!node) return "";
-    if (node.nodeType === Node.TEXT_NODE) return node.nodeValue.replace(/\s+/g, " ");
+    if (node.nodeType === Node.TEXT_NODE) {
+      // Escape "<" that could start an HTML tag, so chat text cannot become live markup in the .md file.
+      return node.nodeValue.replace(/\s+/g, " ").replace(/(?<!\\)<(?=[A-Za-z\/!?])/g, "\\<");
+    }
     if (node.nodeType !== Node.ELEMENT_NODE) return "";
 
     const tag = node.tagName.toLowerCase();
@@ -390,7 +396,8 @@
       .replace(/[ \t]+\n/g, "\n")
       .replace(/\n{3,}/g, "\n\n")
       .trim();
-    return md || (clone.innerText || "").trim();
+    // textContent, not innerText: innerText is empty for hidden or not-yet-rendered nodes.
+    return md || (clone.textContent || "").replace(/\s+/g, " ").trim();
   }
 
   function filterTopLevelMatches(nodeList) {
@@ -413,7 +420,7 @@
       (child) =>
         child.nodeType === 1 &&
         !String(child.id || "").startsWith("aco-") &&
-        (child.innerText || "").trim().length > 0
+        (child.textContent || "").trim().length > 0
     );
     if (blocks.length < userEls.length) return [];
     return blocks.map((el) => ({ role: isUserFn(el) ? "User" : "Assistant", el }));
@@ -653,7 +660,35 @@
         turns.push({ role: idx % 2 === 0 ? "User" : "Assistant", el: art });
       });
     }
+    if (turns.length === 0) {
+      // Last resort for unknown markup: the blocks directly inside <main>, labelled only when their
+      // class names say who wrote them. Without such a signal nothing is captured, so non-chat pages
+      // are never saved as conversations.
+      turns.push(...genericTurnsFromMain());
+    }
     return turns;
+  }
+
+  function genericTurnsFromMain() {
+    const main = document.querySelector("main, [role=\"main\"]");
+    if (!main) return [];
+    const blocks = Array.from(main.children).filter(
+      (el) => el.nodeType === 1 && !String(el.id || "").startsWith("aco-") && (el.textContent || "").trim().length >= 2
+    );
+    if (blocks.length < 2) return [];
+    const signature = (el) =>
+      `${el.className && el.className.baseVal === undefined ? el.className : ""} ${el.getAttribute("data-role") || ""} ${el.getAttribute("aria-label") || ""}`.toLowerCase();
+    // Substring match on the lowercased class/role text, so hashed names such as "_msgUser_x9k2" still count.
+    const isUserSig = (sig) => /user|human|query|request/.test(sig);
+    const isAssistantSig = (sig) => /assistant|bot|model|response|answer|claude/.test(sig);
+    const roles = blocks.map((el) => {
+      const sig = signature(el);
+      if (isUserSig(sig)) return "User";
+      if (isAssistantSig(sig)) return "Assistant";
+      return null;
+    });
+    if (roles.every((r) => r === null)) return [];
+    return blocks.map((el, i) => ({ role: roles[i] || "Assistant", el }));
   }
 
   function extractMessagesAndAssets(platform) {
@@ -795,7 +830,21 @@
     });
   }
 
+  // ChatGPT temporary chats (?temporary-chat=true) are not saved: the user chose not to keep them.
+  function isTemporaryChatPage() {
+    if (detectPlatform() !== "chatgpt") return false;
+    try {
+      return new URL(window.location.href).searchParams.get("temporary-chat") === "true";
+    } catch (_) {
+      return false;
+    }
+  }
+
   function syncChatToStorage(notify = false) {
+    if (isTemporaryChatPage()) {
+      if (notify) showToast(t("toastTemporaryChat"));
+      return Promise.resolve({ ok: false, skipped: "temporary" });
+    }
     const data = captureCurrentChat();
     if (!data.messages || data.messages.length === 0) {
       if (notify) showToast(t("toastNoMessages"));
