@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.18 — Side Panel Controller (14 Languages + Trial & Subscription)
+// AI Chat Box v1.9.20 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -2068,15 +2068,18 @@ document.getElementById("btn-bulk-delete").addEventListener("click", async () =>
     renderAll();
   });
 });
-document.getElementById("btn-bulk-export").addEventListener("click", () => {
-  const ids = [...bulkSelection].filter((id) => state.chats[id]);
-  if (ids.length === 0) return;
+// Export: the selected chats are listed in a popup with every chat checked. The user unchecks any chat
+// that was selected by mistake; only the checked chats are exported.
+let exportPickerRows = [];
+let exportPickerChecked = new Set();
+
+function exportChatIdsAsJson(ids) {
   const chats = {};
   ids.forEach((id) => { chats[id] = state.chats[id]; });
   const folderIds = new Set(ids.map((id) => state.chats[id].folderId).filter(Boolean));
   const payload = JSON.stringify(
     {
-      version: "1.9.5",
+      version: "1.9.20",
       exportedAt: new Date().toISOString(),
       selectionOnly: true,
       folders: state.folders.filter((f) => folderIds.has(f.id)),
@@ -2090,6 +2093,53 @@ document.getElementById("btn-bulk-export").addEventListener("click", () => {
   );
   downloadBlobFile(payload, `aichatbox_selection_${ids.length}.json`, "application/json");
   showStatus(t("exportedChats", { count: ids.length }));
+}
+
+function renderExportPicker() {
+  const list = document.getElementById("export-picker-list");
+  list.innerHTML = exportPickerRows
+    .map((id) => {
+      const c = state.chats[id];
+      if (!c) return "";
+      const checked = exportPickerChecked.has(id) ? " checked" : "";
+      return `<label class="export-picker-row"><input type="checkbox" data-export-id="${escapeHtml(id)}"${checked}><span class="export-picker-title">${escapeHtml(c.title || t("untitledChat"))}</span><span class="muted">${escapeHtml(c.platform || "")}</span></label>`;
+    })
+    .join("");
+  document.getElementById("export-picker-count").textContent = t("bulkSelected", { count: exportPickerChecked.size });
+  document.getElementById("btn-export-picker-go").disabled = exportPickerChecked.size === 0;
+}
+
+document.getElementById("btn-bulk-export").addEventListener("click", () => {
+  exportPickerRows = [...bulkSelection].filter((id) => state.chats[id]);
+  if (exportPickerRows.length === 0) return;
+  exportPickerChecked = new Set(exportPickerRows);
+  renderExportPicker();
+  document.getElementById("modal-export-picker").showModal();
+});
+
+document.getElementById("export-picker-list").addEventListener("change", (e) => {
+  const id = e.target && e.target.dataset ? e.target.dataset.exportId : null;
+  if (!id) return;
+  if (e.target.checked) exportPickerChecked.add(id);
+  else exportPickerChecked.delete(id);
+  renderExportPicker();
+});
+
+document.getElementById("btn-export-picker-all").addEventListener("click", () => {
+  exportPickerChecked = new Set(exportPickerRows);
+  renderExportPicker();
+});
+
+document.getElementById("btn-export-picker-none").addEventListener("click", () => {
+  exportPickerChecked = new Set();
+  renderExportPicker();
+});
+
+document.getElementById("btn-export-picker-go").addEventListener("click", () => {
+  const ids = exportPickerRows.filter((id) => exportPickerChecked.has(id) && state.chats[id]);
+  if (ids.length === 0) return;
+  document.getElementById("modal-export-picker").close();
+  exportChatIdsAsJson(ids);
 });
 
 // ---------- Free-plan usage (shown only on the Free plan) ----------

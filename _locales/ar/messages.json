@@ -1,8 +1,8 @@
 {
   "extName": {
-    "message": "AI Chat Box"
+    "message": "AI Chat Box — مجلدات وقوالب وتصدير"
   },
   "extDesc": {
-    "message": "نظّم محادثات ChatGPT وClaude وGemini وGrok وCopilot باستخدام المجلدات والبحث النصي الكامل ومكتبة القوالب والتصدير إلى MD/PDF."
+    "message": "نظّم محادثات الذكاء الاصطناعي وقوالب الأوامر وابحث فيها وصدّرها من لوحة جانبية."
   }
 }

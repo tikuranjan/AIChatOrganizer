@@ -1,8 +1,8 @@
 {
   "extName": {
-    "message": "AI Chat Box"
+    "message": "AI Chat Box — Thư Mục, Prompt & Xuất File"
   },
   "extDesc": {
-    "message": "Lưu, tìm và sắp xếp chat AI: thư mục, prompt và xuất file. Mọi dữ liệu nằm trên thiết bị của bạn."
+    "message": "Sắp xếp, tìm kiếm, đánh dấu và xuất các cuộc trò chuyện AI cùng mẫu prompt ngay trên thanh bên."
   }
 }

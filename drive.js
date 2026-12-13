@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.18 — Google Drive access (drive.file scope: the app only sees files it created).
+// AI Chat Box v1.9.20 — Google Drive access (drive.file scope: the app only sees files it created).
 // Loaded by sidepanel.html before sidepanel.js.
 
 const DRIVE_CONFIG = {

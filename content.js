@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.18 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
+// AI Chat Box v1.9.20 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
 
 (function () {
   // A reader left behind by an extension reload is dead: it stops its heartbeat once it notices

@@ -1,4 +1,4 @@
-# AI Chat Box v1.9.25 — Chrome Extension (Manifest V3)
+# AI Chat Box v1.9.20 — Chrome Extension (Manifest V3)
 
 Organize conversations from **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Copilot**, **Poe**, **Mistral**, **DeepSeek**, and **Perplexity** with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **7-day free trial, then a free plan (3 folders, 5 prompts) or Pro ($7.99/month or $59.99/year)**.
 
@@ -26,6 +26,9 @@ Organize conversations from **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Cop
 - Save and Index Chat on a page that is not an AI chat (Google Docs, Amazon, and so on) say so, instead of failing silently.
 - If the page must be reloaded once after an update, the message says so.
 - New permission: scripting, used only to inject the chat reader into the AI sites already listed in host permissions.
+
+## What's New in v1.9.20
+- Export now opens a checklist of the selected chats. Every chat is checked by default. Uncheck any chat selected by mistake; only the checked chats are exported.
 
 ## What's New in v1.9.19
 - Chat text that is hidden or not yet laid out is no longer dropped during capture, so a reply is kept even when the page has not rendered it.

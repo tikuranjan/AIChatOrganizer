@@ -1,8 +1,8 @@
 {
   "extName": {
-    "message": "AI Chat Box"
+    "message": "AI Chat Box — Carpetas, Prompts y Exportación"
   },
   "extDesc": {
-    "message": "Guarda, busca y organiza tus chats de IA: carpetas, prompts y exportación. Todo en tu dispositivo."
+    "message": "Organiza, busca, guarda y exporta tus conversaciones de IA y plantillas de prompts desde el panel lateral."
   }
 }

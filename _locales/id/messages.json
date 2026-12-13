@@ -1,8 +1,8 @@
 {
   "extName": {
-    "message": "AI Chat Box"
+    "message": "AI Chat Box — Folder, Prompt & Ekspor"
   },
   "extDesc": {
-    "message": "Atur chat ChatGPT, Claude, Gemini, Grok, dan Copilot dengan folder, pencarian teks penuh, pustaka prompt, dan ekspor MD/PDF."
+    "message": "Atur, cari, tandai, dan ekspor percakapan AI serta template prompt Anda dari panel samping."
   }
 }

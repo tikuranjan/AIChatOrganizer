@@ -1,8 +1,8 @@
 {
   "extName": {
-    "message": "AI Chat Box"
+    "message": "AI Chat Box — Ordner, Prompts & Export"
   },
   "extDesc": {
-    "message": "Organisiere ChatGPT-, Claude-, Gemini-, Grok- und Copilot-Chats mit Ordnern, Volltextsuche, Prompt-Bibliothek und MD/PDF-Export."
+    "message": "Organisieren, durchsuchen, speichern und exportieren Sie KI-Unterhaltungen und Prompt-Vorlagen in der Seitenleiste."
   }
 }

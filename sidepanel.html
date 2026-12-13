@@ -576,6 +576,27 @@
   </dialog>
 
 
+  <dialog id="modal-export-picker" class="modal modal-wide" aria-labelledby="export-picker-title">
+    <div class="viewer-header viewer-header-stacked">
+      <div class="viewer-title-row">
+        <div class="viewer-title-wrap">
+          <h3 id="export-picker-title" data-i18n="exportPickerTitle">Choose chats to export</h3>
+          <div class="muted" data-i18n="exportPickerSubtitle">Every selected chat is checked. Uncheck any chat you do not want in the file.</div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-xs" data-close-modal="modal-export-picker" data-i18n="close">Close</button>
+      </div>
+      <div class="btn-row" style="margin-bottom:0;align-items:center;">
+        <strong id="export-picker-count" aria-live="polite"></strong>
+        <button type="button" id="btn-export-picker-all" class="btn btn-secondary btn-xs" data-i18n="bulkSelectAll">Select all shown</button>
+        <button type="button" id="btn-export-picker-none" class="btn btn-secondary btn-xs" data-i18n="bulkClear">Clear</button>
+      </div>
+    </div>
+    <div id="export-picker-list" class="viewer-body drive-picker-list"></div>
+    <div class="modal-actions runner-actions">
+      <button type="button" id="btn-export-picker-go" class="btn btn-primary btn-sm" data-i18n="exportPickerAction">Export checked chats</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-export-picker" data-i18n="cancel">Cancel</button>
+    </div>
+  </dialog>
   <dialog id="modal-drive-picker" class="modal modal-wide" aria-labelledby="drive-picker-title">
     <div class="viewer-header viewer-header-stacked">
       <div class="viewer-title-row">

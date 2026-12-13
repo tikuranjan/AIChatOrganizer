@@ -1,8 +1,8 @@
 {
   "extName": {
-    "message": "AI Chat Box"
+    "message": "AI Chat Box — Klasör, İstem ve Dışa Aktarma"
   },
   "extDesc": {
-    "message": "Yapay zeka sohbetlerinizi kaydedin, arayın ve düzenleyin: klasörler, promptlar, dışa aktarma. Cihazınızda."
+    "message": "Yapay zeka sohbetlerinizi ve istem şablonlarınızı yan panelden düzenleyin, arayın, yer imlerine ekleyin ve dışa aktarın."
   }
 }

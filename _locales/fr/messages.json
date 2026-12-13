@@ -1,8 +1,8 @@
 {
   "extName": {
-    "message": "AI Chat Box"
+    "message": "AI Chat Box — Dossiers, Prompts et Export"
   },
   "extDesc": {
-    "message": "Sauvegardez, cherchez et classez vos chats IA : dossiers, prompts et export. Tout reste sur votre appareil."
+    "message": "Organisez, recherchez, enregistrez et exportez vos conversations IA et modèles de prompts depuis le panneau latéral."
   }
 }
