@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.20 — Side Panel Controller (14 Languages + Trial & Subscription)
+// AI Chat Box v1.9.24 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -2073,9 +2073,16 @@ document.getElementById("btn-bulk-delete").addEventListener("click", async () =>
 let exportPickerRows = [];
 let exportPickerChecked = new Set();
 
-function exportChatIdsAsJson(ids) {
+function exportChatIdsAsJson(ids, redact = false) {
   const chats = {};
-  ids.forEach((id) => { chats[id] = state.chats[id]; });
+  let removed = 0;
+  ids.forEach((id) => {
+    if (!redact) { chats[id] = state.chats[id]; return; }
+    const clean = AcoRedact.redactChat(state.chats[id]);
+    removed += clean._redacted || 0;
+    delete clean._redacted;
+    chats[id] = clean;
+  });
   const folderIds = new Set(ids.map((id) => state.chats[id].folderId).filter(Boolean));
   const payload = JSON.stringify(
     {
@@ -2092,7 +2099,7 @@ function exportChatIdsAsJson(ids) {
     2
   );
   downloadBlobFile(payload, `aichatbox_selection_${ids.length}.json`, "application/json");
-  showStatus(t("exportedChats", { count: ids.length }));
+  showStatus(redact && removed > 0 ? `${t("exportedChats", { count: ids.length })} · ${t("redactCount", { count: removed })}` : t("exportedChats", { count: ids.length }));
 }
 
 function renderExportPicker() {
@@ -2107,6 +2114,10 @@ function renderExportPicker() {
     .join("");
   document.getElementById("export-picker-count").textContent = t("bulkSelected", { count: exportPickerChecked.size });
   document.getElementById("btn-export-picker-go").disabled = exportPickerChecked.size === 0;
+  const redactOn = document.getElementById("export-redact")?.checked;
+  const found = [...exportPickerChecked].reduce((n, id) => n + (state.chats[id] ? AcoRedact.findSensitive(state.chats[id].title + "\n" + (state.chats[id].messages || []).map((m) => m.content).join("\n")).length : 0), 0);
+  const countEl = document.getElementById("export-redact-count");
+  if (countEl) countEl.textContent = redactOn && found > 0 ? t("redactCount", { count: found }) : "";
 }
 
 document.getElementById("btn-bulk-export").addEventListener("click", () => {
@@ -2125,6 +2136,64 @@ document.getElementById("export-picker-list").addEventListener("change", (e) => 
   renderExportPicker();
 });
 
+document.getElementById("export-redact").addEventListener("change", renderExportPicker);
+
+// Notes export: one Markdown note per checked chat (frontmatter, messages, links to related notes) plus an
+// Index note, packed into a ZIP. Opens cleanly in Obsidian; redaction applies by default.
+document.getElementById("btn-export-picker-notes").addEventListener("click", async () => {
+  const chats = exportPickerRows.filter((id) => exportPickerChecked.has(id) && state.chats[id]).map((id) => state.chats[id]);
+  if (chats.length === 0) return;
+  const redact = document.getElementById("export-redact")?.checked === true;
+  const folderPathById = Object.fromEntries(getOrderedFolderTree().map((n) => [n.folder.id, n.fullPath]));
+  const out = AcoObsidian.buildNotes(chats, { folderPathById, redact, redactFn: AcoRedact.redactText });
+  const zip = new MiniZipWriter();
+  for (const f of out.files) await zip.addTextAsync(f.path, f.text);
+  const blob = await zip.toBlobAsync();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `ai-chat-box-notes-${new Date().toISOString().slice(0, 10)}.zip`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  document.getElementById("modal-export-picker").close();
+  showStatus(t("notesExported", { count: chats.length }) + (out.redacted > 0 ? ` · ${t("redactCount", { count: out.redacted })}` : ""));
+});
+
+// Context pack: the checked chats, oldest first, trimmed to the chosen size. Shown in a popup with Copy and Download.
+let lastContextPack = null;
+
+document.getElementById("btn-export-picker-pack").addEventListener("click", () => {
+  const chats = exportPickerRows.filter((id) => exportPickerChecked.has(id) && state.chats[id]).map((id) => state.chats[id]);
+  if (chats.length === 0) return;
+  const budget = Number(document.getElementById("pack-budget").value) || 16000;
+  const redact = document.getElementById("export-redact")?.checked === true;
+  lastContextPack = AcoContextPack.buildContextPack(chats, budget, { redact, redactFn: AcoRedact.redactText });
+  document.getElementById("pack-text").value = lastContextPack.text;
+  document.getElementById("pack-estimate").textContent = t("packEstimate", { tokens: lastContextPack.tokens.toLocaleString(), budget: budget.toLocaleString() });
+  document.getElementById("pack-trim").textContent = lastContextPack.omitted > 0 ? t("packTrimmed", { count: lastContextPack.omitted }) : "";
+  document.getElementById("modal-export-picker").close();
+  document.getElementById("modal-context-pack").showModal();
+});
+
+document.getElementById("btn-pack-copy").addEventListener("click", async () => {
+  if (!lastContextPack) return;
+  try {
+    await navigator.clipboard.writeText(lastContextPack.text);
+  } catch (_) {
+    const area = document.getElementById("pack-text");
+    area.select();
+    document.execCommand("copy");
+  }
+  showStatus(t("packCopied"));
+});
+
+document.getElementById("btn-pack-download").addEventListener("click", () => {
+  if (!lastContextPack) return;
+  downloadBlobFile(lastContextPack.text, "context-pack.md", "text/markdown");
+});
+
 document.getElementById("btn-export-picker-all").addEventListener("click", () => {
   exportPickerChecked = new Set(exportPickerRows);
   renderExportPicker();
@@ -2139,7 +2208,7 @@ document.getElementById("btn-export-picker-go").addEventListener("click", () => 
   const ids = exportPickerRows.filter((id) => exportPickerChecked.has(id) && state.chats[id]);
   if (ids.length === 0) return;
   document.getElementById("modal-export-picker").close();
-  exportChatIdsAsJson(ids);
+  exportChatIdsAsJson(ids, document.getElementById("export-redact")?.checked === true);
 });
 
 // ---------- Free-plan usage (shown only on the Free plan) ----------

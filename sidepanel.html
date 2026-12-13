@@ -576,6 +576,26 @@
   </dialog>
 
 
+  <dialog id="modal-context-pack" class="modal modal-wide" aria-labelledby="pack-title">
+    <div class="viewer-header viewer-header-stacked">
+      <div class="viewer-title-row">
+        <div class="viewer-title-wrap">
+          <h3 id="pack-title" data-i18n="packTitle">Context pack</h3>
+          <div id="pack-estimate" class="muted" aria-live="polite"></div>
+          <div id="pack-trim" class="muted" aria-live="polite"></div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-xs" data-close-modal="modal-context-pack" data-i18n="close">Close</button>
+      </div>
+    </div>
+    <div class="viewer-body">
+      <textarea id="pack-text" rows="16" readonly style="width:100%;font-family:ui-monospace,monospace;"></textarea>
+    </div>
+    <div class="modal-actions runner-actions">
+      <button type="button" id="btn-pack-copy" class="btn btn-primary btn-sm" data-i18n="packCopy">Copy</button>
+      <button type="button" id="btn-pack-download" class="btn btn-secondary btn-sm" data-i18n="packDownload">Download .md</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-context-pack" data-i18n="close">Close</button>
+    </div>
+  </dialog>
   <dialog id="modal-export-picker" class="modal modal-wide" aria-labelledby="export-picker-title">
     <div class="viewer-header viewer-header-stacked">
       <div class="viewer-title-row">
@@ -591,9 +611,25 @@
         <button type="button" id="btn-export-picker-none" class="btn btn-secondary btn-xs" data-i18n="bulkClear">Clear</button>
       </div>
     </div>
+    <div class="modal-actions" style="align-items:center;">
+      <label style="display:flex;gap:8px;align-items:center;cursor:pointer;">
+        <input type="checkbox" id="export-redact" checked>
+        <span data-i18n="redactLabel">Remove sensitive data (recommended for sharing)</span>
+      </label>
+      <span id="export-redact-count" class="muted" aria-live="polite"></span>
+    </div>
     <div id="export-picker-list" class="viewer-body drive-picker-list"></div>
     <div class="modal-actions runner-actions">
       <button type="button" id="btn-export-picker-go" class="btn btn-primary btn-sm" data-i18n="exportPickerAction">Export checked chats</button>
+      <label class="muted" style="display:flex;gap:6px;align-items:center;" data-i18n="packSize">Context pack size</label>
+      <select id="pack-budget" aria-label="Context pack size">
+        <option value="4000">4,000 tokens</option>
+        <option value="16000" selected>16,000 tokens</option>
+        <option value="64000">64,000 tokens</option>
+        <option value="128000">128,000 tokens</option>
+      </select>
+      <button type="button" id="btn-export-picker-pack" class="btn btn-secondary btn-sm" data-i18n="packButton">Build context pack</button>
+      <button type="button" id="btn-export-picker-notes" class="btn btn-secondary btn-sm" data-i18n="notesButton">Export as notes (Obsidian)</button>
       <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-export-picker" data-i18n="cancel">Cancel</button>
     </div>
   </dialog>
@@ -644,6 +680,9 @@
   <script src="zipwriter.js"></script>
   <script src="import.js"></script>
   <script src="drive.js"></script>
+  <script src="redact.js"></script>
+  <script src="contextpack.js"></script>
+  <script src="obsidian.js"></script>
   <script src="sidepanel.js"></script>
 </body>
 </html>

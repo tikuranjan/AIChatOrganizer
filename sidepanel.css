@@ -2134,6 +2134,6 @@ button.card-title {
   white-space: nowrap;
 }
 
-/* v1.9.20: export checklist popup */
+/* v1.9.24: export checklist popup */
 .export-picker-row { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px solid var(--border); cursor: pointer; }
 .export-picker-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

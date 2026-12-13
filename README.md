@@ -1,4 +1,4 @@
-# AI Chat Box v1.9.20 — Chrome Extension (Manifest V3)
+# AI Chat Box v1.9.24 — Chrome Extension (Manifest V3)
 
 Organize conversations from **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Copilot**, **Poe**, **Mistral**, **DeepSeek**, and **Perplexity** with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **7-day free trial, then a free plan (3 folders, 5 prompts) or Pro ($7.99/month or $59.99/year)**.
 
@@ -8,18 +8,34 @@ Organize conversations from **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Cop
 ## What's New in v1.9.24
 - Launch offer applies to the first payment only: 20% off the first monthly or yearly payment, then the full price. The banner says so. The offer is still limited to the first 100 customers.
 
+## What's New in v1.9.24
+- Store packaging: the localized name is "AI Chat Box" in every language (Chrome's 45-character limit), so the Italian name no longer exceeds it.
+
 ## What's New in v1.9.23
 - Pro prices: $7.99 per month or $59.99 per year, including tax.
 - Early-bird offer: 20% off for the first 100 customers, with no time limit. The banner shows the discounted prices, $6.39 per month and $47.99 per year. They are calculated from the store prices.
 - Removed an unused setting.
 
+## What's New in v1.9.23
+- Export as notes (Obsidian): the checked chats become a ZIP of Markdown notes. Each note has a frontmatter block (title, platform, created and updated dates, folder path, source link, tags) and links to other notes in the same folder. An Index note lists every note, grouped by folder. Redaction applies by default.
+- Notes with the same title get numbered names, so every link resolves.
+
 ## What's New in v1.9.22
 - Prompt variables: an empty field no longer disappears from the inserted prompt. It keeps its {{placeholder}}, and you are told which fields are empty. This applies to single prompts, chains, and the prompt dialog on chat pages.
 - Variable fields show readable labels, such as "Option a" for option_a. The variable names themselves do not change.
 
+## What's New in v1.9.22
+- Context pack: choose chats in the export checklist, pick a size (4,000 to 128,000 tokens), and build one Markdown document that you can paste into any AI. Chats are arranged oldest first. If the pack is too large, the oldest messages are left out, and the number left out is shown. Copy and Download are included. Redaction applies by default.
+- The token count is an estimate (about 4 characters per token).
+- Internal setup notes are no longer included in the package.
+
 ## What's New in v1.9.21
 - Every save failure now says why it happened and what to do: the extension was updated (reload the page), the extension was busy (try again), there is no chat on this page, storage is full (back up, then delete old chats), or an unexpected error (with its reason).
 - The bare "Save failed" message is gone.
+
+## What's New in v1.9.21
+- Privacy redaction on export. The export checklist removes emails, phone numbers, card numbers (only if they pass the card check), IP addresses, API keys, private keys and bearer tokens. Each one is replaced with a labelled placeholder such as [REDACTED-EMAIL]. The count is shown before you export. Turn the option off for a full copy you can restore.
+- Stored chats are never changed by an export.
 
 ## What's New in v1.9.20
 - Save and Index Chat work after an extension update without reloading the chat page. The side panel and the keyboard shortcut inject the chat reader into the tab when it is missing, and a reader left behind by an update is replaced.
