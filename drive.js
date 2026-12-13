@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.24 — Google Drive access (drive.file scope: the app only sees files it created).
+// AI Chat Box v1.9.18 — Google Drive access (drive.file scope: the app only sees files it created).
 // Loaded by sidepanel.html before sidepanel.js.
 
 const DRIVE_CONFIG = {
@@ -26,7 +26,7 @@ class DriveError extends Error {
   }
 }
 
-// Sign-in needs an OAuth client ID for this extension (set in manifest.json, see DRIVE_SETUP.md).
+// Sign-in needs an OAuth client ID for this extension (set in manifest.json).
 function driveIsConfigured() {
   try {
     const id = (chrome.runtime.getManifest().oauth2 || {}).client_id || "";

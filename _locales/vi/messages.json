@@ -1,8 +1,8 @@
 {
   "extName": {
-    "message": "AI Chat Box — Thư Mục, Prompt & Xuất File cho 9 AI"
+    "message": "AI Chat Box"
   },
   "extDesc": {
-    "message": "Sắp xếp cuộc trò chuyện ChatGPT, Claude, Gemini, Grok và Copilot bằng thư mục, tìm kiếm toàn văn, thư viện prompt và xuất MD/PDF/ZIP."
+    "message": "Lưu, tìm và sắp xếp chat AI: thư mục, prompt và xuất file. Mọi dữ liệu nằm trên thiết bị của bạn."
   }
 }

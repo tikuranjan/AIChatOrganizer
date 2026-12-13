@@ -235,14 +235,14 @@
           <div class="drive-selection-head">
             <strong id="drive-selected-summary" aria-live="polite">0 selected</strong>
             <div class="drive-selection-btns">
-              <button type="button" id="btn-drive-pick-chats" class="btn btn-secondary btn-xs" data-i18n="driveSelectChatsBtn">Select Chats…</button>
+              <button type="button" id="btn-drive-pick-chats" class="btn btn-primary btn-xs" data-i18n="driveSelectChatsBtn">Select Chats…</button>
               <button type="button" id="btn-drive-clear-selection" class="btn btn-secondary btn-xs" data-i18n="bulkClear" hidden>Clear</button>
             </div>
           </div>
-          <div id="drive-selected-list" class="muted drive-selected-list"></div>
+          <div id="drive-selected-list" class="drive-selected-chips"></div>
           <div class="btn-row" style="margin-top:6px;margin-bottom:0;">
-            <button type="button" id="btn-drive-export-md" class="btn btn-secondary btn-sm" data-i18n="driveExportMd" disabled>Export selected chats to .md</button>
-            <button type="button" id="btn-drive-export-zip" class="btn btn-secondary btn-sm" data-i18n="driveExportZip" disabled>Export selected chats to .zip</button>
+            <button type="button" id="btn-drive-export-md" class="btn btn-secondary btn-sm" data-i18n="driveExportMd">Export selected chats to .md</button>
+            <button type="button" id="btn-drive-export-zip" class="btn btn-secondary btn-sm" data-i18n="driveExportZip">Export selected chats to .zip</button>
           </div>
         </div>
         <label class="field">
@@ -586,15 +586,32 @@
         <button type="button" class="btn btn-secondary btn-xs" data-close-modal="modal-drive-picker" data-i18n="close">Close</button>
       </div>
       <input type="search" id="drive-picker-search" data-i18n-placeholder="drivePickerSearch" placeholder="Filter saved chats by title or platform…" autofocus />
+      <div class="drive-picker-filters">
+        <div id="drive-picker-folder"></div>
+        <select id="drive-picker-platform" data-i18n-aria="ariaFilterPlatform" aria-label="Filter by platform">
+          <option value="all" data-i18n="allPlatforms">All Platforms</option>
+          <option value="chatgpt">ChatGPT</option>
+          <option value="claude">Claude</option>
+          <option value="gemini">Gemini</option>
+          <option value="grok">Grok</option>
+          <option value="copilot">Copilot</option>
+          <option value="perplexity">Perplexity</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="mistral">Mistral</option>
+          <option value="poe">Poe</option>
+        </select>
+      </div>
       <div class="btn-row" style="margin-bottom:0;align-items:center;">
-        <span id="drive-picker-count" class="muted" aria-live="polite">0 selected</span>
+        <strong id="drive-picker-count" aria-live="polite">0 selected</strong>
         <button type="button" id="btn-drive-picker-all" class="btn btn-secondary btn-xs" data-i18n="bulkSelectAll">Select all shown</button>
         <button type="button" id="btn-drive-picker-clear" class="btn btn-secondary btn-xs" data-i18n="bulkClear">Clear</button>
       </div>
     </div>
     <div id="drive-picker-list" class="viewer-body drive-picker-list"></div>
-    <div class="modal-actions">
-      <button type="button" class="btn btn-primary btn-sm" data-close-modal="modal-drive-picker" data-i18n="close">Close</button>
+    <div class="modal-actions runner-actions">
+      <button type="button" id="btn-drive-picker-export-md" class="btn btn-secondary btn-sm" data-i18n="driveExportMd" disabled>Export selected chats to .md</button>
+      <button type="button" id="btn-drive-picker-export-zip" class="btn btn-primary btn-sm" data-i18n="driveExportZip" disabled>Export selected chats to .zip</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-drive-picker" data-i18n="close">Close</button>
     </div>
   </dialog>
 

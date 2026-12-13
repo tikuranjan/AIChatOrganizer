@@ -1,7 +1,9 @@
-// AI Chat Box v1.9.24 — 14-Language Runtime i18n Module (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe)
+// AI Chat Box v1.9.18 — 14-Language Runtime i18n Module (ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, DeepSeek, Mistral, Poe)
 
 const ACO_TRANSLATIONS = {
   "en": {
+    "expandAllSubfolders": "Expand all subfolders",
+    "collapseAllSubfolders": "Collapse all subfolders",
     "foldersPanelLabel": "Folders",
     "langName": "English",
     "dir": "ltr",
@@ -417,6 +419,8 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Prioritized for {{platform}} ({{count}} chats)"
   },
   "zh_CN": {
+    "expandAllSubfolders": "展开所有子文件夹",
+    "collapseAllSubfolders": "折叠所有子文件夹",
     "foldersPanelLabel": "文件夹",
     "langName": "简体中文",
     "dir": "ltr",
@@ -832,6 +836,8 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "已为 {{platform}} 优先排序（{{count}} 个对话）"
   },
   "es": {
+    "expandAllSubfolders": "Expandir todas las subcarpetas",
+    "collapseAllSubfolders": "Contraer todas las subcarpetas",
     "foldersPanelLabel": "Carpetas",
     "langName": "Español",
     "dir": "ltr",
@@ -1247,6 +1253,8 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Priorizada para {{platform}} ({{count}} chats)"
   },
   "ar": {
+    "expandAllSubfolders": "توسيع جميع المجلدات الفرعية",
+    "collapseAllSubfolders": "طي جميع المجلدات الفرعية",
     "foldersPanelLabel": "المجلدات",
     "langName": "العربية",
     "dir": "rtl",
@@ -1662,6 +1670,8 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "مُرتّب أولاً لـ {{platform}} ({{count}} محادثات)"
   },
   "pt_BR": {
+    "expandAllSubfolders": "Expandir todas as subpastas",
+    "collapseAllSubfolders": "Recolher todas as subpastas",
     "foldersPanelLabel": "Pastas",
     "langName": "Português",
     "dir": "ltr",
@@ -2077,6 +2087,8 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Priorizada para {{platform}} ({{count}} chats)"
   },
   "fr": {
+    "expandAllSubfolders": "Développer tous les sous-dossiers",
+    "collapseAllSubfolders": "Réduire tous les sous-dossiers",
     "foldersPanelLabel": "Dossiers",
     "langName": "Français",
     "dir": "ltr",
@@ -2492,6 +2504,8 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Priorisé pour {{platform}} ({{count}} discussions)"
   },
   "de": {
+    "expandAllSubfolders": "Alle Unterordner erweitern",
+    "collapseAllSubfolders": "Alle Unterordner einklappen",
     "foldersPanelLabel": "Ordner",
     "langName": "Deutsch",
     "dir": "ltr",
@@ -2907,6 +2921,8 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Priorisiert für {{platform}} ({{count}} Chats)"
   },
   "ja": {
+    "expandAllSubfolders": "すべてのサブフォルダを展開",
+    "collapseAllSubfolders": "すべてのサブフォルダを折りたたむ",
     "foldersPanelLabel": "フォルダ",
     "langName": "日本語",
     "dir": "ltr",
@@ -3322,6 +3338,8 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "{{platform}} 向けに優先表示（{{count}} 件）"
   },
   "ru": {
+    "expandAllSubfolders": "Развернуть все подпапки",
+    "collapseAllSubfolders": "Свернуть все подпапки",
     "foldersPanelLabel": "Папки",
     "langName": "Русский",
     "dir": "ltr",
@@ -3737,6 +3755,8 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Приоритет для {{platform}} ({{count}} чатов)"
   },
   "ko": {
+    "expandAllSubfolders": "모든 하위 폴더 펼치기",
+    "collapseAllSubfolders": "모든 하위 폴더 접기",
     "foldersPanelLabel": "폴더",
     "langName": "한국어",
     "dir": "ltr",
@@ -4152,6 +4172,8 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "{{platform}} 우선 정렬됨 ({{count}}개 대화)"
   },
   "id": {
+    "expandAllSubfolders": "Luaskan semua subfolder",
+    "collapseAllSubfolders": "Ciutkan semua subfolder",
     "foldersPanelLabel": "Folder",
     "langName": "Bahasa Indonesia",
     "dir": "ltr",
@@ -4567,6 +4589,8 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Diprioritaskan untuk {{platform}} ({{count}} chat)"
   },
   "it": {
+    "expandAllSubfolders": "Espandi tutte le sottocartelle",
+    "collapseAllSubfolders": "Comprimi tutte le sottocartelle",
     "foldersPanelLabel": "Cartelle",
     "langName": "Italiano",
     "dir": "ltr",
@@ -4982,6 +5006,8 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "Priorità per {{platform}} ({{count}} chat)"
   },
   "tr": {
+    "expandAllSubfolders": "Tüm alt klasörleri genişlet",
+    "collapseAllSubfolders": "Tüm alt klasörleri daralt",
     "foldersPanelLabel": "Klasörler",
     "langName": "Türkçe",
     "dir": "ltr",
@@ -5397,6 +5423,8 @@ const ACO_TRANSLATIONS = {
     "ariaFolderAiBoost": "{{platform}} için öne çıkarıldı ({{count}} sohbet)"
   },
   "vi": {
+    "expandAllSubfolders": "Mở rộng tất cả thư mục con",
+    "collapseAllSubfolders": "Thu gọn tất cả thư mục con",
     "foldersPanelLabel": "Thư mục",
     "langName": "Tiếng Việt",
     "dir": "ltr",

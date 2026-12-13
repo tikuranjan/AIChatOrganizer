@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.24 — Side Panel Controller (14 Languages + Trial & Subscription)
+// AI Chat Box v1.9.18 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -1579,7 +1579,7 @@ function openChatViewer(chat, bookmarksOnly = false) {
   viewerChat = chat;
   document.getElementById("viewer-title").textContent = chat.title || t("untitledChat");
   document.getElementById("modal-viewer").setAttribute("lang", document.documentElement.lang);
-  document.getElementById("viewer-meta").textContent = `${(chat.platform || "").toUpperCase()} · ${(chat.messages || []).length} msgs`;
+  document.getElementById("viewer-meta").textContent = `${(chat.platform || "").toUpperCase()} · ${t("msgCount", { count: (chat.messages || []).length })}`;
   renderChatViewerBody();
   const dialog = document.getElementById("modal-viewer");
   if (!dialog.open) dialog.showModal();
@@ -1751,19 +1751,73 @@ async function driveRestoreSelected() {
   }
 }
 
+const driveSelection = new Set();
 let drivePickerVisibleIds = [];
+let drivePickerPendingFormat = null;
+
+function selectedDriveChats() {
+  return [...driveSelection].map((id) => state.chats[id]).filter(Boolean);
+}
+
+function openDriveChatPicker(pendingFormat = null) {
+  drivePickerPendingFormat = pendingFormat;
+  // If user selected chats on Tab 1 and hasn't customized Drive selection yet, mirror them into the popup for explicit review
+  if (driveSelection.size === 0 && bulkSelection.size > 0) {
+    bulkSelection.forEach((id) => {
+      if (state.chats[id]) driveSelection.add(id);
+    });
+  }
+  document.getElementById("drive-picker-search").value = "";
+  const platSel = document.getElementById("drive-picker-platform");
+  if (platSel) platSel.value = "all";
+
+  const folderPicker = document.getElementById("drive-picker-folder");
+  if (folderPicker) {
+    setupFolderTreeDropdown(folderPicker, {
+      selectedId: "",
+      emptyLabel: t("folderAll"),
+      ariaLabel: t("folderAll"),
+      onChange: () => renderDriveChatPicker()
+    });
+  }
+  renderDriveChatPicker();
+  syncDriveSelectionUi();
+  const dialog = document.getElementById("modal-drive-picker");
+  if (!dialog.open) dialog.showModal();
+}
 
 function renderDriveChatPicker() {
   const listEl = document.getElementById("drive-picker-list");
   if (!listEl) return;
   const q = (document.getElementById("drive-picker-search").value || "").trim().toLowerCase();
-  const allChats = Object.values(state.chats || {}).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-  const filtered = q
-    ? allChats.filter((c) => `${c.title || ""} ${c.platform || ""}`.toLowerCase().includes(q))
-    : allChats;
+  const platFilter = (document.getElementById("drive-picker-platform")?.value || "all").toLowerCase();
+  const folderEl = document.getElementById("drive-picker-folder");
+  const folderFilter = folderEl ? (folderEl.dataset.value || "") : "";
+  const folderSet = folderFilter ? getFolderAndDescendantIds(folderFilter) : null;
+
+  const tree = getOrderedFolderTree();
+  const folderPathById = Object.fromEntries(tree.map((n) => [n.folder.id, n.fullPath]));
+
+  // Sort selected chats first so the user immediately sees what is currently checked
+  const allChats = Object.values(state.chats || {}).sort((a, b) => {
+    const aSel = driveSelection.has(a.id) ? 1 : 0;
+    const bSel = driveSelection.has(b.id) ? 1 : 0;
+    if (aSel !== bSel) return bSel - aSel;
+    return (b.updatedAt || 0) - (a.updatedAt || 0);
+  });
+
+  const filtered = allChats.filter((c) => {
+    if (platFilter !== "all" && (c.platform || "").toLowerCase() !== platFilter) return false;
+    if (folderSet && (!c.folderId || !folderSet.has(c.folderId))) return false;
+    if (q) {
+      const fName = (c.folderId && folderPathById[c.folderId]) || "";
+      if (!`${c.title || ""} ${c.platform || ""} ${fName}`.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
 
   drivePickerVisibleIds = filtered.map((c) => c.id);
-  document.getElementById("drive-picker-count").textContent = t("bulkSelected", { count: bulkSelection.size });
+  syncDriveSelectionUi();
 
   if (filtered.length === 0) {
     listEl.innerHTML = `<div class="empty-state">${escapeHtml(t("emptyChats"))}</div>`;
@@ -1772,13 +1826,16 @@ function renderDriveChatPicker() {
 
   listEl.innerHTML = filtered
     .map((c) => {
-      const checked = bulkSelection.has(c.id);
+      const checked = driveSelection.has(c.id);
+      const folderLabel = c.folderId && folderPathById[c.folderId] ? folderPathById[c.folderId] : t("folderUnsorted");
       return `
       <label class="drive-picker-item${checked ? " selected" : ""}">
         <input type="checkbox" data-picker-id="${escapeHtml(c.id)}" ${checked ? "checked" : ""} />
         <span class="badge badge-${safePlatform(c.platform)}">${safePlatform(c.platform)}</span>
-        <span class="drive-picker-title">${escapeHtml(c.title || t("untitledChat"))}</span>
-        <span class="muted">${(c.messages || []).length} msgs</span>
+        <span class="drive-picker-main">
+          <span class="drive-picker-title">${escapeHtml(c.title || t("untitledChat"))}</span>
+          <span class="drive-picker-sub muted">${escapeHtml(folderLabel)} · ${escapeHtml(t("msgCount", { count: (c.messages || []).length }))}</span>
+        </span>
       </label>`;
     })
     .join("");
@@ -1786,11 +1843,10 @@ function renderDriveChatPicker() {
   listEl.querySelectorAll("[data-picker-id]").forEach((cb) => {
     cb.addEventListener("change", () => {
       const id = cb.getAttribute("data-picker-id");
-      if (cb.checked) bulkSelection.add(id);
-      else bulkSelection.delete(id);
+      if (cb.checked) driveSelection.add(id);
+      else driveSelection.delete(id);
       cb.closest(".drive-picker-item").classList.toggle("selected", cb.checked);
-      document.getElementById("drive-picker-count").textContent = t("bulkSelected", { count: bulkSelection.size });
-      renderChats();
+      syncDriveSelectionUi();
     });
   });
 }
@@ -1814,30 +1870,51 @@ document.getElementById("btn-drive-active-zip").addEventListener("click", async 
     showStatus(err.message);
   }
 });
-document.getElementById("btn-drive-pick-chats").addEventListener("click", () => {
-  document.getElementById("drive-picker-search").value = "";
-  renderDriveChatPicker();
-  document.getElementById("modal-drive-picker").showModal();
-});
+document.getElementById("btn-drive-pick-chats").addEventListener("click", () => openDriveChatPicker(null));
 document.getElementById("drive-picker-search").addEventListener("input", renderDriveChatPicker);
+document.getElementById("drive-picker-platform").addEventListener("change", renderDriveChatPicker);
 document.getElementById("btn-drive-picker-all").addEventListener("click", () => {
-  drivePickerVisibleIds.forEach((id) => bulkSelection.add(id));
+  drivePickerVisibleIds.forEach((id) => driveSelection.add(id));
   renderDriveChatPicker();
-  renderChats();
 });
 document.getElementById("btn-drive-picker-clear").addEventListener("click", () => {
-  bulkSelection.clear();
+  driveSelection.clear();
   renderDriveChatPicker();
-  renderChats();
 });
 document.getElementById("btn-drive-clear-selection").addEventListener("click", () => {
-  bulkSelection.clear();
-  renderChats();
+  driveSelection.clear();
+  syncDriveSelectionUi();
 });
 document.getElementById("btn-bulk-drive-md").addEventListener("click", () => driveUploadChats(selectedChats(), "md"));
 document.getElementById("btn-bulk-drive-zip").addEventListener("click", () => driveUploadChats(selectedChats(), "zip"));
-document.getElementById("btn-drive-export-md").addEventListener("click", () => driveUploadChats(selectedChats(), "md"));
-document.getElementById("btn-drive-export-zip").addEventListener("click", () => driveUploadChats(selectedChats(), "zip"));
+
+// On the Export & Backup tab: if 0 chats are chosen yet, open the popup picker so the user selects the desired chats first!
+document.getElementById("btn-drive-export-md").addEventListener("click", () => {
+  const chosen = selectedDriveChats();
+  if (chosen.length === 0) return openDriveChatPicker("md");
+  driveUploadChats(chosen, "md");
+});
+document.getElementById("btn-drive-export-zip").addEventListener("click", () => {
+  if (!hasProAccess()) return openUpgradeModal(t("proFeatureExport"));
+  const chosen = selectedDriveChats();
+  if (chosen.length === 0) return openDriveChatPicker("zip");
+  driveUploadChats(chosen, "zip");
+});
+
+// Direct Export buttons inside the Select Chats popup modal
+document.getElementById("btn-drive-picker-export-md").addEventListener("click", async () => {
+  const chosen = selectedDriveChats();
+  if (chosen.length === 0) return showStatus(t("driveNothingSelected"));
+  document.getElementById("modal-drive-picker").close();
+  await driveUploadChats(chosen, "md");
+});
+document.getElementById("btn-drive-picker-export-zip").addEventListener("click", async () => {
+  if (!hasProAccess()) return openUpgradeModal(t("proFeatureExport"));
+  const chosen = selectedDriveChats();
+  if (chosen.length === 0) return showStatus(t("driveNothingSelected"));
+  document.getElementById("modal-drive-picker").close();
+  await driveUploadChats(chosen, "zip");
+});
 document.getElementById("btn-drive-backup").addEventListener("click", driveBackupWorkspace);
 document.getElementById("btn-drive-refresh").addEventListener("click", driveRefreshBackups);
 document.getElementById("btn-drive-restore").addEventListener("click", driveRestoreSelected);
@@ -2302,7 +2379,7 @@ function renderFolders() {
     toggleAllBtn.type = "button";
     toggleAllBtn.className = "folder-tree-all-btn";
     toggleAllBtn.textContent = allCollapsed ? "▸ +" : "▾ −";
-    toggleAllBtn.title = allCollapsed ? "Expand all subfolders" : "Collapse all subfolders";
+    toggleAllBtn.title = t(allCollapsed ? "expandAllSubfolders" : "collapseAllSubfolders");
     toggleAllBtn.setAttribute("aria-label", toggleAllBtn.title);
     toggleAllBtn.addEventListener("click", () => {
       if (allCollapsed) {
@@ -2629,35 +2706,64 @@ function renderChats() {
 }
 
 function syncDriveSelectionUi() {
-  const chosen = selectedChats();
+  // Prune any deleted chat IDs
+  for (const id of [...driveSelection]) {
+    if (!state.chats[id]) driveSelection.delete(id);
+  }
+  const chosen = selectedDriveChats();
   const n = chosen.length;
+
   const summaryEl = document.getElementById("drive-selected-summary");
   if (summaryEl) summaryEl.textContent = t("bulkSelected", { count: n });
+  const pickerCountEl = document.getElementById("drive-picker-count");
+  if (pickerCountEl) pickerCountEl.textContent = t("bulkSelected", { count: n });
+
   const clearBtn = document.getElementById("btn-drive-clear-selection");
   if (clearBtn) clearBtn.hidden = n === 0;
 
   const listEl = document.getElementById("drive-selected-list");
   if (listEl) {
-    if (n === 0) {
-      listEl.textContent = "";
-    } else {
-      const preview = chosen
-        .slice(0, 3)
-        .map((c) => `“${(c.title || t("untitledChat")).slice(0, 36)}”`)
-        .join(", ");
-      listEl.textContent = n > 3 ? `${preview} +${n - 3}` : preview;
-    }
+    listEl.innerHTML = "";
+    chosen.forEach((c) => {
+      const chip = document.createElement("span");
+      chip.className = "drive-sel-chip";
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "drive-sel-chip-title";
+      titleSpan.textContent = c.title || t("untitledChat");
+      titleSpan.title = `${(c.platform || "").toUpperCase()} · ${c.title || t("untitledChat")}`;
+      const rmBtn = document.createElement("button");
+      rmBtn.type = "button";
+      rmBtn.className = "drive-sel-chip-rm";
+      rmBtn.textContent = "×";
+      rmBtn.setAttribute("aria-label", `${t("bulkClear")}: ${c.title || t("untitledChat")}`);
+      rmBtn.addEventListener("click", () => {
+        driveSelection.delete(c.id);
+        syncDriveSelectionUi();
+      });
+      chip.appendChild(titleSpan);
+      chip.appendChild(rmBtn);
+      listEl.appendChild(chip);
+    });
   }
 
   const mdBtn = document.getElementById("btn-drive-export-md");
   const zipBtn = document.getElementById("btn-drive-export-zip");
   if (mdBtn) {
-    mdBtn.disabled = n === 0;
     mdBtn.textContent = n > 0 ? t("driveExportSelectedMd", { count: n }) : t("driveExportMd");
   }
   if (zipBtn) {
-    zipBtn.disabled = n === 0;
     zipBtn.textContent = n > 0 ? t("driveExportSelectedZip", { count: n }) : t("driveExportZip");
+  }
+
+  const modalMdBtn = document.getElementById("btn-drive-picker-export-md");
+  const modalZipBtn = document.getElementById("btn-drive-picker-export-zip");
+  if (modalMdBtn) {
+    modalMdBtn.disabled = n === 0;
+    modalMdBtn.textContent = n > 0 ? t("driveExportSelectedMd", { count: n }) : t("driveExportMd");
+  }
+  if (modalZipBtn) {
+    modalZipBtn.disabled = n === 0;
+    modalZipBtn.textContent = n > 0 ? t("driveExportSelectedZip", { count: n }) : t("driveExportZip");
   }
 }
 
@@ -3039,7 +3145,7 @@ async function openFullReportModal() {
       <div class="report-bar-row">
         <div class="report-bar-head">
           <span><strong>${escapeHtml(p.label)}</strong></span>
-          <span class="muted">${p.chats} (${p.pct}%) · ${p.messages} msgs</span>
+          <span class="muted">${p.chats} (${p.pct}%) · ${escapeHtml(t("msgCount", { count: p.messages }))}</span>
         </div>
         <div class="report-bar-track"><div class="report-bar-fill" style="width:${p.pct}%"></div></div>
       </div>`
@@ -3225,7 +3331,7 @@ async function buildWorkspaceReportMarkdown() {
     `- **${t("reportEarliestChat")}:** ${formatReportTimestamp(r.earliestChatAt, "reportNone")}`,
     "",
     `## ${t("reportSecPlatforms")}`,
-    ...r.platforms.map((p) => `- **${p.label}:** ${p.chats} (${p.pct}%) · ${p.messages} msgs`),
+    ...r.platforms.map((p) => `- **${p.label}:** ${p.chats} (${p.pct}%) · ${t("msgCount", { count: p.messages })}`),
     "",
     `## ${t("reportSecFolders")}`,
     ...r.folders.map((f) => `- **${f.name}:** ${f.count}`),

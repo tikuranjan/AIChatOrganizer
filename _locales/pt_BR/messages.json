@@ -1,8 +1,8 @@
 {
   "extName": {
-    "message": "AI Chat Box — Pastas, Prompts e Exportação para 9 IAs"
+    "message": "AI Chat Box"
   },
   "extDesc": {
-    "message": "Organize conversas do ChatGPT, Claude, Gemini, Grok e Copilot com pastas, busca de texto completo, biblioteca de prompts e exportação em MD/PDF."
+    "message": "Salve, busque e organize seus chats de IA: pastas, prompts e exportação. Tudo fica no seu dispositivo."
   }
 }

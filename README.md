@@ -1,6 +1,9 @@
-# AI Chat Box v1.9.24 — Chrome Extension (Manifest V3)
+# AI Chat Box v1.9.25 — Chrome Extension (Manifest V3)
 
 Organize conversations from **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Copilot**, **Poe**, **Mistral**, **DeepSeek**, and **Perplexity** with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **7-day free trial, then a free plan (3 folders, 5 prompts) or Pro ($7.99/month or $59.99/year)**.
+
+## What's New in v1.9.25
+- Chrome Web Store packaging fixes: the localized name is "AI Chat Box" in every language, and all descriptions are within the 132-character limit. Internal setup notes are no longer included in the package.
 
 ## What's New in v1.9.24
 - Launch offer applies to the first payment only: 20% off the first monthly or yearly payment, then the full price. The banner says so. The offer is still limited to the first 100 customers.
@@ -105,14 +108,14 @@ Organize conversations from **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Cop
 - **Renamed to AI Chat Box.** The Chrome Web Store name, the UI, the help guide, and every language's app name now read AI Chat Box. Each language keeps its own descriptor after the name.
 - **Google Drive export.** Save selected chats as `.md` (or `.zip` on Pro) to a **AI Chat Box** folder in your Drive. The chat viewer has Save to Drive buttons too.
 - **Google Drive backup and restore.** Back up your workspace to Drive, optionally encrypted with a passphrase (AES-256-GCM), and restore it on another computer. Restores follow the same rules as file restores, including Free-plan limits.
-- Uses the `drive.file` scope, so AI Chat Box only sees files it created. Setup steps are in `DRIVE_SETUP.md`.
+- Uses the `drive.file` scope, so AI Chat Box only sees files it created.
 
 ## What's New in v1.5.13
 - **Multi-select.** Tick chats with the checkbox on each card, then move, export, or delete them together. One Undo restores a whole bulk delete or move. Bulk export saves a restorable JSON file of just the selected chats.
 - **Free-plan usage.** The folder and prompt sections show "2 of 3 folders used" and "4 of 5 prompts used" on the Free plan.
 
 ## What's New in v1.5.12
-- **Tax note in the upgrade dialog:** "Prices include tax" (translated in all 14 languages). Polar's products must use the Inclusive tax setting for this to be accurate; see `POLAR_SETUP.md`.
+- **Tax note in the upgrade dialog:** "Prices include tax" (translated in all 14 languages). Polar's products must use the Inclusive tax setting for this to be accurate. 
 
 ## What's New in v1.5.11
 - **Prices follow each language's format.** French shows "8 $" and "60 $" (with a non-breaking space), and decimal separators follow the language (for example "$6,40" in German). Other languages keep the symbol first.
@@ -125,7 +128,7 @@ Organize conversations from **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Cop
 - **Polar.sh licensing.** Pro keys are checked with Polar's public validation endpoint (no secret ships in the extension). A key is accepted only when it is granted and belongs to one of your two products.
 - **Automatic re-checks.** Pro is re-checked with Polar every 7 days. A cancelled subscription ends Pro at the next check. If Polar is unreachable, Pro continues for 14 more days.
 - **First-100 offer.** An optional banner in the upgrade dialog shows the 20% price, until the offer end date. Configure it in `licensing.js`. The 100-customer cap is enforced by the Polar discount itself.
-- **Prices and checkout** are configured in `licensing.js` (see `POLAR_SETUP.md`).
+- **Prices and checkout** are configured in `licensing.js`.
 
 ## What's New in v1.5.8
 - **Prices are set in one place.** `ACO_PRICES` in `i18n.js` holds the monthly and yearly prices. Every translated string and the help guide read from it, so a price change is a one-line edit.

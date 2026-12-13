@@ -1,8 +1,8 @@
 {
   "extName": {
-    "message": "AI Chat Box — 9 Yapay Zeka için Klasör, İstem ve Dışa Aktarma"
+    "message": "AI Chat Box"
   },
   "extDesc": {
-    "message": "ChatGPT, Claude, Gemini, Grok ve Copilot sohbetlerini klasörler, tam metin arama, istem kütüphanesi ve MD/PDF dışa aktarma ile düzenleyin."
+    "message": "Yapay zeka sohbetlerinizi kaydedin, arayın ve düzenleyin: klasörler, promptlar, dışa aktarma. Cihazınızda."
   }
 }
