@@ -1,8 +1,12 @@
-// AI Chat Box v1.9.19 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
+// AI Chat Box v1.9.24 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
 
 (function () {
-  if (window.__ACO_LOADED__) return;
+  // A reader left behind by an extension reload is dead: it stops its heartbeat once it notices
+  // the extension is gone. Only a reader with a fresh heartbeat counts as running. This lets a
+  // freshly injected reader take over instead of silently exiting.
+  if (window.__ACO_LOADED__ && Date.now() - (window.__ACO_HEARTBEAT__ || 0) < 4000) return;
   window.__ACO_LOADED__ = true;
+  window.__ACO_HEARTBEAT__ = Date.now();
 
   let cachedPrompts = [];
   let cachedChains = [];
@@ -818,14 +822,14 @@
       try {
         chrome.runtime.sendMessage({ type: "UPSERT_CHAT", payload: data }, (res) => {
           if (chrome.runtime && chrome.runtime.lastError) {
-            resolve({ ok: false, error: chrome.runtime.lastError.message });
+            resolve({ ok: false, code: "NO_RESPONSE", error: chrome.runtime.lastError.message });
             return;
           }
-          resolve(res || { ok: false });
+          resolve(res || { ok: false, code: "NO_RESPONSE" });
         });
       } catch (err) {
         teardownIfInvalid();
-        resolve({ ok: false, error: String(err) });
+        resolve({ ok: false, code: "UNKNOWN", error: String(err) });
       }
     });
   }
@@ -859,7 +863,7 @@
       if (res && res.ok) showSavedStatus(new Date());
       if (notify) {
         if (res && res.ok) showToast(t("toastSaved", { title: data.title.slice(0, 30), count: data.messages.length }));
-        else showToast(t("toastSaveFailed"));
+        else showToast(saveFailureText(res, t));
       }
       return res || { ok: false };
     });
@@ -1001,7 +1005,7 @@
       const lbl = document.createElement("label");
       lbl.className = "aco-var-field";
       const span = document.createElement("span");
-      span.textContent = v;
+      span.textContent = String(v).replace(/[_-]+/g, " ").trim().replace(/^./, (ch) => ch.toUpperCase());
       const ta = document.createElement("textarea");
       ta.rows = 2;
       ta.placeholder = `${v}...`;
@@ -1037,10 +1041,14 @@
     insertBtn.textContent = t("insertIntoChat");
     insertBtn.addEventListener("click", () => {
       let filled = promptObj.content;
+      const empty = [];
       inputs.forEach((inp) => {
-        filled = filled.split(`{{${inp.dataset.varName}}}`).join(inp.value);
+        const value = inp.value.trim();
+        if (value) filled = filled.split(`{{${inp.dataset.varName}}}`).join(value);
+        else empty.push(inp.dataset.varName);
       });
       closeModal(false);
+      if (empty.length) showToast(t("varsEmpty", { names: empty.join(", ") }));
       insertPromptIntoPage(filled, true);
     });
 
@@ -1659,6 +1667,7 @@
   let lastUrl = window.location.href;
   urlPollInterval = setInterval(() => {
     if (teardownIfInvalid()) return;
+    window.__ACO_HEARTBEAT__ = Date.now();
     startObserver();
     if (window.location.href !== lastUrl) {
       const prevPlatform = detectPlatform();
@@ -1688,6 +1697,10 @@
   }, 1500);
 
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (message.type === "PING") {
+      sendResponse({ ok: true });
+      return false;
+    }
     if (message.type === "CAPTURE_ACTIVE_CHAT") {
       sendResponse({ ok: true, data: captureCurrentChat() });
       return false;

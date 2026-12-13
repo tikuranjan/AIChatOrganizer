@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.19 — Side Panel Controller (14 Languages + Trial & Subscription)
+// AI Chat Box v1.9.24 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -422,7 +422,8 @@ function renderOfferBanner() {
   }
   const o = ACO_BILLING_CONFIG.OFFER;
   const p = offerPrices(state.lang);
-  document.getElementById("offer-title").textContent = t("offerBadge", {
+  const badgeKey = o.duration === "once" ? "offerBadgeOnce" : "offerBadge";
+  document.getElementById("offer-title").textContent = t(badgeKey, {
     percent: o.percent,
     price_mo_offer: p.monthly,
     price_yr_offer: p.yearly
@@ -504,13 +505,22 @@ async function syncActiveAiPlatform(shouldRender = true) {
 async function captureActiveTabChat() {
   const tab = await getActiveTab();
   if (!tab || !tab.id) throw new Error(t("noActiveTab"));
+  // Not an AI chat site at all (Google Docs, Amazon, ...): say so instead of failing silently.
+  if (tab.url && !detectPlatformFromUrl(tab.url)) throw new Error(t("notAiChatPage"));
+  // Make sure the reader is running in this tab (injects it if the page was open before an update).
+  const ready = await new Promise((resolve) => {
+    chrome.runtime.sendMessage({ type: "ENSURE_CONTENT", tabId: tab.id }, (res) => {
+      resolve(!chrome.runtime.lastError && Boolean(res && res.ok));
+    });
+  });
+  if (!ready) throw new Error(t("reloadPageToSave"));
   return new Promise((resolve, reject) => {
     chrome.tabs.sendMessage(tab.id, { type: "CAPTURE_ACTIVE_CHAT" }, (res) => {
-      if (chrome.runtime.lastError) {
-        reject(new Error(t("openSupportedTab")));
+      if (chrome.runtime.lastError || !res) {
+        reject(new Error(t("reloadPageToSave")));
         return;
       }
-      if (!res || !res.ok) {
+      if (!res.ok) {
         reject(new Error(t("cannotReadPage")));
         return;
       }
@@ -2802,18 +2812,32 @@ function handlePromptUse(prompt, mode) {
   state.activeVariablePrompt = prompt;
   document.getElementById("modal-vars-title").textContent = prompt.title;
   document.getElementById("variables-fields").innerHTML = vars
-    .map((v) => `<label class="field"><span>${escapeHtml(v)}</span><textarea rows="2" data-var="${escapeHtml(v)}"></textarea></label>`)
+    .map((v) => `<label class="field"><span>${escapeHtml(variableLabel(v))}</span><textarea rows="2" data-var="${escapeHtml(v)}"></textarea></label>`)
     .join("");
   document.getElementById("modal-variables").showModal();
   { const firstVar = document.querySelector("#variables-fields input, #variables-fields textarea"); if (firstVar) firstVar.focus(); }
 }
 
+// Readable field label: "option_a" -> "Option a". The variable name itself is unchanged.
+function variableLabel(name) {
+  const spaced = String(name).replace(/[_-]+/g, " ").trim();
+  return spaced ? spaced.charAt(0).toUpperCase() + spaced.slice(1) : name;
+}
+
+// Fills the prompt. An empty field keeps its {{name}} placeholder, so nothing silently disappears.
 function buildFilledPrompt() {
   let text = state.activeVariablePrompt.content;
   document.querySelectorAll("#variables-fields [data-var]").forEach((input) => {
-    text = text.split(`{{${input.getAttribute("data-var")}}}`).join(input.value);
+    const value = input.value.trim();
+    if (value) text = text.split(`{{${input.getAttribute("data-var")}}}`).join(value);
   });
   return text;
+}
+
+function emptyVariableNames() {
+  return Array.from(document.querySelectorAll("#variables-fields [data-var]"))
+    .filter((input) => !input.value.trim())
+    .map((input) => input.getAttribute("data-var"));
 }
 
 function formatBytes(bytes) {
@@ -3421,7 +3445,7 @@ document.getElementById("btn-sync-active").addEventListener("click", async () =>
         await loadState();
         showStatus(t("indexedChat", { title: data.title.slice(0, 32), count: data.messages.length }));
       } else {
-        showStatus(res && res.error ? res.error : t("toastSaveFailed"));
+        showStatus(saveFailureText(res, t));
       }
     });
   } catch (err) {
@@ -3656,19 +3680,24 @@ document.getElementById("form-variables").addEventListener("submit", (e) => {
     });
     const chain = state.activeVariableChain;
     state.activeVariableChain = null;
+    const emptyChainVars = Object.entries(values).filter(([, v]) => !String(v).trim()).map(([k]) => k);
     const filledSteps = chain.steps.map((step) => {
       let s = step;
       Object.entries(values).forEach(([k, v]) => {
-        s = s.split(`{{${k}}}`).join(v);
+        const value = String(v).trim();
+        if (value) s = s.split(`{{${k}}}`).join(value);
       });
       return s;
     });
+    if (emptyChainVars.length) showStatus(t("varsEmpty", { names: emptyChainVars.join(", ") }), 6000);
     document.getElementById("modal-variables").close();
     openChainRunner(chain.title, filledSteps);
     return;
   }
+  const empty = emptyVariableNames();
   const filled = buildFilledPrompt();
   document.getElementById("modal-variables").close();
+  if (empty.length) showStatus(t("varsEmpty", { names: empty.join(", ") }), 6000);
   dispatchPromptText(filled, "insert");
 });
 
@@ -4171,7 +4200,7 @@ function startChainExecution(chain) {
     state.activeVariableChain = chain;
     document.getElementById("modal-vars-title").textContent = chain.title;
     document.getElementById("variables-fields").innerHTML = allVars
-      .map((v) => `<label class="field"><span>${escapeHtml(v)}</span><textarea rows="2" data-var="${escapeHtml(v)}"></textarea></label>`)
+      .map((v) => `<label class="field"><span>${escapeHtml(variableLabel(v))}</span><textarea rows="2" data-var="${escapeHtml(v)}"></textarea></label>`)
       .join("");
     document.getElementById("modal-variables").showModal();
   { const firstVar = document.querySelector("#variables-fields input, #variables-fields textarea"); if (firstVar) firstVar.focus(); }

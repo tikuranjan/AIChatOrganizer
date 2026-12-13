@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.19 — Licensing: 7-day trial + Free Forever + Polar.sh Pro
+// AI Chat Box v1.9.24 — Licensing: 7-day trial + Free Forever + Polar.sh Pro
 
 const ACO_DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -33,19 +33,21 @@ const ACO_BILLING_CONFIG = {
     yearly: { id: "yearly", interval: "year", checkoutUrl: "https://buy.polar.sh/polar_cl_EvaqUz8EmuisCyyXpy5pfOZDkub58MQ8516Be1M7OkA" }
   },
 
-  // First-100 offer: 20% off forever (no time limit), until 100 customers have redeemed it.
-  // Polar enforces the 100-redemption cap on the discount. The extension cannot see the remaining
-  // count, so set enabled to false yourself once the 100 are gone.
+  // Early-bird offer: 20% off for the first 100 customers, forever (no time limit).
+  // Polar enforces the 100-redemption cap on the discount itself. The extension cannot see how many
+  // are left, so set enabled to false yourself (and publish an update) once the 100 are gone.
+  // Prices shown in the banner come from ACO_PRICES (the store prices), never from this block.
   OFFER: {
-    enabled: false,
+    enabled: true,
     percent: 20,
+    // "once": the discount applies to the first payment only; renewals are full price.
+    // Must match the Duration set on the Polar discount ("Once").
+    duration: "once",
     startsAt: null,               // optional date, e.g. "2027-01-01T00:00:00Z"
-    endsAt: null,                 // leave null: the offer has no time limit
-    prices: { monthly: 8, yearly: 60 } // list prices, used for the offer price display only
+    endsAt: null                  // leave null: the offer has no time limit
   }
 };
 
-const ACO_SUBSCRIPTION_DAYS = { monthly: 31, yearly: 366 };
 
 // Only production Polar checkout links are allowed: api.polar.sh/v1/checkout-links/polar_cl_…/redirect
 // or buy.polar.sh/… Sandbox links, placeholders and anything else are refused.
@@ -194,10 +196,12 @@ function offerIsActive(now = Date.now()) {
   return true;
 }
 
+// Offer prices = store price minus the offer percentage, rounded to the cent.
 function offerPrices(lang = "en") {
   const o = ACO_BILLING_CONFIG.OFFER;
+  const list = typeof ACO_PRICES !== "undefined" ? ACO_PRICES : { monthly: 7.99, yearly: 59.99 };
   const f = (price) => acoFormatPrice(lang, Math.round(price * (100 - o.percent)) / 100, 2);
-  return { monthly: f(o.prices.monthly), yearly: f(o.prices.yearly) };
+  return { monthly: f(list.monthly), yearly: f(list.yearly) };
 }
 
 if (typeof window !== "undefined") {

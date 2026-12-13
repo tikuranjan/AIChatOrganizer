@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.19 — Background Service Worker (Manifest V3)
+// AI Chat Box v1.9.24 — Background Service Worker (Manifest V3)
 // Includes Nested Subfolders, Auto-Folder Keyword Rules, and Prompt Chains.
 
 const TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -156,13 +156,35 @@ chrome.runtime.onInstalled.addListener(async () => {
   if (Object.keys(toSet).length > 0) await chrome.storage.local.set(toSet);
 });
 
+// Makes sure the chat reader runs in a tab. A reader left behind by an extension update does not
+// answer, so a fresh copy is injected. Only runs on sites the manifest already grants access to.
+async function ensureContentScript(tabId) {
+  try {
+    const res = await chrome.tabs.sendMessage(tabId, { type: "PING" });
+    if (res && res.ok) return true;
+  } catch (_) {
+    // no reader in this tab yet: inject below
+  }
+  try {
+    await chrome.scripting.executeScript({
+      target: { tabId },
+      files: ["i18n.js", "licensing.js", "content.js"]
+    });
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
 chrome.commands.onCommand.addListener(async (command) => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab || !tab.id) return;
   if (command === "open-organizer") {
     chrome.sidePanel.open({ tabId: tab.id }).catch(() => {});
   } else if (command === "index-active-chat") {
-    chrome.tabs.sendMessage(tab.id, { type: "TRIGGER_SYNC_FROM_COMMAND" }).catch(() => {});
+    if (await ensureContentScript(tab.id)) {
+      chrome.tabs.sendMessage(tab.id, { type: "TRIGGER_SYNC_FROM_COMMAND" }).catch(() => {});
+    }
   }
 });
 
@@ -204,10 +226,17 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       .catch((err) => sendResponse({ ok: false, error: err.message }));
     return true;
   }
+  if (message.type === "ENSURE_CONTENT") {
+    ensureContentScript(message.tabId).then((ok) => sendResponse({ ok }));
+    return true;
+  }
   if (message.type === "UPSERT_CHAT") {
     upsertChat(message.payload)
       .then((res) => sendResponse(res))
-      .catch((err) => sendResponse({ ok: false, error: err.message }));
+      .catch((err) => {
+        const quota = /quota/i.test(`${err && err.name ? err.name : ""} ${err && err.message ? err.message : ""}`);
+        sendResponse({ ok: false, code: quota ? "STORAGE_FULL" : "UNKNOWN", error: err && err.message ? err.message : String(err) });
+      });
     return true;
   }
   return false;
@@ -222,7 +251,7 @@ function upsertChat(chatData) {
 }
 
 async function doUpsertChat(chatData) {
-  if (!chatData || typeof chatData.id !== "string") return { ok: false, error: "Invalid chat payload." };
+  if (!chatData || typeof chatData.id !== "string") return { ok: false, code: "INVALID", error: "Invalid chat payload." };
   const { chats = {}, billing = {}, rules = [], folders = [] } = await chrome.storage.local.get([
     "chats",
     "billing",

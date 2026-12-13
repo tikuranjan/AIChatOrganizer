@@ -1,6 +1,28 @@
-# AI Chat Box v1.9.19 — Chrome Extension (Manifest V3)
+# AI Chat Box v1.9.24 — Chrome Extension (Manifest V3)
 
 Organize conversations from **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Copilot**, **Poe**, **Mistral**, **DeepSeek**, and **Perplexity** with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **7-day free trial, then a free plan (3 folders, 5 prompts) or Pro ($7.99/month or $59.99/year)**.
+
+## What's New in v1.9.24
+- Launch offer applies to the first payment only: 20% off the first monthly or yearly payment, then the full price. The banner says so. The offer is still limited to the first 100 customers.
+
+## What's New in v1.9.23
+- Pro prices: $7.99 per month or $59.99 per year, including tax.
+- Early-bird offer: 20% off for the first 100 customers, with no time limit. The banner shows the discounted prices, $6.39 per month and $47.99 per year. They are calculated from the store prices.
+- Removed an unused setting.
+
+## What's New in v1.9.22
+- Prompt variables: an empty field no longer disappears from the inserted prompt. It keeps its {{placeholder}}, and you are told which fields are empty. This applies to single prompts, chains, and the prompt dialog on chat pages.
+- Variable fields show readable labels, such as "Option a" for option_a. The variable names themselves do not change.
+
+## What's New in v1.9.21
+- Every save failure now says why it happened and what to do: the extension was updated (reload the page), the extension was busy (try again), there is no chat on this page, storage is full (back up, then delete old chats), or an unexpected error (with its reason).
+- The bare "Save failed" message is gone.
+
+## What's New in v1.9.20
+- Save and Index Chat work after an extension update without reloading the chat page. The side panel and the keyboard shortcut inject the chat reader into the tab when it is missing, and a reader left behind by an update is replaced.
+- Save and Index Chat on a page that is not an AI chat (Google Docs, Amazon, and so on) say so, instead of failing silently.
+- If the page must be reloaded once after an update, the message says so.
+- New permission: scripting, used only to inject the chat reader into the AI sites already listed in host permissions.
 
 ## What's New in v1.9.19
 - Chat text that is hidden or not yet laid out is no longer dropped during capture, so a reply is kept even when the page has not rendered it.

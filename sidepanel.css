@@ -1943,7 +1943,7 @@ button.card-title {
 .chat-more { width: 100%; margin-top: 6px; }
 
 
-/* v1.9.19 — Collapsible Hierarchical Folder Tree Dropdown */
+/* v1.9.24 — Collapsible Hierarchical Folder Tree Dropdown */
 .ftd-wrap {
   display: inline-flex;
   min-width: 0;
