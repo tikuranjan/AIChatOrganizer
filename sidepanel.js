@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.33 — Side Panel Controller (14 Languages + Trial & Subscription)
+// AI Chat Box v1.9.24 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -1921,7 +1921,7 @@ function exportChatIdsAsJson(ids, redact = false) {
   const folderIds = new Set(ids.map((id) => state.chats[id].folderId).filter(Boolean));
   const payload = JSON.stringify(
     {
-      version: "1.9.20",
+      version: chrome.runtime.getManifest().version,
       exportedAt: new Date().toISOString(),
       selectionOnly: true,
       folders: state.folders.filter((f) => folderIds.has(f.id)),
@@ -1958,22 +1958,26 @@ document.getElementById("btn-export-review").addEventListener("click", () => {
 
 function renderExportPicker() {
   const list = document.getElementById("export-picker-list");
+  let checkedSensitiveTotal = 0;
   list.innerHTML = exportPickerRows
     .map((id) => {
       const c = state.chats[id];
       if (!c) return "";
-      const checked = exportPickerChecked.has(id) ? " checked" : "";
+      const isChecked = exportPickerChecked.has(id);
+      const checked = isChecked ? " checked" : "";
       const found = sensitiveCountFor(c);
+      if (isChecked) checkedSensitiveTotal += found;
       const badge = found > 0 ? `<span class="export-picker-flag" title="${escapeHtml(t("rowSensitive", { count: found }))}">${escapeHtml(t("rowSensitive", { count: found }))}</span>` : "";
       return `<label class="export-picker-row" data-row-id="${escapeHtml(id)}"><input type="checkbox" data-export-id="${escapeHtml(id)}"${checked}><span class="export-picker-title">${escapeHtml(c.title || t("untitledChat"))}</span>${badge}<span class="muted">${escapeHtml(c.platform || "")}</span></label>`;
     })
     .join("");
   document.getElementById("export-picker-count").textContent = t("bulkSelected", { count: exportPickerChecked.size });
   document.getElementById("btn-export-picker-go").disabled = exportPickerChecked.size === 0;
+  const reviewBtn = document.getElementById("btn-export-review");
+  if (reviewBtn) reviewBtn.disabled = checkedSensitiveTotal === 0;
   const redactOn = document.getElementById("export-redact")?.checked;
-  const found = [...exportPickerChecked].reduce((n, id) => n + (state.chats[id] ? AcoRedact.findSensitive(state.chats[id].title + "\n" + (state.chats[id].messages || []).map((m) => m.content).join("\n")).length : 0), 0);
   const countEl = document.getElementById("export-redact-count");
-  if (countEl) countEl.textContent = redactOn && found > 0 ? t("redactCount", { count: found }) : "";
+  if (countEl) countEl.textContent = redactOn && checkedSensitiveTotal > 0 ? t("redactCount", { count: checkedSensitiveTotal }) : "";
 }
 
 document.getElementById("btn-bulk-export").addEventListener("click", () => {
@@ -2049,8 +2053,15 @@ document.getElementById("btn-bulk-drive-zip").addEventListener("click", () => op
 // Google Drive: the chats selected in the Chats tab are shown in the export checklist, where the user
 // confirms them. The checklist applies redaction and Pro rules; nothing is uploaded until "Export".
 document.getElementById("btn-drive-open-checklist").addEventListener("click", () => {
-  if (bulkSelection.size === 0) return showStatus(t("driveNothingSelected"));
-  openExportChecklist([...bulkSelection], "drive-md");
+  if (bulkSelection.size > 0) {
+    openExportChecklist([...bulkSelection], "drive-md");
+    return;
+  }
+  const allIds = Object.values(state.chats || {})
+    .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+    .map((c) => c.id);
+  if (allIds.length === 0) return showStatus(t("emptyChats"));
+  openExportChecklist(allIds, "drive-md", false);
 });
 
 // A redacted copy of a chat for anything that leaves the device (files, Drive, handoff to another AI).
@@ -2087,14 +2098,14 @@ async function rememberExportFormat(format) {
   await chrome.storage.local.set({ settings: state.settings });
 }
 
-function openExportChecklist(ids, format = null) {
+function openExportChecklist(ids, format = null, precheckAll = true) {
   exportPickerRows = ids.filter((id) => state.chats[id]);
   if (exportPickerRows.length === 0) return false;
   const remembered = state.settings.lastExportFormat;
   const chosen = format || (EXPORT_FORMATS.includes(remembered) ? remembered : null);
   if (chosen) document.getElementById("export-format").value = chosen;
   syncExportFormatControls();
-  exportPickerChecked = new Set(exportPickerRows);
+  exportPickerChecked = precheckAll ? new Set(exportPickerRows) : new Set();
   renderExportPicker();
   document.getElementById("modal-export-picker").showModal();
   return true;

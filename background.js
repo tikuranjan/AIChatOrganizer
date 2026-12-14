@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.33 — Background Service Worker (Manifest V3)
+// AI Chat Box v1.9.24 — Background Service Worker (Manifest V3)
 // Includes Nested Subfolders, Auto-Folder Keyword Rules, and Prompt Chains.
 
 const TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days

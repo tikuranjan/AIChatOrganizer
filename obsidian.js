@@ -42,7 +42,8 @@
       return r.text;
     };
     const ordered = [...chats].sort((a, b) => (a.updatedAt || 0) - (b.updatedAt || 0));
-    const names = uniqueNames(ordered.map((c) => c.title || "Untitled Chat"));
+    const cleanedTitles = ordered.map((c) => clean(c.title || "Untitled Chat"));
+    const names = uniqueNames(cleanedTitles);
     const byFolder = new Map();
     ordered.forEach((c, i) => {
       const key = c.folderId || "";
@@ -56,7 +57,7 @@
       const tags = ["ai-chat", (c.platform || "unknown").toLowerCase()];
       const frontmatter = [
         "---",
-        `title: ${yamlString(clean(c.title || "Untitled Chat"))}`,
+        `title: ${yamlString(cleanedTitles[i])}`,
         `platform: ${yamlString(c.platform || "")}`,
         `created: ${yamlString(isoDate(c.createdAt))}`,
         `updated: ${yamlString(isoDate(c.updatedAt))}`,
