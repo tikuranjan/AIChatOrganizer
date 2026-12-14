@@ -1,9 +1,40 @@
-# AI Chat Box v1.9.24 — Chrome Extension (Manifest V3)
+# AI Chat Box v1.9.33 — Chrome Extension (Manifest V3)
 
 Organize conversations from **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Copilot**, **Poe**, **Mistral**, **DeepSeek**, and **Perplexity** with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **7-day free trial, then a free plan (3 folders, 5 prompts) or Pro ($7.99/month or $59.99/year)**.
 
+## What's New in v1.9.33
+- The import button is labelled "Choose ChatGPT or Claude export" in every language, so it is clear that it imports, not exports.
+
+## What's New in v1.9.32
+- Redaction now covers single-chat exports: the Markdown, PDF and ZIP exports of the active chat and of the viewer, Google Drive uploads of a single chat, and the handoff to another AI. These send a redacted copy. Saving to your library keeps the original text.
+
+## What's New in v1.9.31
+- Undo for imports. After an import, an Undo bar removes exactly the chats that import added. Chats that already existed are never touched. Only the most recent import can be undone.
+
+## What's New in v1.9.30
+- Google Drive section simplified. The separate selection box, its Select Chats button and the Drive picker are removed. One button, "Export selected chats to Drive…", opens the export checklist with the chats selected in the Chats tab. Redaction and the Pro rules apply, and nothing uploads until you confirm.
+- Connect Google Drive, Active Chat to Drive, and the Drive backup and passphrase are unchanged.
+
+## What's New in v1.9.29
+- The export checklist remembers the last format you chose, so the next export starts from it. Buttons that name a format, such as the Drive buttons, still use their own format.
+
+## What's New in v1.9.28
+- Google Drive saves use the same export checklist as local exports. Choose "Save to Google Drive" in the Format menu, review the checked chats, and save. Redaction applies, and unchecked chats are never uploaded.
+- The Drive picker is still used when nothing is selected yet.
+
+## What's New in v1.9.27
+- Sensitive items are visible before export. Each chat in the export checklist that contains sensitive data shows a badge with its count. Review moves focus to the first checked chat that is flagged. Rows are never hidden, so every checked chat is still exported.
+
+## What's New in v1.9.26
+- One export menu. The export checklist has a single Format selector (JSON backup, Markdown in one file, Obsidian notes ZIP, or Context pack) and one primary button. The context pack size appears only when it is needed.
+- Every export starts from the same checklist. The folder export opens it, so chats can be unchecked before anything is saved.
+
 ## What's New in v1.9.25
 - Chrome Web Store packaging fixes: the localized name is "AI Chat Box" in every language, and all descriptions are within the 132-character limit. Internal setup notes are no longer included in the package.
+
+## What's New in v1.9.25
+- Context pack builds quickly on long chats (3,000 messages in milliseconds, not seconds).
+- Redaction no longer flags ISBN numbers or version strings such as "Version 2.10.3.4" as phone numbers or IP addresses.
 
 ## What's New in v1.9.24
 - Launch offer applies to the first payment only: 20% off the first monthly or yearly payment, then the full price. The banner says so. The offer is still limited to the first 100 customers.

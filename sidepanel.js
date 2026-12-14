@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.24 — Side Panel Controller (14 Languages + Trial & Subscription)
+// AI Chat Box v1.9.33 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -253,7 +253,6 @@ function applyTranslations() {
     el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
   });
 
-  syncDriveSelectionUi();
   const driveSel = document.getElementById("drive-backup-select");
   if (driveSel && !driveSel.value) {
     const msg = typeof driveIsConfigured === "function" && !driveIsConfigured()
@@ -1751,175 +1750,11 @@ async function driveRestoreSelected() {
   }
 }
 
-const driveSelection = new Set();
-let drivePickerVisibleIds = [];
-let drivePickerPendingFormat = null;
-
-function selectedDriveChats() {
-  return [...driveSelection].map((id) => state.chats[id]).filter(Boolean);
-}
-
-function openDriveChatPicker(pendingFormat = null) {
-  drivePickerPendingFormat = pendingFormat;
-  // If user selected chats on Tab 1 and hasn't customized Drive selection yet, mirror them into the popup for explicit review
-  if (driveSelection.size === 0 && bulkSelection.size > 0) {
-    bulkSelection.forEach((id) => {
-      if (state.chats[id]) driveSelection.add(id);
-    });
-  }
-  document.getElementById("drive-picker-search").value = "";
-  const platSel = document.getElementById("drive-picker-platform");
-  if (platSel) platSel.value = "all";
-
-  const folderPicker = document.getElementById("drive-picker-folder");
-  if (folderPicker) {
-    setupFolderTreeDropdown(folderPicker, {
-      selectedId: "",
-      emptyLabel: t("folderAll"),
-      ariaLabel: t("folderAll"),
-      onChange: () => renderDriveChatPicker()
-    });
-  }
-  renderDriveChatPicker();
-  syncDriveSelectionUi();
-  const dialog = document.getElementById("modal-drive-picker");
-  if (!dialog.open) dialog.showModal();
-}
-
-function renderDriveChatPicker() {
-  const listEl = document.getElementById("drive-picker-list");
-  if (!listEl) return;
-  const q = (document.getElementById("drive-picker-search").value || "").trim().toLowerCase();
-  const platFilter = (document.getElementById("drive-picker-platform")?.value || "all").toLowerCase();
-  const folderEl = document.getElementById("drive-picker-folder");
-  const folderFilter = folderEl ? (folderEl.dataset.value || "") : "";
-  const folderSet = folderFilter ? getFolderAndDescendantIds(folderFilter) : null;
-
-  const tree = getOrderedFolderTree();
-  const folderPathById = Object.fromEntries(tree.map((n) => [n.folder.id, n.fullPath]));
-
-  // Sort selected chats first so the user immediately sees what is currently checked
-  const allChats = Object.values(state.chats || {}).sort((a, b) => {
-    const aSel = driveSelection.has(a.id) ? 1 : 0;
-    const bSel = driveSelection.has(b.id) ? 1 : 0;
-    if (aSel !== bSel) return bSel - aSel;
-    return (b.updatedAt || 0) - (a.updatedAt || 0);
-  });
-
-  const filtered = allChats.filter((c) => {
-    if (platFilter !== "all" && (c.platform || "").toLowerCase() !== platFilter) return false;
-    if (folderSet && (!c.folderId || !folderSet.has(c.folderId))) return false;
-    if (q) {
-      const fName = (c.folderId && folderPathById[c.folderId]) || "";
-      if (!`${c.title || ""} ${c.platform || ""} ${fName}`.toLowerCase().includes(q)) return false;
-    }
-    return true;
-  });
-
-  drivePickerVisibleIds = filtered.map((c) => c.id);
-  syncDriveSelectionUi();
-
-  if (filtered.length === 0) {
-    listEl.innerHTML = `<div class="empty-state">${escapeHtml(t("emptyChats"))}</div>`;
-    return;
-  }
-
-  listEl.innerHTML = filtered
-    .map((c) => {
-      const checked = driveSelection.has(c.id);
-      const folderLabel = c.folderId && folderPathById[c.folderId] ? folderPathById[c.folderId] : t("folderUnsorted");
-      return `
-      <label class="drive-picker-item${checked ? " selected" : ""}">
-        <input type="checkbox" data-picker-id="${escapeHtml(c.id)}" ${checked ? "checked" : ""} />
-        <span class="badge badge-${safePlatform(c.platform)}">${safePlatform(c.platform)}</span>
-        <span class="drive-picker-main">
-          <span class="drive-picker-title">${escapeHtml(c.title || t("untitledChat"))}</span>
-          <span class="drive-picker-sub muted">${escapeHtml(folderLabel)} · ${escapeHtml(t("msgCount", { count: (c.messages || []).length }))}</span>
-        </span>
-      </label>`;
-    })
-    .join("");
-
-  listEl.querySelectorAll("[data-picker-id]").forEach((cb) => {
-    cb.addEventListener("change", () => {
-      const id = cb.getAttribute("data-picker-id");
-      if (cb.checked) driveSelection.add(id);
-      else driveSelection.delete(id);
-      cb.closest(".drive-picker-item").classList.toggle("selected", cb.checked);
-      syncDriveSelectionUi();
-    });
-  });
-}
-
-document.getElementById("btn-drive-connect").addEventListener("click", driveConnect);
-document.getElementById("btn-drive-active-md").addEventListener("click", async () => {
-  try {
-    const data = await captureActiveTabChat();
-    if (!data.messages.length) return showStatus(t("noMessagesFound"));
-    await driveUploadChats([data], "md");
-  } catch (err) {
-    showStatus(err.message);
-  }
-});
-document.getElementById("btn-drive-active-zip").addEventListener("click", async () => {
-  try {
-    const data = await captureActiveTabChat();
-    if (!data.messages.length) return showStatus(t("noMessagesFound"));
-    await driveUploadChats([data], "zip");
-  } catch (err) {
-    showStatus(err.message);
-  }
-});
-document.getElementById("btn-drive-pick-chats").addEventListener("click", () => openDriveChatPicker(null));
-document.getElementById("drive-picker-search").addEventListener("input", renderDriveChatPicker);
-document.getElementById("drive-picker-platform").addEventListener("change", renderDriveChatPicker);
-document.getElementById("btn-drive-picker-all").addEventListener("click", () => {
-  drivePickerVisibleIds.forEach((id) => driveSelection.add(id));
-  renderDriveChatPicker();
-});
-document.getElementById("btn-drive-picker-clear").addEventListener("click", () => {
-  driveSelection.clear();
-  renderDriveChatPicker();
-});
-document.getElementById("btn-drive-clear-selection").addEventListener("click", () => {
-  driveSelection.clear();
-  syncDriveSelectionUi();
-});
-document.getElementById("btn-bulk-drive-md").addEventListener("click", () => driveUploadChats(selectedChats(), "md"));
-document.getElementById("btn-bulk-drive-zip").addEventListener("click", () => driveUploadChats(selectedChats(), "zip"));
-
-// On the Export & Backup tab: if 0 chats are chosen yet, open the popup picker so the user selects the desired chats first!
-document.getElementById("btn-drive-export-md").addEventListener("click", () => {
-  const chosen = selectedDriveChats();
-  if (chosen.length === 0) return openDriveChatPicker("md");
-  driveUploadChats(chosen, "md");
-});
-document.getElementById("btn-drive-export-zip").addEventListener("click", () => {
-  if (!hasProAccess()) return openUpgradeModal(t("proFeatureExport"));
-  const chosen = selectedDriveChats();
-  if (chosen.length === 0) return openDriveChatPicker("zip");
-  driveUploadChats(chosen, "zip");
-});
-
-// Direct Export buttons inside the Select Chats popup modal
-document.getElementById("btn-drive-picker-export-md").addEventListener("click", async () => {
-  const chosen = selectedDriveChats();
-  if (chosen.length === 0) return showStatus(t("driveNothingSelected"));
-  document.getElementById("modal-drive-picker").close();
-  await driveUploadChats(chosen, "md");
-});
-document.getElementById("btn-drive-picker-export-zip").addEventListener("click", async () => {
-  if (!hasProAccess()) return openUpgradeModal(t("proFeatureExport"));
-  const chosen = selectedDriveChats();
-  if (chosen.length === 0) return showStatus(t("driveNothingSelected"));
-  document.getElementById("modal-drive-picker").close();
-  await driveUploadChats(chosen, "zip");
-});
 document.getElementById("btn-drive-backup").addEventListener("click", driveBackupWorkspace);
 document.getElementById("btn-drive-refresh").addEventListener("click", driveRefreshBackups);
 document.getElementById("btn-drive-restore").addEventListener("click", driveRestoreSelected);
-document.getElementById("btn-viewer-drive-md").addEventListener("click", () => driveUploadChats(viewerChat ? [viewerChat] : [], "md"));
-document.getElementById("btn-viewer-drive-zip").addEventListener("click", () => driveUploadChats(viewerChat ? [viewerChat] : [], "zip"));
+document.getElementById("btn-viewer-drive-md").addEventListener("click", () => driveUploadChats(viewerChat ? [shareCopy(viewerChat)] : [], "md"));
+document.getElementById("btn-viewer-drive-zip").addEventListener("click", () => driveUploadChats(viewerChat ? [shareCopy(viewerChat)] : [], "zip"));
 
 // ---------- Filters panel and active-filter chips ----------
 function activeFilterCount() {
@@ -2102,6 +1937,25 @@ function exportChatIdsAsJson(ids, redact = false) {
   showStatus(redact && removed > 0 ? `${t("exportedChats", { count: ids.length })} · ${t("redactCount", { count: removed })}` : t("exportedChats", { count: ids.length }));
 }
 
+// Number of sensitive items in one chat (title and messages). Used for row badges only.
+function sensitiveCountFor(chat) {
+  if (!chat || typeof AcoRedact === "undefined") return 0;
+  const text = [chat.title || ""].concat((chat.messages || []).map((m) => m.content || "")).join("\n");
+  return AcoRedact.findSensitive(text).length;
+}
+
+// Moves focus to the first checked chat that contains sensitive items. Rows are never hidden, so no
+// checked chat can leave the export without being visible.
+document.getElementById("btn-export-review").addEventListener("click", () => {
+  const first = exportPickerRows.find((id) => exportPickerChecked.has(id) && sensitiveCountFor(state.chats[id]) > 0);
+  if (!first) return showStatus(t("reviewNoneFlagged"));
+  const row = document.querySelector(`#export-picker-list [data-row-id="${CSS.escape(first)}"]`);
+  if (row) {
+    row.querySelector("input[type=checkbox]").focus();
+    if (typeof row.scrollIntoView === "function") row.scrollIntoView({ block: "nearest" });
+  }
+});
+
 function renderExportPicker() {
   const list = document.getElementById("export-picker-list");
   list.innerHTML = exportPickerRows
@@ -2109,7 +1963,9 @@ function renderExportPicker() {
       const c = state.chats[id];
       if (!c) return "";
       const checked = exportPickerChecked.has(id) ? " checked" : "";
-      return `<label class="export-picker-row"><input type="checkbox" data-export-id="${escapeHtml(id)}"${checked}><span class="export-picker-title">${escapeHtml(c.title || t("untitledChat"))}</span><span class="muted">${escapeHtml(c.platform || "")}</span></label>`;
+      const found = sensitiveCountFor(c);
+      const badge = found > 0 ? `<span class="export-picker-flag" title="${escapeHtml(t("rowSensitive", { count: found }))}">${escapeHtml(t("rowSensitive", { count: found }))}</span>` : "";
+      return `<label class="export-picker-row" data-row-id="${escapeHtml(id)}"><input type="checkbox" data-export-id="${escapeHtml(id)}"${checked}><span class="export-picker-title">${escapeHtml(c.title || t("untitledChat"))}</span>${badge}<span class="muted">${escapeHtml(c.platform || "")}</span></label>`;
     })
     .join("");
   document.getElementById("export-picker-count").textContent = t("bulkSelected", { count: exportPickerChecked.size });
@@ -2121,11 +1977,7 @@ function renderExportPicker() {
 }
 
 document.getElementById("btn-bulk-export").addEventListener("click", () => {
-  exportPickerRows = [...bulkSelection].filter((id) => state.chats[id]);
-  if (exportPickerRows.length === 0) return;
-  exportPickerChecked = new Set(exportPickerRows);
-  renderExportPicker();
-  document.getElementById("modal-export-picker").showModal();
+  openExportChecklist([...bulkSelection]);
 });
 
 document.getElementById("export-picker-list").addEventListener("change", (e) => {
@@ -2140,10 +1992,8 @@ document.getElementById("export-redact").addEventListener("change", renderExport
 
 // Notes export: one Markdown note per checked chat (frontmatter, messages, links to related notes) plus an
 // Index note, packed into a ZIP. Opens cleanly in Obsidian; redaction applies by default.
-document.getElementById("btn-export-picker-notes").addEventListener("click", async () => {
-  const chats = exportPickerRows.filter((id) => exportPickerChecked.has(id) && state.chats[id]).map((id) => state.chats[id]);
-  if (chats.length === 0) return;
-  const redact = document.getElementById("export-redact")?.checked === true;
+async function exportChatIdsAsNotes(ids, redact) {
+  const chats = ids.map((id) => state.chats[id]);
   const folderPathById = Object.fromEntries(getOrderedFolderTree().map((n) => [n.folder.id, n.fullPath]));
   const out = AcoObsidian.buildNotes(chats, { folderPathById, redact, redactFn: AcoRedact.redactText });
   const zip = new MiniZipWriter();
@@ -2159,23 +2009,141 @@ document.getElementById("btn-export-picker-notes").addEventListener("click", asy
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   document.getElementById("modal-export-picker").close();
   showStatus(t("notesExported", { count: chats.length }) + (out.redacted > 0 ? ` · ${t("redactCount", { count: out.redacted })}` : ""));
-});
+}
 
-// Context pack: the checked chats, oldest first, trimmed to the chosen size. Shown in a popup with Copy and Download.
-let lastContextPack = null;
-
-document.getElementById("btn-export-picker-pack").addEventListener("click", () => {
-  const chats = exportPickerRows.filter((id) => exportPickerChecked.has(id) && state.chats[id]).map((id) => state.chats[id]);
-  if (chats.length === 0) return;
+function buildPackFromIds(ids, redact) {
+  const chats = ids.map((id) => state.chats[id]);
   const budget = Number(document.getElementById("pack-budget").value) || 16000;
-  const redact = document.getElementById("export-redact")?.checked === true;
   lastContextPack = AcoContextPack.buildContextPack(chats, budget, { redact, redactFn: AcoRedact.redactText });
   document.getElementById("pack-text").value = lastContextPack.text;
   document.getElementById("pack-estimate").textContent = t("packEstimate", { tokens: lastContextPack.tokens.toLocaleString(), budget: budget.toLocaleString() });
   document.getElementById("pack-trim").textContent = lastContextPack.omitted > 0 ? t("packTrimmed", { count: lastContextPack.omitted }) : "";
   document.getElementById("modal-export-picker").close();
   document.getElementById("modal-context-pack").showModal();
+}
+
+document.getElementById("btn-drive-connect").addEventListener("click", driveConnect);
+document.getElementById("btn-drive-active-md").addEventListener("click", async () => {
+  try {
+    const data = await captureActiveTabChat();
+    if (!data.messages.length) return showStatus(t("noMessagesFound"));
+    await driveUploadChats([shareCopy(data)], "md");
+  } catch (err) {
+    showStatus(err.message);
+  }
 });
+document.getElementById("btn-drive-active-zip").addEventListener("click", async () => {
+  try {
+    const data = await captureActiveTabChat();
+    if (!data.messages.length) return showStatus(t("noMessagesFound"));
+    await driveUploadChats([shareCopy(data)], "zip");
+  } catch (err) {
+    showStatus(err.message);
+  }
+});
+
+// Bulk Drive buttons: the chats selected in the Chats tab go through the export checklist.
+document.getElementById("btn-bulk-drive-md").addEventListener("click", () => openExportChecklist([...bulkSelection], "drive-md"));
+document.getElementById("btn-bulk-drive-zip").addEventListener("click", () => openExportChecklist([...bulkSelection], "drive-zip"));
+
+// Google Drive: the chats selected in the Chats tab are shown in the export checklist, where the user
+// confirms them. The checklist applies redaction and Pro rules; nothing is uploaded until "Export".
+document.getElementById("btn-drive-open-checklist").addEventListener("click", () => {
+  if (bulkSelection.size === 0) return showStatus(t("driveNothingSelected"));
+  openExportChecklist([...bulkSelection], "drive-md");
+});
+
+// A redacted copy of a chat for anything that leaves the device (files, Drive, handoff to another AI).
+// Saving to the library does NOT use this, so stored chats keep their original text.
+function shareCopy(chat) {
+  if (!chat || typeof AcoRedact === "undefined") return chat;
+  const clean = AcoRedact.redactChat(chat);
+  delete clean._redacted;
+  return clean;
+}
+
+// Clean copy of a chat for export: redacted when requested, the stored chat is never changed.
+function chatForExport(id, redact) {
+  if (!redact) return state.chats[id];
+  const clean = AcoRedact.redactChat(state.chats[id]);
+  delete clean._redacted;
+  return clean;
+}
+
+function exportChatIdsAsMarkdown(ids, redact) {
+  const chats = ids.map((id) => chatForExport(id, redact));
+  const body = chats.map((c) => chatToMarkdown(c)).join("\n\n========================================\n\n");
+  const md = `# AI Chat Export\n\nExported: ${new Date().toISOString()} (${chats.length} chats)\n\n${body}\n`;
+  downloadBlobFile(md, `aichatbox_export_${chats.length}.md`, "text/markdown");
+  showStatus(t("exportedChats", { count: chats.length }));
+}
+
+const EXPORT_FORMATS = ["json", "md", "notes", "pack", "drive-md", "drive-zip"];
+
+// Remembers the last format chosen in the checklist, so the next export starts from it.
+async function rememberExportFormat(format) {
+  if (!EXPORT_FORMATS.includes(format) || state.settings.lastExportFormat === format) return;
+  state.settings = { ...state.settings, lastExportFormat: format };
+  await chrome.storage.local.set({ settings: state.settings });
+}
+
+function openExportChecklist(ids, format = null) {
+  exportPickerRows = ids.filter((id) => state.chats[id]);
+  if (exportPickerRows.length === 0) return false;
+  const remembered = state.settings.lastExportFormat;
+  const chosen = format || (EXPORT_FORMATS.includes(remembered) ? remembered : null);
+  if (chosen) document.getElementById("export-format").value = chosen;
+  syncExportFormatControls();
+  exportPickerChecked = new Set(exportPickerRows);
+  renderExportPicker();
+  document.getElementById("modal-export-picker").showModal();
+  return true;
+}
+
+// The checklist's format selector decides what is produced. Only checked chats are used.
+function syncExportFormatControls() {
+  const isPack = document.getElementById("export-format").value === "pack";
+  document.getElementById("pack-budget").style.display = isPack ? "" : "none";
+  document.getElementById("pack-size-wrap").style.display = isPack ? "" : "none";
+}
+document.getElementById("export-format").addEventListener("change", (e) => {
+  syncExportFormatControls();
+  rememberExportFormat(e.target.value);
+});
+syncExportFormatControls();
+
+document.getElementById("btn-export-picker-go").addEventListener("click", async () => {
+  const ids = exportPickerRows.filter((id) => exportPickerChecked.has(id) && state.chats[id]);
+  if (ids.length === 0) return;
+  const format = document.getElementById("export-format").value;
+  const redact = document.getElementById("export-redact")?.checked === true;
+  if (format === "json") {
+    document.getElementById("modal-export-picker").close();
+    exportChatIdsAsJson(ids, redact);
+  } else if (format === "md") {
+    document.getElementById("modal-export-picker").close();
+    exportChatIdsAsMarkdown(ids, redact);
+  } else if (format === "notes") {
+    await exportChatIdsAsNotes(ids, redact);
+  } else if (format === "pack") {
+    buildPackFromIds(ids, redact);
+  } else if (format === "drive-md" || format === "drive-zip") {
+    document.getElementById("modal-export-picker").close();
+    // Same redaction rules as local exports; Pro check for ZIP happens inside driveUploadChats.
+    driveUploadChats(ids.map((id) => chatForExport(id, redact)), format === "drive-zip" ? "zip" : "md");
+  }
+});
+
+// Folder export now uses the same checklist, so folder chats can be unchecked before export.
+document.getElementById("btn-export-folder").addEventListener("click", () => {
+  if (!hasProAccess()) return openUpgradeModal(t("proFeatureExport"));
+  const items = getFilteredChats();
+  if (items.length === 0) return showStatus(t("noChatsToExport"));
+  openExportChecklist(items.map((c) => c.id));
+});
+
+// Context pack: the checked chats, oldest first, trimmed to the chosen size. Shown in a popup with Copy and Download.
+let lastContextPack = null;
 
 document.getElementById("btn-pack-copy").addEventListener("click", async () => {
   if (!lastContextPack) return;
@@ -2204,12 +2172,6 @@ document.getElementById("btn-export-picker-none").addEventListener("click", () =
   renderExportPicker();
 });
 
-document.getElementById("btn-export-picker-go").addEventListener("click", () => {
-  const ids = exportPickerRows.filter((id) => exportPickerChecked.has(id) && state.chats[id]);
-  if (ids.length === 0) return;
-  document.getElementById("modal-export-picker").close();
-  exportChatIdsAsJson(ids, document.getElementById("export-redact")?.checked === true);
-});
 
 // ---------- Free-plan usage (shown only on the Free plan) ----------
 function renderUsage() {
@@ -2281,17 +2243,38 @@ document.getElementById("input-import-file").addEventListener("change", async (e
     const parsed = await importReadExportFile(file);
     let imported = 0;
     let skipped = 0;
+    const added = [];
     for (const chat of parsed.chats) {
       if (state.chats[chat.id]) { skipped++; continue; }
       state.chats[chat.id] = chat;
+      added.push(chat.id);
       imported++;
     }
     await saveState(["chats"]);
     renderAll();
     showStatus(t("importDone", { imported, skipped }), 5000);
+    // Only the chats this import added can be undone; chats that already existed are never touched.
+    lastImportIds = added;
+    const bar = document.getElementById("import-undo");
+    if (added.length) {
+      document.getElementById("import-undo-text").textContent = t("importDone", { imported, skipped });
+      bar.hidden = false;
+    }
   } catch (err) {
     showStatus(t(importErrorKey(err)), 5000);
   }
+});
+
+// Undo for the most recent import: removes exactly the chats that import added.
+let lastImportIds = [];
+document.getElementById("btn-import-undo").addEventListener("click", async () => {
+  const ids = lastImportIds.filter((id) => state.chats[id]);
+  ids.forEach((id) => { delete state.chats[id]; });
+  lastImportIds = [];
+  document.getElementById("import-undo").hidden = true;
+  await saveState(["chats"]);
+  renderAll();
+  showStatus(t("importUndone", { count: ids.length }), 4000);
 });
 
 // ---------- Storage meter (text is never removed here; only saved media) ----------
@@ -2824,67 +2807,6 @@ function renderChats() {
   updateBulkBar();
 }
 
-function syncDriveSelectionUi() {
-  // Prune any deleted chat IDs
-  for (const id of [...driveSelection]) {
-    if (!state.chats[id]) driveSelection.delete(id);
-  }
-  const chosen = selectedDriveChats();
-  const n = chosen.length;
-
-  const summaryEl = document.getElementById("drive-selected-summary");
-  if (summaryEl) summaryEl.textContent = t("bulkSelected", { count: n });
-  const pickerCountEl = document.getElementById("drive-picker-count");
-  if (pickerCountEl) pickerCountEl.textContent = t("bulkSelected", { count: n });
-
-  const clearBtn = document.getElementById("btn-drive-clear-selection");
-  if (clearBtn) clearBtn.hidden = n === 0;
-
-  const listEl = document.getElementById("drive-selected-list");
-  if (listEl) {
-    listEl.innerHTML = "";
-    chosen.forEach((c) => {
-      const chip = document.createElement("span");
-      chip.className = "drive-sel-chip";
-      const titleSpan = document.createElement("span");
-      titleSpan.className = "drive-sel-chip-title";
-      titleSpan.textContent = c.title || t("untitledChat");
-      titleSpan.title = `${(c.platform || "").toUpperCase()} · ${c.title || t("untitledChat")}`;
-      const rmBtn = document.createElement("button");
-      rmBtn.type = "button";
-      rmBtn.className = "drive-sel-chip-rm";
-      rmBtn.textContent = "×";
-      rmBtn.setAttribute("aria-label", `${t("bulkClear")}: ${c.title || t("untitledChat")}`);
-      rmBtn.addEventListener("click", () => {
-        driveSelection.delete(c.id);
-        syncDriveSelectionUi();
-      });
-      chip.appendChild(titleSpan);
-      chip.appendChild(rmBtn);
-      listEl.appendChild(chip);
-    });
-  }
-
-  const mdBtn = document.getElementById("btn-drive-export-md");
-  const zipBtn = document.getElementById("btn-drive-export-zip");
-  if (mdBtn) {
-    mdBtn.textContent = n > 0 ? t("driveExportSelectedMd", { count: n }) : t("driveExportMd");
-  }
-  if (zipBtn) {
-    zipBtn.textContent = n > 0 ? t("driveExportSelectedZip", { count: n }) : t("driveExportZip");
-  }
-
-  const modalMdBtn = document.getElementById("btn-drive-picker-export-md");
-  const modalZipBtn = document.getElementById("btn-drive-picker-export-zip");
-  if (modalMdBtn) {
-    modalMdBtn.disabled = n === 0;
-    modalMdBtn.textContent = n > 0 ? t("driveExportSelectedMd", { count: n }) : t("driveExportMd");
-  }
-  if (modalZipBtn) {
-    modalZipBtn.disabled = n === 0;
-    modalZipBtn.textContent = n > 0 ? t("driveExportSelectedZip", { count: n }) : t("driveExportZip");
-  }
-}
 
 function updateBulkBar() {
   const bar = document.getElementById("bulk-bar");
@@ -2908,7 +2830,6 @@ function updateBulkBar() {
     "aria-pressed",
     String(bulkVisibleIds.length > 0 && bulkVisibleIds.every((id) => bulkSelection.has(id)))
   );
-  syncDriveSelectionUi();
 }
 
 function extractVariables(template) {
@@ -3678,30 +3599,18 @@ document.getElementById("btn-sync-active").addEventListener("click", async () =>
   }
 });
 
-document.getElementById("btn-export-folder").addEventListener("click", () => {
-  if (!hasProAccess()) return openUpgradeModal(t("proFeatureExport"));
-  const items = getFilteredChats();
-  if (items.length === 0) return showStatus(t("noChatsToExport"));
-  const folderObj = state.folders.find((f) => f.id === state.selectedFolder);
-  const label = folderObj ? acoLocalizeFolderName(folderObj, state.lang) : state.selectedFolder === "unsorted" ? t("folderUnsorted") : t("folderAll");
-  const toc = items.map((c, idx) => `${idx + 1}. ${c.title} (${c.platform.toUpperCase()})`).join("\n");
-  const body = items.map((c) => chatToMarkdown(c)).join("\n\n========================================\n\n");
-  const fullMd = `# AI Chat Export — ${label}\n\nExported: ${new Date().toISOString()} (${items.length} chats)\n\n## Table of Contents\n\n${toc}\n\n---\n\n${body}`;
-  downloadBlobFile(fullMd, `${sanitizeFilename(label)}_bundle_${items.length}chats.md`, "text/markdown;charset=utf-8");
-  showStatus(t("exportedChats", { count: items.length }));
-});
 
 document.getElementById("btn-viewer-open-url").addEventListener("click", () => {
   if (state.activeViewerChat && state.activeViewerChat.url) chrome.tabs.create({ url: state.activeViewerChat.url });
 });
 document.getElementById("btn-viewer-md").addEventListener("click", () => {
-  if (state.activeViewerChat) exportChatAsMarkdown(state.activeViewerChat);
+  if (state.activeViewerChat) exportChatAsMarkdown(shareCopy(state.activeViewerChat));
 });
 document.getElementById("btn-viewer-pdf").addEventListener("click", () => {
-  if (state.activeViewerChat) exportChatAsPDF(state.activeViewerChat);
+  if (state.activeViewerChat) exportChatAsPDF(shareCopy(state.activeViewerChat));
 });
 document.getElementById("btn-viewer-zip").addEventListener("click", () => {
-  if (state.activeViewerChat) exportChatAsZip(state.activeViewerChat);
+  if (state.activeViewerChat) exportChatAsZip(shareCopy(state.activeViewerChat));
 });
 
 const HANDOFF_PLATFORM_NAMES = {
@@ -3766,6 +3675,7 @@ function refreshHandoffPreview() {
 }
 
 function openHandoffModal(chat) {
+  chat = shareCopy(chat); // handoff sends the chat to another AI: always a redacted copy
   if (!chat || !Array.isArray(chat.messages) || chat.messages.length === 0) {
     return showStatus(t("noMessagesFound"));
   }
@@ -3821,7 +3731,7 @@ document.getElementById("btn-export-active-handoff").addEventListener("click", a
   try {
     const data = await captureActiveTabChat();
     if (!data.messages.length) return showStatus(t("noMessagesFound"));
-    openHandoffModal(data);
+    openHandoffModal(shareCopy(data));
   } catch (err) {
     showStatus(err.message);
   }
@@ -3956,7 +3866,7 @@ document.getElementById("btn-export-active-md").addEventListener("click", async 
   try {
     const data = await captureActiveTabChat();
     if (!data.messages.length) return showStatus(t("noMessagesFound"));
-    exportChatAsMarkdown(data);
+    exportChatAsMarkdown(shareCopy(data));
   } catch (err) { showStatus(err.message); }
 });
 
@@ -3964,7 +3874,7 @@ document.getElementById("btn-export-active-pdf").addEventListener("click", async
   try {
     const data = await captureActiveTabChat();
     if (!data.messages.length) return showStatus(t("noMessagesFound"));
-    exportChatAsPDF(data);
+    exportChatAsPDF(shareCopy(data));
   } catch (err) { showStatus(err.message); }
 });
 
@@ -3972,7 +3882,7 @@ document.getElementById("btn-export-active-zip").addEventListener("click", async
   try {
     const data = await captureActiveTabChat();
     if (!data.messages.length) return showStatus(t("noMessagesFound"));
-    await exportChatAsZip(data);
+    await exportChatAsZip(shareCopy(data));
   } catch (err) { showStatus(err.message); }
 });
 

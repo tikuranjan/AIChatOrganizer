@@ -37,16 +37,25 @@
       messages: (c.messages || []).map((m) => ({ role: m.role === "User" ? "User" : "Assistant", content: clean(m.content) }))
     }));
 
+    // Trimming works on lengths, not on re-rendering the whole pack after every dropped message (which
+    // grew with the square of the message count). The exact size is checked once at the end.
+    const lineLen = (m) => `**${m.role}:** ${m.content}`.length + 2;
     let omitted = 0;
-    const total = () => estimateTokens(renderPack(entries, omitted));
-    // Drop the oldest message from whichever chat currently holds the most, until the pack fits.
-    while (total() > budgetTokens) {
+    let chars = renderPack(entries, 0).length;
+    const budgetChars = budgetTokens * CHARS_PER_TOKEN;
+    const dropOne = () => {
       let target = null;
       for (const e of entries) if (e.messages.length && (!target || e.messages.length > target.messages.length)) target = e;
-      if (!target) break;
-      target.messages.shift();
+      if (!target) return false;
+      const m = target.messages.shift();
+      chars -= lineLen(m);
+      if (omitted === 0) chars += renderPack([], 1).length; // the "left out" note appears with the first drop
       omitted++;
-    }
+      return true;
+    };
+    while (chars > budgetChars && dropOne()) { /* drop oldest from the largest chat */ }
+    // Exact check: the estimate above is approximate by a few characters, so confirm against the real text.
+    while (estimateTokens(renderPack(entries, omitted)) > budgetTokens && dropOne()) { /* rare: a few more */ }
     const text = renderPack(entries, omitted);
     return { text, tokens: estimateTokens(text), omitted, redacted, budgetTokens };
   }

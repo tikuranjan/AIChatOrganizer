@@ -2011,7 +2011,7 @@ button.card-title {
 .chat-more { width: 100%; margin-top: 6px; }
 
 
-/* v1.9.25 — Collapsible Hierarchical Folder Tree Dropdown */
+/* v1.9.33 — Collapsible Hierarchical Folder Tree Dropdown */
 .ftd-wrap {
   display: inline-flex;
   min-width: 0;
@@ -2134,6 +2134,9 @@ button.card-title {
   white-space: nowrap;
 }
 
-/* v1.9.24: export checklist popup */
+/* v1.9.33: export checklist popup */
 .export-picker-row { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px solid var(--border); cursor: pointer; }
 .export-picker-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* v1.9.33: sensitive-item badge in the export checklist */
+.export-picker-flag { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: rgba(var(--warn-rgb), 0.18); color: var(--warn-text); white-space: nowrap; }

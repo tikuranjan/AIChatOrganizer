@@ -8,8 +8,8 @@
     { type: "TOKEN", re: /\bBearer\s+[A-Za-z0-9._~+/-]{20,}=*/g },
     { type: "EMAIL", re: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b/g },
     { type: "CARD", re: /(?<![\d-])(?:\d[ -]?){12,18}\d(?![\d-])/g, check: (m) => luhnOk(m.replace(/\D/g, "")) },
-    { type: "PHONE", re: /(?<![\w+])\+?\d[\d ().-]{7,18}\d(?![\w])/g, check: (m) => phoneOk(m) },
-    { type: "IP", re: /\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g, check: (m) => m !== "0.0.0.0" && m !== "127.0.0.1" }
+    { type: "PHONE", re: /(?<![\w+])\+?\d[\d ().-]{7,18}\d(?![\w])/g, check: (m, text, i) => phoneOk(m) && !contextRulesOut(text, i, "PHONE") },
+    { type: "IP", re: /\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g, check: (m, text, i) => m !== "0.0.0.0" && m !== "127.0.0.1" && !contextRulesOut(text, i, "IP") }
   ];
 
   function luhnOk(digits) {
@@ -32,6 +32,15 @@
     return /[+()\s.-]/.test(m);
   }
 
+  // Words just before a match that mean it is not personal data: an ISBN or ISSN number, a document
+  // identifier, or a version number (for example "Version 2.10.3.4").
+  function contextRulesOut(text, index, type) {
+    const before = String(text || "").slice(Math.max(0, index - 14), index).toLowerCase();
+    if (type === "PHONE" && /(isbn|issn|doi|ref|order|invoice|tracking)[\s#:-]*$/.test(before)) return true;
+    if (type === "IP" && /(version|ver|v|build|release)[\s.:#-]*$/.test(before)) return true;
+    return false;
+  }
+
   // Returns every finding without changing the text: [{type, value, index}]
   function findSensitive(text) {
     const out = [];
@@ -40,7 +49,7 @@
       p.re.lastIndex = 0;
       let m;
       while ((m = p.re.exec(text)) !== null) {
-        if (!p.check || p.check(m[0])) out.push({ type: p.type, value: m[0], index: m.index });
+        if (!p.check || p.check(m[0], text, m.index)) out.push({ type: p.type, value: m[0], index: m.index });
         if (m[0].length === 0) p.re.lastIndex++;
       }
     }
@@ -53,8 +62,9 @@
     let out = String(text || "");
     let count = 0;
     for (const p of PATTERNS) {
-      out = out.replace(p.re, (m) => {
-        if (p.check && !p.check(m)) return m;
+      out = out.replace(p.re, (m, ...rest) => {
+        const idx = rest[rest.length - 2];
+        if (p.check && !p.check(m, out, idx)) return m;
         count++;
         return `[REDACTED-${p.type}]`;
       });
