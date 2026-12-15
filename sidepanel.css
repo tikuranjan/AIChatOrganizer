@@ -180,6 +180,12 @@ body {
   border-bottom-color: var(--primary);
 }
 
+.tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+  border-radius: 4px;
+}
+
 .tab-panel {
   display: none;
   padding: 12px 14px 48px;
@@ -202,6 +208,7 @@ body {
 
 input[type="search"],
 input[type="text"],
+input[type="password"],
 select,
 textarea {
   width: 100%;
@@ -243,7 +250,8 @@ textarea:focus {
 }
 
 .toolbar-row input {
-  flex: 1;
+  flex: 1 1 180px;
+  min-width: 160px;
 }
 
 .radio-row {
@@ -510,9 +518,9 @@ kbd {
 }
 
 .folder-tree-toggle.is-leaf {
-  opacity: 0.35;
+  opacity: 0;
+  pointer-events: none;
   cursor: default;
-  font-size: 9px;
 }
 
 .folder-tree-btn {
@@ -1988,7 +1996,8 @@ button.card-title {
   font-weight: 600;
 }
 /* v1.7.0: backup reminder banner */
-.backup-reminder { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; margin: 6px 0; border: 1px solid var(--warn-text); border-radius: 8px; background: rgba(var(--warn-rgb), 0.12); }
+.backup-reminder { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; margin: 8px 10px 4px; border: 1px solid var(--warn-text); border-radius: 8px; background: rgba(var(--warn-rgb), 0.12); }
+#review-prompt { border-color: var(--primary); background: rgba(var(--accent-rgb), 0.12); }
 .backup-reminder[hidden] { display: none; }
 
 /* v1.8.3: rule preview under the keywords field */
@@ -1996,7 +2005,8 @@ button.card-title {
 .rule-preview[hidden] { display: none; }
 
 /* v1.8.4: storage card */
-.storage-largest { margin: 4px 0 8px 18px; font-size: 13px; }
+.storage-largest { margin: 4px 0 8px 18px; padding-left: 0; font-size: 13px; }
+.storage-largest.is-empty { list-style: none; margin-left: 0; }
 
 /* v1.8.5: first-run checklist */
 .checklist { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; background: var(--surface); }
@@ -2011,7 +2021,7 @@ button.card-title {
 .chat-more { width: 100%; margin-top: 6px; }
 
 
-/* v1.9.33 — Collapsible Hierarchical Folder Tree Dropdown */
+/* v1.9.34 — Collapsible Hierarchical Folder Tree Dropdown */
 .ftd-wrap {
   display: inline-flex;
   min-width: 0;
@@ -2134,9 +2144,20 @@ button.card-title {
   white-space: nowrap;
 }
 
-/* v1.9.33: export checklist popup */
+/* v1.9.34: export checklist popup */
 .export-picker-row { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px solid var(--border); cursor: pointer; }
 .export-picker-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* v1.9.33: sensitive-item badge in the export checklist */
+/* v1.9.34: sensitive-item badge in the export checklist */
 .export-picker-flag { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: rgba(var(--warn-rgb), 0.18); color: var(--warn-text); white-space: nowrap; }
+
+/* v1.9.39: Export & Backup + Modal layout polish */
+.btn-row-even > .btn { flex: 1 1 120px; justify-content: center; text-align: center; }
+.drive-select-row { margin-bottom: 8px; }
+.drive-select-row select { width: 100%; }
+.autosave-label { display: flex; gap: 8px; align-items: center; cursor: pointer; font-weight: 600; font-size: 12.5px; }
+.autosave-hint { margin: 6px 0 0; }
+.export-picker-controls { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.export-control-field { display: flex; flex-direction: column; gap: 4px; }
+.export-control-field:empty { display: none; }
+.export-control-field select { width: 100%; }

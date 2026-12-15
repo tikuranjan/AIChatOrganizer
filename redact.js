@@ -29,6 +29,7 @@
     const digits = m.replace(/\D/g, "");
     if (digits.length < 10 || digits.length > 15) return false;
     if (/^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$/.test(m.trim())) return false; // dates such as 2026-12-13
+    if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(m.trim())) return false; // dotted-quad IPv4 addresses (handled by IP detector)
     return /[+()\s.-]/.test(m);
   }
 
@@ -36,8 +37,8 @@
   // identifier, or a version number (for example "Version 2.10.3.4").
   function contextRulesOut(text, index, type) {
     const before = String(text || "").slice(Math.max(0, index - 14), index).toLowerCase();
-    if (type === "PHONE" && /(isbn|issn|doi|ref|order|invoice|tracking)[\s#:-]*$/.test(before)) return true;
-    if (type === "IP" && /(version|ver|v|build|release)[\s.:#-]*$/.test(before)) return true;
+    if (type === "PHONE" && /\b(?:isbn|issn|doi|ref|order|invoice|tracking)[\s#:-]*$/.test(before)) return true;
+    if (type === "IP" && /\b(?:version|ver|v|build|release)[\s.:#-]*$/.test(before)) return true;
     return false;
   }
 

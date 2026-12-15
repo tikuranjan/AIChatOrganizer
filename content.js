@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.24 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
+// AI Chat Box v1.9.41 — Content Script (Media/ZIP Attachment Extractor + Authenticated Asset Fetcher)
 
 (function () {
   // A reader left behind by an extension reload is dead: it stops its heartbeat once it notices
@@ -1570,7 +1570,12 @@
     refreshLiveMinimap();
     clearTimeout(observerTimer);
     observerTimer = setTimeout(() => {
-      if (!teardownIfInvalid()) syncChatToStorage(false);
+      if (teardownIfInvalid()) return;
+      // Automatic saves stop when the user has turned auto-save off. Index Chat (notify=true) is unaffected.
+      chrome.storage.local.get(["settings"], (d) => {
+        if (d && d.settings && d.settings.autoSave === false) return;
+        syncChatToStorage(false);
+      });
     }, 3500);
   }
 

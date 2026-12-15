@@ -1,4 +1,4 @@
-// AI Chat Box v1.9.24 — Side Panel Controller (14 Languages + Trial & Subscription)
+// AI Chat Box v1.9.41 — Side Panel Controller (14 Languages + Trial & Subscription)
 
 const state = {
   folders: [],
@@ -210,6 +210,13 @@ function getChatPlainText(chat) {
   return text;
 }
 
+function markExportCompleted() {
+  if (state.settings.hasCompletedExport) return;
+  state.settings = { ...state.settings, hasCompletedExport: true };
+  chrome.storage.local.set({ settings: state.settings });
+  renderReviewPrompt();
+}
+
 function downloadBlobFile(content, filename, mime = "text/markdown;charset=utf-8") {
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
@@ -220,6 +227,7 @@ function downloadBlobFile(content, filename, mime = "text/markdown;charset=utf-8
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+  markExportCompleted();
 }
 
 function populateLanguageSelect() {
@@ -737,6 +745,7 @@ function exportChatAsPDF(chat) {
   win.document.close();
   win.focus();
   setTimeout(() => win.print(), 300);
+  markExportCompleted();
 }
 
 
@@ -992,6 +1001,7 @@ async function exportChatAsZip(chat) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1500);
   showStatus(t("bundledNote", { name: filename, count: bundledCount }));
+  markExportCompleted();
 }
 
 function parseSearchQuery(raw) {
@@ -1683,6 +1693,7 @@ async function driveUploadChats(chats, format) {
       saved++;
     }
     showStatus(t("driveSaved", { count: saved }));
+    markExportCompleted();
   } catch (err) {
     showStatus(driveErrorText(err));
   }
@@ -2013,6 +2024,7 @@ async function exportChatIdsAsNotes(ids, redact) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   document.getElementById("modal-export-picker").close();
   showStatus(t("notesExported", { count: chats.length }) + (out.redacted > 0 ? ` · ${t("redactCount", { count: out.redacted })}` : ""));
+  markExportCompleted();
 }
 
 function buildPackFromIds(ids, redact) {
@@ -2235,6 +2247,7 @@ document.getElementById("btn-backup-later").addEventListener("click", async () =
   state.settings = { ...state.settings, backupSnoozeUntil: Date.now() + BACKUP_SNOOZE_MS };
   await chrome.storage.local.set({ settings: state.settings });
   renderBackupStatus();
+  renderReviewPrompt();
 });
 
 // ---------- Import ChatGPT / Claude exports ----------
@@ -2288,6 +2301,80 @@ document.getElementById("btn-import-undo").addEventListener("click", async () =>
   showStatus(t("importUndone", { count: ids.length }), 4000);
 });
 
+// ---------- Prompt packs: export and import standalone prompts and chains as one JSON file ----------
+const PACK_TYPE = "aichatbox-prompt-pack";
+const PACK_MAX_BYTES = 2 * 1024 * 1024;
+const PACK_MAX_PROMPTS = 500;
+const PACK_MAX_CHAINS = 200;
+
+document.getElementById("btn-pack-export").addEventListener("click", () => {
+  const pack = {
+    type: PACK_TYPE,
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    prompts: state.prompts.map((p) => ({ title: p.title, category: p.category || "", content: p.content })),
+    chains: state.chains.map((c) => ({ title: c.title, category: c.category || "", steps: [...c.steps] }))
+  };
+  downloadBlobFile(JSON.stringify(pack, null, 2), `aichatbox-prompts-${new Date().toISOString().slice(0, 10)}.json`, "application/json");
+  showStatus(t("packExported", { prompts: pack.prompts.length, chains: pack.chains.length }));
+});
+
+document.getElementById("btn-pack-import").addEventListener("click", () => document.getElementById("input-pack-import").click());
+
+// Reads a pack file. Anything that is not a valid pack is refused, and each field is cut to a safe length.
+function parsePromptPack(text) {
+  if (text.length > PACK_MAX_BYTES) throw new Error("pack_too_large");
+  let data;
+  try { data = JSON.parse(text); } catch (_) { throw new Error("pack_invalid"); }
+  if (!data || data.type !== PACK_TYPE || data.version !== 1) throw new Error("pack_invalid");
+  const prompts = (Array.isArray(data.prompts) ? data.prompts : []).slice(0, PACK_MAX_PROMPTS)
+    .filter((p) => p && typeof p.title === "string" && typeof p.content === "string" && p.title.trim() && p.content.trim())
+    .map((p) => ({ title: p.title.trim().slice(0, 200), category: typeof p.category === "string" ? p.category.slice(0, 100) : "", content: p.content.slice(0, 20000) }));
+  const chains = (Array.isArray(data.chains) ? data.chains : []).slice(0, PACK_MAX_CHAINS)
+    .filter((c) => c && typeof c.title === "string" && c.title.trim() && Array.isArray(c.steps))
+    .map((c) => ({ title: c.title.trim().slice(0, 200), category: typeof c.category === "string" ? c.category.slice(0, 100) : "", steps: c.steps.map((x) => String(x || "").trim().slice(0, 20000)).filter(Boolean) }))
+    .filter((c) => c.steps.length > 0);
+  return { prompts, chains };
+}
+
+document.getElementById("input-pack-import").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  let pack;
+  try {
+    pack = parsePromptPack(await file.text());
+  } catch (err) {
+    return showStatus(t(err.message === "pack_too_large" ? "importTooLarge" : "packInvalid"), 5000);
+  }
+  // Skip anything already in the library (same title and text); ids are always new.
+  const promptKeys = new Set(state.prompts.map((p) => `${p.title}\u0000${p.content}`));
+  const chainKeys = new Set(state.chains.map((c) => `${c.title}\u0000${c.steps.join("\u0001")}`));
+  const newPrompts = pack.prompts.filter((p) => !promptKeys.has(`${p.title}\u0000${p.content}`));
+  const newChains = pack.chains.filter((c) => !chainKeys.has(`${c.title}\u0000${c.steps.join("\u0001")}`));
+  const duplicates = pack.prompts.length - newPrompts.length + pack.chains.length - newChains.length;
+  // Free plan: the same prompt limit as adding one by hand.
+  let promptsToAdd = newPrompts;
+  let capped = false;
+  if (!hasProAccess()) {
+    const room = Math.max(0, ACO_BILLING_CONFIG.FREE_LIMITS.maxPrompts - state.prompts.length);
+    if (newPrompts.length > room) { promptsToAdd = newPrompts.slice(0, room); capped = true; }
+  }
+  const now = Date.now();
+  promptsToAdd.forEach((p, i) => state.prompts.unshift({ id: `prompt_${now}_${i}`, ...p }));
+  newChains.forEach((c, i) => state.chains.unshift({ id: `chain_${now}_${i}`, ...c }));
+  await saveState(["prompts", "chains"]);
+  renderAll();
+  showStatus(t("packImported", { prompts: promptsToAdd.length, chains: newChains.length, skipped: duplicates + (newPrompts.length - promptsToAdd.length) }), 5000);
+  if (capped) openUpgradeModal(t("limitPromptsReached"));
+});
+
+// Auto-save toggle: on by default. Turning it off stops automatic saving only; Index Chat still works.
+document.getElementById("auto-save-toggle").addEventListener("change", async (e) => {
+  state.settings = { ...state.settings, autoSave: e.target.checked };
+  await chrome.storage.local.set({ settings: state.settings });
+});
+
 // ---------- Storage meter (text is never removed here; only saved media) ----------
 function chatStorageBytes(chat) {
   return new Blob([JSON.stringify(chat)]).size;
@@ -2315,6 +2402,7 @@ async function renderStorageMeter() {
   });
   const list = document.getElementById("storage-largest");
   const top = rows.sort((a, b) => b.bytes - a.bytes).slice(0, 5);
+  list.classList.toggle("is-empty", top.length === 0);
   list.innerHTML = top.length
     ? top.map((r) => `<li>${escapeHtml(r.chat.title || t("untitledChat"))} · ${escapeHtml(formatBytes(r.bytes))}</li>`).join("")
     : `<li class="muted">${escapeHtml(t("storageNone"))}</li>`;
@@ -2335,9 +2423,12 @@ document.getElementById("btn-clear-media").addEventListener("click", async () =>
 function renderChecklist() {
   const box = document.getElementById("checklist");
   if (!box) return;
+  const defaultFolderIds = new Set(["folder_work", "folder_coding", "folder_research"]);
+  const hasUserFolder = state.folders.some((f) => !defaultFolderIds.has(f.id));
+  const hasFiledChat = Object.values(state.chats).some((c) => Boolean(c && c.folderId));
   const done = {
     save: Object.keys(state.chats).length > 0,
-    folder: state.folders.length > 0,
+    folder: hasUserFolder || hasFiledChat,
     backup: Boolean(state.settings.lastLocalBackupAt)
   };
   for (const [key, id] of [["save", "check-save"], ["folder", "check-folder"], ["backup", "check-backup"]]) {
@@ -2380,7 +2471,44 @@ document.getElementById("btn-drive-reminder-later").addEventListener("click", as
   renderDriveReminder();
 });
 
+// ---------- Non-intrusive Chrome Web Store review prompt (after 5 indexed chats or 1st export) ----------
+const REVIEW_SNOOZE_MS = 14 * 24 * 3600e3;
+const CWS_REVIEWS_URL = "https://chromewebstore.google.com/detail/dhhbildfmclbcfnoflnbiggfjiiidelb/reviews";
+
+function renderReviewPrompt() {
+  const banner = document.getElementById("review-prompt");
+  if (!banner) return;
+  const backupBanner = document.getElementById("backup-reminder");
+  const driveBanner = document.getElementById("drive-reminder");
+  const otherBannerOpen = (backupBanner && !backupBanner.hidden) || (driveBanner && !driveBanner.hidden);
+  const qualified = Object.keys(state.chats || {}).length >= 5 || Boolean(state.settings.hasCompletedExport);
+  const snoozed = Date.now() < (state.settings.reviewPromptSnoozeUntil || 0);
+  const show = !otherBannerOpen && qualified && !state.settings.reviewPromptDismissed && !snoozed;
+  banner.hidden = !show;
+}
+
+document.getElementById("btn-review-rate").addEventListener("click", async () => {
+  state.settings = { ...state.settings, reviewPromptDismissed: true };
+  await chrome.storage.local.set({ settings: state.settings });
+  renderReviewPrompt();
+  chrome.tabs.create({ url: CWS_REVIEWS_URL });
+});
+
+document.getElementById("btn-review-later").addEventListener("click", async () => {
+  state.settings = { ...state.settings, reviewPromptSnoozeUntil: Date.now() + REVIEW_SNOOZE_MS };
+  await chrome.storage.local.set({ settings: state.settings });
+  renderReviewPrompt();
+});
+
+document.getElementById("btn-review-dismiss").addEventListener("click", async () => {
+  state.settings = { ...state.settings, reviewPromptDismissed: true };
+  await chrome.storage.local.set({ settings: state.settings });
+  renderReviewPrompt();
+});
+
 function renderAll() {
+  const autoSaveEl = document.getElementById("auto-save-toggle");
+  if (autoSaveEl) autoSaveEl.checked = state.settings.autoSave !== false;
   renderDriveReminder();
   renderChecklist();
   renderStorageMeter();
@@ -2781,9 +2909,9 @@ function renderChats() {
       await saveState(["chats"]);
       renderChats();
     });
-    card.querySelector('[data-action="md"]').addEventListener("click", () => exportChatAsMarkdown(chat));
-    card.querySelector('[data-action="pdf"]').addEventListener("click", () => exportChatAsPDF(chat));
-    card.querySelector('[data-action="zip"]').addEventListener("click", () => exportChatAsZip(chat));
+    card.querySelector('[data-action="md"]').addEventListener("click", () => exportChatAsMarkdown(shareCopy(chat)));
+    card.querySelector('[data-action="pdf"]').addEventListener("click", () => exportChatAsPDF(shareCopy(chat)));
+    card.querySelector('[data-action="zip"]').addEventListener("click", () => exportChatAsZip(shareCopy(chat)));
     card.querySelector('[data-action="delete"]').addEventListener("click", async () => {
       const snapshot = JSON.parse(JSON.stringify(state.chats[chat.id]));
       delete state.chats[chat.id];
@@ -3449,9 +3577,6 @@ function openInPanelHelp() {
 }
 
 document.getElementById("btn-open-help").addEventListener("click", openInPanelHelp);
-
-const exportHelpBtn = document.getElementById("btn-export-open-help");
-if (exportHelpBtn) exportHelpBtn.addEventListener("click", openInPanelHelp);
 
 document.getElementById("btn-help-open-tab").addEventListener("click", () => {
   chrome.tabs.create({ url: chrome.runtime.getURL("help.html") });

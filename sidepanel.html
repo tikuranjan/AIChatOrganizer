@@ -40,6 +40,14 @@
         <button type="button" id="btn-drive-reminder-later" class="btn btn-secondary btn-xs" data-i18n="driveReminderLater">Later</button>
       </div>
     </div>
+    <div id="review-prompt" class="backup-reminder" role="region" data-i18n-aria="reviewPromptTitle" aria-label="Enjoying AI Chat Box?" aria-live="polite" hidden>
+      <div><strong data-i18n="reviewPromptTitle">Enjoying AI Chat Box?</strong> <span class="muted" data-i18n="reviewPromptText">A quick 5-star review on the Chrome Web Store helps others discover it.</span></div>
+      <div class="btn-row">
+        <button type="button" id="btn-review-rate" class="btn btn-primary btn-xs" data-i18n="reviewPromptRate">Rate ★★★★★</button>
+        <button type="button" id="btn-review-later" class="btn btn-secondary btn-xs" data-i18n="reviewPromptLater">Later</button>
+        <button type="button" id="btn-review-dismiss" class="btn btn-secondary btn-xs" data-i18n="reviewPromptDismiss">No thanks</button>
+      </div>
+    </div>
     <nav class="tabs" role="tablist" data-i18n-aria="ariaWorkspace" aria-label="Workspace sections">
       <button type="button" id="tab-btn-chats" class="tab active" role="tab" aria-selected="true" aria-controls="tab-chats" tabindex="0" data-tab="chats" data-i18n="tabChats">Chats &amp; Folders</button>
       <button type="button" id="tab-btn-prompts" class="tab" role="tab" aria-selected="false" aria-controls="tab-prompts" tabindex="-1" data-tab="prompts" data-i18n="tabPrompts">Prompt Library</button>
@@ -52,7 +60,7 @@
           type="search"
           id="chat-search" data-i18n-aria="ariaSearchChats" aria-label="Search chats"
           data-i18n-placeholder="searchChatsPlaceholder"
-          placeholder="Multi-word search (e.g. docker postgres, platform:claude)"
+          placeholder="Search chats (e.g. docker, platform:claude)"
           autocomplete="off"
         />
       </div>
@@ -130,7 +138,7 @@
         <button type="button" id="subtab-btn-prompts" class="subtab active" role="tab" aria-selected="true" data-subtab="prompts" data-i18n="subtabPrompts">Single Prompts</button>
         <button type="button" id="subtab-btn-chains" class="subtab" role="tab" aria-selected="false" data-subtab="chains" data-i18n="subtabChains">Prompt Chains</button>
       </div>
-      <div class="toolbar-row">
+      <div class="search-bar">
         <input
           type="search"
           id="prompt-search" data-i18n-aria="ariaSearchPrompts" aria-label="Search prompts"
@@ -138,8 +146,13 @@
           placeholder="Search prompts or categories..."
           autocomplete="off"
         />
+      </div>
+      <div class="toolbar-row">
         <button type="button" id="btn-new-prompt" class="btn btn-primary btn-sm" data-i18n="newPrompt">+ Prompt</button>
         <button type="button" id="btn-new-chain" class="btn btn-primary btn-sm" data-i18n="newChain" hidden>+ Chain</button>
+        <button type="button" id="btn-pack-export" class="btn btn-secondary btn-sm" data-i18n="packExportBtn">Export prompts</button>
+        <button type="button" id="btn-pack-import" class="btn btn-secondary btn-sm" data-i18n="packImportBtn">Import prompts</button>
+        <input type="file" id="input-pack-import" accept=".json,application/json" hidden />
       </div>
       <p id="prompt-usage" class="usage-note muted" hidden></p>
       <div id="prompt-list" class="card-list"></div>
@@ -150,7 +163,7 @@
       <div class="panel-box">
         <h3 data-i18n="activeExportTitle">Active Tab Quick Export</h3>
         <p class="muted" data-i18n="activeExportDesc">Export the AI conversation currently open in your active tab with full Markdown formatting.</p>
-        <div class="btn-row">
+        <div class="btn-row btn-row-even">
           <button id="btn-export-active-md" class="btn btn-primary" data-i18n="exportActiveMd">Export Active to .MD</button>
           <button id="btn-export-active-pdf" class="btn btn-secondary" data-i18n="exportActivePdf">Export Active to PDF</button>
         </div>
@@ -170,7 +183,7 @@
           <label><input type="radio" name="restore-mode" value="merge" checked /> <span data-i18n="mergeExisting">Merge with existing</span></label>
           <label><input type="radio" name="restore-mode" value="replace" /> <span data-i18n="replaceAll">Replace all</span></label>
         </div>
-        <div class="btn-row">
+        <div class="btn-row btn-row-even">
           <button id="btn-backup-json" class="btn btn-secondary" data-i18n="backupJson">Backup JSON</button>
           <label class="btn btn-secondary file-label">
             <span data-i18n="restoreJson">Restore JSON</span>
@@ -214,6 +227,13 @@
         </div>
         <p class="muted" data-i18n="storageClearHint">Removes saved attachments and media links from your chats. Message text is kept.</p>
       </div>
+      <div class="panel-box" id="autosave-box">
+        <label class="autosave-label">
+          <input type="checkbox" id="auto-save-toggle" checked />
+          <span data-i18n="autoSaveLabel">Save chats automatically</span>
+        </label>
+        <p class="muted autosave-hint" data-i18n="autoSaveHint">When off, chats are saved only when you press Index Chat.</p>
+      </div>
       <div class="panel-box" id="import-box">
         <h3 data-i18n="importTitle">Import chats</h3>
         <p class="muted" data-i18n="importHint">Import a ChatGPT or Claude data export (conversations.json or the .zip). Everything is read on this device.</p>
@@ -231,7 +251,7 @@
         <div class="btn-row">
           <button type="button" id="btn-drive-connect" class="btn btn-secondary btn-sm" data-i18n="driveConnect">Connect Google Drive</button>
         </div>
-        <div class="btn-row">
+        <div class="btn-row btn-row-even">
           <button type="button" id="btn-drive-active-md" class="btn btn-secondary btn-sm" data-i18n="driveActiveMd">Active Chat → Drive (.md)</button>
           <button type="button" id="btn-drive-active-zip" class="btn btn-secondary btn-sm" data-i18n="driveActiveZip">Active Chat → Drive (.zip)</button>
         </div>
@@ -247,8 +267,10 @@
         <div class="btn-row">
           <button type="button" id="btn-drive-backup" class="btn btn-primary btn-sm" data-i18n="driveBackupBtn">Back up workspace to Drive</button>
         </div>
-        <div class="btn-row">
+        <div class="drive-select-row">
           <select id="drive-backup-select" aria-label="Google Drive backups"><option value="" data-i18n="driveNoBackups">No backups found in the AI Chat Box folder.</option></select>
+        </div>
+        <div class="btn-row btn-row-even">
           <button type="button" id="btn-drive-refresh" class="btn btn-secondary btn-sm" data-i18n="driveRefresh">Refresh backups</button>
           <button type="button" id="btn-drive-restore" class="btn btn-secondary btn-sm" data-i18n="driveRestoreBtn" disabled>Restore selected backup</button>
         </div>
@@ -614,9 +636,9 @@
       <button type="button" id="btn-export-review" class="btn btn-secondary btn-xs" data-i18n="reviewSensitive">Review</button>
     </div>
     <div id="export-picker-list" class="viewer-body drive-picker-list"></div>
-    <div class="modal-actions runner-actions">
-      <label class="muted" style="display:flex;gap:6px;align-items:center;">
-        <span data-i18n="exportFormatLabel">Format</span>
+    <div class="export-picker-controls">
+      <label class="export-control-field">
+        <span class="muted" data-i18n="exportFormatLabel">Format</span>
         <select id="export-format" aria-label="Export format">
           <option value="json" data-i18n="exportFormatJson">JSON backup</option>
           <option value="md" data-i18n="exportFormatMd">Markdown (one file)</option>
@@ -626,13 +648,17 @@
           <option value="drive-zip" data-i18n="exportFormatDriveZip">Save to Google Drive (ZIP, Pro)</option>
         </select>
       </label>
-      <label id="pack-size-wrap" class="muted" style="display:none;gap:6px;align-items:center;" data-i18n="packSize">Context pack size</label>
-      <select id="pack-budget" aria-label="Context pack size" style="display:none;">
-        <option value="4000">4,000 tokens</option>
-        <option value="16000" selected>16,000 tokens</option>
-        <option value="64000">64,000 tokens</option>
-        <option value="128000">128,000 tokens</option>
-      </select>
+      <div class="export-control-field">
+        <label id="pack-size-wrap" class="muted" style="display:none;" data-i18n="packSize">Context pack size</label>
+        <select id="pack-budget" aria-label="Context pack size" style="display:none;">
+          <option value="4000">4,000 tokens</option>
+          <option value="16000" selected>16,000 tokens</option>
+          <option value="64000">64,000 tokens</option>
+          <option value="128000">128,000 tokens</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions runner-actions">
       <button type="button" id="btn-export-picker-go" class="btn btn-primary btn-sm" data-i18n="exportPickerAction">Export checked chats</button>
       <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-export-picker" data-i18n="cancel">Cancel</button>
     </div>

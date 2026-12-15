@@ -1,6 +1,13 @@
-# AI Chat Box v1.9.33 — Chrome Extension (Manifest V3)
+# AI Chat Box v1.9.41 — Chrome Extension (Manifest V3)
 
 Organize conversations from **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Copilot**, **Poe**, **Mistral**, **DeepSeek**, and **Perplexity** with folders, multi-word full-text search, inline `/` prompt library, offline reader, **ZIP export with all media & AI-generated files/ZIPs**, Markdown/PDF export, **14 languages**, and a **7-day free trial, then a free plan (3 folders, 5 prompts) or Pro ($7.99/month or $59.99/year)**.
+
+## What's New in v1.9.35
+- Non-intrusive Chrome Web Store review prompt after 5 indexed chats or the first completed export (14 languages, 14-day snooze, never overlaps backup reminders).
+
+## What's New in v1.9.34
+- Prompt packs: export all prompts and chains to one JSON file, and import a pack on another computer. Duplicates are skipped, and the Free plan's 5-prompt limit still applies.
+- Save chats automatically can be turned off in Export & Backup. When off, chats are saved only when you press Index Chat.
 
 ## What's New in v1.9.33
 - The import button is labelled "Choose ChatGPT or Claude export" in every language, so it is clear that it imports, not exports.
